@@ -1,6 +1,8 @@
-import 'package:feature_based_mvvm_architecture/app/router/config/route_extention.dart';
-import 'package:feature_based_mvvm_architecture/utils/toast.dart';
+
 import 'package:flutter/material.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/utils/toast.dart';
+
 
 class SignupViewModel extends ChangeNotifier {
   Future<void> signUp({

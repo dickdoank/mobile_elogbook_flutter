@@ -1,12 +1,13 @@
-import 'package:feature_based_mvvm_architecture/app/constants/text_font_style.dart';
-import 'package:feature_based_mvvm_architecture/app/router/config/route_extention.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/signup/view_model/signup_view_model.dart';
-import 'package:feature_based_mvvm_architecture/gen/colors.gen.dart';
-import 'package:feature_based_mvvm_architecture/shared/common_widgets/custom_form_field.dart';
-import 'package:feature_based_mvvm_architecture/utils/ui_helpers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:urolog/app/constants/text_font_style.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
+import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/shared/common_widgets/custom_form_field.dart';
+import 'package:urolog/utils/ui_helpers.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});

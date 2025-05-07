@@ -1,9 +1,10 @@
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/forgot_password/view/create_new_password.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/forgot_password/view/forgot_pass_email_otp_screen.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/forgot_password/view/forgot_pass_email_screen.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/login/view/login_screen.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/presentation/signup/view/signup_screen.dart';
+
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/auth/presentation/forgot_password/view/create_new_password.dart';
+import 'package:urolog/features/auth/presentation/forgot_password/view/forgot_pass_email_otp_screen.dart';
+import 'package:urolog/features/auth/presentation/forgot_password/view/forgot_pass_email_screen.dart';
+import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
+import 'package:urolog/features/auth/presentation/signup/view/signup_screen.dart';
 
 class AuthRouter {
   static List<GoRoute> get routes {

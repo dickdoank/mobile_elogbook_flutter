@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
     <color name="allPrimaryColor">#FFF9500A</color>
-    <color name="primaryColor">#FF2A3A8F</color>
+    <color name="primaryColor">#FF2084287</color>
     <color name="secondaryColor">#FFEF1B94</color>
     <color name="cFFFFFF">#FFFFFFFF</color>
     <color name="cFEFFFE">#FFFEFFFE</color>
@@ -29,6 +29,8 @@
     <color name="cEFF0F1">#FFEFF0F1</color>
     <color name="cFCFCFC">#FFFCFCFC</color>
     <color name="cD9D9D9">#FFD9D9D9</color>
+    <color name="textInputFill">#FFF7FCFF</color>
+    <color name="textInputBorder">#FFBCDDFF</color>
 
 
 
