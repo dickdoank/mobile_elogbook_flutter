@@ -1,4 +1,4 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -19,7 +19,7 @@ Future<void> diSetup() async {
   await Hive.initFlutter();
 
   locator
-    ..registerLazySingleton(() => FirebaseMessaging.instance)
+    // ..registerLazySingleton(() => FirebaseMessaging.instance)
     ..registerSingleton<GetStorage>(GetStorage())
     ..registerSingleton<AppLogger>(AppLogger())
     ..registerSingleton<NavigationService>(NavigationService()) // for GoRouter

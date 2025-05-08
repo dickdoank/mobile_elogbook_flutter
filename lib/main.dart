@@ -1,7 +1,7 @@
 // Firebase background handler
 import 'dart:io';
 
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,12 +24,12 @@ import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/helper_methods.dart';
 
-Future<void> backgroundHandler(RemoteMessage message) async {
-  // Handle background notifications here (if necessary)
-  if (kDebugMode) {
-    print("Handling background message: ${message.messageId}");
-  }
-}
+// Future<void> backgroundHandler(RemoteMessage message) async {
+//   // Handle background notifications here (if necessary)
+//   if (kDebugMode) {
+//     print("Handling background message: ${message.messageId}");
+//   }
+// }
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
