@@ -1,10 +1,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/constants/text_font_style.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/utils/di.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({Key? key}) : super(key: key);
@@ -48,7 +50,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _finishOnboarding();
   }
 
-  void _finishOnboarding() {
+  Future<void> _finishOnboarding() async {
+    await appData.write(kKeyIsExploring, true);
     nav.toLogin();
   }
 

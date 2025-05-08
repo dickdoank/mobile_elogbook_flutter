@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
+import 'package:urolog/features/auth/presentation/home/view/home_screen.dart';
 import 'package:urolog/features/auth/presentation/on_boarding/view/on_boarding_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 import 'package:urolog/welcome_screen.dart';
@@ -64,10 +65,19 @@ class _LoadingState extends State<Loading> {
     }
 
     // Optional logic to choose between explore/login
-    // final bool isLoggedIn = appData.read(kKeyIsLoggedIn);
-    // final bool isExploring = appData.read(kKeyIsExploring);
+
+    final bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
+    final bool isExploring = appData.read(kKeyIsExploring) ?? false;
+
+    if (isLoggedIn) {
+      return NavigationScreen();
+    }else if (isExploring) {
+      return LoginScreen();
+    } else {
+      return OnboardingScreen();
+    }
     // return (isLoggedIn || isExploring) ? const NavigationScreen() : const LoginScreen();
 
-    return OnboardingScreen();
+
   }
 }

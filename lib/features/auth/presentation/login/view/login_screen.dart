@@ -260,7 +260,7 @@ class _LoginScreenState extends State<LoginScreen> {
               );
               if (success) {
                 vm.checklogin(true); // <-- Tell the provider you're logged in
-                nav.goBack(); // <-- Go back to AccountScreen
+                nav.toNavigation(); // <-- Go back to AccountScreen
               }
 
             }
