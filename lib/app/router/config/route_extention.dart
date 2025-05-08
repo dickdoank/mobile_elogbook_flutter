@@ -9,7 +9,9 @@ extension NavHelpers on NavigationService {
   void toLogin() => push('/login');
   void toForgotPassEmail() => pushNamed('forgotPassEmail');
   void toForgotPassEmailOtp() => pushNamed('forgotPassEmailOtp');
-
+  void toNavigation({int? index}) => gowithExtra('/navigation', extra: index);
+  void toCreateNewPass() => pushNamed('createNewPass');
+  void toSignup() => pushNamed('signup');
 
   void goBack() => pop();
 }

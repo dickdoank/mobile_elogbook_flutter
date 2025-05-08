@@ -1,9 +1,6 @@
-import 'package:feature_based_mvvm_architecture/features/Home/model/all_sub_category_response_model.dart';
-import 'package:feature_based_mvvm_architecture/features/Home/presentation/view/see_all_category_list_screen.dart';
-import 'package:feature_based_mvvm_architecture/features/Home/presentation/view/see_all_product_list_widget.dart';
-import 'package:feature_based_mvvm_architecture/features/category/model/sub_category_item_response_model.dart';
-import 'package:feature_based_mvvm_architecture/navigation_screen.dart';
+
 import 'package:go_router/go_router.dart';
+import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -17,34 +14,8 @@ class HomeRoute {
         },
       ),
 
-      GoRoute(
-        path: '/seeAllProductList',
-        name: 'seeAllProductList',
-        builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final List<dynamic> products = data['products'];
-          final String title = data['title'];
 
-          return SeeAllProductListWidget(
-            items: products as List<Product>,
-            title: title,
-          );
-        },
-      ),
-      GoRoute(
-        path: '/seeAllCategoryList',
-        name: 'seeAllCategoryList',
-        builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final List<dynamic> products = data['products'];
-          final String title = data['title'];
 
-          return SeeAllCategoryListScreen(
-            items: products as List<AllSubCategoryResponseModel>,
-            title: title,
-          );
-        },
-      ),
     ];
   }
 }

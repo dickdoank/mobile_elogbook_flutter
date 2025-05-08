@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/model/signup_response_model.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/dio/dio.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/endpoints.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/exception_handler/data_source.dart';
+import 'package:urolog/features/auth/model/signup_response_model.dart';
+import 'package:urolog/shared/networks/dio/dio.dart';
+import 'package:urolog/shared/networks/endpoints.dart';
+import 'package:urolog/shared/networks/exception_handler/data_source.dart';
+
+
 
 final class SignupApi {
   SignupApi._internal();

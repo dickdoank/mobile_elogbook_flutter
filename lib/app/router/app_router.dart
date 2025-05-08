@@ -54,7 +54,6 @@ class AppRouter {
         GoRoute(path: '/', builder: (context, state) => Loading()),
         ...AuthRouter.routes,
         ...HomeRoute.routes,
-        ...CartRoute.routes,
         ...AccountRoute.routes,
       ],
     );

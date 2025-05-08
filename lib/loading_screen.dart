@@ -1,13 +1,18 @@
 import 'dart:developer';
 
-import 'package:feature_based_mvvm_architecture/navigation_screen.dart';
+
 import 'package:flutter/material.dart';
+import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
+import 'package:urolog/features/auth/presentation/home/view/home_screen.dart';
+import 'package:urolog/features/auth/presentation/on_boarding/view/on_boarding_screen.dart';
+import 'package:urolog/navigation_screen.dart';
+import 'package:urolog/welcome_screen.dart';
 
 import 'app/constants/app_constants.dart';
 import 'shared/networks/dio/dio.dart';
 import 'utils/di.dart';
 import 'utils/helper_methods.dart';
-import 'welcome_screen.dart';
+
 
 final class Loading extends StatefulWidget {
   const Loading({super.key});
@@ -30,7 +35,7 @@ class _LoadingState extends State<Loading> {
 
     if (appData.read(kKeyIsLoggedIn)) {
       final String token = appData.read(kKeyAccessToken);
-      DioSingleton.instance.update(token);
+      // DioSingleton.instance.update(token);
       // LocalNotificationService.getToken(); // Uncomment when needed
     }
 
@@ -60,10 +65,19 @@ class _LoadingState extends State<Loading> {
     }
 
     // Optional logic to choose between explore/login
-    // final bool isLoggedIn = appData.read(kKeyIsLoggedIn);
-    // final bool isExploring = appData.read(kKeyIsExploring);
+
+    final bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
+    final bool isExploring = appData.read(kKeyIsExploring) ?? false;
+
+    if (isLoggedIn) {
+      return NavigationScreen();
+    }else if (isExploring) {
+      return LoginScreen();
+    } else {
+      return OnboardingScreen();
+    }
     // return (isLoggedIn || isExploring) ? const NavigationScreen() : const LoginScreen();
 
-    return NavigationScreen();
+
   }
 }

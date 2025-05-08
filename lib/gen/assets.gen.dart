@@ -176,6 +176,22 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/OnBoarding1.png
+  AssetGenImage get onBoarding1 =>
+      const AssetGenImage('assets/images/OnBoarding1.png');
+
+  /// File path: assets/images/OnBoarding2.png
+  AssetGenImage get onBoarding2 =>
+      const AssetGenImage('assets/images/OnBoarding2.png');
+
+  /// File path: assets/images/OnBoarding3.png
+  AssetGenImage get onBoarding3 =>
+      const AssetGenImage('assets/images/OnBoarding3.png');
+
+  /// File path: assets/images/OnBoarding4.png
+  AssetGenImage get onBoarding4 =>
+      const AssetGenImage('assets/images/OnBoarding4.png');
+
   /// File path: assets/images/add_item.png
   AssetGenImage get addItem =>
       const AssetGenImage('assets/images/add_item.png');
@@ -195,13 +211,22 @@ class $AssetsImagesGen {
   AssetGenImage get sliderItem1 =>
       const AssetGenImage('assets/images/slider_item_1.png');
 
+  /// File path: assets/images/urolog_logo.png
+  AssetGenImage get urologLogo =>
+      const AssetGenImage('assets/images/urolog_logo.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
+    onBoarding1,
+    onBoarding2,
+    onBoarding3,
+    onBoarding4,
     addItem,
     applogo,
     homeOfferBg,
     placeholderImage,
     sliderItem1,
+    urologLogo,
   ];
 }
 

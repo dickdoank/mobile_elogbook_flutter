@@ -1,15 +1,15 @@
 import 'dart:developer';
 
-import 'package:feature_based_mvvm_architecture/app/constants/app_constants.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/data/services/login_api.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/data/services/login_local_service.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/model/local/login_local_model.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/model/login_response_model.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/dio/dio.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/rx_base.dart';
-import 'package:feature_based_mvvm_architecture/utils/di.dart';
-import 'package:feature_based_mvvm_architecture/utils/toast.dart';
 import 'package:rxdart/streams.dart';
+import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/features/auth/data/services/login_api.dart';
+import 'package:urolog/features/auth/data/services/login_local_service.dart';
+import 'package:urolog/features/auth/model/local/login_local_model.dart';
+import 'package:urolog/features/auth/model/login_response_model.dart';
+import 'package:urolog/shared/networks/dio/dio.dart';
+import 'package:urolog/shared/networks/rx_base.dart';
+import 'package:urolog/utils/di.dart';
+import 'package:urolog/utils/toast.dart';
 
 final class LoginRx extends RxResponseInt<LoginResponseModel> {
   final api = LoginApi.instance;
@@ -18,12 +18,12 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
   ValueStream get getFileData => dataFetcher.stream;
 
   Future<LoginResponseModel> login({
-    required String phone,
+    required String studentID,
     required String password,
   }) async {
     try {
       LoginResponseModel data = await api.login(
-        phone: phone,
+        studentID: studentID,
         password: password,
       );
       return await handleSuccessWithReturn(data);
@@ -32,21 +32,23 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     }
   }
 
+
+
   @override
   handleSuccessWithReturn(data) async {
     log('message');
     LoginResponseModel response = data;
-    String? accessToken = data.token;
+    String? accessToken = data.accessToken;
     await appData.write(kKeyAccessToken, accessToken);
-    await appData.write(kKeyUserID, data.user?[0].id);
+    await appData.write(kKeyUserID, data.user?.username);
     await appData.write(kKeyIsLoggedIn, true);
 
     final item = LoginLocalModel(
-      id: response.user![0].id!,
-      image: response.user![0].image.toString(),
-      userEmail: response.user![0].userEmail.toString(),
-      userName: response.user![0].userName.toString(),
-      userPhone: response.user![0].userPhone.toString(),
+      id: response.user!.roles![0].details!.userId!,
+      image: "",
+      userEmail: response.user!.email.toString(),
+      userName: response.user!.username.toString(),
+      userPhone: "",
     );
 
     await LoginLocalService.addToLogin(item: item);

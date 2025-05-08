@@ -1,9 +1,12 @@
-import 'package:feature_based_mvvm_architecture/app/constants/app_constants.dart';
-import 'package:feature_based_mvvm_architecture/utils/di.dart';
+
 import 'package:flutter/material.dart';
+import 'package:urolog/features/auth/data/repositories/login_rx.dart';
+import 'package:urolog/features/auth/model/login_response_model.dart';
+// Add this import if not present
+import 'package:rxdart/subjects.dart';
 
 class LoginViewModel extends ChangeNotifier {
-  bool isLogin = appData.read(kKeyIsLoggedIn) == true ? true : false;
+  bool isLogin = false;
 
   bool isObscure = false;
   bool isRememberMe = false;
@@ -19,21 +22,43 @@ class LoginViewModel extends ChangeNotifier {
   }
 
   Future<bool> signIn({
-    required String phone,
+    required String studentID,
     required String password,
     required BuildContext context,
   }) async {
-    // LoginResponseModel data = await loginRxObj
-    //     .login(phone: phone, password: password)
-    //     .waitingForFuture(context);
+    // Show loading dialog
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
 
-    // return data.success == true ? true : false;
-    return true;
+    try {
+      // Instantiate LoginRx with required parameters
+      final loginRx = LoginRx(
+        empty: LoginResponseModel(),
+        dataFetcher: BehaviorSubject<LoginResponseModel>(),
+      );
+
+      // Perform login
+      LoginResponseModel data = await loginRx.login(
+        studentID: studentID,
+        password: password,
+      );
+
+      // Hide loading dialog
+      Navigator.of(context, rootNavigator: true).pop();
+
+      return data.status == 200;
+    } catch (error) {
+      // Hide loading dialog if error
+      Navigator.of(context, rootNavigator: true).pop();
+      return false;
+    }
   }
 
   checklogin(bool value) {
     isLogin = value;
-
     notifyListeners();
   }
 }

@@ -94,9 +94,15 @@ class AppColors {
   /// Color: #FFFFFFFF
   static const Color cFFFFFF = Color(0xFFFFFFFF);
 
-  /// Color: #FF2A3A8F
-  static const Color primaryColor = Color(0xFF2A3A8F);
+  /// Color: #FF2084287
+  static const Color primaryColor = Color(0xFF2084287);
 
   /// Color: #FFEF1B94
   static const Color secondaryColor = Color(0xFFEF1B94);
+
+  /// Color: #FFBCDDFF
+  static const Color textInputBorder = Color(0xFFBCDDFF);
+
+  /// Color: #FFF7FCFF
+  static const Color textInputFill = Color(0xFFF7FCFF);
 }

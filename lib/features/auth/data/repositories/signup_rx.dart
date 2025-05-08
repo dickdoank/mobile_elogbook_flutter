@@ -1,11 +1,11 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/data/services/signup_api.dart';
-import 'package:feature_based_mvvm_architecture/features/auth/model/signup_response_model.dart';
-import 'package:feature_based_mvvm_architecture/shared/networks/rx_base.dart';
-import 'package:feature_based_mvvm_architecture/utils/toast.dart';
 import 'package:rxdart/streams.dart';
+import 'package:urolog/features/auth/data/services/signup_api.dart';
+import 'package:urolog/features/auth/model/signup_response_model.dart';
+import 'package:urolog/shared/networks/rx_base.dart';
+import 'package:urolog/utils/toast.dart';
 
 final class SignupRx extends RxResponseInt<SignupResponseModel> {
   final api = SignupApi.instance;
