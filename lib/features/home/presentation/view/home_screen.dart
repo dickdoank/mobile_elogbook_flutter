@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
 import 'package:urolog/utils/ui_helpers.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -42,10 +43,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 profileImage: Icons.home,
                 name: 'John Doe',
                 position: 'Software Engineer',
-                notificationIcon: Icons.menu,
+                notificationIcon: Icons.notifications,
               ),
               SizedBox(height: 16.h),
-              NotificationCard(icon: Icons.menu, message: '3 new notifications!'),
+              NotificationCard(icon: Icons.campaign_rounded, message: '3 new achievements!'),
               SizedBox(height: 16.h),
               TabScreen(
                 selectedTab: selectedTab,
@@ -90,10 +91,19 @@ class CardHeader extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: Colors.grey[300],
-              child: Icon(profileImage, size: 28, color: Colors.white),
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ProfileScreen()),
+                );
+              },
+              customBorder: const CircleBorder(),
+              child: CircleAvatar(
+                radius: 26,
+                backgroundColor: Colors.grey[300],
+                child: Icon(profileImage, size: 28, color: Colors.white),
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
