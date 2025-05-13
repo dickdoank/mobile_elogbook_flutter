@@ -42,6 +42,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     await appData.write(kKeyAccessToken, accessToken);
     await appData.write(kKeyUserID, data.user?.username);
     await appData.write(kKeyIsLoggedIn, true);
+    await appData.write(kKeyName, data.user?.name);
 
     final item = LoginLocalModel(
       id: response.user!.roles![0].details!.userId!,

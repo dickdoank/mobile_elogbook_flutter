@@ -1,5 +1,8 @@
 
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
+import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {
@@ -11,6 +14,30 @@ class HomeRoute {
         builder: (context, state) {
           final index = state.extra as int? ?? 0;
           return NavigationScreen(initialIndex: index);
+        },
+      ),
+
+      GoRoute(
+        path: '/miniex',
+        name: 'miniex', // Added name
+        builder: (context, state) {
+          return MiniCexScreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_assessment',
+        name: 'epa_assessment', // Added name
+        builder: (context, state) {
+          return EpaAssessmentScreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/research',
+        name: 'research', // Added name
+        builder: (context, state) {
+          return ResearchScreen();
         },
       ),
 
