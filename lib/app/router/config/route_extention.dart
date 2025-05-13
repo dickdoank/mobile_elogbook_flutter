@@ -12,6 +12,9 @@ extension NavHelpers on NavigationService {
   void toNavigation({int? index}) => gowithExtra('/navigation', extra: index);
   void toCreateNewPass() => pushNamed('createNewPass');
   void toSignup() => pushNamed('signup');
+  void toMiniEx() => pushNamed('miniex');
+  void toEPA() => pushNamed('epa_assessment');
+  void toResearch() => pushNamed('research');
 
   void goBack() => pop();
 }

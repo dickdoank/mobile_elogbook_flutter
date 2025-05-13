@@ -7,8 +7,12 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/constants/text_font_style.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/auth/presentation/home/view/home_screen.dart';
 import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
+import 'package:urolog/features/home/presentation/view/home_screen.dart';
+import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
+import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/research/presentation/view/research_screen.dart';
+import 'package:urolog/features/settings/presentation/view/setting_screen.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/utils/di.dart';
@@ -70,9 +74,9 @@ class _BottomNavBarWithSlidingIndicatorState
     final double selectedYOffset = -30;
 
     return Container(
-      color: Colors.white,
-      height: widget.rowHeight + 16,
-      alignment: Alignment.bottomCenter,
+        color: Colors.white,
+        height: widget.rowHeight + 16,
+        alignment: Alignment.bottomCenter,
 
         child: Stack(
           alignment: Alignment.bottomCenter,
@@ -193,26 +197,44 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   late int _currentIndex;
 
+  late bool _showEpaAssessment = false;
+  late bool _showMiniCex = false;
+  late bool _showResearch = false;
+
   @override
   void initState() {
     super.initState();
     _currentIndex = widget.initialIndex;
   }
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    HomeScreen(),
-    HomeScreen(),
+  Widget _getAddTabScreen() {
+    if (_showEpaAssessment) {
+      return const EpaAssessmentScreen();
+    } else if (_showMiniCex) {
+      return const MiniCexScreen();
+    } else if (_showResearch) {
+      return const ResearchScreen();
+    } else {
+      return const HomeScreen();
+    }
+  }
+
+  List<Widget> get _screens => [
+    const HomeScreen(),
+    _getAddTabScreen(),
+    const SettingScreen(),
   ];
+
 
   final List<Map<String, String>> _navItems = [
     {"label": "Home", "icon": Assets.icons.home},
-    {"label": "Category", "icon": Assets.icons.category},
+    {"label": "Add", "icon": Assets.icons.category},
     {"label": "Account", "icon": Assets.icons.account},
   ];
 
   @override
   Widget build(BuildContext context) {
+    final bool isAddTabSubScreenActive = _showEpaAssessment || _showMiniCex || _showResearch;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async => showMaterialDialog(context),
@@ -229,12 +251,15 @@ class _NavigationScreenState extends State<NavigationScreen> {
           ),
           child: _screens[_currentIndex],
         ),
-        bottomNavigationBar: _buildBottomNavigationBar(),
+        bottomNavigationBar: isAddTabSubScreenActive
+            ? null
+            : _buildBottomNavigationBar(), // <<== Conditionally hidden
       ),
     );
   }
 
   Widget _buildBottomNavigationBar() {
+
     // Build icons for the custom animated nav bar
     final List<NavBarIconData> iconData = _navItems.map((item) {
       return NavBarIconData(
@@ -257,13 +282,170 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   void _onItemTap(int index) {
     final label = _navItems[index]['label'];
+    if (_currentIndex != index && _showEpaAssessment && index != 1) {
+      setState(() {
+        _showEpaAssessment = false;
+      });
+    }
+
+    if (_currentIndex != index && _showResearch && index != 1) {
+      setState(() {
+        _showResearch = false;
+      });
+    }
+
+    if (_currentIndex != index && _showMiniCex && index != 1) {
+      setState(() {
+        _showMiniCex = false;
+      });
+    }
     if (label == "Account" && appData.read(kKeyIsLoggedIn) != true) {
       nav.toLogin();
       return;
     }
+    // Show popup when 'Add' tab is tapped
+    if (label == "Add") {
+      setState(() => _currentIndex = index);
+      _showAddPopup();
+      return; // Do not change the selected tab
+    }
     setState(() => _currentIndex = index);
   }
+
+
+
+  void _showAddPopup() async {
+    await showDialog(
+      context: context,
+      barrierDismissible: false, // <-- Prevent dismiss on outside tap
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 10.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      const Center(
+                        child: Text(
+                          'Select',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        child: IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () {
+                            setState(() {
+                              _showEpaAssessment = false;
+                              _showResearch = false;
+                              _showMiniCex = false;
+                              _currentIndex = 0; // Stay on Add tab
+                            });
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black, // text color
+                      side: const BorderSide(
+                        color: Color(0xFFA7D6FF), // Border color #A7D6FF
+                        width: 1,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      setState(() {
+                        _currentIndex = 0;
+                        nav.toEPA();
+                      });
+                    },
+                    child: const Text('EPA Assessment'),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      side: const BorderSide(
+                        color: Color(0xFFA7D6FF),
+                        width: 1,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      setState(() {
+                        _currentIndex = 0;
+                        nav.toResearch();
+                      });
+                    },
+                    child: const Text('Research'),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      side: const BorderSide(
+                        color: Color(0xFFA7D6FF),
+                        width: 1,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      setState(() {
+                        _currentIndex = 0;
+                        nav.toMiniEx();
+
+                      });
+                    },
+                    child: const Text('Mini CEX 3'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    // Do NOT set _currentIndex = 0 here, so the Add tab stays selected
+  }
+
 }
+
 
 // unchanged:
 class UserGenaralPage extends StatelessWidget {
