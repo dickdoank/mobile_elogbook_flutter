@@ -94,6 +94,9 @@ class AppColors {
   /// Color: #FFFFFFFF
   static const Color cFFFFFF = Color(0xFFFFFFFF);
 
+  /// Color: #FFFFF1C7
+  static const Color cardRadioUnSelect = Color(0xFFFFF1C7);
+
   /// Color: #FF2084287
   static const Color primaryColor = Color(0xFF2084287);
 

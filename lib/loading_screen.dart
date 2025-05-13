@@ -34,7 +34,7 @@ class _LoadingState extends State<Loading> {
 
     if (appData.read(kKeyIsLoggedIn)) {
       final String token = appData.read(kKeyAccessToken);
-      // DioSingleton.instance.update(token);
+      DioSingleton.instance.update(token);
       // LocalNotificationService.getToken(); // Uncomment when needed
     }
 
