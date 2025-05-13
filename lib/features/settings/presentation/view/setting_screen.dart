@@ -1,7 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
 import 'package:urolog/utils/ui_helpers.dart';
+
+import '../../../auth/presentation/profile/edit_profile_screen.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -61,7 +64,11 @@ class _SettingScreenState extends State<SettingScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => EditProfileScreen()),
+                );},
                 child: const Text('Edit Profile'),
               ),
             ),
