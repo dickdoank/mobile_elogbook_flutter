@@ -102,6 +102,10 @@ const String kKeyDeviceID = 'device_id';
 const String kKeyUserID = 'user_id';
 const String kKeyLoginitems = 'login_items';
 const String kKeyIsExploring = 'exploring';
+const String kKeyRoleName = 'role_name';
+const String kKeyUniversityName = 'university_name';
+const String kKeySemesterName = 'semester_name';
+const String kKeyMajorName = 'major_name';
 //order statuses
 
 const List<String> kLanguagesKey = [
