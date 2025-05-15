@@ -119,7 +119,7 @@ class User {
         roles: List<Role>.from(json["roles"].map((x) => Role.fromJson(x))),
         logs: List<dynamic>.from(json["logs"].map((x) => x)),
         customPermisions: List<dynamic>.from(json["custom_permisions"].map((x) => x)),
-        mahasiswa: Mahasiswa.fromJson(json["mahasiswa"]),
+        mahasiswa: json["mahasiswa"] != null ? Mahasiswa.fromJson(json["mahasiswa"]) : null ,
         universitas: json["universitas"],
         konsulen:  json["konsulen"] != null ? Konsulen.fromJson(json["konsulen"]) : null ,
         fcmTokens: List<FcmToken>.from(json["fcm_tokens"].map((x) => FcmToken.fromJson(x))),
@@ -371,7 +371,7 @@ class RumahSakit {
         cityId: json["city_id"],
         provinceId: json["province_id"],
         districtId: json["district_id"],
-        pivot: Pivot.fromJson(json["pivot"]),
+        pivot: json["pivot"] != null ? Pivot.fromJson(json["pivot"]) : null,
     );
 
     Map<String, dynamic> toJson() => {
@@ -674,7 +674,7 @@ class Mahasiswa {
         postalCode: json["postal_code"],
         alamat: json["alamat"],
         pelatihans: List<Pelatihan>.from(json["pelatihans"].map((x) => Pelatihan.fromJson(x))),
-        universitas: Universita.fromJson(json["universitas"]),
+        universitas: json["universitas"] != null ? Universita.fromJson(json["universitas"]) : null ,
         tingkatSemester: List<dynamic>.from(json["tingkat_semester"].map((x) => x)),
     );
 

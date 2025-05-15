@@ -22,9 +22,9 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final String name = appData.read(kKeyName);
   final String roleName = appData.read(kKeyRoleName);
-  final String semester = appData.read(kKeySemesterName);
-  final String university = appData.read(kKeyUniversityName);
-  final String majorName = appData.read(kKeyMajorName);
+  final String semester = appData.read(kKeySemesterName) ?? '';
+  final String university = appData.read(kKeyUniversityName) ?? '';
+  final String majorName = appData.read(kKeyMajorName) ?? '';
   final List<String> cardTexts = [
     'Left Card',
     'Center Card',

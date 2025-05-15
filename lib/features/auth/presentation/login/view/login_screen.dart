@@ -76,6 +76,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   UIHelper.verticalSpace(22.h),
                   _buildPasswordField(),
                   UIHelper.verticalSpace(40.h),
+                  _buildTestLoginButtons(), // <-- INSERTED HERE
+                  UIHelper.verticalSpace(16.h),
                   _buildSignInButton(),
                   UIHelper.verticalSpaceSmall,
                   Row(
@@ -241,6 +243,121 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildTestLoginButtons() {
+    // You can style these as you like (Row, Column, etc.). Here, one per row.
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.cF7F8FB,
+              foregroundColor: AppColors.primaryColor,
+              side: BorderSide(color: AppColors.cACB7BD, width: 0.4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            onPressed: () {
+              _studentIdController.text = 'NIM837419';
+              _passwordController.text = '12345678';
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.play_arrow),
+                SizedBox(width: 8),
+                Text(
+                  'Test PPDS',
+                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
+                    color: AppColors.c2A3A8F,
+                  ),
+                ),
+                SizedBox(width: 16),
+                Text(
+                  '(NIM837419 / 12345678)',
+                  style: TextFontStyle.headline12w400cF1F1F1styleLexend,
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.cF7F8FB,
+              foregroundColor: AppColors.primaryColor,
+              side: BorderSide(color: AppColors.cACB7BD, width: 0.4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            onPressed: () {
+              _studentIdController.text = 'andinugraha';
+              _passwordController.text = '12345678';
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.play_arrow),
+                SizedBox(width: 8),
+                Text(
+                  'Test Konsulen',
+                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
+                    color: AppColors.c2A3A8F,
+                  ),
+                ),
+                SizedBox(width: 16),
+                Text(
+                  '(andinugraha / 12345678)',
+                  style: TextFontStyle.headline12w400cF1F1F1styleLexend,
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.cF7F8FB,
+              foregroundColor: AppColors.primaryColor,
+              side: BorderSide(color: AppColors.cACB7BD, width: 0.4),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            onPressed: () {
+              _studentIdController.text = 'taufit23';
+              _passwordController.text = '12345678';
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.play_arrow),
+                SizedBox(width: 8),
+                Text(
+                  'Admin',
+                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
+                    color: AppColors.c2A3A8F,
+                  ),
+                ),
+                SizedBox(width: 16),
+                Text(
+                  '(taufit23 / 12345678)',
+                  style: TextFontStyle.headline12w400cF1F1F1styleLexend,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
