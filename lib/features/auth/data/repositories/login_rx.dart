@@ -54,6 +54,9 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       userEmail: response.user!.email.toString(),
       userName: response.user!.username.toString(),
       userPhone: "",
+      semesterName: response.user!.mahasiswa?.tahunAngkatan,
+      majorName: response.user!.mahasiswa?.jurusan,
+      universityName: response.user!.mahasiswa?.universitas?.nama,
     );
 
     await LoginLocalService.addToLogin(item: item);
