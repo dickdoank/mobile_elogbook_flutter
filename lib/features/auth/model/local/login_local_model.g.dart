@@ -22,13 +22,16 @@ class LoginLocalModelAdapter extends TypeAdapter<LoginLocalModel> {
       userEmail: fields[2] as String,
       userPhone: fields[3] as String,
       image: fields[4] as String,
+      semesterName: fields[5] as String?,
+      majorName: fields[6] as String?,
+      universityName: fields[7] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, LoginLocalModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -38,7 +41,13 @@ class LoginLocalModelAdapter extends TypeAdapter<LoginLocalModel> {
       ..writeByte(3)
       ..write(obj.userPhone)
       ..writeByte(4)
-      ..write(obj.image);
+      ..write(obj.image)
+      ..writeByte(5)
+      ..write(obj.semesterName)
+      ..writeByte(6)
+      ..write(obj.majorName)
+      ..writeByte(7)
+      ..write(obj.universityName);
   }
 
   @override

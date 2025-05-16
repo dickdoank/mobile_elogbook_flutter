@@ -96,6 +96,7 @@ dependencies:
   hive: ^2.2.3
   animation_list: ^3.1.0
   flutter_html: ^3.0.0
+  graphic: ^2.5.1
 
 dev_dependencies:
   dependency_validator: ^4.0.0

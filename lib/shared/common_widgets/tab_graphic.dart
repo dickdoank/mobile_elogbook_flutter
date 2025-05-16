@@ -1,5 +1,6 @@
-
+import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:graphic/graphic.dart' as graphic;
 
 class TabScreen extends StatefulWidget {
   final int selectedTab;
@@ -18,6 +19,7 @@ class TabScreen extends StatefulWidget {
 class _TabScreenState extends State<TabScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  String _selectedPeriod = 'Day';
 
   final List<String> tabs = ['Procedure Log', 'Research', 'Exam Requirement'];
   final List<Color> tabColors = [
@@ -106,9 +108,9 @@ class _TabScreenState extends State<TabScreen>
                       height: 50,
                       decoration: BoxDecoration(
                         color:
-                        isSelected
-                            ? tabColors[index]
-                            : tabColorsUnselect[index],
+                            isSelected
+                                ? tabColors[index]
+                                : tabColorsUnselect[index],
                         borderRadius: radius,
                       ),
                       alignment: Alignment.center,
@@ -134,7 +136,14 @@ class _TabScreenState extends State<TabScreen>
               builder: (context) {
                 switch (widget.selectedTab) {
                   case 0:
-                    return const GraphicBarSection();
+                    return GraphicBarSection(
+                      selectedPeriod: _selectedPeriod,
+                      onPeriodChanged: (String value) {
+                        setState(() {
+                          _selectedPeriod = value;
+                        });
+                      },
+                    );
                   case 1:
                     return const DetailsTabContent();
                   case 2:
@@ -152,13 +161,43 @@ class _TabScreenState extends State<TabScreen>
 }
 
 class GraphicBarSection extends StatelessWidget {
-  const GraphicBarSection({super.key});
+  final String selectedPeriod;
+  final ValueChanged<String> onPeriodChanged;
+
+  const GraphicBarSection({
+    super.key,
+    required this.selectedPeriod,
+    required this.onPeriodChanged,
+  });
+
+  static const List<String> periods = ['Day', 'Month', 'Year'];
+
+  static const Map<String, List<Map<String, dynamic>>> _dataByPeriod = {
+    'Day': [
+      {'tab': 'A', 'value': 12},
+      {'tab': 'B', 'value': 8},
+      {'tab': 'C', 'value': 15},
+      {'tab': 'D', 'value': 6},
+    ],
+    'Month': [
+      {'tab': 'A', 'value': 120},
+      {'tab': 'B', 'value': 80},
+      {'tab': 'C', 'value': 100},
+      {'tab': 'D', 'value': 60},
+    ],
+    'Year': [
+      {'tab': 'A', 'value': 100},
+      {'tab': 'B', 'value': 800},
+      {'tab': 'C', 'value': 1500},
+      {'tab': 'D', 'value': 600},
+    ],
+  };
 
   @override
   Widget build(BuildContext context) {
     return Card(
       color: const Color(0xFFE3F2FD),
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(14),
           bottomRight: Radius.circular(14),
@@ -167,12 +206,95 @@ class GraphicBarSection extends StatelessWidget {
       elevation: 0,
       margin: EdgeInsets.zero,
       child: SizedBox(
-        height: 200,
-        child: Center(
-          child: Text(
-            'Graphic Bar (replace with chart)',
-            style: TextStyle(color: Color(0xFF084287)),
-          ),
+        height: 250,
+        child: Column(
+          children: [
+            // Period Tabs
+            Padding(
+              padding: const EdgeInsets.only(top: 8, left: 16, right: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children:
+                    periods.map((period) {
+                      final bool isSelected = period == selectedPeriod;
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: ChoiceChip(
+                          label: Text(period),
+                          selected: isSelected,
+                          onSelected: (_) => onPeriodChanged(period),
+                          selectedColor: const Color(0xFF1976D2),
+                          backgroundColor: const Color(0xFFBBDEFB),
+                          labelStyle: TextStyle(
+                            color: isSelected ? Colors.white : Colors.black87,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+              ),
+            ),
+            // Bar Chart
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Builder(
+                  builder: (context) {
+                    final chartData = _dataByPeriod[selectedPeriod]!;
+                    // Debug print
+                    print('Chart data: $chartData');
+
+                    return graphic.Chart(
+                      data: chartData,
+                      variables: {
+                        'tab': graphic.Variable(
+                          accessor: (Map map) => map['tab'] as String,
+                        ),
+                        'value': graphic.Variable(
+                          accessor: (Map map) => map['value'] as num,
+                        ),
+                      },
+                      marks: [
+                        graphic.IntervalMark(
+                          position: graphic.Varset('tab') * graphic.Varset('value'),
+                          color: graphic.ColorEncode(
+                            value: const Color(0xFF1976D2),
+                          ),
+                          label: graphic.LabelEncode(
+                            encoder: (tuple) => graphic.Label(
+                              tuple['value'].toString(),
+                              graphic.LabelStyle(
+                                textStyle: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ),
+                          transition: graphic.Transition(
+                              duration: const Duration(seconds: 17),
+                              curve: Curves.elasticOut),
+                          entrance: {graphic.MarkEntrance.y},
+                          elevation: graphic.ElevationEncode(value: 5),
+                        ),
+                      ],
+                      transforms: [
+                        graphic.Sort(
+                            compare: (tuple1, tuple2) =>
+                            tuple1['value'] - tuple2['value'])
+                      ],
+                      axes: [
+                        graphic.Defaults.horizontalAxis,
+                        graphic.Defaults.verticalAxis,
+                      ],
+                      coord: graphic.RectCoord(),
+                    );
+
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

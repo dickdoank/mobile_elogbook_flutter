@@ -132,45 +132,45 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
-    xiaomi,
-    account,
-    apple,
-    backArrow,
-    bdbeponiLogo,
-    calender,
-    cart,
-    category,
-    contactUs,
-    deleteAccount,
-    deleteIcon,
-    delevered,
-    doneIcon,
-    editProfile,
-    emptyBox,
-    favourite,
-    favouriteFill,
-    filter,
-    google,
-    home,
-    inTransit,
-    logout,
-    menu,
-    myOrder,
-    noticationTileWidget,
-    notification,
-    payment,
-    privecyPolicy,
-    privecyandsequrety,
-    profile,
-    returnAndReturn,
-    review,
-    search,
-    sequrity,
-    shareIcon,
-    shipping,
-    starIcon,
-    tramsAndCOndition,
-  ];
+        xiaomi,
+        account,
+        apple,
+        backArrow,
+        bdbeponiLogo,
+        calender,
+        cart,
+        category,
+        contactUs,
+        deleteAccount,
+        deleteIcon,
+        delevered,
+        doneIcon,
+        editProfile,
+        emptyBox,
+        favourite,
+        favouriteFill,
+        filter,
+        google,
+        home,
+        inTransit,
+        logout,
+        menu,
+        myOrder,
+        noticationTileWidget,
+        notification,
+        payment,
+        privecyPolicy,
+        privecyandsequrety,
+        profile,
+        returnAndReturn,
+        review,
+        search,
+        sequrity,
+        shareIcon,
+        shipping,
+        starIcon,
+        tramsAndCOndition
+      ];
 }
 
 class $AssetsImagesGen {
@@ -203,6 +203,10 @@ class $AssetsImagesGen {
   AssetGenImage get homeOfferBg =>
       const AssetGenImage('assets/images/home_offer_bg.png');
 
+  /// File path: assets/images/ic_notif.png
+  AssetGenImage get icNotif =>
+      const AssetGenImage('assets/images/ic_notif.png');
+
   /// File path: assets/images/placeholder_image.jpeg
   AssetGenImage get placeholderImage =>
       const AssetGenImage('assets/images/placeholder_image.jpeg');
@@ -217,17 +221,18 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-    onBoarding1,
-    onBoarding2,
-    onBoarding3,
-    onBoarding4,
-    addItem,
-    applogo,
-    homeOfferBg,
-    placeholderImage,
-    sliderItem1,
-    urologLogo,
-  ];
+        onBoarding1,
+        onBoarding2,
+        onBoarding3,
+        onBoarding4,
+        addItem,
+        applogo,
+        homeOfferBg,
+        icNotif,
+        placeholderImage,
+        sliderItem1,
+        urologLogo
+      ];
 }
 
 class $AssetsLottieGen {
@@ -293,26 +298,26 @@ class $AssetsLottieGen {
 
   /// List of all assets
   List<String> get values => [
-    wedeAnimation,
-    addToCart,
-    birdRing,
-    cartIsEmpty,
-    favourite,
-    hamburger,
-    imageShimmer,
-    itemNotFound,
-    loading,
-    loadingIcecream,
-    loadingSpinner,
-    loadingSpinnerAlt,
-    lottieFoodLoading,
-    lottieListLoading,
-    lottieRoundFoodLoading,
-    rating,
-    removeFromCart,
-    restaurantLoading,
-    success,
-  ];
+        wedeAnimation,
+        addToCart,
+        birdRing,
+        cartIsEmpty,
+        favourite,
+        hamburger,
+        imageShimmer,
+        itemNotFound,
+        loading,
+        loadingIcecream,
+        loadingSpinner,
+        loadingSpinnerAlt,
+        lottieFoodLoading,
+        lottieListLoading,
+        lottieRoundFoodLoading,
+        rating,
+        removeFromCart,
+        restaurantLoading,
+        success
+      ];
 }
 
 class Assets {
@@ -324,7 +329,11 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
 
@@ -384,8 +393,15 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({AssetBundle? bundle, String? package}) {
-    return AssetImage(_assetName, bundle: bundle, package: package);
+  ImageProvider provider({
+    AssetBundle? bundle,
+    String? package,
+  }) {
+    return AssetImage(
+      _assetName,
+      bundle: bundle,
+      package: package,
+    );
   }
 
   String get path => _assetName;
