@@ -24,8 +24,8 @@ class CardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: const Color(0xFF084287), // Set the card background color here
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -52,7 +52,7 @@ class CardHeader extends StatelessWidget {
                   Text(
                     name,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 14,
                       color: Colors.white, // Make name text visible
                       fontWeight: FontWeight.bold,
                     ),
@@ -61,7 +61,7 @@ class CardHeader extends StatelessWidget {
                   Text(
                     semester,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       color:
                       Colors
                           .white70, // Make position text visible but slightly muted
@@ -71,7 +71,7 @@ class CardHeader extends StatelessWidget {
                   Text(
                     position,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       color:
                           Colors
                               .white70, // Make position text visible but slightly muted
@@ -82,7 +82,7 @@ class CardHeader extends StatelessWidget {
                   Text(
                     university,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       color:
                           Colors
                               .white70, // Make position text visible but slightly muted

@@ -18,25 +18,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/account.svg
   String get account => 'assets/icons/account.svg';
 
-  /// File path: assets/icons/apple.png
-  AssetGenImage get apple => const AssetGenImage('assets/icons/apple.png');
-
-  /// File path: assets/icons/back_arrow.png
-  AssetGenImage get backArrow =>
-      const AssetGenImage('assets/icons/back_arrow.png');
-
-  /// File path: assets/icons/bdbeponi-logo.png
-  AssetGenImage get bdbeponiLogo =>
-      const AssetGenImage('assets/icons/bdbeponi-logo.png');
+  /// File path: assets/icons/back_navigator.svg
+  String get backNavigator => 'assets/icons/back_navigator.svg';
 
   /// File path: assets/icons/calender.svg
   String get calender => 'assets/icons/calender.svg';
 
-  /// File path: assets/icons/cart.svg
-  String get cart => 'assets/icons/cart.svg';
-
   /// File path: assets/icons/category.svg
   String get category => 'assets/icons/category.svg';
+
+  /// File path: assets/icons/completed_icon.svg
+  String get completedIcon => 'assets/icons/completed_icon.svg';
 
   /// File path: assets/icons/contact_us.svg
   String get contactUs => 'assets/icons/contact_us.svg';
@@ -53,13 +45,8 @@ class $AssetsIconsGen {
   /// File path: assets/icons/done_icon.svg
   String get doneIcon => 'assets/icons/done_icon.svg';
 
-  /// File path: assets/icons/edit_profile.png
-  AssetGenImage get editProfile =>
-      const AssetGenImage('assets/icons/edit_profile.png');
-
-  /// File path: assets/icons/empty_box.png
-  AssetGenImage get emptyBox =>
-      const AssetGenImage('assets/icons/empty_box.png');
+  /// File path: assets/icons/epa_icon.svg
+  String get epaIcon => 'assets/icons/epa_icon.svg';
 
   /// File path: assets/icons/favourite.svg
   String get favourite => 'assets/icons/favourite.svg';
@@ -69,9 +56,6 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/filter.svg
   String get filter => 'assets/icons/filter.svg';
-
-  /// File path: assets/icons/google.png
-  AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
   /// File path: assets/icons/home.svg
   String get home => 'assets/icons/home.svg';
@@ -88,6 +72,15 @@ class $AssetsIconsGen {
   /// File path: assets/icons/my_order.svg
   String get myOrder => 'assets/icons/my_order.svg';
 
+  /// File path: assets/icons/navigation_create.svg
+  String get navigationCreate => 'assets/icons/navigation_create.svg';
+
+  /// File path: assets/icons/navigation_home.svg
+  String get navigationHome => 'assets/icons/navigation_home.svg';
+
+  /// File path: assets/icons/navigation_settings.svg
+  String get navigationSettings => 'assets/icons/navigation_settings.svg';
+
   /// File path: assets/icons/notication_tile_widget.svg
   String get noticationTileWidget => 'assets/icons/notication_tile_widget.svg';
 
@@ -103,8 +96,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/privecyandsequrety.svg
   String get privecyandsequrety => 'assets/icons/privecyandsequrety.svg';
 
+  /// File path: assets/icons/procedures_icon.svg
+  String get proceduresIcon => 'assets/icons/procedures_icon.svg';
+
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
+
+  /// File path: assets/icons/research_icon.svg
+  String get researchIcon => 'assets/icons/research_icon.svg';
 
   /// File path: assets/icons/return_and _return.svg
   String get returnAndReturn => 'assets/icons/return_and _return.svg';
@@ -131,37 +130,38 @@ class $AssetsIconsGen {
   String get tramsAndCOndition => 'assets/icons/tramsAndCOndition.svg';
 
   /// List of all assets
-  List<dynamic> get values => [
+  List<String> get values => [
         xiaomi,
         account,
-        apple,
-        backArrow,
-        bdbeponiLogo,
+        backNavigator,
         calender,
-        cart,
         category,
+        completedIcon,
         contactUs,
         deleteAccount,
         deleteIcon,
         delevered,
         doneIcon,
-        editProfile,
-        emptyBox,
+        epaIcon,
         favourite,
         favouriteFill,
         filter,
-        google,
         home,
         inTransit,
         logout,
         menu,
         myOrder,
+        navigationCreate,
+        navigationHome,
+        navigationSettings,
         noticationTileWidget,
         notification,
         payment,
         privecyPolicy,
         privecyandsequrety,
+        proceduresIcon,
         profile,
+        researchIcon,
         returnAndReturn,
         review,
         search,
@@ -196,9 +196,6 @@ class $AssetsImagesGen {
   AssetGenImage get addItem =>
       const AssetGenImage('assets/images/add_item.png');
 
-  /// File path: assets/images/applogo.png
-  AssetGenImage get applogo => const AssetGenImage('assets/images/applogo.png');
-
   /// File path: assets/images/home_offer_bg.png
   AssetGenImage get homeOfferBg =>
       const AssetGenImage('assets/images/home_offer_bg.png');
@@ -226,7 +223,6 @@ class $AssetsImagesGen {
         onBoarding3,
         onBoarding4,
         addItem,
-        applogo,
         homeOfferBg,
         icNotif,
         placeholderImage,

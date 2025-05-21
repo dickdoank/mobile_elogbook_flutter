@@ -1,5 +1,5 @@
-
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
 import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
 import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/research/presentation/view/research_screen.dart';
@@ -41,8 +41,13 @@ class HomeRoute {
         },
       ),
 
-
-
+      GoRoute(
+        path: '/dashboard_detail_card',
+        name: 'dashboard_detail_card', // Added name
+        builder: (context, state) {
+          return DashboardDetailCardScreen();
+        },
+      ),
     ];
   }
 }

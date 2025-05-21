@@ -70,7 +70,7 @@ class _BottomNavBarWithSlidingIndicatorState
       iconCount,
           (i) => widget.horizontalPadding + perIconWidth * (i + 0.5),
     );
-    final double unselectedYOffset = -15;
+    final double unselectedYOffset = -12;
     final double selectedYOffset = -30;
 
     return Container(
@@ -158,7 +158,7 @@ class _BottomNavBarWithSlidingIndicatorState
                   onTap: () => widget.onTabSelected(index),
                   behavior: HitTestBehavior.opaque,
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 400),
+                    duration: const Duration(milliseconds: 500),
                     curve: Curves.easeOutCubic,
                     height: iconSizeNow,
                     width: iconSizeNow,
@@ -227,9 +227,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
 
   final List<Map<String, String>> _navItems = [
-    {"label": "Home", "icon": Assets.icons.home},
-    {"label": "Add", "icon": Assets.icons.category},
-    {"label": "Account", "icon": Assets.icons.account},
+    {"label": "Home", "icon": Assets.icons.navigationHome},
+    {"label": "Add", "icon": Assets.icons.navigationCreate},
+    {"label": "Account", "icon": Assets.icons.navigationSettings},
   ];
 
   @override
@@ -273,10 +273,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
       icons: iconData,
       selectedIndex: _currentIndex,
       onTabSelected: _onItemTap,
-      indicatorSize: 70,
-      iconSize: 28,
-      rowHeight: 74,
-      horizontalPadding: 12,
+      indicatorSize: 60,
+      iconSize: 24,
+      rowHeight: 64,
+      horizontalPadding: 32,
     );
   }
 
