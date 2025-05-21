@@ -5,7 +5,7 @@ part 'login_local_model.g.dart';
 @HiveType(typeId: 3)
 class LoginLocalModel {
   @HiveField(0)
-  final int id;
+  final String id;
 
   @HiveField(1)
   final String userName;
@@ -41,7 +41,7 @@ class LoginLocalModel {
 
   // CopyWith method
   LoginLocalModel copyWith({
-    required int id,
+    required String id,
     String? userName,
     String? userEmail,
     String? userPhone,

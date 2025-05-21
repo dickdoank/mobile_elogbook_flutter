@@ -20,14 +20,11 @@ class NavigationService {
   void pop<T extends Object?>([T? result]) => _router.pop(result);
   void refresh() => _router.refresh();
 
-// ------------------------------------
-// 📍 Go Routing with Extra
-// ------------------------------------
+  // ------------------------------------
+  // 📍 Go Routing with Extra
+  // ------------------------------------
 
-  void gowithExtra(
-    String path, {
-    Object? extra,
-  }) =>
+  void gowithExtra(String path, {Object? extra}) =>
       _router.go(path, extra: extra);
 
   // ----------------------

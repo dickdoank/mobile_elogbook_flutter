@@ -428,12 +428,12 @@ class Universita {
     String? email;
     String? website;
     String? logo;
-    int? postalCode;
-    int? villageId;
-    int? districtId;
-    int? cityId;
-    int? provinceId;
-    int? userId;
+    String? postalCode;
+    String? villageId;
+    String? districtId;
+    String? cityId;
+    String? provinceId;
+    String? userId;
     UniversitasDetails? details;
 
     Universita({
@@ -465,12 +465,12 @@ class Universita {
         String? email,
         String? website,
         String? logo,
-        int? postalCode,
-        int? villageId,
-        int? districtId,
-        int? cityId,
-        int? provinceId,
-        int? userId,
+        String? postalCode,
+        String? villageId,
+        String? districtId,
+        String? cityId,
+        String? provinceId,
+        String? userId,
         UniversitasDetails? details,
     }) =>
         Universita(
@@ -562,8 +562,8 @@ class UniversitasDetails {
 
 class Mahasiswa {
     int? id;
-    int? userId;
-    int? universitasId;
+    String? userId;
+    String? universitasId;
     String? nama;
     String? nik;
     String? nim;
@@ -573,11 +573,11 @@ class Mahasiswa {
     String? tahunAngkatan;
     String? avatar;
     String? jurusan;
-    int? provinceId;
-    int? cityId;
-    int? districtId;
-    int? villageId;
-    int? postalCode;
+    String? provinceId;
+    String? cityId;
+    String? districtId;
+    String? villageId;
+    String? postalCode;
     String? alamat;
     List<Pelatihan>? pelatihans;
     Universita? universitas;
@@ -609,8 +609,8 @@ class Mahasiswa {
 
     Mahasiswa copyWith({
         int? id,
-        int? userId,
-        int? universitasId,
+        String? userId,
+        String? universitasId,
         String? nama,
         String? nik,
         String? nim,
@@ -620,11 +620,11 @@ class Mahasiswa {
         String? tahunAngkatan,
         String? avatar,
         String? jurusan,
-        int? provinceId,
-        int? cityId,
-        int? districtId,
-        int? villageId,
-        int? postalCode,
+        String? provinceId,
+        String? cityId,
+        String? districtId,
+        String? villageId,
+        String? postalCode,
         String? alamat,
         List<Pelatihan>? pelatihans,
         Universita? universitas,
@@ -757,14 +757,14 @@ class Pelatihan {
 }
 
 class PelatihanMahasiswa {
-    int? mahasiswaId;
-    int? pelatihanId;
-    int? id;
-    int? statusApplikasiId;
-    int? rumahSakitId;
+    String? mahasiswaId;
+    String? pelatihanId;
+    String? id;
+    String? statusApplikasiId;
+    String? rumahSakitId;
     DateTime? tanggalMulai;
     DateTime? tanggalBerakhir;
-    int? konsulenId;
+    String? konsulenId;
 
     PelatihanMahasiswa({
         this.mahasiswaId,
@@ -778,14 +778,14 @@ class PelatihanMahasiswa {
     });
 
     PelatihanMahasiswa copyWith({
-        int? mahasiswaId,
-        int? pelatihanId,
-        int? id,
-        int? statusApplikasiId,
-        int? rumahSakitId,
+        String? mahasiswaId,
+        String? pelatihanId,
+        String? id,
+        String? statusApplikasiId,
+        String? rumahSakitId,
         DateTime? tanggalMulai,
         DateTime? tanggalBerakhir,
-        int? konsulenId,
+        String? konsulenId,
     }) =>
         PelatihanMahasiswa(
             mahasiswaId: mahasiswaId ?? this.mahasiswaId,
@@ -881,8 +881,8 @@ class Role {
 }
 
 class RoleDetails {
-    int? userId;
-    int? roleId;
+    String? userId;
+    String? roleId;
 
     RoleDetails({
         this.userId,
@@ -890,8 +890,8 @@ class RoleDetails {
     });
 
     RoleDetails copyWith({
-        int? userId,
-        int? roleId,
+        String? userId,
+        String? roleId,
     }) =>
         RoleDetails(
             userId: userId ?? this.userId,

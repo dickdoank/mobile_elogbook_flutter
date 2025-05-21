@@ -17,7 +17,7 @@ class LoginLocalModelAdapter extends TypeAdapter<LoginLocalModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return LoginLocalModel(
-      id: fields[0] as int,
+      id: fields[0] as String,
       userName: fields[1] as String,
       userEmail: fields[2] as String,
       userPhone: fields[3] as String,
