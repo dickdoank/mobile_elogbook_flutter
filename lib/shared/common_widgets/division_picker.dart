@@ -92,10 +92,14 @@ class _DivisionPickerState extends State<DivisionPicker> {
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: AppColors.textInputBorder),
       ),
+
       fillColor: AppColors.textInputFill,
       filled: true,
       contentPadding: EdgeInsets.all(16.sp),
-      suffixIcon: const Icon(Icons.search, color: AppColors.c202020),
+      suffixIcon: const Icon(
+        Icons.arrow_drop_down_sharp,
+        color: AppColors.c202020,
+      ),
       hintText: title,
       hintStyle: TextFontStyle.headline12w400cF1F1F1styleLexend.copyWith(
         fontSize: 14.sp,

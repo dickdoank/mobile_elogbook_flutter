@@ -6,8 +6,12 @@ import 'package:intl/intl.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
+import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
 import 'package:urolog/shared/common_widgets/division_picker.dart';
 import 'package:urolog/shared/common_widgets/gender_picker.dart';
+import 'package:urolog/shared/common_widgets/rating_selector.dart';
+import 'package:urolog/shared/widgets/custom_button.dart';
+import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
 class MiniCexScreen extends StatefulWidget {
   const MiniCexScreen({super.key});
@@ -26,6 +30,8 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   final TextEditingController patientNameController = TextEditingController();
   final TextEditingController genderSearchController = TextEditingController();
   DateTime? _selectedDate;
+  int _selectedComplexity = 0;
+  bool? check2 = false;
 
   final List<Map<String, String>> supervisorOptions = [
     {'id': '1', 'label': 'Dr. Ahmed Ali'},
@@ -54,6 +60,115 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     );
     if (picked != null) {
       timeController.text = picked.format(context);
+    }
+  }
+
+  List<CustomPickerApi> _itemsLocation = [];
+  bool _loadingLocation = true;
+  String? _errorLocation;
+  CustomPickerApi? _selectedLocation;
+
+  List<CustomPickerApi> _itemsFocus = [];
+  bool _loadingFocus = true;
+  String? _errorFocus;
+  CustomPickerApi? _selectedFocus;
+
+  List<CustomPickerApi> _itemsGender = [];
+  bool _loadingGender = true;
+  String? _errorGender;
+  CustomPickerApi? _selectedGender;
+
+  Future<void> _fetchDataLocation() async {
+    setState(() {
+      _loadingLocation = true;
+      _errorLocation = null;
+    });
+
+    try {
+      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
+
+      // Mock response
+      List<Map<String, dynamic>> responseData = [
+        {'id': 1, 'nama': 'Inpatient Care'},
+        {'id': 2, 'nama': 'Outpatient  Care'},
+        {'id': 3, 'nama': 'Emergency  Room'},
+        {'id': 4, 'nama': 'Etc'},
+      ];
+
+      setState(() {
+        _itemsLocation =
+            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
+        _loadingLocation = false;
+      });
+    } catch (e) {
+      setState(() {
+        _errorLocation = "Failed to fetch items! (${e.toString()})";
+        _loadingLocation = false;
+      });
+    }
+  }
+
+  Future<void> _fetchDataFocus() async {
+    setState(() {
+      _loadingFocus = true;
+      _errorFocus = null;
+    });
+
+    try {
+      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
+
+      // Mock response
+      List<Map<String, dynamic>> responseData = [
+        {'id': 1, 'nama': 'Collection'},
+        {'id': 2, 'nama': 'Examination'},
+        {'id': 3, 'nama': 'Diagnosis'},
+        {'id': 4, 'nama': 'Treatment'},
+        {'id': 5, 'nama': 'Follow-up'},
+        {'id': 6, 'nama': 'Etc'},
+      ];
+
+      setState(() {
+        _itemsFocus =
+            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
+        _loadingFocus = false;
+      });
+    } catch (e) {
+      setState(() {
+        _errorFocus = "Failed to fetch items! (${e.toString()})";
+        _loadingFocus = false;
+      });
+    }
+  }
+
+  Future<void> _fetchDataGender() async {
+    setState(() {
+      _loadingGender = true;
+      _errorGender = null;
+    });
+
+    try {
+      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
+
+      // Mock response
+      List<Map<String, dynamic>> responseData = [
+        {'id': 1, 'nama': 'Collection'},
+        {'id': 2, 'nama': 'Examination'},
+        {'id': 3, 'nama': 'Diagnosis'},
+        {'id': 4, 'nama': 'Treatment'},
+        {'id': 5, 'nama': 'Follow-up'},
+        {'id': 6, 'nama': 'Etc'},
+      ];
+
+      setState(() {
+        _itemsGender =
+            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
+        _loadingGender = false;
+      });
+    } catch (e) {
+      setState(() {
+        _errorGender = "Failed to fetch items! (${e.toString()})";
+        _loadingGender = false;
+      });
     }
   }
 
@@ -126,6 +241,13 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _fetchDataLocation();
+    _fetchDataFocus();
+  }
+
+  @override
   void dispose() {
     dateController.dispose();
     timeController.dispose();
@@ -187,18 +309,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              Padding(
-                padding: EdgeInsets.zero,
-                child: Text(
-                  'Date',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
+              CustomTitleFormText(text: "Date"),
               CustomFormField(
                 isRead: true,
                 hintText: 'Select Date',
@@ -229,18 +340,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: EdgeInsets.zero,
-                child: Text(
-                  'Time',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
+              CustomTitleFormText(text: "Time"),
               CustomFormField(
                 controller: timeController,
                 borderCOlor: AppColors.textInputBorder,
@@ -254,31 +354,9 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                 validator:
                     (v) => (v == null || v.isEmpty) ? "Time required" : null,
               ),
-              const SizedBox(height: 16),
-              Text(
-                "Division",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
+              CustomTitleFormText(text: "Division"),
               DivisionPicker(
                 title: "Select Division",
-                inputDecoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  fillColor: AppColors.textInputFill,
-                  filled: true,
-                  contentPadding: EdgeInsets.all(16.sp),
-                ),
                 validator:
                     (s) => (s == null || s.trim().isEmpty) ? 'Required' : null,
                 selectedDivisionText: divisionSearchController.text,
@@ -291,12 +369,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                   // Optionally save selectedProcedure.id, etc. as part of your form state.
                 },
               ),
-              const SizedBox(height: 16),
-              Text(
-                "Supervisor Name",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
+              CustomTitleFormText(text: "Supervisor Name"),
               GestureDetector(
                 onTap:
                     () => _showSearchDialog(
@@ -323,13 +396,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 16),
-              // Patient Name
-              Text(
-                "Patient Name",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
+              CustomTitleFormText(text: "Patient Name"),
               CustomFormField(
                 controller: patientNameController,
                 borderCOlor: AppColors.textInputBorder,
@@ -338,13 +405,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                 suffixIcon: Icon(Icons.people),
                 validator: (v) => (v == null || v.isEmpty) ? "Required" : null,
               ),
-              SizedBox(height: 16),
-              // Patient Name
-              Text(
-                "Age",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
+              CustomTitleFormText(text: "Age"),
               CustomFormField(
                 controller: patientNameController,
                 borderCOlor: AppColors.textInputBorder,
@@ -353,12 +414,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                 validator: (v) => (v == null || v.isEmpty) ? "Required" : null,
                 inputType: TextInputType.number,
               ),
-              SizedBox(height: 16),
-              Text(
-                "Gender",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
+              CustomTitleFormText(text: "Gender"),
               GenderPicker(
                 title: "Select Gender",
                 inputDecoration: InputDecoration(
@@ -390,83 +446,131 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                   // Optionally save selectedProcedure.id, etc. as part of your form state.
                 },
               ),
-
-              SizedBox(height: 16),
-              Text(
-                "Patient Type",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
-              GenderPicker(
-                title: "Select Type",
-                inputDecoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  fillColor: AppColors.textInputFill,
-                  filled: true,
-                  contentPadding: EdgeInsets.all(10.sp),
-                ),
-                validator:
-                    (s) => (s == null || s.trim().isEmpty) ? 'Required' : null,
-                selectedGenderText: genderSearchController.text,
-                onSelect: (selectedProcedure) {
-                  setState(() {
-                    genderSearchController.text =
-                        selectedProcedure
-                            .nama; // or keep the whole object if needed!
-                  });
-                  // Optionally save selectedProcedure.id, etc. as part of your form state.
+              CustomTitleFormText(text: "Patient Type"),
+              CustomPickerWidget(
+                items: _itemsGender,
+                isLoading: _loadingGender,
+                error: _errorGender,
+                onRetry: _fetchDataGender,
+                selectedText: _selectedGender?.nama,
+                onSelect: (item) {
+                  setState(() => _selectedGender = item);
                 },
               ),
-
-              SizedBox(height: 16),
-              Text(
-                "Location",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
-              ),
-              SizedBox(height: 4),
-              GenderPicker(
-                title: "Select Type",
-                inputDecoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.textInputBorder),
-                  ),
-                  fillColor: AppColors.textInputFill,
-                  filled: true,
-                  contentPadding: EdgeInsets.all(10.sp),
-                ),
-                validator:
-                    (s) => (s == null || s.trim().isEmpty) ? 'Required' : null,
-                selectedGenderText: genderSearchController.text,
-                onSelect: (selectedProcedure) {
-                  setState(() {
-                    genderSearchController.text =
-                        selectedProcedure
-                            .nama; // or keep the whole object if needed!
-                  });
-                  // Optionally save selectedProcedure.id, etc. as part of your form state.
+              CustomTitleFormText(text: "Location"),
+              CustomPickerWidget(
+                items: _itemsLocation,
+                isLoading: _loadingLocation,
+                error: _errorLocation,
+                onRetry: _fetchDataLocation,
+                selectedText: _selectedLocation?.nama,
+                onSelect: (item) {
+                  setState(() => _selectedLocation = item);
                 },
               ),
-
+              CustomTitleFormText(text: "Level of complexity"),
+              SizedBox(
+                height: 50,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 3,
+                  separatorBuilder: (_, __) => SizedBox(width: 1),
+                  itemBuilder: (context, idx) {
+                    final labels = ['Simple', 'Moderate', 'Complex'];
+                    return GestureDetector(
+                      onTap: () => setState(() => _selectedComplexity = idx),
+                      child: Card(
+                        elevation: 0,
+                        color:
+                            _selectedComplexity == idx
+                                ? AppColors.cardRadioUnSelect
+                                : AppColors.cardRadioUnSelect,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10, top: 0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Radio<int>(
+                                fillColor: MaterialStateProperty.all(
+                                  const Color(0xFF084287),
+                                ), // Corrected
+                                value: idx,
+                                groupValue: _selectedComplexity,
+                                onChanged:
+                                    (v) => setState(
+                                      () => _selectedComplexity = v!,
+                                    ),
+                              ),
+                              Text(
+                                labels[idx],
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              CustomTitleFormText(text: "Focus"),
+              CustomPickerWidget(
+                items: _itemsFocus,
+                isLoading: _loadingFocus,
+                error: _errorFocus,
+                onRetry: _fetchDataFocus,
+                selectedText: _selectedFocus?.nama,
+                onSelect: (item) {
+                  setState(() => _selectedFocus = item);
+                },
+              ),
+              CustomTitleFormText(text: "Student Satisfaction with MiniCEX"),
+              RatingSelector(
+                onChanged: (value) {
+                  print("Selected rating: $value");
+                },
+              ),
+              Container(
+                margin: EdgeInsets.all(0), // Outer margin
+                alignment:
+                    Alignment.centerLeft, // Align entire tile to the left
+                child: CheckboxListTile(
+                  value: check2,
+                  onChanged: (bool? value) {
+                    setState(() {
+                      check2 = value;
+                    });
+                  },
+                  title: Text(
+                    "I acknowledge the completion of this evaluation",
+                    textAlign: TextAlign.left,
+                    style: TextStyle(fontSize: 12),
+                  ),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  contentPadding: EdgeInsets.only(left: 0),
+                  activeColor: Color(0xFF084287), // ✅ Selected checkbox color
+                ),
+              ),
+              Center(
+                // Centers the button in the screen
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Your action here
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                    backgroundColor: Color(0xFF084287),
+                    elevation: 0, // Button background color
+                  ),
+                  child: Text('Next', style: TextStyle(fontSize: 18)),
+                ),
+              ),
               SizedBox(height: 24),
             ],
             // Your content here
