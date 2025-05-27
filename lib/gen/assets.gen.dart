@@ -18,6 +18,13 @@ class $AssetsIconsGen {
   /// File path: assets/icons/account.svg
   String get account => 'assets/icons/account.svg';
 
+  /// File path: assets/icons/apple.png
+  AssetGenImage get apple => const AssetGenImage('assets/icons/apple.png');
+
+  /// File path: assets/icons/back_arrow.png
+  AssetGenImage get backArrow =>
+      const AssetGenImage('assets/icons/back_arrow.png');
+
   /// File path: assets/icons/back_navigator.svg
   String get backNavigator => 'assets/icons/back_navigator.svg';
 
@@ -130,9 +137,11 @@ class $AssetsIconsGen {
   String get tramsAndCOndition => 'assets/icons/tramsAndCOndition.svg';
 
   /// List of all assets
-  List<String> get values => [
+  List<dynamic> get values => [
         xiaomi,
         account,
+        apple,
+        backArrow,
         backNavigator,
         calender,
         category,
