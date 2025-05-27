@@ -1,4 +1,3 @@
-
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -65,119 +64,129 @@ class _BottomNavBarWithSlidingIndicatorState
   @override
   Widget build(BuildContext context) {
     final iconCount = widget.icons.length;
-    final perIconWidth = (MediaQuery.of(context).size.width - widget.horizontalPadding * 2) / iconCount;
+    final perIconWidth =
+        (MediaQuery.of(context).size.width - widget.horizontalPadding * 2) /
+        iconCount;
     final centerXs = List<double>.generate(
       iconCount,
-          (i) => widget.horizontalPadding + perIconWidth * (i + 0.5),
+      (i) => widget.horizontalPadding + perIconWidth * (i + 0.5),
     );
     final double unselectedYOffset = -12;
     final double selectedYOffset = -30;
 
     return Container(
-        color: Colors.white,
-        height: widget.rowHeight + 16,
-        alignment: Alignment.bottomCenter,
+      color: Colors.white,
+      height: widget.rowHeight + 16,
+      alignment: Alignment.bottomCenter,
 
-        child: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            // Animated offer banner - tetap (tidak diubah)
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeOut,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 65,
-              child: Center(
-                child: GestureDetector(
-                  onTap: () => setState(() => isOfferVisible = false),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFE490),
-                    ),
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          // Animated offer banner - tetap (tidak diubah)
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOut,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 65,
+            child: Center(
+              child: GestureDetector(
+                onTap: () => setState(() => isOfferVisible = false),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
                   ),
+                  decoration: BoxDecoration(color: const Color(0xFFFFE490)),
                 ),
               ),
             ),
-            // Lingkaran putih indikator bergerak secara horizontal
+          ),
 
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 800),
-              curve: Curves.easeOutCubic,
-              left: centerXs[widget.selectedIndex] - widget.indicatorSize / 2 - 10, // ellipse wider than circle
-              bottom: 8, // a little lower for ellipse fitting
-              child: Container(
-                width: widget.indicatorSize + 20, // ellipse: wider than circle
-                height: widget.indicatorSize + 10, // ellipse: a bit taller
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFE490),
-                  border: Border.all(
-                    width: 4,
-                    color: const Color(0xFFFFE490),
-                  ),
-                  borderRadius: BorderRadius.all(Radius.elliptical(
+          // Lingkaran putih indikator bergerak secara horizontal
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.easeOutCubic,
+            left:
+                centerXs[widget.selectedIndex] -
+                widget.indicatorSize / 2 -
+                10, // ellipse wider than circle
+            bottom: 8, // a little lower for ellipse fitting
+            child: Container(
+              width: widget.indicatorSize + 20, // ellipse: wider than circle
+              height: widget.indicatorSize + 10, // ellipse: a bit taller
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFE490),
+                border: Border.all(width: 4, color: const Color(0xFFFFE490)),
+                borderRadius: BorderRadius.all(
+                  Radius.elliptical(
                     (widget.indicatorSize + 20) / 2,
                     (widget.indicatorSize + 10) / 2,
-                  )),
+                  ),
                 ),
-                child: Center(
-                  child: Container(
-                    width: widget.indicatorSize,
-                    height: widget.indicatorSize,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
+              ),
+              child: Center(
+                child: Container(
+                  width: widget.indicatorSize,
+                  height: widget.indicatorSize,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
                   ),
                 ),
               ),
             ),
+          ),
 
+          ...List.generate(iconCount, (index) {
+            final isSelected = widget.selectedIndex == index;
+            final double selectedIconScale =
+                0.64; // Sesuaikan supaya icon pas proporsinya
+            final double iconSizeNow =
+                isSelected
+                    ? widget.indicatorSize *
+                        selectedIconScale // icon mengikuti bulatan
+                    : widget.iconSize;
+            final double iconLeft =
+                isSelected
+                    ? centerXs[widget.selectedIndex] - iconSizeNow / 2
+                    : centerXs[index] - iconSizeNow / 2;
+            final double iconBottom =
+                isSelected
+                    ? 15 + (widget.indicatorSize - iconSizeNow) / 2
+                    : 0 +
+                        (widget.rowHeight / 2) +
+                        (isSelected ? selectedYOffset : unselectedYOffset);
 
-            ...List.generate(iconCount, (index) {
-              final isSelected = widget.selectedIndex == index;
-              final double selectedIconScale = 0.64; // Sesuaikan supaya icon pas proporsinya
-              final double iconSizeNow = isSelected
-                  ? widget.indicatorSize * selectedIconScale // icon mengikuti bulatan
-                  : widget.iconSize;
-              final double iconLeft = isSelected
-                  ? centerXs[widget.selectedIndex] - iconSizeNow / 2
-                  : centerXs[index] - iconSizeNow / 2;
-              final double iconBottom = isSelected
-                  ? 15 + (widget.indicatorSize - iconSizeNow) / 2
-                  : 0 + (widget.rowHeight / 2) + (isSelected ? selectedYOffset : unselectedYOffset);
-
-              return AnimatedPositioned(
-                duration: const Duration(milliseconds: 800),
-                curve: Curves.easeOutCubic,
-                left: iconLeft,
-                bottom: iconBottom,
-                child: GestureDetector(
-                  onTap: () => widget.onTabSelected(index),
-                  behavior: HitTestBehavior.opaque,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.easeOutCubic,
+            return AnimatedPositioned(
+              duration: const Duration(milliseconds: 800),
+              curve: Curves.easeOutCubic,
+              left: iconLeft,
+              bottom: iconBottom,
+              child: GestureDetector(
+                onTap: () => widget.onTabSelected(index),
+                behavior: HitTestBehavior.opaque,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeOutCubic,
+                  height: iconSizeNow,
+                  width: iconSizeNow,
+                  child: SvgPicture.asset(
+                    widget.icons[index].iconAsset,
                     height: iconSizeNow,
                     width: iconSizeNow,
-                    child: SvgPicture.asset(
-                      widget.icons[index].iconAsset,
-                      height: iconSizeNow,
-                      width: iconSizeNow,
-                      color: isSelected
-                          ? widget.icons[index].selectedColor
-                          : widget.icons[index].unselectedColor,
-                    ),
+                    color:
+                        isSelected
+                            ? widget.icons[index].selectedColor
+                            : widget.icons[index].unselectedColor,
                   ),
                 ),
-              );
-            }),
-
-          ],
-        )
-
+              ),
+            );
+          }),
+        ],
+      ),
     );
   }
 }
@@ -219,12 +228,19 @@ class _NavigationScreenState extends State<NavigationScreen> {
     }
   }
 
+  Widget get _homeScreenByRole {
+    if (appData.read(kKeyRoleName) == "Mahasiswa / PPDS") {
+      return const HomeScreen();
+    } else {
+      return const HomeScreen();
+    }
+  }
+
   List<Widget> get _screens => [
-    const HomeScreen(),
+    _homeScreenByRole,
     _getAddTabScreen(),
     const SettingScreen(),
   ];
-
 
   final List<Map<String, String>> _navItems = [
     {"label": "Home", "icon": Assets.icons.navigationHome},
@@ -234,7 +250,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isAddTabSubScreenActive = _showEpaAssessment || _showMiniCex || _showResearch;
+    final bool isAddTabSubScreenActive =
+        _showEpaAssessment || _showMiniCex || _showResearch;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async => showMaterialDialog(context),
@@ -251,23 +268,24 @@ class _NavigationScreenState extends State<NavigationScreen> {
           ),
           child: _screens[_currentIndex],
         ),
-        bottomNavigationBar: isAddTabSubScreenActive
-            ? null
-            : _buildBottomNavigationBar(), // <<== Conditionally hidden
+        bottomNavigationBar:
+            isAddTabSubScreenActive
+                ? null
+                : _buildBottomNavigationBar(), // <<== Conditionally hidden
       ),
     );
   }
 
   Widget _buildBottomNavigationBar() {
-
     // Build icons for the custom animated nav bar
-    final List<NavBarIconData> iconData = _navItems.map((item) {
-      return NavBarIconData(
-        iconAsset: item['icon']!,
-        selectedColor: AppColors.primaryColor,
-        unselectedColor: AppColors.c737373,
-      );
-    }).toList();
+    final List<NavBarIconData> iconData =
+        _navItems.map((item) {
+          return NavBarIconData(
+            iconAsset: item['icon']!,
+            selectedColor: AppColors.primaryColor,
+            unselectedColor: AppColors.c737373,
+          );
+        }).toList();
 
     return BottomNavBarWithSlidingIndicator(
       icons: iconData,
@@ -312,8 +330,6 @@ class _NavigationScreenState extends State<NavigationScreen> {
     setState(() => _currentIndex = index);
   }
 
-
-
   void _showAddPopup() async {
     await showDialog(
       context: context,
@@ -324,7 +340,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 10.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 10.0,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -337,7 +356,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
                       const Center(
                         child: Text(
                           'Select',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                       Positioned(
@@ -429,7 +451,6 @@ class _NavigationScreenState extends State<NavigationScreen> {
                       setState(() {
                         _currentIndex = 0;
                         nav.toMiniEx();
-
                       });
                     },
                     child: const Text('Mini CEX 3'),
@@ -443,9 +464,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     );
     // Do NOT set _currentIndex = 0 here, so the Add tab stays selected
   }
-
 }
-
 
 // unchanged:
 class UserGenaralPage extends StatelessWidget {

@@ -15,6 +15,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
   final api = LoginApi.instance;
 
   LoginRx({required super.empty, required super.dataFetcher});
+
   ValueStream get getFileData => dataFetcher.stream;
 
   Future<LoginResponseModel> login({
@@ -32,8 +33,6 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     }
   }
 
-
-
   @override
   handleSuccessWithReturn(data) async {
     log('message');
@@ -43,10 +42,17 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     await appData.write(kKeyUserID, data.user?.id);
     await appData.write(kKeyIsLoggedIn, true);
     await appData.write(kKeyName, data.user?.name);
-    await appData.write(kKeyRoleName, data.user!.roles?[0].roleName);
+    // await appData.write(kKeyRoleName, data.user!.roles?[0].roleName);
+    await appData.write(
+      kKeyRoleName,
+      data.user!.mahasiswa != null ? "PPDS" : "Konsulen",
+    );
     await appData.write(kKeySemesterName, data.user!.mahasiswa?.tahunAngkatan);
     await appData.write(kKeyMajorName, data.user!.mahasiswa?.jurusan);
-    await appData.write(kKeyUniversityName, data.user!.mahasiswa?.universitas?.nama);
+    await appData.write(
+      kKeyUniversityName,
+      data.user!.mahasiswa?.universitas?.nama,
+    );
 
     final item = LoginLocalModel(
       id: response.user!.roles![0].details!.userId!,
