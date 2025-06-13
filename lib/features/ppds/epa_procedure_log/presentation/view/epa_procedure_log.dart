@@ -67,8 +67,14 @@ class _EpaProcedureLogBody extends StatelessWidget {
                   items: vm.procedureLogListItems,
                   onItemTap: (index, text) {
                     log('Tapped on $text at index $index');
+                    if (index == 0) {
+                      // Navigate to the Epa Active Assessment screen
+                      nav.toEpaActiveAssessment();
+                    } else if (index == 1) {
+                      // Handle other taps if necessary
+                      nav.toCompletedAssessment();
+                    }
 
-                    nav.toEpaActiveAssessment();
                     // Add your dynamic logic here (navigation, state update, etc.)
                   },
                 ),

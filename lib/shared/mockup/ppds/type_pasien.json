@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 2,
+  "data": [
+    {
+      "id": 1,
+      "name": "Returning Patient",
+      "desc": "Existing Patient"
+    },
+    {
+      "id": 2,
+      "name": "Returning Patient",
+      "desc": "Returning Patient"
+    }
+  ]
+}

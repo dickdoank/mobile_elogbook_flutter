@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully displayed.",
+  "data": {
+    "id": 71,
+    "name": "Lintang Wibowo",
+    "username": "B879033482",
+    "email": "fyolanda@pd.co.id",
+    "status": "1",
+    "login_status": "1",
+    "last_login": "2025-06-13 17:27:16",
+    "verification_at": null,
+    "verification_code": null,
+    "lang_id": "2",
+    "created_at": "2025-04-15T00:42:30.000000Z",
+    "updated_at": "2025-06-13T10:27:16.000000Z",
+    "logout_time": null,
+    "konsulen": null,
+    "mahasiswa": {
+      "id": 14,
+      "user_id": "71",
+      "universitas_id": "18",
+      "nama": "Lintang Wibowo",
+      "nik": "4609151662266872",
+      "nim": "B879033482",
+      "tempat_lahir": "Tomohon",
+      "jenis_kelamin": null,
+      "tanggal_lahir": "2002-06-29",
+      "no_telp": "(056)7429886",
+      "tahun_angkatan": "2021",
+      "avatar": "https://dummyimage.com/820x836",
+      "jurusan": "Kedokteran",
+      "province_id": null,
+      "city_id": null,
+      "district_id": null,
+      "village_id": null,
+      "postal_code": null,
+      "alamat": null,
+      "status_akademis": null,
+      "universitas": null
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully displayed.",
+  "data": {
+    "id": 587,
+    "mahasiswa_praktik_id": "623",
+    "status_id": "8",
+    "tindakan_id": "103",
+    "konsulen_id": "6",
+    "nama_kegiatan": "R.A. Puti Dongoran - Intravesical Therapy",
+    "deskripsi": "Catatan 123",
+    "tanggal_waktu_log": "2025-06-13 10:08:00",
+    "nilai": null,
+    "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749784339_audio_1749784338.ogg",
+    "medical_record_number": "123",
+    "patient_name": "test123",
+    "self_reflection": "Catatan khusus 123",
+    "mahasiswa_praktik": {
+      "id": 623,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-13 09:08:00",
+      "tanggal_waktu_selesai": "2025-06-13 10:08:00",
+      "konsulen_id": "6",
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      }
+    },
+    "status": {
+      "id": 8,
+      "type": "Praktik",
+      "category": "Log Praktik",
+      "name": "Rejected",
+      "desc": "Assesed"
+    },
+    "tindakan": {
+      "id": 103,
+      "nama": "Intravesical Therapy",
+      "deskripsi": "Pemberian obat langsung ke kandung kemih",
+      "group_id": "4",
+      "group": {
+        "id": 4,
+        "nama": "Other",
+        "desc": "----",
+        "image": "https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746670300_c7b8f9bd306294aa62d5d3cdd9554f0a4d36b4d1.png"
+      }
+    },
+    "konsulen": {
+      "id": 6,
+      "nama": "dr. Andi Nugraha, Sp.U",
+      "kode": "KNS001",
+      "kode_bpjs": "BPJS001",
+      "lulusan": "Universitas Indonesia",
+      "spesialisasi": "Urologi",
+      "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+      "nik": "3201123456789012",
+      "nip": "198506152022031001",
+      "user_id": "104",
+      "alamat": null,
+      "postal_code": null,
+      "village_id": null,
+      "district_id": null,
+      "city_id": null,
+      "province_id": null,
+      "no_telp": null
+    },
+    "rating": [
+      {
+        "id": 1341,
+        "log_kegiatan_praktik_id": "587",
+        "rating_id": "3",
+        "rater_type": "App\\Models\\Auth\\User",
+        "rater_id": "62",
+        "rater_role_name": "PPDS",
+        "rate": {
+          "id": 3,
+          "name": "Simple",
+          "romawi_grader": null,
+          "desc": "Tugas mudah yang bisa dilakukan oleh pemula.",
+          "type": "difficulty",
+          "groub": "clinical-skill",
+          "order": "1"
+        }
+      },
+      {
+        "id": 1342,
+        "log_kegiatan_praktik_id": "587",
+        "rating_id": "7",
+        "rater_type": "App\\Models\\Auth\\User",
+        "rater_id": "62",
+        "rater_role_name": "PPDS",
+        "rate": {
+          "id": 7,
+          "name": "Limited Participant",
+          "romawi_grader": null,
+          "desc": "Hanya diperbolehkan melihat atau membantu dalam kapasitas terbatas.",
+          "type": "entrustment",
+          "groub": "entrustment-level",
+          "order": "1"
+        }
+      }
+    ]
+  }
+}

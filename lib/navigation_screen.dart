@@ -224,15 +224,19 @@ class _NavigationScreenState extends State<NavigationScreen> {
     }
   }
 
-  Widget _getAddTabScreen() {
-    if (_showEpaAssessment) {
-      return const EpaAssessmentScreen();
-    } else if (_showMiniCex) {
-      return const MiniCexScreen();
-    } else if (_showResearch) {
-      return const ResearchScreen();
+  Widget get _getAddTabScreen {
+    if (appData.read(kKeyRoleName) == "PPDS") {
+      if (_showEpaAssessment) {
+        return const EpaAssessmentScreen();
+      } else if (_showMiniCex) {
+        return const MiniCexScreen();
+      } else if (_showResearch) {
+        return const ResearchScreen();
+      } else {
+        return const HomeScreen();
+      }
     } else {
-      return const HomeScreen();
+      return const HomeScreenKonsulen();
     }
   }
 
@@ -246,7 +250,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   List<Widget> get _screens => [
     _homeScreenByRole,
-    _getAddTabScreen(),
+    _getAddTabScreen,
     const SettingScreen(),
   ];
 
