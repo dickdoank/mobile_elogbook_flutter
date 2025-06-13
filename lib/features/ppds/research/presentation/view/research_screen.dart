@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
+import 'package:file_picker/file_picker.dart';
 
 class ResearchScreen extends StatefulWidget {
   const ResearchScreen({super.key});
@@ -12,7 +14,9 @@ class ResearchScreen extends StatefulWidget {
 
 class _ResearchScreenState extends State<ResearchScreen> {
   final TextEditingController _dateController = TextEditingController();
+  final TextEditingController _attachmentController = TextEditingController();
   DateTime? _selectedDate;
+  String? _selectedAttachmentType; // 'file' or 'url'
 
   @override
   Widget build(BuildContext context) {
@@ -169,10 +173,76 @@ class _ResearchScreenState extends State<ResearchScreen> {
                         borderCOlor: AppColors.textInputBorder,
                         fillColor: AppColors.textInputFill,
                         textInputAction: TextInputAction.next,
-                        suffixIcon: Icon(
-                          Icons.attach_file,
-                          size: 21.sp,
-                          color: AppColors.c0C89BF,
+                        isRead: true,
+                        controller: _attachmentController,
+                        suffixIcon: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: Icon(
+                                Icons.attach_file,
+                                size: 21.sp,
+                                color: AppColors.c0C89BF,
+                              ),
+                              onPressed: () async {
+                                FilePickerResult? result =
+                                    await FilePicker.platform.pickFiles();
+                                if (result != null && result.files.isNotEmpty) {
+                                  setState(() {
+                                    _selectedAttachmentType = 'file';
+                                    _attachmentController.text =
+                                        result.files.single.name;
+                                  });
+                                }
+                              },
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.link,
+                                size: 21.sp,
+                                color: AppColors.c0C89BF,
+                              ),
+                              onPressed: () async {
+                                String? url = await showDialog<String>(
+                                  context: context,
+                                  builder: (context) {
+                                    final urlController =
+                                        TextEditingController();
+                                    return AlertDialog(
+                                      title: Text('Enter URL'),
+                                      content: TextField(
+                                        controller: urlController,
+                                        decoration: InputDecoration(
+                                          hintText: 'Paste or type URL',
+                                        ),
+                                        autofocus: true,
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed:
+                                              () => Navigator.of(context).pop(),
+                                          child: Text('Cancel'),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed:
+                                              () => Navigator.of(
+                                                context,
+                                              ).pop(urlController.text),
+                                          child: Text('Attach'),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                                if (url != null && url.trim().isNotEmpty) {
+                                  setState(() {
+                                    _selectedAttachmentType = 'url';
+                                    _attachmentController.text = url.trim();
+                                  });
+                                }
+                              },
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -219,10 +289,170 @@ class _ResearchScreenState extends State<ResearchScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {
-                  // Your send logic here
-                  // For now, maybe just print:
-                  // print('Send data');
+                onPressed: () async {
+                  final confirmed = await showDialog<bool>(
+                    context: context,
+                    barrierDismissible: false,
+                    builder:
+                        (context) => WillPopScope(
+                          onWillPop: () async => false,
+                          child: AlertDialog(
+                            titlePadding: const EdgeInsets.fromLTRB(
+                              8,
+                              32,
+                              8,
+                              8,
+                            ),
+                            contentPadding: const EdgeInsets.fromLTRB(
+                              8,
+                              0,
+                              8,
+                              8,
+                            ),
+                            actionsAlignment: MainAxisAlignment.center,
+                            actionsPadding: const EdgeInsets.symmetric(
+                              vertical: 20,
+                            ),
+                            title: const Text(
+                              "Confirm Submission",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 19,
+                                height: 1.3,
+                              ),
+                            ),
+                            content: const Text(
+                              "Are you sure you want to continue?",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 15, height: 1.5),
+                            ),
+                            actions: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox(
+                                    width: 100,
+                                    height: 40,
+                                    child: OutlinedButton(
+                                      onPressed:
+                                          () =>
+                                              Navigator.of(context).pop(false),
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        backgroundColor: Colors.grey[300],
+                                        side: BorderSide.none,
+                                        textStyle: const TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        "Back",
+                                        style: TextStyle(color: Colors.black),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  SizedBox(
+                                    width: 100,
+                                    height: 40,
+                                    child: ElevatedButton(
+                                      onPressed:
+                                          () => Navigator.of(context).pop(true),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.blue,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        elevation: 0,
+                                        textStyle: const TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      child: const Text("Send"),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                  );
+                  if (confirmed == true) {
+                    await showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder:
+                          (context) => Dialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 32,
+                                horizontal: 24,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 32,
+                                    backgroundColor: Colors.green,
+                                    child: Icon(
+                                      Icons.check,
+                                      color: Colors.white,
+                                      size: 40,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  const Text(
+                                    "Mini CEX Submited",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                        nav.toEpaProcedureLog();
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.blue,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 12,
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        "Close",
+                                        style: TextStyle(fontSize: 16),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                    );
+                  }
                 },
                 child: const Text('Send'),
               ),
