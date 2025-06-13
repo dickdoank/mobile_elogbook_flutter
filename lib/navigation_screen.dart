@@ -336,7 +336,12 @@ class _NavigationScreenState extends State<NavigationScreen> {
     // Show popup when 'Add' tab is tapped
     if (label == "Add") {
       setState(() => _currentIndex = index);
-      _showAddPopup();
+      if (appData.read(kKeyRoleName) == "PPDS") {
+        _showAddPopup();
+      } else {
+        _homeScreenByRole;
+      }
+
       return; // Do not change the selected tab
     }
     setState(() => _currentIndex = index);
