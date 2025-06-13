@@ -24,13 +24,13 @@ class DivisionPicker extends StatefulWidget {
   final FormFieldValidator<String>? validator;
 
   const DivisionPicker({
-    Key? key,
+    super.key,
     required this.onSelect,
     this.title = "Select Division",
     this.selectedDivisionText,
     this.inputDecoration,
     this.validator,
-  }) : super(key: key);
+  });
 
   @override
   State<DivisionPicker> createState() => _DivisionPickerState();

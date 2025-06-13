@@ -18,6 +18,7 @@ final class NetworkConstants {
 final class Endpoints {
   Endpoints._();
   static String login() => "/auth/loginToken";
+  static String dashboardPpds() => "/dashboard/ppds";
   static String signup() => "/signup";
-  static String procedure() => "/praktik";
+  static String procedure() => "/tindakan";
 }

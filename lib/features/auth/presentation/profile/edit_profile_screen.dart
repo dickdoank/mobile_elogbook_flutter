@@ -6,6 +6,8 @@ void main() => runApp(MaterialApp(
 ));
 
 class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({super.key});
+
 
   @override
   _EditProfileScreenState createState() => _EditProfileScreenState();

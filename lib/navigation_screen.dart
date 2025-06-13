@@ -1,16 +1,14 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/constants/text_font_style.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
-import 'package:urolog/features/home/presentation/view/home_screen.dart';
-import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
-import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
-import 'package:urolog/features/research/presentation/view/research_screen.dart';
+import 'package:urolog/features/konsulen/home/presentation/view/home_screen_konsulen.dart';
+import 'package:urolog/features/ppds/home/presentation/view/home_screen.dart';
+import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
+import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/features/settings/presentation/view/setting_screen.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
@@ -42,7 +40,7 @@ class BottomNavBarWithSlidingIndicator extends StatefulWidget {
   final double horizontalPadding;
 
   const BottomNavBarWithSlidingIndicator({
-    Key? key,
+    super.key,
     required this.icons,
     required this.selectedIndex,
     required this.onTabSelected,
@@ -50,7 +48,7 @@ class BottomNavBarWithSlidingIndicator extends StatefulWidget {
     this.iconSize = 16,
     this.rowHeight = 74,
     this.horizontalPadding = 32,
-  }) : super(key: key);
+  });
 
   @override
   State<BottomNavBarWithSlidingIndicator> createState() =>
@@ -216,6 +214,16 @@ class _NavigationScreenState extends State<NavigationScreen> {
     _currentIndex = widget.initialIndex;
   }
 
+  @override
+  void didUpdateWidget(covariant NavigationScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialIndex != oldWidget.initialIndex) {
+      setState(() {
+        _currentIndex = widget.initialIndex;
+      });
+    }
+  }
+
   Widget _getAddTabScreen() {
     if (_showEpaAssessment) {
       return const EpaAssessmentScreen();
@@ -229,10 +237,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
   }
 
   Widget get _homeScreenByRole {
-    if (appData.read(kKeyRoleName) == "Mahasiswa / PPDS") {
+    if (appData.read(kKeyRoleName) == "PPDS") {
       return const HomeScreen();
     } else {
-      return const HomeScreen();
+      return const HomeScreenKonsulen();
     }
   }
 

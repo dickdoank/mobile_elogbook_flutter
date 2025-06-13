@@ -29,7 +29,7 @@ class CustomPickerWidget extends StatefulWidget {
   final VoidCallback onRetry;
 
   const CustomPickerWidget({
-    Key? key,
+    super.key,
     required this.items,
     required this.onSelect,
     required this.isLoading,
@@ -39,7 +39,7 @@ class CustomPickerWidget extends StatefulWidget {
     this.selectedText,
     this.inputDecoration,
     this.validator,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomPickerWidget> createState() => _CustomPickerWidgetState();

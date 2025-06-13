@@ -16,6 +16,9 @@ extension NavHelpers on NavigationService {
   void toEPA() => pushNamed('epa_assessment');
   void toResearch() => pushNamed('research');
   void toDashboardDetailCard() => pushNamed('dashboard_detail_card');
+  void toEpaKonsulen() => pushNamed('epa_konsulen');
+  void toEpaProcedureLog() => pushNamed('epa_procedure_log');
+  void toEpaActiveAssessment() => pushNamed('epa_assessment_active');
 
   void goBack() => pop();
 }

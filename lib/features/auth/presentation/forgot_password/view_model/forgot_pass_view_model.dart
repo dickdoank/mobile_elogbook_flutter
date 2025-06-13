@@ -4,12 +4,12 @@ class ForgotPassViewModel extends ChangeNotifier {
   bool isObscure = false;
   bool isObscure2 = false;
 
-  toggleObscure() {
+  void toggleObscure() {
     isObscure = !isObscure;
     notifyListeners();
   }
 
-  toggleObscure2() {
+  void toggleObscure2() {
     isObscure2 = !isObscure2;
     notifyListeners();
   }

@@ -1,8 +1,11 @@
 import 'package:go_router/go_router.dart';
-import 'package:urolog/features/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
-import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
-import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
-import 'package:urolog/features/research/presentation/view/research_screen.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_assessment.dart';
+import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
+import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
+import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
+import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
+import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {
@@ -46,6 +49,30 @@ class HomeRoute {
         name: 'dashboard_detail_card', // Added name
         builder: (context, state) {
           return DashboardDetailCardScreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_konsulen',
+        name: 'epa_konsulen', // Added name
+        builder: (context, state) {
+          return EpaAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_procedure_log',
+        name: 'epa_procedure_log', // Added name
+        builder: (context, state) {
+          return EpaProcedureLog();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_assessment_active',
+        name: 'epa_assessment_active', // Added name
+        builder: (context, state) {
+          return EpaActiveAssessment();
         },
       ),
     ];

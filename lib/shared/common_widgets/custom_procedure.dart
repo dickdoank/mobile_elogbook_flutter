@@ -1,25 +1,17 @@
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:rxdart/subjects.dart';
-import 'dart:convert';
 
-import 'package:urolog/features/epa_assessment/data/repositories/procedure_rx.dart';
-import 'package:urolog/features/epa_assessment/model/procedure_response_model.dart';
+import 'package:urolog/features/ppds/epa_assessment/data/repositories/procedure_rx.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/procedure_response_model.dart';
 
 class Procedure {
   final int id;
   final String nama;
 
-  Procedure(
-      {required this.id,
-        required this.nama,});
+  Procedure({required this.id, required this.nama});
 
   factory Procedure.fromJson(Map<String, dynamic> json) {
-    return Procedure(
-      id: json['id'],
-      nama: json['nama'],
-    );
+    return Procedure(id: json['id'], nama: json['nama']);
   }
 }
 
@@ -33,13 +25,13 @@ class ProcedurePicker extends StatefulWidget {
   final FormFieldValidator<String>? validator;
 
   const ProcedurePicker({
-    Key? key,
+    super.key,
     required this.onSelect,
     this.title = "Select Procedure",
     this.selectedProcedureText,
     this.inputDecoration,
     this.validator,
-  }) : super(key: key);
+  });
 
   @override
   State<ProcedurePicker> createState() => _ProcedurePickerState();
@@ -72,12 +64,10 @@ class _ProcedurePickerState extends State<ProcedurePicker> {
       ProcedureResponseModel response = await procedureRx.call();
       if (response.status == 200 && response.data != null) {
         // Map your app UI model if necessary
-        _procedures = response.data!
-            .map((e) => Procedure(
-          id: e.id ?? 0,
-          nama: e.nama ?? '',
-        ))
-            .toList();
+        _procedures =
+            response.data!
+                .map((e) => Procedure(id: e.id ?? 0, nama: e.nama ?? ''))
+                .toList();
         setState(() {
           _loading = false;
         });
@@ -95,96 +85,100 @@ class _ProcedurePickerState extends State<ProcedurePicker> {
     }
   }
 
-
   Future<void> _showPickerDialog() async {
-    final filtered = (String s) => _procedures
-        .where((proc) =>
-    proc.nama.toLowerCase().contains(s.toLowerCase()))
-        .toList();
+    List<Procedure> filtered(String s) =>
+        _procedures
+            .where((proc) => proc.nama.toLowerCase().contains(s.toLowerCase()))
+            .toList();
 
     await showDialog(
-        context: context,
-        builder: (ctx) {
-          List<Procedure> searchList = filtered(_searchValue);
-          return StatefulBuilder(builder: (ctx, setDialogState) {
+      context: context,
+      builder: (ctx) {
+        List<Procedure> searchList = filtered(_searchValue);
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
             return AlertDialog(
               title: Text(widget.title),
               content: SizedBox(
                 width: double.maxFinite,
-                child: _loading
-                    ? Center(child: CircularProgressIndicator())
-                    : _error != null
-                    ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      _error!,
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                    const SizedBox(height: 8),
-                    ElevatedButton(
-                        onPressed: _fetchProcedures,
-                        child: const Text("Retry"))
-                  ],
-                )
-                    : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: "Cari nama/deskripsi...",
-                        prefixIcon: Icon(Icons.search),
-                      ),
-                      onChanged: (value) {
-                        setDialogState(() {
-                          _searchValue = value;
-                          searchList = filtered(value);
-                        });
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.maxFinite,
-                      height: 230,
-                      child: searchList.isEmpty
-                          ? Center(child: Text("No results"))
-                          : ListView.builder(
-                        itemCount: searchList.length,
-                        itemBuilder: (_, idx) {
-                          final proc = searchList[idx];
-                          return ListTile(
-                            title: Text(proc.nama),
-                            subtitle: Text(proc.nama),
-                            onTap: () {
-                              setState(() {
-                                _selectedProcedure = proc;
-                              });
-                              widget.onSelect(proc);
-                              Navigator.of(context).pop();
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
+                child:
+                    _loading
+                        ? Center(child: CircularProgressIndicator())
+                        : _error != null
+                        ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _error!,
+                              style: const TextStyle(color: Colors.red),
+                            ),
+                            const SizedBox(height: 8),
+                            ElevatedButton(
+                              onPressed: _fetchProcedures,
+                              child: const Text("Retry"),
+                            ),
+                          ],
+                        )
+                        : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextField(
+                              decoration: InputDecoration(
+                                hintText: "Cari nama/deskripsi...",
+                                prefixIcon: Icon(Icons.search),
+                              ),
+                              onChanged: (value) {
+                                setDialogState(() {
+                                  _searchValue = value;
+                                  searchList = filtered(value);
+                                });
+                              },
+                            ),
+                            const SizedBox(height: 14),
+                            SizedBox(
+                              width: double.maxFinite,
+                              height: 230,
+                              child:
+                                  searchList.isEmpty
+                                      ? Center(child: Text("No results"))
+                                      : ListView.builder(
+                                        itemCount: searchList.length,
+                                        itemBuilder: (_, idx) {
+                                          final proc = searchList[idx];
+                                          return ListTile(
+                                            title: Text(proc.nama),
+                                            subtitle: Text(proc.nama),
+                                            onTap: () {
+                                              setState(() {
+                                                _selectedProcedure = proc;
+                                              });
+                                              widget.onSelect(proc);
+                                              Navigator.of(context).pop();
+                                            },
+                                          );
+                                        },
+                                      ),
+                            ),
+                          ],
+                        ),
               ),
             );
-          });
-        });
+          },
+        );
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final valueText = _selectedProcedure?.nama ??
-        widget.selectedProcedureText ??
-        '';
+    final valueText =
+        _selectedProcedure?.nama ?? widget.selectedProcedureText ?? '';
     return GestureDetector(
       onTap: _showPickerDialog,
       child: AbsorbPointer(
         child: TextFormField(
-          decoration: widget.inputDecoration?.copyWith(
-              hintText: widget.title) ??
+          decoration:
+              widget.inputDecoration?.copyWith(hintText: widget.title) ??
               InputDecoration(
                 hintText: widget.title,
                 suffixIcon: Icon(Icons.search),

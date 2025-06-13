@@ -39,7 +39,6 @@ import 'package:urolog/utils/di.dart';
 import 'config/navigation_service.dart';
 import 'routes/account_route.dart';
 import 'routes/auth_route.dart';
-import 'routes/cart_route.dart';
 import 'routes/home_route.dart';
 
 class AppRouter {

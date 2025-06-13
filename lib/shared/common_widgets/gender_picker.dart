@@ -21,13 +21,13 @@ class GenderPicker extends StatefulWidget {
   final FormFieldValidator<String>? validator;
 
   const GenderPicker({
-    Key? key,
+    super.key,
     required this.onSelect,
     this.title = "Select Gender",
     this.selectedGenderText,
     this.inputDecoration,
     this.validator,
-  }) : super(key: key);
+  });
 
   @override
   State<GenderPicker> createState() => _GenderPickerState();

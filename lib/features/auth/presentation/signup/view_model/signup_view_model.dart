@@ -25,7 +25,7 @@ class SignupViewModel extends ChangeNotifier {
 
   Set passConfig = {};
 
-  togglePasswordConfig(int id) {
+  void togglePasswordConfig(int id) {
     if (passConfig.contains(id)) {
       passConfig.remove(id);
     } else {

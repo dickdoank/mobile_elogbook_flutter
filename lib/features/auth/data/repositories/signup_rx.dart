@@ -28,12 +28,12 @@ final class SignupRx extends RxResponseInt<SignupResponseModel> {
       );
       return await handleSuccessWithReturn(data);
     } catch (error) {
-      return await handleErrorWithReturn(error);
+      return handleErrorWithReturn(error);
     }
   }
 
   @override
-  handleSuccessWithReturn(data) async {
+  Future<SignupResponseModel> handleSuccessWithReturn(data) async {
     log('message');
     SignupResponseModel response = data;
     String? message = data.message;
@@ -45,7 +45,7 @@ final class SignupRx extends RxResponseInt<SignupResponseModel> {
   }
 
   @override
-  handleErrorWithReturn(error) {
+  SignupResponseModel handleErrorWithReturn(error) {
     SignupResponseModel errorResponse = SignupResponseModel();
     if (error is DioException) {
       if (error.response != null && error.response!.statusCode == 422) {

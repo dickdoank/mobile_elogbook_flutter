@@ -61,6 +61,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/favourite_fill.svg
   String get favouriteFill => 'assets/icons/favourite_fill.svg';
 
+  /// File path: assets/icons/female.svg
+  String get female => 'assets/icons/female.svg';
+
   /// File path: assets/icons/filter.svg
   String get filter => 'assets/icons/filter.svg';
 
@@ -72,6 +75,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/logout.svg
   String get logout => 'assets/icons/logout.svg';
+
+  /// File path: assets/icons/male.svg
+  String get male => 'assets/icons/male.svg';
 
   /// File path: assets/icons/menu.svg
   String get menu => 'assets/icons/menu.svg';
@@ -154,10 +160,12 @@ class $AssetsIconsGen {
         epaIcon,
         favourite,
         favouriteFill,
+        female,
         filter,
         home,
         inTransit,
         logout,
+        male,
         menu,
         myOrder,
         navigationCreate,
@@ -205,6 +213,10 @@ class $AssetsImagesGen {
   AssetGenImage get addItem =>
       const AssetGenImage('assets/images/add_item.png');
 
+  /// File path: assets/images/default_avatar.png
+  AssetGenImage get defaultAvatar =>
+      const AssetGenImage('assets/images/default_avatar.png');
+
   /// File path: assets/images/home_offer_bg.png
   AssetGenImage get homeOfferBg =>
       const AssetGenImage('assets/images/home_offer_bg.png');
@@ -232,6 +244,7 @@ class $AssetsImagesGen {
         onBoarding3,
         onBoarding4,
         addItem,
+        defaultAvatar,
         homeOfferBg,
         icNotif,
         placeholderImage,

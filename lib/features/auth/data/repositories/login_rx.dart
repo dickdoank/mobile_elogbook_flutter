@@ -39,36 +39,60 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     LoginResponseModel response = data;
     String? accessToken = data.accessToken;
     await appData.write(kKeyAccessToken, accessToken);
-    await appData.write(kKeyUserID, data.user?.id);
-    await appData.write(kKeyIsLoggedIn, true);
-    await appData.write(kKeyName, data.user?.name);
-    // await appData.write(kKeyRoleName, data.user!.roles?[0].roleName);
-    await appData.write(
-      kKeyRoleName,
-      data.user!.mahasiswa != null ? "PPDS" : "Konsulen",
-    );
-    await appData.write(kKeySemesterName, data.user!.mahasiswa?.tahunAngkatan);
-    await appData.write(kKeyMajorName, data.user!.mahasiswa?.jurusan);
-    await appData.write(
-      kKeyUniversityName,
-      data.user!.mahasiswa?.universitas?.nama,
-    );
 
-    final item = LoginLocalModel(
-      id: response.user!.roles![0].details!.userId!,
-      image: "",
-      userEmail: response.user!.email.toString(),
-      userName: response.user!.username.toString(),
-      userPhone: "",
-      semesterName: response.user!.mahasiswa?.tahunAngkatan,
-      majorName: response.user!.mahasiswa?.jurusan,
-      universityName: response.user!.mahasiswa?.universitas?.nama,
-    );
+    if (data.user is MahasiswaUser) {
+      final user = data.user as MahasiswaUser;
+      await appData.write(kKeyUserID, user.id);
+      await appData.write(kKeyIsLoggedIn, true);
+      await appData.write(kKeyName, user.name);
+      await appData.write(kKeyRoleName, "PPDS");
+      // await appData.write(kKeySemesterName, user.mahasiswa.tahunAngkatan);
+      await appData.write(kKeySemesterName, '2025');
+      // await appData.write(kKeyMajorName, user.mahasiswa.jurusan);
+      await appData.write(kKeyMajorName, 'Urologi');
+      // await appData.write(kKeyUniversityName, user.mahasiswa.universitas?.nama);
+      await appData.write(kKeyUniversityName, 'Universitas Indonesia');
 
-    await LoginLocalService.addToLogin(item: item);
+      final item = LoginLocalModel(
+        id: user.id.toString(),
+        image: "",
+        userEmail: user.email.toString(),
+        userName: user.username.toString(),
+        userPhone: "",
+        semesterName: user.mahasiswa.tahunAngkatan,
+        majorName: user.mahasiswa.jurusan,
+        universityName: user.mahasiswa.universitas?.nama,
+      );
+      await LoginLocalService.addToLogin(item: item);
+    } else if (data.user is KonsulenUser) {
+      final user = data.user as KonsulenUser;
+      await appData.write(kKeyUserID, user.id);
+      await appData.write(kKeyIsLoggedIn, true);
+      await appData.write(kKeyName, user.name);
+      await appData.write(kKeyRoleName, "Konsulen");
+      await appData.write(kKeyMajorName, 'RS Bunda Margonda');
+      // await appData.write(kKeyUniversityName, user.mahasiswa.universitas?.nama);
+      await appData.write(kKeyUniversityName, 'Universitas Indonesia');
+      // await appData.write(
+      //   kKeyHospitalName,
+      //   user.konsulen.rumahSakits != null &&
+      //           user.konsulen.rumahSakits!.isNotEmpty
+      //       ? user.konsulen.rumahSakits![0].nama
+      //       : null,
+      // );
+      // await appData.write(kKeyUniversityName, user.konsulen.lulusan);
+
+      // You can create a LoginLocalModel for Konsulen if needed
+    } else {
+      ToastUtil.showShortToast(
+        '❌ You Don\'t Have Any Permission To Access Mobile Application',
+      );
+      LoginResponseModel errorResponse = LoginResponseModel();
+      return errorResponse;
+    }
 
     DioSingleton.instance.update(accessToken!);
-    ToastUtil.showShortToast('Login Success ✔');
+    ToastUtil.showShortToast('✔ Login Success');
     return response;
   }
 

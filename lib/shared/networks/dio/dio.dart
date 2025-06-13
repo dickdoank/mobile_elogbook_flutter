@@ -66,6 +66,11 @@ final class DioSingleton {
     );
     dio = Dio(options)..interceptors.add(Logger());
   }
+
+  /// Removes the AUTHORIZATION header from the Dio instance
+  void removeAuthorizationHeader() {
+    dio.options.headers.remove(NetworkConstants.AUTHORIZATION);
+  }
 }
 
 Future<Response> postHttp(String path, [dynamic data]) => DioSingleton
