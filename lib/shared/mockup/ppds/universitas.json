@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully displayed.",
+  "data": {
+    "id": 12,
+    "nama": "Universitas Contoh Indonesia4",
+    "slug": "universitas_contoh_indonesia4",
+    "deskripsi": "Universitas ini merupakan lembaga pendidikan tinggi yang berfokus pada bidang teknologi dan kesehatan.",
+    "alamat": "Jalan Pendidikan No. 123, Jakarta Selatan",
+    "no_telp": "081234567890",
+    "email": "admin@contohuniversitas.ac.id",
+    "website": "https://www.contohuniversitas.ac.id",
+    "logo": "https://storage.googleapis.com/logo-universitas/logo-contoh.png",
+    "postal_code": "12345",
+    "village_id": "1114082011",
+    "district_id": "111408",
+    "city_id": "1105",
+    "province_id": "11",
+    "user_id": "49",
+    "is_deletable": true
+  }
+}

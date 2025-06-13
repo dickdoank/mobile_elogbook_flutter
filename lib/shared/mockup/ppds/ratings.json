@@ -1,0 +1,97 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 10,
+  "data": [
+    {
+      "id": 10,
+      "name": "1",
+      "romawi_grader": null,
+      "desc": "1",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "1"
+    },
+    {
+      "id": 11,
+      "name": "2",
+      "romawi_grader": null,
+      "desc": "2",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "2"
+    },
+    {
+      "id": 12,
+      "name": "3",
+      "romawi_grader": null,
+      "desc": "3",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "3"
+    },
+    {
+      "id": 13,
+      "name": "4",
+      "romawi_grader": null,
+      "desc": "4",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "4"
+    },
+    {
+      "id": 14,
+      "name": "5",
+      "romawi_grader": null,
+      "desc": "5",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "5"
+    },
+    {
+      "id": 15,
+      "name": "6",
+      "romawi_grader": null,
+      "desc": "6",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "6"
+    },
+    {
+      "id": 16,
+      "name": "7",
+      "romawi_grader": null,
+      "desc": "7",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "7"
+    },
+    {
+      "id": 17,
+      "name": "8",
+      "romawi_grader": null,
+      "desc": "8",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "8"
+    },
+    {
+      "id": 18,
+      "name": "9",
+      "romawi_grader": null,
+      "desc": "9",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "9"
+    },
+    {
+      "id": 19,
+      "name": "10",
+      "romawi_grader": null,
+      "desc": "10",
+      "type": "Satisfaction with MiniCEX",
+      "groub": "minicek",
+      "order": "10"
+    }
+  ]
+}

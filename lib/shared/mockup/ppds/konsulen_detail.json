@@ -1,0 +1,642 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully displayed.",
+  "data": {
+    "id": 6,
+    "nama": "dr. Andi Nugraha, Sp.U",
+    "kode": "KNS001",
+    "kode_bpjs": "BPJS001",
+    "lulusan": "Universitas Indonesia",
+    "spesialisasi": "Urologi",
+    "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+    "nik": "3201123456789012",
+    "nip": "198506152022031001",
+    "user_id": "104",
+    "alamat": null,
+    "postal_code": null,
+    "village_id": null,
+    "district_id": null,
+    "city_id": null,
+    "province_id": null,
+    "no_telp": null,
+    "is_deletable": false,
+    "user": {
+      "id": 104,
+      "name": "dr. Andi Nugraha, Sp.U",
+      "username": "andinugraha",
+      "email": "apbatech5@gmail.com",
+      "status": "1",
+      "login_status": "1",
+      "last_login": "2025-06-13 17:05:32",
+      "verification_at": null,
+      "verification_code": "205608",
+      "lang_id": "1",
+      "created_at": "2025-05-07T19:39:26.000000Z",
+      "updated_at": "2025-06-13T10:05:32.000000Z",
+      "logout_time": null
+    },
+    "universitas": [
+      {
+        "id": 16,
+        "nama": "Universitas Indonesia",
+        "slug": "universitas_indonesia",
+        "deskripsi": "Universitas Indonesia (UI) adalah salah satu perguruan tinggi terbaik di Indonesia yang berlokasi di Depok, Jawa Barat. UI memiliki fokus pada pengembangan ilmu pengetahuan, teknologi, dan budaya.",
+        "alamat": "Kampus UI, Depok, Jawa Barat 16424",
+        "no_telp": "0217867222",
+        "email": "humas-ui@ui.ac.id",
+        "website": "https://www.ui.ac.id",
+        "logo": "https://storage.googleapis.com/logo-universitas/logo-ui.png",
+        "postal_code": "16424",
+        "village_id": "1114082011",
+        "district_id": "111408",
+        "city_id": "1105",
+        "province_id": "11",
+        "user_id": "53",
+        "details": {
+          "konsulen_id": "6",
+          "universitas_id": "16"
+        }
+      },
+      {
+        "id": 12,
+        "nama": "Universitas Contoh Indonesia4",
+        "slug": "universitas_contoh_indonesia4",
+        "deskripsi": "Universitas ini merupakan lembaga pendidikan tinggi yang berfokus pada bidang teknologi dan kesehatan.",
+        "alamat": "Jalan Pendidikan No. 123, Jakarta Selatan",
+        "no_telp": "081234567890",
+        "email": "admin@contohuniversitas.ac.id",
+        "website": "https://www.contohuniversitas.ac.id",
+        "logo": "https://storage.googleapis.com/logo-universitas/logo-contoh.png",
+        "postal_code": "12345",
+        "village_id": "1114082011",
+        "district_id": "111408",
+        "city_id": "1105",
+        "province_id": "11",
+        "user_id": "49",
+        "details": {
+          "konsulen_id": "6",
+          "universitas_id": "12"
+        }
+      }
+    ],
+    "pelatihan_mahasiswa": [
+      {
+        "id": 11,
+        "mahasiswa_id": "14",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "1",
+        "tanggal_mulai": "2025-03-06 08:06:33",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 12,
+        "mahasiswa_id": "184",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "2",
+        "tanggal_mulai": "2023-06-25 02:49:50",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 15,
+        "mahasiswa_id": "181",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "1",
+        "tanggal_mulai": "2022-03-16 03:01:44",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 23,
+        "mahasiswa_id": "173",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2025-02-01 17:42:18",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 31,
+        "mahasiswa_id": "165",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2022-02-13 17:18:21",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 35,
+        "mahasiswa_id": "161",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2022-04-28 01:17:17",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 37,
+        "mahasiswa_id": "159",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2024-04-25 13:13:23",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 39,
+        "mahasiswa_id": "157",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "7",
+        "tanggal_mulai": "2024-02-18 19:17:55",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 41,
+        "mahasiswa_id": "155",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2022-07-09 19:12:33",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 43,
+        "mahasiswa_id": "153",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "1",
+        "tanggal_mulai": "2025-06-24 16:56:38",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 46,
+        "mahasiswa_id": "150",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2024-07-24 13:26:25",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 53,
+        "mahasiswa_id": "143",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "9",
+        "tanggal_mulai": "2025-03-14 22:15:24",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 58,
+        "mahasiswa_id": "138",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2025-03-17 07:47:03",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 63,
+        "mahasiswa_id": "133",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "14",
+        "tanggal_mulai": "2025-02-06 12:04:45",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 64,
+        "mahasiswa_id": "132",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "7",
+        "tanggal_mulai": "2024-07-04 21:11:11",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 67,
+        "mahasiswa_id": "129",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2022-01-19 03:39:54",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 71,
+        "mahasiswa_id": "125",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "2",
+        "tanggal_mulai": "2022-03-20 21:24:21",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 79,
+        "mahasiswa_id": "117",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2023-11-03 21:14:31",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 81,
+        "mahasiswa_id": "115",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "14",
+        "tanggal_mulai": "2024-12-27 16:41:22",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 85,
+        "mahasiswa_id": "111",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2024-05-05 15:46:52",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 94,
+        "mahasiswa_id": "102",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2022-07-01 09:03:03",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 97,
+        "mahasiswa_id": "99",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "9",
+        "tanggal_mulai": "2023-01-08 07:37:13",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 99,
+        "mahasiswa_id": "97",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "7",
+        "tanggal_mulai": "2024-09-12 21:11:18",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 100,
+        "mahasiswa_id": "96",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "1",
+        "tanggal_mulai": "2025-11-14 20:42:03",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 106,
+        "mahasiswa_id": "90",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2025-10-10 07:25:16",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 110,
+        "mahasiswa_id": "86",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2022-01-24 21:02:32",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 111,
+        "mahasiswa_id": "85",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2024-01-21 12:23:22",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 117,
+        "mahasiswa_id": "79",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2022-10-22 10:51:58",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 118,
+        "mahasiswa_id": "78",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2023-09-20 07:28:24",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 122,
+        "mahasiswa_id": "74",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2022-01-27 15:17:36",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 123,
+        "mahasiswa_id": "73",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2022-11-02 12:30:57",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 128,
+        "mahasiswa_id": "68",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "15",
+        "tanggal_mulai": "2022-03-16 05:22:14",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 130,
+        "mahasiswa_id": "66",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2025-10-15 04:19:05",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 131,
+        "mahasiswa_id": "65",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2023-01-23 20:51:44",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 144,
+        "mahasiswa_id": "52",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "14",
+        "tanggal_mulai": "2023-02-25 00:27:12",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 145,
+        "mahasiswa_id": "51",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2024-11-11 03:37:39",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 147,
+        "mahasiswa_id": "49",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "6",
+        "tanggal_mulai": "2023-09-20 08:34:50",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 152,
+        "mahasiswa_id": "44",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2025-10-26 05:23:20",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 153,
+        "mahasiswa_id": "43",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2024-08-12 07:14:17",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 158,
+        "mahasiswa_id": "38",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2025-07-27 01:25:59",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 161,
+        "mahasiswa_id": "34",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2023-04-03 14:47:06",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 164,
+        "mahasiswa_id": "31",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "8",
+        "tanggal_mulai": "2022-02-01 18:43:21",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 167,
+        "mahasiswa_id": "28",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "15",
+        "tanggal_mulai": "2022-06-03 02:15:57",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 169,
+        "mahasiswa_id": "26",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "10",
+        "tanggal_mulai": "2024-02-23 12:15:41",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 180,
+        "mahasiswa_id": "15",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "9",
+        "tanggal_mulai": "2025-10-27 12:38:40",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 181,
+        "mahasiswa_id": "14",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "7",
+        "tanggal_mulai": "2023-05-11 17:36:50",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 182,
+        "mahasiswa_id": "13",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2023-04-06 07:51:21",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 190,
+        "mahasiswa_id": "1",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "22",
+        "tanggal_mulai": "2023-10-28 10:17:09",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      },
+      {
+        "id": 191,
+        "mahasiswa_id": "17",
+        "pelatihan_id": "12",
+        "status_applikasi_id": "1",
+        "rumah_sakit_id": "7",
+        "tanggal_mulai": "2025-12-24 03:39:23",
+        "tanggal_berakhir": "2025-12-24 06:39:23",
+        "konsulen_id": "6"
+      }
+    ],
+    "praktik_ratings": [],
+    "rumah_sakits": [
+      {
+        "id": 1,
+        "nama": "RSU Harapan Sehat",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408",
+        "pivot": {
+          "konsulen_id": "6",
+          "rumah_sakit_id": "1"
+        }
+      },
+      {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408",
+        "pivot": {
+          "konsulen_id": "6",
+          "rumah_sakit_id": "2"
+        }
+      },
+      {
+        "id": 7,
+        "nama": "RS Hermina Depok",
+        "deskripsi": "Melayani ibu dan anak dengan sepenuh hati.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Raya Bogor Km. 30, Depok",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408",
+        "pivot": {
+          "konsulen_id": "6",
+          "rumah_sakit_id": "7"
+        }
+      }
+    ],
+    "province": null,
+    "city": null,
+    "district": null,
+    "village": null,
+    "level_of_complexity_ujian": [],
+    "penilaian_etika_mahasiswa": [
+      {
+        "id": 1,
+        "pelatihan_mahasiswa_id": "11",
+        "mahasiswa_id": "14",
+        "konsulen_id": "6",
+        "record_date": "2024-05-25",
+        "feedback": "uploads/penilaian_etika/1748315745_sample-15s.mp3",
+        "notes": "TEST Update"
+      }
+    ]
+  }
+}
