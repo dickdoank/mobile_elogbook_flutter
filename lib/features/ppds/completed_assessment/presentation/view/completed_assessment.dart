@@ -51,7 +51,7 @@ class _EpaActiveAssessmentBodyState extends State<_CompletedAssessmentBody> {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Active Assessment'),
+          title: const Text('Completed Assessment'),
           leading: IconButton(
             icon: SvgPicture.asset(Assets.icons.backNavigator),
             onPressed: () {

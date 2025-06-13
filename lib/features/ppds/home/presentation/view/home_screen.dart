@@ -88,7 +88,16 @@ class _HomeScreenBody extends StatelessWidget {
               CardListSection(
                 items: vm.cardListItems,
                 onItemTap: (index, text) {
-                  nav.toEpaProcedureLog();
+                  if (index == 0) {
+                    nav.toEpaProcedureLog();
+                  } else if (index == 1) {
+                    nav.toEpaProcedureLog();
+                  } else if (index == 2) {
+                    nav.toRepository();
+                  } else if (index == 3) {
+                    nav.toExpiredAssessment();
+                  }
+                  // nav.toEpaProcedureLog();
                   // Add your dynamic logic here (navigation, state update, etc.)
                 },
               ),

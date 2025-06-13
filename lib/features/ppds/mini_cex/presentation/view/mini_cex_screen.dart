@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
 
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
@@ -556,8 +557,173 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
               Center(
                 // Centers the button in the screen
                 child: ElevatedButton(
-                  onPressed: () {
-                    // Your action here
+                  onPressed: () async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      barrierDismissible: false,
+                      builder:
+                          (context) => WillPopScope(
+                            onWillPop: () async => false,
+                            child: AlertDialog(
+                              titlePadding: const EdgeInsets.fromLTRB(
+                                8,
+                                32,
+                                8,
+                                8,
+                              ),
+                              contentPadding: const EdgeInsets.fromLTRB(
+                                8,
+                                0,
+                                8,
+                                8,
+                              ),
+                              actionsAlignment: MainAxisAlignment.center,
+                              actionsPadding: const EdgeInsets.symmetric(
+                                vertical: 20,
+                              ),
+                              title: const Text(
+                                "Confirm Submission",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 19,
+                                  height: 1.3,
+                                ),
+                              ),
+                              content: const Text(
+                                "Check again to ensure everything is correct.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 15, height: 1.5),
+                              ),
+                              actions: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    SizedBox(
+                                      width: 100,
+                                      height: 40,
+                                      child: OutlinedButton(
+                                        onPressed:
+                                            () => Navigator.of(
+                                              context,
+                                            ).pop(false),
+                                        style: OutlinedButton.styleFrom(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              24,
+                                            ),
+                                          ),
+                                          backgroundColor: Colors.grey[300],
+                                          side: BorderSide.none,
+                                          textStyle: const TextStyle(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                        child: const Text(
+                                          "Back",
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    SizedBox(
+                                      width: 100,
+                                      height: 40,
+                                      child: ElevatedButton(
+                                        onPressed:
+                                            () =>
+                                                Navigator.of(context).pop(true),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.blue,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              24,
+                                            ),
+                                          ),
+                                          elevation: 0,
+                                          textStyle: const TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                        child: const Text("Send"),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                    );
+
+                    if (confirmed == true) {
+                      await showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder:
+                            (context) => Dialog(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 32,
+                                  horizontal: 24,
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 32,
+                                      backgroundColor: Colors.green,
+                                      child: Icon(
+                                        Icons.check,
+                                        color: Colors.white,
+                                        size: 40,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 24),
+                                    const Text(
+                                      "Mini CEX Submited",
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 24),
+                                    SizedBox(
+                                      width: double.infinity,
+                                      child: ElevatedButton(
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                          nav.toEpaProcedureLog();
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.blue,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              24,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 12,
+                                          ),
+                                        ),
+                                        child: const Text(
+                                          "Close",
+                                          style: TextStyle(fontSize: 16),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                      );
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     shape: RoundedRectangleBorder(

@@ -20,6 +20,8 @@ extension NavHelpers on NavigationService {
   void toEpaProcedureLog() => pushNamed('epa_procedure_log');
   void toEpaActiveAssessment() => pushNamed('epa_assessment_active');
   void toCompletedAssessment() => pushNamed('completed_assessment');
+  void toExpiredAssessment() => pushNamed('expired_assessment');
+  void toRepository() => pushNamed('repository');
 
   void goBack() => pop();
 }

@@ -5,7 +5,9 @@ import 'package:urolog/features/ppds/completed_assessment/presentation/view/comp
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
+import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
@@ -82,6 +84,22 @@ class HomeRoute {
         name: 'completed_assessment', // Added name
         builder: (context, state) {
           return CompletedAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/expired_assessment',
+        name: 'expired_assessment', // Added name
+        builder: (context, state) {
+          return ExpiredAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/repository',
+        name: 'repository', // Added name
+        builder: (context, state) {
+          return Repository();
         },
       ),
     ];

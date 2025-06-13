@@ -4,8 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CardListSection extends StatelessWidget {
   final List<String> items;
   final void Function(int index, String text)? onItemTap;
+  final Color Function(int index)? cardColorBuilder;
 
-  const CardListSection({required this.items, this.onItemTap, super.key});
+  const CardListSection({
+    required this.items,
+    this.onItemTap,
+    this.cardColorBuilder,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +42,10 @@ class CardListSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(10.r),
             onTap: () => onItemTap?.call(idx, text),
             child: Card(
-              color: const Color(0xFFFFF1C7),
+              color:
+                  cardColorBuilder != null
+                      ? cardColorBuilder!(idx)
+                      : const Color(0xFFFFF1C7),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
               ),
@@ -48,7 +57,6 @@ class CardListSection extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-
                       child: Text(
                         text,
                         style: TextStyle(
@@ -58,7 +66,6 @@ class CardListSection extends StatelessWidget {
                         softWrap: true,
                         // maxLines: 2, // optionally set max lines if you want, or remove for unlimited
                       ),
-
                     ),
                     SizedBox(width: 12.w),
                     CircleAvatar(
@@ -73,7 +80,6 @@ class CardListSection extends StatelessWidget {
                     ),
                   ],
                 ),
-
               ),
             ),
           ),

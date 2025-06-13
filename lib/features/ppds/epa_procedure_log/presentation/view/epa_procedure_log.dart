@@ -65,6 +65,18 @@ class _EpaProcedureLogBody extends StatelessWidget {
               children: [
                 CardListSection(
                   items: vm.procedureLogListItems,
+                  cardColorBuilder: (index) {
+                    // Example: alternate colors by index
+                    if (index == 0) {
+                      return Color(0xFFFFF1C7); // default color
+                    } else if (index == 1) {
+                      return Color(0xFFBCDDFF);
+                    } else if (index == 2) {
+                      return Color(0xFFE3E5E7);
+                    } else {
+                      return Color(0xFFE3E5E7); // fallback color
+                    }
+                  },
                   onItemTap: (index, text) {
                     log('Tapped on $text at index $index');
                     if (index == 0) {
@@ -73,6 +85,8 @@ class _EpaProcedureLogBody extends StatelessWidget {
                     } else if (index == 1) {
                       // Handle other taps if necessary
                       nav.toCompletedAssessment();
+                    } else if (index == 2) {
+                      nav.toExpiredAssessment();
                     }
 
                     // Add your dynamic logic here (navigation, state update, etc.)

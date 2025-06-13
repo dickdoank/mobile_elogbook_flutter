@@ -33,6 +33,12 @@ class HomeScreenViewModel extends ChangeNotifier {
     'Expired Assessment',
   ];
 
+  final List<String> repositoryListItems = [
+    'Teaching Staff',
+    'Resident',
+    'EPA Assessment',
+  ];
+
   final List<String> repository = [
     'Teaching Staff',
     'Resident',

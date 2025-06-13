@@ -42,7 +42,7 @@ class _RepositoryBody extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Epa Procedure Log'),
+          title: const Text('Repository'),
           leading: IconButton(
             icon: SvgPicture.asset(Assets.icons.backNavigator),
             onPressed: () {
@@ -62,7 +62,7 @@ class _RepositoryBody extends StatelessWidget {
             child: Column(
               children: [
                 CardListSection(
-                  items: vm.procedureLogListItems,
+                  items: vm.repositoryListItems,
                   onItemTap: (index, text) {
                     nav.toEpaActiveAssessment();
                     // Add your dynamic logic here (navigation, state update, etc.)
