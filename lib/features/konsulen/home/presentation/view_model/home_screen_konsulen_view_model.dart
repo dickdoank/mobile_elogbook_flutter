@@ -20,6 +20,8 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   final List<String> cardListItems = [
     'Entrustable Professional Activity (EPA) Procedure Log',
     'Research',
+    'Repository',
+    'MINI CEK',
   ];
 
   final List<int> numbers = [0, 0, 0, 0];
