@@ -8,6 +8,8 @@ import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_pro
 import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {

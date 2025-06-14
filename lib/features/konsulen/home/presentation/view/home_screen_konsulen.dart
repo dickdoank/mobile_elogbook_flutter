@@ -95,7 +95,16 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
               CardListSection(
                 items: vm.cardListItems,
                 onItemTap: (index, text) {
-                  nav.toEpaKonsulen();
+                  // nav.toEpaKonsulen();
+                  if (index == 0) {
+                    nav.toEpaKonsulen();
+                  } else if (index == 1) {
+                    nav.toResearchList();
+                  } else if (index == 2) {
+                    nav.toRepository();
+                  } else if (index == 3) {
+                    nav.toExpiredAssessment();
+                  }
                 },
               ),
             ],

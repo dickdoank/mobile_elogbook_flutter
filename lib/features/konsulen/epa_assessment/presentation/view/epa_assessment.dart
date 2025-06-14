@@ -1,7 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_accordion_view.dart';
+
+import 'active_assessment_secreen.dart';
 
 class EpaAssessment extends StatelessWidget {
   const EpaAssessment({super.key});
@@ -10,13 +13,27 @@ class EpaAssessment extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => EpaAssesmentViewModel(),
-      child: const _EpaAssessmentBody(),
+      child: const MyApp(),
     );
   }
 }
 
-class _EpaAssessmentBody extends StatelessWidget {
-  const _EpaAssessmentBody();
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Procedure Log',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const ActiveAssessmentSecreen(),
+    );
+  }
+}
+  /*const _EpaAssessmentBody();
 
   @override
   Widget build(BuildContext context) {
@@ -39,3 +56,4 @@ class _EpaAssessmentBody extends StatelessWidget {
     );
   }
 }
+*/
