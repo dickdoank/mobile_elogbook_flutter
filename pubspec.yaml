@@ -34,8 +34,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-
-
+  flutter_sound: ^9.2.13
+  permission_handler: ^11.3.1
   google_fonts: ^6.1.0
   carousel_slider: ^5.0.0
   easy_stepper: ^0.8.5+1
