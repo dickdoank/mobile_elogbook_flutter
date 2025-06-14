@@ -1,0 +1,131 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully updated.",
+  "dataCount": 4,
+  "data": [
+    {
+      "id": 5,
+      "research_id": "2",
+      "status_id": "12",
+      "state_status_id": "18",
+      "desc": null,
+      "tanggal_waktu": "2025-05-19 08:21:41",
+      "research": {
+        "id": 2,
+        "mahasiswa_id": "14",
+        "konsulen_id": "4",
+        "nama": "Update Judul Riset",
+        "desc": "Update detail deskripsi riset",
+        "file_link": "https://e-loogbook.devapbatech.com/uploads/research_files/1748940232_e-LogBook_PPDS_24-April-2025_(2).pdf",
+        "inisiate_date": "2025-05-19 14:00:00"
+      },
+      "status": {
+        "id": 12,
+        "type": "Research",
+        "category": "Research Status",
+        "name": "Conceptualization/Protocol",
+        "desc": "Conceptualization/Protocol"
+      },
+      "state_status": {
+        "id": 18,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Accepted",
+        "desc": "Accepted For Green Check UI"
+      }
+    },
+    {
+      "id": 6,
+      "research_id": "2",
+      "status_id": "13",
+      "state_status_id": "17",
+      "desc": "Mohon periksa data lanjutan",
+      "tanggal_waktu": "2025-05-19 14:30:00",
+      "research": {
+        "id": 2,
+        "mahasiswa_id": "14",
+        "konsulen_id": "4",
+        "nama": "Update Judul Riset",
+        "desc": "Update detail deskripsi riset",
+        "file_link": "https://e-loogbook.devapbatech.com/uploads/research_files/1748940232_e-LogBook_PPDS_24-April-2025_(2).pdf",
+        "inisiate_date": "2025-05-19 14:00:00"
+      },
+      "status": {
+        "id": 13,
+        "type": "Research",
+        "category": "Research Status",
+        "name": "Data Collection",
+        "desc": "Data Collection"
+      },
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      }
+    },
+    {
+      "id": 7,
+      "research_id": "2",
+      "status_id": "14",
+      "state_status_id": "16",
+      "desc": null,
+      "tanggal_waktu": null,
+      "research": {
+        "id": 2,
+        "mahasiswa_id": "14",
+        "konsulen_id": "4",
+        "nama": "Update Judul Riset",
+        "desc": "Update detail deskripsi riset",
+        "file_link": "https://e-loogbook.devapbatech.com/uploads/research_files/1748940232_e-LogBook_PPDS_24-April-2025_(2).pdf",
+        "inisiate_date": "2025-05-19 14:00:00"
+      },
+      "status": {
+        "id": 14,
+        "type": "Research",
+        "category": "Research Status",
+        "name": "Manuscript Writing",
+        "desc": "Manuscript Writing"
+      },
+      "state_status": {
+        "id": 16,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Inisiated",
+        "desc": "Inisiated For Uncheck UI"
+      }
+    },
+    {
+      "id": 8,
+      "research_id": "2",
+      "status_id": "15",
+      "state_status_id": "17",
+      "desc": "desc",
+      "tanggal_waktu": "2025-05-19 14:30:00",
+      "research": {
+        "id": 2,
+        "mahasiswa_id": "14",
+        "konsulen_id": "4",
+        "nama": "Update Judul Riset",
+        "desc": "Update detail deskripsi riset",
+        "file_link": "https://e-loogbook.devapbatech.com/uploads/research_files/1748940232_e-LogBook_PPDS_24-April-2025_(2).pdf",
+        "inisiate_date": "2025-05-19 14:00:00"
+      },
+      "status": {
+        "id": 15,
+        "type": "Research",
+        "category": "Research Status",
+        "name": "Finalization / Review",
+        "desc": "Finalization / Review"
+      },
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      }
+    }
+  ]
+}

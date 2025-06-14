@@ -22,6 +22,7 @@ extension NavHelpers on NavigationService {
   void toCompletedAssessment() => pushNamed('completed_assessment');
   void toExpiredAssessment() => pushNamed('expired_assessment');
   void toRepository() => pushNamed('repository');
+  void toResearchList() => pushNamed('research_list');
 
   void goBack() => pop();
 }

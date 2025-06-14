@@ -9,14 +9,15 @@ import 'package:get_storage/get_storage.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:path_provider/path_provider.dart';
 
-
 import 'package:provider/provider.dart';
 import 'package:urolog/app/constants/custome_theme.dart';
 import 'package:urolog/app/localization/app_localization.dart';
 import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/app/provider/register/register_provider.dart';
 import 'package:urolog/app/router/app_router.dart';
+import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/auth/model/local/login_local_model.dart';
+import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/helper_methods.dart';
@@ -49,6 +50,8 @@ Future<void> initializeHive() async {
   Directory appDocDir = await getApplicationDocumentsDirectory();
   await Hive.initFlutter(appDocDir.path);
   Hive.registerAdapter(LoginLocalModelAdapter());
+  Hive.registerAdapter(KonsulenResponseAdapter());
+  // Hive.registerAdapter(ResearchResponseIndexAdapter());
   await Hive.openBox('hive_app');
 }
 

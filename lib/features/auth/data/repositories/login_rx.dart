@@ -43,6 +43,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     if (data.user is MahasiswaUser) {
       final user = data.user as MahasiswaUser;
       await appData.write(kKeyUserID, user.id);
+      await hiveBox.put(kKeyUserID, user.id);
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "PPDS");

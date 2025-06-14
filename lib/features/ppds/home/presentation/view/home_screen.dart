@@ -91,7 +91,7 @@ class _HomeScreenBody extends StatelessWidget {
                   if (index == 0) {
                     nav.toEpaProcedureLog();
                   } else if (index == 1) {
-                    nav.toEpaProcedureLog();
+                    nav.toResearchList();
                   } else if (index == 2) {
                     nav.toRepository();
                   } else if (index == 3) {

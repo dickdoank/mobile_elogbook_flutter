@@ -146,6 +146,7 @@ flutter:
     - assets/icons/
     - assets/lottie/
     - assets/images/
+    - lib/shared/mockup/ppds/research_list.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:
