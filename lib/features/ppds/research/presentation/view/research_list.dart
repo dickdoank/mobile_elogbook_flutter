@@ -108,9 +108,7 @@ class _ResearchListBody extends StatelessWidget {
                                   }
                                 },
                                 onItemTap: (index, item) {
-                                  log(
-                                    'Tapped on research: "${item.nama}" at index $index',
-                                  );
+                                  nav.toResearchDetail(item);
                                 },
                               ),
                             ],
