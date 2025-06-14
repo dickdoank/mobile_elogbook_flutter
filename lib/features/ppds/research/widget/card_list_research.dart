@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
@@ -18,7 +21,7 @@ class CardListResearch extends StatelessWidget {
   Widget build(BuildContext context) {
     if (items.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 16.h),
+        padding: EdgeInsets.symmetric(vertical: 5.h),
         child: Center(
           child: Text(
             "No items available",
@@ -32,20 +35,21 @@ class CardListResearch extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 6.h),
+      separatorBuilder: (_, __) => SizedBox(height: 0.h),
       itemBuilder: (context, idx) {
         final item = items[idx];
+        log(jsonEncode(item.history[0].toJson()));
         return Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(16.r),
           child: InkWell(
-            borderRadius: BorderRadius.circular(10.r),
+            borderRadius: BorderRadius.circular(16.r),
             onTap: () => onItemTap?.call(idx, item),
             child: Card(
-              elevation: 4,
-              margin: EdgeInsets.all(16),
+              elevation: 2,
+              margin: EdgeInsets.all(8),
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(10),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +57,7 @@ class CardListResearch extends StatelessWidget {
                     Text(
                       item.inisiateDate,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Colors.grey[700],
                       ),
@@ -88,8 +92,8 @@ class CardListResearch extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            'Manuscript Writing',
-                            style: TextStyle(fontSize: 16, color: Colors.black),
+                            item.history.last.stateStatus.name,
+                            style: TextStyle(fontSize: 12, color: Colors.black),
                           ),
                         ),
                         Row(
