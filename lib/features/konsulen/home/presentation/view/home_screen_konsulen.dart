@@ -104,7 +104,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                   } else if (index == 2) {
                     nav.toRepository();
                   } else if (index == 3) {
-                    nav.toExpiredAssessment();
+                    nav.toMiniCexKonsulen();
                   }
                 },
               ),

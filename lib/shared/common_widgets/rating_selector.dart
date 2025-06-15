@@ -84,11 +84,14 @@ class _RatingSelectorState extends State<RatingSelector> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              widget.max - widget.min + 1,
-              (index) => _buildNumber(context, widget.min + index),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                widget.max - widget.min + 1,
+                (index) => _buildNumber(context, widget.min + index),
+              ),
             ),
           ),
           const SizedBox(height: 8),

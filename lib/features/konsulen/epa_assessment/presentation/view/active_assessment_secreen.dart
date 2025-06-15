@@ -447,8 +447,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                           return Row(
                                                             children: [
                                                               IconButton(
-                                                                onPressed:
-                                                                    () {},
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
                                                                 icon: const Icon(
                                                                   Icons.check,
                                                                   color:
@@ -472,8 +473,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                           return Row(
                                                             children: [
                                                               IconButton(
-                                                                onPressed:
-                                                                    () {},
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
                                                                 icon: const Icon(
                                                                   Icons.close,
                                                                   color:
@@ -502,7 +504,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                           return Row(
                                                             children: [
                                                               IconButton(
-                                                                onPressed: null,
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
                                                                 icon: const Icon(
                                                                   Icons
                                                                       .hourglass_empty,
