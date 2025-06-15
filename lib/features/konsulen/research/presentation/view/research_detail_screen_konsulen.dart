@@ -8,8 +8,8 @@ import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:file_picker/file_picker.dart';
 
 class ResearchDetailScreenKonsulen extends StatefulWidget {
-  final Datum datum;
-  const ResearchDetailScreenKonsulen({super.key, required this.datum});
+  final int status;
+  const ResearchDetailScreenKonsulen({super.key, required this.status});
 
   @override
   State<ResearchDetailScreenKonsulen> createState() =>
@@ -20,13 +20,158 @@ class _ResearchDetailScreenKonsulenState
     extends State<ResearchDetailScreenKonsulen> {
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _attachmentController = TextEditingController();
+
   // DateTime? _selectedDate;
   String? _selectedAttachmentType; // 'file' or 'url'
+
+  // Dummy sample Datum
+  late Datum datum;
 
   @override
   void initState() {
     super.initState();
-    _dateController.text = widget.datum.inisiateDate;
+    datum = Datum(
+      id: 361,
+      inisiateDate: "2024-07-15 13:30:34",
+      nama: "Logbook Uji Logbook Logbook",
+      desc: null,
+      fileLink: null,
+      konsulenId: "4",
+      mahasiswaId: '5',
+      mahasiswa: Mahasiswa(
+        id: 5,
+        userId: "62",
+        universitasId: "16",
+        nama: "R.A. Puti Dongoran",
+        nik: "NIM837419",
+        nim: "NIM837419",
+        tempatLahir: "Mataram",
+        jenisKelamin: "P",
+        tanggalLahir: "2004-06-03",
+        noTelp: "083056159221",
+        tahunAngkatan: "2022",
+        avatar: null,
+        jurusan: null,
+        provinceId: null,
+        cityId: null,
+        districtId: null,
+        villageId: null,
+        postalCode: null,
+        alamat: "Jl. Kenangan No. 123, Sijunjung",
+        statusAkademis: null,
+      ),
+      konsulen: Konsulen(
+        id: 4,
+        nama: "dr. Budi Hartono",
+        kode: "DR-BUDI03",
+        kodeBpjs: "BPJS-789012",
+        lulusan: "Universitas Gadjah Mada",
+        spesialisasi: "Bedah Umum",
+        avatar: "https://example.com/images/budi.jpg",
+        nik: "3203030303030003",
+        nip: "198012101999031003",
+        userId: "96",
+        alamat: null,
+        postalCode: null,
+        villageId: null,
+        districtId: null,
+        cityId: null,
+        provinceId: null,
+        noTelp: null,
+      ),
+      history: [
+        History(
+          id: 1444,
+          researchId: "361",
+          statusId: widget.status == 0 ? "14" : "12",
+          stateStatusId: "17",
+          desc: null,
+          tanggalWaktu: "2025-05-27 10:26:49",
+          status: Status(
+            id: 12,
+            type: "Research",
+            category: "Research Status",
+            name: "Conceptualization/Protocol",
+            desc: "Conceptualization/Protocol",
+          ),
+          stateStatus: StateStatus(
+            id: 17,
+            type: "Research",
+            category: "Research State Status",
+            name: "Prosesed",
+            desc: "Prosessed For orange Check UI",
+          ),
+        ),
+        History(
+          id: 1445,
+          researchId: "361",
+          statusId: widget.status == 0 ? "14" : "12",
+          stateStatusId: "16",
+          desc: null,
+          tanggalWaktu: null,
+          status: Status(
+            id: 13,
+            type: "Research",
+            category: "Research Status",
+            name: "Data Collection",
+            desc: "Data Collection",
+          ),
+          stateStatus: StateStatus(
+            id: 16,
+            type: "Research",
+            category: "Research State Status",
+            name: "Inisiated",
+            desc: "Inisiated For Uncheck UI",
+          ),
+        ),
+        History(
+          id: 1446,
+          researchId: "361",
+          statusId: widget.status == 0 ? "14" : "12",
+          stateStatusId: "16",
+          desc: null,
+          tanggalWaktu: null,
+          status: Status(
+            id: 14,
+            type: "Research",
+            category: "Research Status",
+            name: "Manuscript Writing",
+            desc: "Manuscript Writing",
+          ),
+          stateStatus: StateStatus(
+            id: 16,
+            type: "Research",
+            category: "Research State Status",
+            name: "Inisiated",
+            desc: "Inisiated For Uncheck UI",
+          ),
+        ),
+        History(
+          id: 1447,
+          researchId: "361",
+          statusId: widget.status == 0 ? "14" : "12",
+          stateStatusId: "16",
+          desc: null,
+          tanggalWaktu: null,
+          status: Status(
+            id: 15,
+            type: "Research",
+            category: "Research Status",
+            name: "Finalization / Review",
+            desc: "Finalization / Review",
+          ),
+          stateStatus: StateStatus(
+            id: 16,
+            type: "Research",
+            category: "Research State Status",
+            name: "Inisiated",
+            desc: "Inisiated For Uncheck UI",
+          ),
+        ),
+      ],
+    );
+
+    _dateController.text = datum.inisiateDate;
   }
 
   @override
@@ -138,7 +283,7 @@ class _ResearchDetailScreenKonsulenState
                                   fillColor: AppColors.textInputFill,
                                   textInputAction: TextInputAction.next,
                                   isRead: true,
-                                  hintText: widget.datum.nama,
+                                  hintText: datum.nama,
                                 ),
                               ),
                               SizedBox(height: 16.h),
@@ -158,7 +303,7 @@ class _ResearchDetailScreenKonsulenState
                                   fillColor: AppColors.textInputFill,
                                   textInputAction: TextInputAction.next,
                                   isRead: true,
-                                  hintText: widget.datum.konsulen.nama,
+                                  hintText: datum.konsulen.nama,
                                 ),
                               ),
                               SizedBox(height: 16.h),
@@ -274,9 +419,9 @@ class _ResearchDetailScreenKonsulenState
                     physics: const BouncingScrollPhysics(),
                     child: Column(
                       children:
-                          List.generate(widget.datum.history.length, (i) {
+                          List.generate(datum.history.length, (i) {
                             String dateStr =
-                                widget.datum.history[i].tanggalWaktu ?? '';
+                                datum.history[i].tanggalWaktu ?? '';
                             String datePart = '';
                             String timePart = '';
                             if (dateStr.contains(' ')) {
@@ -286,55 +431,167 @@ class _ResearchDetailScreenKonsulenState
                             } else {
                               datePart = dateStr;
                             }
-                            final isChecked =
-                                widget.datum.history[i].statusId == '12';
+                            final isChecked = datum.history[i].statusId == '12';
                             Color cardColor;
-                            if (widget.datum.history[i].statusId == '13') {
+                            if (datum.history[i].statusId == '13') {
                               cardColor = Colors.yellow[700]!;
-                            } else if (widget.datum.history[i].statusId ==
-                                '12') {
+                            } else if (datum.history[i].statusId == '12') {
                               cardColor = Colors.blue[300]!;
                             } else {
                               cardColor = Colors.grey[200]!;
                             }
-                            return Card(
-                              color: cardColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              margin: EdgeInsets.only(bottom: 12),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 16,
-                                  horizontal: 16,
+                            return GestureDetector(
+                              onTap: () async {
+                                if (datum.history[i].statusId != '12') {
+                                  final descController = TextEditingController(
+                                    text:
+                                        datum.history[i].stateStatus.desc ?? '',
+                                  );
+                                  final freeTextController =
+                                      TextEditingController();
+                                  await showDialog<bool>(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (context) {
+                                      return AlertDialog(
+                                        title: const Text(
+                                          "Confirmation",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 19,
+                                            height: 1.3,
+                                          ),
+                                        ),
+                                        content: Text(
+                                          'Please confirm the action for "${datum.history[i].stateStatus.desc}"',
+                                          textAlign: TextAlign.center,
+                                        ),
+
+                                        actionsAlignment:
+                                            MainAxisAlignment.center,
+                                        actions: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              SizedBox(
+                                                width: 100,
+                                                height: 40,
+                                                child: OutlinedButton(
+                                                  onPressed:
+                                                      () => Navigator.of(
+                                                        context,
+                                                      ).pop(false),
+                                                  style: OutlinedButton.styleFrom(
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            24,
+                                                          ),
+                                                    ),
+                                                    backgroundColor:
+                                                        Colors.grey[300],
+                                                    side: BorderSide.none,
+                                                    textStyle: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      fontSize: 14,
+                                                    ),
+                                                  ),
+                                                  child: const Text(
+                                                    "Back",
+                                                    style: TextStyle(
+                                                      color: Colors.black,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 16),
+                                              SizedBox(
+                                                width: 100,
+                                                height: 40,
+                                                child: ElevatedButton(
+                                                  onPressed: () {
+                                                    setState(() {
+                                                      datum
+                                                          .history[i]
+                                                          .statusId = '12';
+                                                      datum
+                                                              .history[i]
+                                                              .tanggalWaktu =
+                                                          DateFormat(
+                                                            'yyyy-MM-dd HH:mm:ss',
+                                                          ).format(
+                                                            DateTime.now(),
+                                                          );
+                                                    });
+                                                    Navigator.of(
+                                                      context,
+                                                    ).pop(true);
+                                                  },
+                                                  style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.blue,
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            24,
+                                                          ),
+                                                    ),
+                                                    elevation: 0,
+                                                    textStyle: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontSize: 14,
+                                                    ),
+                                                  ),
+                                                  child: const Text("Approve"),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                }
+                              },
+                              child: Card(
+                                color: cardColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: Row(
-                                  children: [
-                                    // Left: Description
-                                    Expanded(
-                                      child: Text(
-                                        widget
-                                                .datum
-                                                .history[i]
-                                                .stateStatus
-                                                .desc ??
-                                            '-',
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 15,
-                                          color: Colors.black87,
+                                margin: EdgeInsets.only(bottom: 12),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 16,
+                                    horizontal: 16,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      // Left: Description
+                                      Expanded(
+                                        child: Text(
+                                          datum.history[i].stateStatus.desc ??
+                                              '-',
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 15,
+                                            color: Colors.black87,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    // Right: Checked icon (only if statusId == '12')
-                                    if (widget.datum.history[i].statusId ==
-                                        '12')
-                                      Icon(
-                                        Icons.check_circle,
-                                        color: Colors.green[700],
-                                        size: 28,
-                                      ),
-                                  ],
+                                      // Right: Checked icon (only if statusId == '12')
+                                      if (datum.history[i].statusId == '12')
+                                        Icon(
+                                          Icons.check_circle,
+                                          color: Colors.green[700],
+                                          size: 28,
+                                        ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             );
@@ -347,154 +604,33 @@ class _ResearchDetailScreenKonsulenState
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        color: Colors.transparent,
-        padding: EdgeInsets.symmetric(
-          horizontal: 24.0,
-          vertical: 16.0,
-        ), // For nice spacing
-        child: Row(
-          children: [
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF084287),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+      bottomNavigationBar:
+          datum.history.every((h) => h.statusId == '12')
+              ? Container(
+                color: Colors.transparent,
+                padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF084287),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        onPressed: () {
+                          nav.toHome();
+                        },
+                        child: const Text('All Steps Completed'),
+                      ),
+                    ),
+                  ],
                 ),
-                onPressed: () async {
-                  final firstNon12 = widget.datum.history.firstWhere(
-                    (h) => h.statusId != '12',
-                  );
-                  final TextEditingController descController =
-                      TextEditingController(
-                        text:
-                            firstNon12 != null &&
-                                    firstNon12.stateStatus.desc != null
-                                ? firstNon12.stateStatus.desc
-                                : '',
-                      );
-                  final TextEditingController freeTextController =
-                      TextEditingController();
-                  final result = await showDialog<bool>(
-                    context: context,
-                    barrierDismissible: false,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: const Text(
-                          "Next Step",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 19,
-                            height: 1.3,
-                          ),
-                        ),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            TextField(
-                              controller: descController,
-                              readOnly: true,
-                              decoration: const InputDecoration(
-                                labelText: 'Current Status Description',
-                                border: OutlineInputBorder(),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: freeTextController,
-                              decoration: const InputDecoration(
-                                labelText: 'Next Step Notes',
-                                border: OutlineInputBorder(),
-                              ),
-                              maxLines: 2,
-                            ),
-                          ],
-                        ),
-                        actionsAlignment: MainAxisAlignment.center,
-                        actions: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(
-                                width: 100,
-                                height: 40,
-                                child: OutlinedButton(
-                                  onPressed:
-                                      () => Navigator.of(context).pop(false),
-                                  style: OutlinedButton.styleFrom(
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(24),
-                                    ),
-                                    backgroundColor: Colors.grey[300],
-                                    side: BorderSide.none,
-                                    textStyle: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  child: const Text(
-                                    "Back",
-                                    style: TextStyle(color: Colors.black),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              SizedBox(
-                                width: 100,
-                                height: 40,
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    final idx = widget.datum.history.indexWhere(
-                                      (h) => h.statusId != '12',
-                                    );
-                                    if (idx != -1) {
-                                      setState(() {
-                                        widget.datum.history[idx].statusId =
-                                            '12';
-                                        widget
-                                            .datum
-                                            .history[idx]
-                                            .tanggalWaktu = DateFormat(
-                                          'yyyy-MM-dd HH:mm:ss',
-                                        ).format(DateTime.now());
-                                      });
-                                    }
-                                    Navigator.of(context).pop(true);
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.blue,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(24),
-                                    ),
-                                    elevation: 0,
-                                    textStyle: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  child: const Text("Confirm Next Step"),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                  // No further dialog, just close after confirmation
-                },
-                child: const Text('Next Step'),
-              ),
-            ),
-          ],
-        ),
-      ),
+              )
+              : null,
     );
   }
 }

@@ -1,13 +1,13 @@
 class ActiveAssessmentModel {
   final String title;
   final String date;
-  final AssessmentType type;
+  final int status;
   final List<UserModel> users;
 
   ActiveAssessmentModel({
     required this.title,
     required this.date,
-    required this.type,
+    required this.status,
     required this.users,
   });
 }
@@ -30,4 +30,20 @@ class UserModel {
   });
 }
 
-enum AssessmentType { initial, simulated, regional, spinal }
+class UserAssessmentModel {
+  final String name;
+  final String date;
+  final String time;
+  final int status;
+  final String procedure;
+
+  UserAssessmentModel({
+    required this.name,
+    required this.date,
+    required this.time,
+    required this.status,
+    required this.procedure,
+  });
+}
+
+// enum AssessmentType { initial, simulated, regional, spinal }

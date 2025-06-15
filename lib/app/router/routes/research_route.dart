@@ -1,4 +1,6 @@
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/konsulen/research/presentation/view/research_detail_screen_konsulen.dart';
+import 'package:urolog/features/konsulen/research/presentation/view/research_screen_konsulen.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_detail_screen.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
@@ -28,6 +30,23 @@ class ResearchRoute {
         builder: (context, state) {
           final datum = state.extra as Datum;
           return ResearchDetailScreen(datum: datum);
+        },
+      ),
+
+      GoRoute(
+        path: '/research_list_konsulen',
+        name: 'research_list_konsulen',
+        builder: (context, state) {
+          return ResearchScreenKonsulen();
+        },
+      ),
+
+      GoRoute(
+        path: '/research_detail_konsulen',
+        name: 'research_detail_konsulen',
+        builder: (context, state) {
+          final status = state.extra as int;
+          return ResearchDetailScreenKonsulen(status: status);
         },
       ),
     ];

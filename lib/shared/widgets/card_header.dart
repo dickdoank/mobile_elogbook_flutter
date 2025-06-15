@@ -10,14 +10,16 @@ class CardHeader extends StatelessWidget {
   final String position;
   final String semester;
   final String university;
-  final IconData notificationIcon;
+  final bool notificationIcon;
+  final IconData notificationIconData;
 
   const CardHeader({
     super.key,
     required this.profileImage,
     required this.name,
     required this.position,
-    required this.notificationIcon,
+    this.notificationIcon = true,
+    this.notificationIconData = Icons.notifications,
     required this.semester,
     required this.university,
   });
@@ -94,7 +96,8 @@ class CardHeader extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(notificationIcon, size: 28, color: Colors.white),
+            if (notificationIcon)
+              Icon(notificationIconData, size: 28, color: Colors.white),
             // Make icon visible
           ],
         ),

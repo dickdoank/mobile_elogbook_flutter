@@ -32,6 +32,8 @@
 // lib/app/router/app_router.dart
 
 import 'package:go_router/go_router.dart';
+import 'package:urolog/app/router/routes/assessment_konsulen_route.dart';
+import 'package:urolog/app/router/routes/konsulen/mini_cex_konsulen_route.dart';
 import 'package:urolog/app/router/routes/research_route.dart';
 import 'package:urolog/loading_screen.dart';
 import 'package:urolog/utils/di.dart';
@@ -55,6 +57,8 @@ class AppRouter {
         ...HomeRoute.routes,
         ...AccountRoute.routes,
         ...ResearchRoute.routes,
+        ...AssessmentKonsulenRoute.routes,
+        ...MiniCexKonsulenRoute.routes,
       ],
     );
 

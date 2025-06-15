@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 
 import '../view_model/active_assessment_model.dart';
 
@@ -12,7 +14,8 @@ class ActiveAssessmentSecreen extends StatefulWidget {
 
 class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   // Track which assessment is expanded
-  AssessmentType? _expandedSection;
+  int? _expandedSection;
+  String? _expandedUser;
 
   // Dummy data for demonstration
   List<UserModel> dummyUsers = [
@@ -21,7 +24,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
       semester: 'Semester 4',
       program: 'PPDS Urologi',
       university: 'Universitas Indonesia',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://i.pravatar.cc/150?img=68',
       notifications: 2,
     ),
     UserModel(
@@ -29,7 +32,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
       semester: 'Semester 4',
       program: 'PPDS Urologi',
       university: 'Universitas Indonesia',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://i.pravatar.cc/150?img=43',
       notifications: 2,
     ),
     UserModel(
@@ -37,48 +40,138 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
       semester: 'Semester 4',
       program: 'PPDS Urologi',
       university: 'Universitas Indonesia',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://i.pravatar.cc/150?img=33',
       notifications: 3,
     ),
   ];
+
+  String getStatusText(int status) {
+    switch (status) {
+      case 0:
+        return 'Pending';
+      case 1:
+        return 'Approved';
+      case 2:
+        return 'Rejected';
+      default:
+        return 'Unknown';
+    }
+  }
+
+  Color getStatusColor(int status) {
+    switch (status) {
+      case 0:
+        return Colors.orange;
+      case 1:
+        return Colors.green;
+      case 2:
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  List<UserAssessmentModel> userAssessmentModel = [];
+
+  final procedures = ['TURP', 'PCNL', 'URS', 'Cystoscopy', 'Nephrectomy'];
+  final statuses = [
+    0,
+    1,
+    2,
+    3,
+  ]; // e.g., 0 = pending, 1 = approved, 2 = rejected
+
+  void generateUserAssessments() {
+    for (var user in dummyUsers) {
+      for (int i = 0; i < 9; i++) {
+        userAssessmentModel.add(
+          UserAssessmentModel(
+            name: user.name,
+            date: '20-${(i % 12 + 1).toString().padLeft(2, '0')}-2025',
+            time: '${10 + (i % 5)}:${(i * 7) % 60}'.padLeft(2, '0'),
+            procedure: procedures[i % procedures.length],
+            status: statuses[i % statuses.length],
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    generateUserAssessments();
+  }
 
   final List<ActiveAssessmentModel> assessments = [
     ActiveAssessmentModel(
       title: 'Active Assessment',
       date: 'Last entry: 10 April, 2025',
-      type: AssessmentType.initial,
+      status: 0,
       users: [],
     ),
     ActiveAssessmentModel(
       title: 'Completed Assessment',
       date: 'Last entry: 10 April, 2025',
-      type: AssessmentType.simulated,
+      status: 1,
       users: [],
     ),
     ActiveAssessmentModel(
       title: 'Rejected Assessment',
       date: 'Last entry: 10 April, 2025',
-      type: AssessmentType.regional,
+      status: 2,
       users: [],
     ),
     ActiveAssessmentModel(
       title: 'Expired Assessment',
       date: 'Last entry: 10 April, 2025',
-      type: AssessmentType.spinal,
+      status: 3,
       users: [],
     ),
   ];
 
-  Color getCardColor(AssessmentType type) {
-    switch (type) {
-      case AssessmentType.initial:
-        return Colors.yellow.shade100;
-      case AssessmentType.simulated:
-        return Colors.blue.shade100;
-      case AssessmentType.regional:
-        return Colors.red.shade100;
-      case AssessmentType.spinal:
+  Color getCardColor(int status) {
+    switch (status) {
+      case 0:
+        return Colors.yellow.shade300;
+      case 1:
+        return Colors.blue.shade300;
+      case 2:
+        return Colors.red.shade300;
+      case 3:
         return Colors.grey.shade300;
+      default:
+        return Colors.grey.shade300;
+    }
+  }
+
+  Color getUserCardColor(int status) {
+    switch (status) {
+      case 0:
+        return Colors.yellow.shade200;
+      case 1:
+        return Colors.blue.shade200;
+      case 2:
+        return Colors.red.shade200;
+      case 3:
+        return Colors.grey.shade200;
+      default:
+        return Colors.grey.shade200;
+    }
+  }
+
+  Color getUserAssessmentCardColor(int status) {
+    switch (status) {
+      case 0:
+        return Colors.yellow.shade100;
+      case 1:
+        return Colors.blue.shade100;
+      case 2:
+        return Colors.red.shade100;
+      case 3:
+        return Colors.grey.shade100;
+      default:
+        return Colors.grey.shade100;
     }
   }
 
@@ -86,23 +179,29 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('New Procedure Log'),
-        leading: const BackButton(),
+        title: const Text('Procedure Log'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
       ),
       body: SingleChildScrollView(
         child: Column(
           children:
               assessments.map((assessment) {
-                final isExpanded = _expandedSection == assessment.type;
-                final shouldShowUsers =
-                    assessment.type == AssessmentType.initial;
+                final isExpanded = _expandedSection == assessment.status;
+                final shouldShowUsers = assessment.status;
                 return Column(
                   children: [
                     GestureDetector(
                       onTap: () {
                         setState(() {
                           _expandedSection =
-                              isExpanded ? null : assessment.type;
+                              isExpanded ? null : assessment.status;
                         });
                       },
                       child: Container(
@@ -115,12 +214,8 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                           horizontal: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: getCardColor(assessment.type),
+                          color: getCardColor(assessment.status),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: Colors.blue.shade200,
-                            width: 1,
-                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -147,65 +242,300 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                         ),
                       ),
                     ),
-                    if (isExpanded && shouldShowUsers)
+                    if (isExpanded)
                       Column(
                         children:
                             dummyUsers.map((user) {
-                              return Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 16.0,
-                                  vertical: 6,
-                                ),
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      blurRadius: 5,
-                                      color: Colors.grey.withOpacity(0.2),
-                                    ),
-                                  ],
-                                ),
-                                child: ListTile(
-                                  leading: CircleAvatar(
-                                    backgroundImage: NetworkImage(
-                                      user.imageUrl,
-                                    ),
-                                  ),
-                                  title: Text(user.name),
-                                  subtitle: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(user.semester),
-                                      Text(
-                                        '${user.program}\n${user.university}',
+                              final isUserExpanded = _expandedUser == user.name;
+
+                              // Filter assessments for this user
+                              final userAssessments =
+                                  userAssessmentModel
+                                      .where(
+                                        (assessment) =>
+                                            assessment.name == user.name &&
+                                            assessment.status ==
+                                                shouldShowUsers,
+                                      )
+                                      .toList();
+                              final int userAssessmentCount =
+                                  userAssessments.length;
+                              return Column(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        _expandedUser =
+                                            isUserExpanded ? null : user.name;
+                                      });
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: 16.0,
+                                        vertical: 6,
                                       ),
-                                    ],
-                                  ),
-                                  trailing: Stack(
-                                    alignment: Alignment.topRight,
-                                    children: [
-                                      const Icon(Icons.notifications_none),
-                                      if (user.notifications > 0)
-                                        Container(
-                                          padding: const EdgeInsets.all(4),
-                                          decoration: BoxDecoration(
-                                            color: Colors.orange,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: Text(
-                                            '${user.notifications}',
-                                            style: const TextStyle(
-                                              fontSize: 10,
-                                              color: Colors.white,
-                                            ),
-                                          ),
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: getUserCardColor(
+                                          assessment.status,
                                         ),
-                                    ],
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            blurRadius: 5,
+                                            color: Colors.grey.withOpacity(0.2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: ListTile(
+                                        leading: CircleAvatar(
+                                          backgroundImage: NetworkImage(
+                                            user.imageUrl,
+                                          ),
+                                          onBackgroundImageError: (_, __) {},
+                                        ),
+                                        title: Text(user.name),
+                                        subtitle: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(user.semester),
+                                            Text(
+                                              '${user.program}\n${user.university}',
+                                            ),
+                                          ],
+                                        ),
+                                        trailing: Stack(
+                                          alignment: Alignment.topRight,
+                                          children: [
+                                            const Icon(
+                                              Icons.notifications_none,
+                                            ),
+                                            if (userAssessmentCount > 0)
+                                              Container(
+                                                padding: const EdgeInsets.all(
+                                                  4,
+                                                ),
+                                                decoration: const BoxDecoration(
+                                                  color: Colors.orange,
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: Text(
+                                                  userAssessmentCount
+                                                      .toString(),
+                                                  style: const TextStyle(
+                                                    fontSize: 10,
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  if (isUserExpanded)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16.0,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children:
+                                            userAssessments.map((assessment) {
+                                              return Container(
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                      vertical: 6,
+                                                    ),
+                                                padding: const EdgeInsets.all(
+                                                  12,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color:
+                                                      getUserAssessmentCardColor(
+                                                        assessment.status,
+                                                      ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                    color:
+                                                        Colors
+                                                            .blueGrey
+                                                            .shade100,
+                                                  ),
+                                                ),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          'Date: ${assessment.date}',
+                                                        ),
+                                                        Text(
+                                                          'Time: ${assessment.time}',
+                                                        ),
+                                                        Text(
+                                                          'Procedure: ${assessment.procedure}',
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    const SizedBox(height: 8),
+                                                    Builder(
+                                                      builder: (context) {
+                                                        if (assessment.status ==
+                                                            0) {
+                                                          // Show left Close and right Check
+                                                          return Row(
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed:
+                                                                    () {},
+                                                                icon: const Icon(
+                                                                  Icons.close,
+                                                                  color:
+                                                                      Colors
+                                                                          .red,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                  side: const BorderSide(
+                                                                    color:
+                                                                        Colors
+                                                                            .red,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                width: 8,
+                                                              ),
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  nav.toApproveAssessment();
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons.check,
+                                                                  color:
+                                                                      Colors
+                                                                          .green,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        } else if (assessment
+                                                                .status ==
+                                                            1) {
+                                                          // Show only Check
+                                                          return Row(
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons.check,
+                                                                  color:
+                                                                      Colors
+                                                                          .white,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .green,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        } else if (assessment
+                                                                .status ==
+                                                            2) {
+                                                          // Show only Close
+                                                          return Row(
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons.close,
+                                                                  color:
+                                                                      Colors
+                                                                          .red,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                  side: const BorderSide(
+                                                                    color:
+                                                                        Colors
+                                                                            .red,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        } else if (assessment
+                                                                .status ==
+                                                            3) {
+                                                          // Show Expired
+                                                          return Row(
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  nav.toFilledApproveAssessment();
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons
+                                                                      .hourglass_empty,
+                                                                  color:
+                                                                      Colors
+                                                                          .grey,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .grey
+                                                                          .shade400,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        }
+                                                        return const SizedBox.shrink();
+                                                      },
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            }).toList(),
+                                      ),
+                                    ),
+                                ],
                               );
                             }).toList(),
                       ),

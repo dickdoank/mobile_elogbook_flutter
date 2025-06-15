@@ -99,6 +99,8 @@ dependencies:
   graphic: ^2.5.1
   file_picker: ^10.2.0
   speech_to_text: ^7.0.0
+  record: ^5.0.0
+  just_audio: ^0.9.36
 
 dev_dependencies:
   dependency_validator: ^4.0.0

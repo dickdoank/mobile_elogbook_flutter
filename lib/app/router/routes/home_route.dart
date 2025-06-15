@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_assessment.dart';
 import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
 import 'package:urolog/features/ppds/completed_assessment/presentation/view/completed_assessment.dart';
@@ -52,7 +53,7 @@ class HomeRoute {
         path: '/epa_konsulen',
         name: 'epa_konsulen', // Added name
         builder: (context, state) {
-          return EpaAssessment();
+          return ActiveAssessmentSecreen();
         },
       ),
 

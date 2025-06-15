@@ -63,7 +63,7 @@ class _HomeScreenBody extends StatelessWidget {
                 position: vm.majorName,
                 semester: vm.semester,
                 university: vm.university,
-                notificationIcon: Icons.notifications,
+                notificationIconData: Icons.notifications,
               ),
               NotificationCard(
                 icon: Icons.campaign_rounded,
