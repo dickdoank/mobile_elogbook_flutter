@@ -8,6 +8,7 @@ import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_vie
 import 'package:urolog/features/konsulen/home/presentation/widgets/horizontal_sliding_card.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/notification_card.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic.dart';
+import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic_konsulen.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
@@ -78,7 +79,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
               ),
               TitleText(text: "Dashboard", fontWeight: FontWeight.bold),
               SizedBox(height: 5.h),
-              TabScreen(
+              TabScreenKonsulen(
                 selectedTab: vm.selectedTab,
                 onTabChanged: vm.setSelectedTab,
               ),
