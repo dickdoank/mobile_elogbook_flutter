@@ -116,7 +116,8 @@ class _CardListAccordionSectionState extends State<CardListAccordionSection> {
                                     thumbVisibility: true,
                                     child: SingleChildScrollView(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: List.generate(children.length, (
                                           childIdx,
                                         ) {
@@ -138,16 +139,20 @@ class _CardListAccordionSectionState extends State<CardListAccordionSection> {
                                                 },
                                                 child: Row(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.spaceBetween,
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
                                                   children: [
                                                     Expanded(
                                                       child: CardHeader(
-                                                        profileImage: Icons.home,
+                                                        profileImage:
+                                                            Icons.home,
                                                         name: "Name",
-                                                        position: "PPDS Urologi",
+                                                        position:
+                                                            "PPDS Urologi",
                                                         semester: "4",
-                                                        university: "University Name",
-                                                        notificationIcon:
+                                                        university:
+                                                            "University Name",
+                                                        notificationIconData:
                                                             Icons.notifications,
                                                       ),
                                                     ),
@@ -162,15 +167,20 @@ class _CardListAccordionSectionState extends State<CardListAccordionSection> {
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children:
                                                         child.detailChildData
                                                             .map(
-                                                              (detail) => Padding(
+                                                              (
+                                                                detail,
+                                                              ) => Padding(
                                                                 padding:
                                                                     const EdgeInsets.symmetric(
-                                                                      vertical: 0.0,
-                                                                      horizontal: 0.0,
+                                                                      vertical:
+                                                                          0.0,
+                                                                      horizontal:
+                                                                          0.0,
                                                                     ),
                                                                 child: CardDetail(
                                                                   leftTexts: [

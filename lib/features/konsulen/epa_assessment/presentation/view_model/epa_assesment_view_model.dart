@@ -6,32 +6,32 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     ActiveAssessmentModel(
       title: 'Initial Assessment',
       date: 'Updated 14 April, 2025',
-      type: AssessmentType.initial,
+      status: 0,
       users: dummyUsers,
     ),
     ActiveAssessmentModel(
       title: 'Simulated Assessment',
       date: 'Updated 14 April, 2025',
-      type: AssessmentType.simulated,
+      status: 1,
       users: dummyUsers,
     ),
     ActiveAssessmentModel(
       title: 'Regional Assessment',
       date: 'Updated 14 April, 2025',
-      type: AssessmentType.regional,
+      status: 2,
       users: dummyUsers,
     ),
     ActiveAssessmentModel(
       title: 'Spinal Assessment',
       date: 'Updated 14 April, 2025',
-      type: AssessmentType.spinal,
+      status: 3,
       users: dummyUsers,
     ),
   ];
 
-
   List<ActiveAssessmentModel> get assessments => _assessments;
 }
+
 List<UserModel> dummyUsers = [
   UserModel(
     name: 'Reno Pino Putra',
