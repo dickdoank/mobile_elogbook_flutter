@@ -72,6 +72,9 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                 semester: vm.semester,
                 university: vm.university,
                 notificationIconData: Icons.notifications,
+                onNotificationTap: () {
+                  nav.toNotificationKonsulen();
+                },
               ),
               NotificationCard(
                 icon: Icons.campaign_rounded,
@@ -102,7 +105,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                   } else if (index == 1) {
                     nav.toResearchListKonsulen();
                   } else if (index == 2) {
-                    nav.toRepository();
+                    nav.toRepositoryKonsulen();
                   } else if (index == 3) {
                     nav.toMiniCexKonsulen();
                   }

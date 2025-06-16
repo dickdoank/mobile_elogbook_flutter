@@ -1,6 +1,14 @@
 import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_assessment.dart';
+import 'package:urolog/features/konsulen/home/presentation/view/home_screen_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repo_kons_screen.dart';
+import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
+import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
+import 'package:urolog/features/konsulen/repository/view/resident/resident_repository_screen.dart';
+import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
+import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
 import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
 import 'package:urolog/features/ppds/completed_assessment/presentation/view/completed_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
@@ -94,6 +102,45 @@ class HomeRoute {
         name: 'repository', // Added name
         builder: (context, state) {
           return Repository();
+        },
+      ),
+
+      //shidik tambahan
+      GoRoute(
+        path: '/repository_konsulen',
+        name: 'repository_konsulen', // Added name
+        builder: (context, state) {
+          return RepositoryKonsulen();
+        },
+      ),
+
+      GoRoute(
+        path: '/teaching_staff',
+        name: 'teaching_staff', // Added name
+        builder: (context, state) {
+          return TeachingStaff();
+        },
+      ),
+      GoRoute(
+        path: '/teaching_staff_detail',
+        name: 'teaching_staff_detail', // Added name
+        builder: (context, state) {
+          return TeachingStaffDetail();
+        },
+      ),
+
+      GoRoute(
+        path: '/resident_repository',
+        name: 'resident_repository', // Added name
+        builder: (context, state) {
+          return ResidentRepository();
+        },
+      ),
+      GoRoute(
+        path: '/epa_repository_konsulen',
+        name: 'epa_repository_konsulen', // Added name
+        builder: (context, state) {
+          return EpaRepositoriK();
         },
       ),
     ];

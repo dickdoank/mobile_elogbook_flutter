@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_list_view.dart';
@@ -11,6 +12,7 @@ import 'package:urolog/features/ppds/home/presentation/widgets/tab_graphic.dart'
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_detail.dart';
+import 'package:urolog/shared/widgets/card_detail_two_button.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 
 class ExpiredAssessment extends StatelessWidget {
@@ -66,8 +68,18 @@ class _ExpiredAssessmentBody extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CardDetail(
-                        leftTexts: ['Date :', 'Time :', 'Procedure :'],
+                      CardDetailTwoButton(
+                        leftTexts: [
+                          '01 -01-2025 09:30',
+                          'Operasi TURP',
+                          'dr.Sanjaya Sp.U. (K)',
+                        ],
+                        button1Icon: Icons.hourglass_empty,
+                        showButton2: false,
+                        onButton1Tap: () {
+                          // Handle button tap
+                          nav.toApproveEpaAssessment();
+                        },
                       ),
                     ],
                   ),

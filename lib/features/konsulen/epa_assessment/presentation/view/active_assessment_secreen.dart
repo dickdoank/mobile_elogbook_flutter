@@ -1,6 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
+import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
 import '../view_model/active_assessment_model.dart';
 
@@ -16,6 +23,66 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   // Track which assessment is expanded
   int? _expandedSection;
   String? _expandedUser;
+  final AudioRecorder _recorder = AudioRecorder();
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  bool _isRecording = false;
+  String? _audioPath;
+  late stt.SpeechToText _speech;
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    _recorder.dispose();
+    super.dispose();
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      final hasPermission = await _recorder.hasPermission();
+      if (hasPermission) {
+        final dir = await getTemporaryDirectory();
+        final path =
+            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
+        await _recorder.start(
+          const RecordConfig(
+            encoder: AudioEncoder.aacLc,
+            bitRate: 128000,
+            sampleRate: 44100,
+          ),
+          path: path,
+        );
+        setState(() {
+          _isRecording = true;
+          _audioPath = path;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error starting recording: $e');
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _recorder.stop();
+      setState(() {
+        _isRecording = false;
+        if (path != null) _audioPath = path;
+      });
+    } catch (e) {
+      debugPrint('Error stopping recording: $e');
+    }
+  }
+
+  Future<void> _playAudio() async {
+    if (_audioPath != null && File(_audioPath!).existsSync()) {
+      try {
+        await _audioPlayer.setFilePath(_audioPath!);
+        await _audioPlayer.play();
+      } catch (e) {
+        print('Error playing audio: $e');
+      }
+    }
+  }
 
   // Dummy data for demonstration
   List<UserModel> dummyUsers = [
@@ -173,6 +240,160 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
       default:
         return Colors.grey.shade100;
     }
+  }
+
+  void _showRejectDialog(BuildContext context, String name) {
+    showDialog(
+      context: context,
+      builder:
+          (_) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            contentPadding: EdgeInsets.all(20),
+            content: StatefulBuilder(
+              builder:
+                  (context, setState) => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Confirmation',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+
+                      SizedBox(height: 12),
+                      Text(
+                        'Kindly Review your input before proceeding',
+                        style: TextStyle(
+                          fontWeight: FontWeight.normal,
+                          fontSize: 10,
+                        ),
+                      ),
+
+                      SizedBox(height: 12),
+
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Feedback (Optional)',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CustomFormField(
+                              hintText: "Enter your feedback here",
+                              onChanged: (value) {
+                                // Handle feedback input
+                              },
+                            ),
+                          ),
+                          SizedBox(width: 8),
+                          IconButton(
+                            icon: Icon(_isRecording ? Icons.stop : Icons.mic),
+                            color: Colors.blue,
+                            onPressed: () {
+                              if (_isRecording) {
+                                // Use parent setState to update icon
+                                setState(() {
+                                  _isRecording = false;
+                                  _stopRecording();
+                                });
+                              } else {
+                                setState(() {
+                                  _isRecording = true;
+                                  _startRecording();
+                                });
+                              }
+                            },
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.play_arrow),
+                            color: Colors.green,
+                            onPressed: _audioPath != null ? _playAudio : null,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 24),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // _speech.stop();
+                                Navigator.of(context).pop();
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.grey.shade400,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Text("Back"),
+                            ),
+                          ),
+                          SizedBox(width: 16),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // print('Date: $selectedDate');
+                                // print('Note: ${_noteController.text}');
+                                // _speech.stop();
+                                // Navigator.pop(context);
+                                Navigator.of(context).pop();
+                                _showSuccessDialog();
+                              },
+                              child: Text("Submit"),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Color(0xFF003366),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+            ),
+          ),
+    );
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder:
+          (context) => AlertDialog(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(Icons.close_rounded, color: Colors.red, size: 64),
+                SizedBox(height: 16),
+                Text(
+                  'Assessment Has Been Rejected!',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+    );
+    Future.delayed(Duration(seconds: 2), () {
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    });
   }
 
   @override
@@ -396,8 +617,12 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                           return Row(
                                                             children: [
                                                               IconButton(
-                                                                onPressed:
-                                                                    () {},
+                                                                onPressed: () {
+                                                                  _showRejectDialog(
+                                                                    context,
+                                                                    'Reject Assessment',
+                                                                  );
+                                                                },
                                                                 icon: const Icon(
                                                                   Icons.close,
                                                                   color:

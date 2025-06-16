@@ -6,11 +6,11 @@ class CardDetail extends StatelessWidget {
   final VoidCallback? onCheck;
 
   const CardDetail({
-    Key? key,
+    super.key,
     required this.leftTexts,
     this.onClose,
     this.onCheck,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
