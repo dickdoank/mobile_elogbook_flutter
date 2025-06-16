@@ -35,6 +35,9 @@ extension NavHelpers on NavigationService {
   void toMiniCexKonsulen() => pushNamed('mini_cex_list_konsulent');
   void toApproveMiniCexKonsulen() =>
       pushNamed('approve_mini_cex_list_konsulent');
+  void toNotificationKonsulen() => pushNamed('notification_konsulen');
+  void toNotification() => pushNamed('notification');
+  void toApproveEpaAssessment() => pushNamed('epa_assessment_active_detail');
 
   void goBack() => pop();
 }

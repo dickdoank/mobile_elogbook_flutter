@@ -12,6 +12,7 @@ class CardHeader extends StatelessWidget {
   final String university;
   final bool notificationIcon;
   final IconData notificationIconData;
+  final VoidCallback? onNotificationTap;
 
   const CardHeader({
     super.key,
@@ -22,6 +23,7 @@ class CardHeader extends StatelessWidget {
     this.notificationIconData = Icons.notifications,
     required this.semester,
     required this.university,
+    this.onNotificationTap,
   });
 
   @override
@@ -97,7 +99,15 @@ class CardHeader extends StatelessWidget {
               ),
             ),
             if (notificationIcon)
-              Icon(notificationIconData, size: 28, color: Colors.white),
+              InkWell(
+                onTap: onNotificationTap,
+                borderRadius: BorderRadius.circular(20),
+                child: Icon(
+                  notificationIconData,
+                  size: 28,
+                  color: Colors.white,
+                ),
+              ),
             // Make icon visible
           ],
         ),
