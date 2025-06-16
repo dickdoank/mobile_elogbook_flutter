@@ -39,5 +39,13 @@ extension NavHelpers on NavigationService {
   void toNotification() => pushNamed('notification');
   void toApproveEpaAssessment() => pushNamed('epa_assessment_active_detail');
 
+  //tambahan shidik Teaching Staff
+  void toRepositoryKonsulen() => pushNamed('repository_konsulen');
+  void toTeachingStaff() => pushNamed('teaching_staff');
+  void toResident() => pushNamed('research_list');
+  void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');
+  void toResidentRepositori() => pushNamed('resident_repository');
+  void toEpaRepositoriKonsulen() => pushNamed('epa_repository_konsulen');
+
   void goBack() => pop();
 }

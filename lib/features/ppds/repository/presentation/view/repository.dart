@@ -46,7 +46,7 @@ class _RepositoryBody extends StatelessWidget {
           leading: IconButton(
             icon: SvgPicture.asset(Assets.icons.backNavigator),
             onPressed: () {
-              Navigator.of(context).pop();
+              nav.toHome();
             },
           ),
           centerTitle: true,
@@ -63,8 +63,27 @@ class _RepositoryBody extends StatelessWidget {
               children: [
                 CardListSection(
                   items: vm.repositoryListItems,
+                  cardColorBuilder: (index) {
+                    // Example: alternate colors by index
+                    if (index == 0) {
+                      return Color(0xFFFFF1C7); // default color
+                    } else if (index == 1) {
+                      return Color(0xFFBCDDFF);
+                    } else if (index == 2) {
+                      return Color(0xFFE3E5E7);
+                    } else {
+                      return Color(0xFFE3E5E7); // fallback color
+                    }
+                  },
                   onItemTap: (index, text) {
-                    nav.toEpaActiveAssessment();
+                    if (index == 0) {
+                      nav.toTeachingStaff();
+                    } else if (index == 1) {
+                      nav.toResidentRepositori();
+                    } else if (index == 2) {
+                      nav.toEpaRepositoriKonsulen();
+                    }
+                    // nav.toEpaActiveAssessment();
                     // Add your dynamic logic here (navigation, state update, etc.)
                   },
                 ),
