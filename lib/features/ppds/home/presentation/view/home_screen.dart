@@ -98,7 +98,7 @@ class _HomeScreenBody extends StatelessWidget {
                   } else if (index == 2) {
                     nav.toRepository();
                   } else if (index == 3) {
-                    nav.toExpiredAssessment();
+                    nav.toMiniCexList();
                   }
                   // nav.toEpaProcedureLog();
                   // Add your dynamic logic here (navigation, state update, etc.)

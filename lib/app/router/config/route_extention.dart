@@ -38,6 +38,10 @@ extension NavHelpers on NavigationService {
   void toNotificationKonsulen() => pushNamed('notification_konsulen');
   void toNotification() => pushNamed('notification');
   void toApproveEpaAssessment() => pushNamed('epa_assessment_active_detail');
+  void toMiniCexList() => pushNamed('mini_cex_list');
+  void toActiveMiniCex(int status) =>
+      pushNamedWithExtra('active_mini_cex_list', extra: status);
+  void toFiledMiniCex() => pushNamed('filled_mini_cex_screen');
 
   //tambahan shidik Teaching Staff
   void toRepositoryKonsulen() => pushNamed('repository_konsulen');
