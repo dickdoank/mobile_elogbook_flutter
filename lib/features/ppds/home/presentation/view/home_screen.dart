@@ -68,10 +68,10 @@ class _HomeScreenBody extends StatelessWidget {
                   nav.toNotification();
                 },
               ),
-              NotificationCard(
-                icon: Icons.campaign_rounded,
-                message: '3 new achievements!',
-              ),
+              // NotificationCard(
+              //   icon: Icons.campaign_rounded,
+              //   message: '3 new achievements!',
+              // ),
               TitleText(text: "Dashboard", fontWeight: FontWeight.bold),
               SizedBox(height: 5.h),
               TabScreen(

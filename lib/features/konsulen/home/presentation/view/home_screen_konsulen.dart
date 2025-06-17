@@ -76,10 +76,10 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                   nav.toNotificationKonsulen();
                 },
               ),
-              NotificationCard(
-                icon: Icons.campaign_rounded,
-                message: '3 new achievements!',
-              ),
+              // NotificationCard(
+              //   icon: Icons.campaign_rounded,
+              //   message: '3 new achievements!',
+              // ),
               TitleText(text: "Dashboard", fontWeight: FontWeight.bold),
               SizedBox(height: 5.h),
               TabScreenKonsulen(
