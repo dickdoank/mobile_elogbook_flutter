@@ -36,6 +36,7 @@ import 'package:urolog/app/router/routes/assessment_konsulen_route.dart';
 import 'package:urolog/app/router/routes/konsulen/mini_cex_konsulen_route.dart';
 import 'package:urolog/app/router/routes/konsulen/notification_route.dart';
 import 'package:urolog/app/router/routes/ppds/assessment_route.dart';
+import 'package:urolog/app/router/routes/ppds/mini_cex_route.dart';
 import 'package:urolog/app/router/routes/ppds/notification_route.dart';
 import 'package:urolog/app/router/routes/research_route.dart';
 import 'package:urolog/loading_screen.dart';
@@ -65,6 +66,7 @@ class AppRouter {
         ...NotificationKonsulenRoute.routes,
         ...NotificationRoute.routes,
         ...AssessmentRoute.routes,
+        ...MiniCexRoute.routes,
       ],
     );
 

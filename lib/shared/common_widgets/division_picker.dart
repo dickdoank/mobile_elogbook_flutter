@@ -22,6 +22,7 @@ class DivisionPicker extends StatefulWidget {
   final DivisionSelected onSelect;
   final InputDecoration? inputDecoration;
   final FormFieldValidator<String>? validator;
+  final bool enabled;
 
   const DivisionPicker({
     super.key,
@@ -30,6 +31,7 @@ class DivisionPicker extends StatefulWidget {
     this.selectedDivisionText,
     this.inputDecoration,
     this.validator,
+    this.enabled = true,
   });
 
   @override
@@ -216,13 +218,18 @@ class _DivisionPickerState extends State<DivisionPicker> {
     final valueText =
         _selectedDivision?.nama ?? widget.selectedDivisionText ?? '';
     return GestureDetector(
-      onTap: _showPickerDialog,
+      onTap: widget.enabled ? _showPickerDialog : null,
       child: AbsorbPointer(
         child: TextFormField(
           cursorHeight: 20.h,
           decoration: (widget.inputDecoration ??
                   _defaultInputDecoration(widget.title))
-              .copyWith(hintText: widget.title),
+              .copyWith(
+                hintText: widget.title,
+                enabled: widget.enabled,
+                // fillColor: widget.enabled ? null : Colors.grey.shade200,
+                filled: !widget.enabled,
+              ),
           controller: TextEditingController(text: valueText),
           validator: widget.validator,
           style: TextFontStyle.headline12w400cF1F1F1styleLexend.copyWith(
@@ -230,6 +237,7 @@ class _DivisionPickerState extends State<DivisionPicker> {
             color: AppColors.c202020,
           ),
           readOnly: true,
+          enabled: widget.enabled,
         ),
       ),
     );

@@ -121,7 +121,7 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Active Assessment'),
+        title: const Text('Mini CEX'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),

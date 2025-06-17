@@ -19,6 +19,7 @@ class GenderPicker extends StatefulWidget {
   final GenderSelected onSelect;
   final InputDecoration? inputDecoration;
   final FormFieldValidator<String>? validator;
+  final bool enabled;
 
   const GenderPicker({
     super.key,
@@ -27,6 +28,7 @@ class GenderPicker extends StatefulWidget {
     this.selectedGenderText,
     this.inputDecoration,
     this.validator,
+    this.enabled = true,
   });
 
   @override
@@ -161,17 +163,20 @@ class _GenderPickerState extends State<GenderPicker> {
   Widget build(BuildContext context) {
     final valueText = _selectedGender?.nama ?? widget.selectedGenderText ?? '';
     return GestureDetector(
-      onTap: _showPickerDialog,
+      onTap: widget.enabled ? _showPickerDialog : null,
       child: AbsorbPointer(
         child: TextFormField(
-          decoration:
-              widget.inputDecoration?.copyWith(hintText: widget.title) ??
-              InputDecoration(
-                hintText: widget.title,
-                suffixIcon: const Icon(Icons.search),
-              ),
+          decoration: (widget.inputDecoration?.copyWith(
+                    hintText: widget.title,
+                  ) ??
+                  InputDecoration(
+                    hintText: widget.title,
+                    suffixIcon: const Icon(Icons.search),
+                  ))
+              .copyWith(enabled: widget.enabled, filled: !widget.enabled),
           controller: TextEditingController(text: valueText),
           validator: widget.validator,
+          enabled: widget.enabled,
         ),
       ),
     );

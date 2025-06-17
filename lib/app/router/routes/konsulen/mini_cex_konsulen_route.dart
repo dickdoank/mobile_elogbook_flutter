@@ -3,6 +3,7 @@ import 'package:urolog/features/konsulen/epa_assessment/presentation/view/approv
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/filled_epa_screen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/filled_approve_assessment_screen.dart';
 import 'package:urolog/features/konsulen/mini_cex/presentation/view/approve_mini_cex_screen.dart';
+import 'package:urolog/features/konsulen/mini_cex/presentation/view/filled_approve_mini_cex_screen.dart';
 import 'package:urolog/features/konsulen/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_detail_screen_konsulen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_screen_konsulen.dart';
@@ -26,6 +27,14 @@ class MiniCexKonsulenRoute {
         name: 'approve_mini_cex_list_konsulent', // Added name
         builder: (context, state) {
           return ApproveMiniCexScreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/filled_mini_cex_list_konsulent',
+        name: 'filled_mini_cex_list_konsulent', // Added name
+        builder: (context, state) {
+          return FilledApproveMiniCexScreen();
         },
       ),
     ];
