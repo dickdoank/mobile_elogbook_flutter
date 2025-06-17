@@ -316,6 +316,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Division"),
               DivisionPicker(
+                enabled: false,
                 title: "Select Division",
                 validator:
                     (s) => (s == null || s.trim().isEmpty) ? 'Required' : null,
@@ -356,6 +357,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Gender"),
               GenderPicker(
+                enabled: false,
                 title: "Select Gender",
                 inputDecoration: InputDecoration(
                   border: OutlineInputBorder(
@@ -382,6 +384,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Patient Type"),
               CustomPickerWidget(
+                enabled: false,
                 items: _itemsGender,
                 isLoading: false,
                 error: null,
@@ -393,6 +396,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Location"),
               CustomPickerWidget(
+                enabled: false,
                 items: _itemsLocation,
                 isLoading: false,
                 error: null,
@@ -445,6 +449,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Focus"),
               CustomPickerWidget(
+                enabled: false,
                 items: _itemsFocus,
                 isLoading: false,
                 error: null,
@@ -455,6 +460,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Student Satisfaction with MiniCEX"),
               RatingSelector(
+                enabled: false,
                 onChanged: (int value) {},
                 initialValue: 5,
 
@@ -462,6 +468,8 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
 
               SizedBox(height: 24),
+
+              // Filled Evaluation Items Section
             ],
             // Your content here
           ),

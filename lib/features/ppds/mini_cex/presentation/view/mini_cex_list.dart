@@ -85,9 +85,9 @@ class _MiniCexListBody extends StatelessWidget {
                       nav.toActiveMiniCex(0);
                     } else if (index == 1) {
                       // Handle other taps if necessary
-                      nav.toActiveMiniCex(1);
+                      nav.toFiledMiniCex();
                     } else if (index == 2) {
-                      nav.toActiveMiniCex(2);
+                      nav.toFiledMiniCex();
                     }
 
                     // Add your dynamic logic here (navigation, state update, etc.)

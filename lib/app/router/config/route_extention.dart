@@ -50,6 +50,8 @@ extension NavHelpers on NavigationService {
   void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');
   void toResidentRepositori() => pushNamed('resident_repository');
   void toEpaRepositoriKonsulen() => pushNamed('epa_repository_konsulen');
+  void toFilledApprovedMiniCexKonsulen() =>
+      pushNamed('filled_mini_cex_list_konsulent');
 
   void goBack() => pop();
 }

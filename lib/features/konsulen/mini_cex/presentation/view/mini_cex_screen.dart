@@ -177,7 +177,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Procedure Log'),
+        title: const Text('Mini CEX'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -424,7 +424,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toApproveMiniCexKonsulen();
+                                                                  nav.toFilledApprovedMiniCexKonsulen();
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.check,
@@ -450,7 +450,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApproveAssessment();
+                                                                  nav.toFilledApprovedMiniCexKonsulen();
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.close,
