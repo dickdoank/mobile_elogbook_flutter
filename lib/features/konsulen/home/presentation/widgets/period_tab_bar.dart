@@ -1,16 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:graphic/graphic.dart' as graphic;
 
 /// Widget for period tab bar selection (Week, Month, Year, etc)
-class PeriodTabBar extends StatelessWidget {
+class PeriodTabBarKonsulen extends StatelessWidget {
   final List<String> periods;
   final String selectedPeriod;
   final ValueChanged<String> onPeriodChanged;
   final double? width;
   final double? height;
 
-  const PeriodTabBar({
+  const PeriodTabBarKonsulen({
     super.key,
     required this.periods,
     required this.selectedPeriod,
@@ -22,7 +21,7 @@ class PeriodTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width ?? 165,
+      width: width ?? 175,
       height: height ?? 40,
       decoration: BoxDecoration(
         color: Colors.grey[200],
@@ -31,41 +30,42 @@ class PeriodTabBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: periods.map((period) {
-          final isSelected = period == selectedPeriod;
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 1.0),
-            child: ChoiceChip(
-              label: Text(period),
-              selected: isSelected,
-              onSelected: (_) => onPeriodChanged(period),
-              selectedColor: Colors.white,
-              backgroundColor: Colors.grey[200],
-              labelStyle: TextStyle(
-                color: Colors.black87,
-                fontWeight: FontWeight.bold,
-                fontSize: 10,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
-            ),
-          );
-        }).toList(),
+        children:
+            periods.map((period) {
+              final isSelected = period == selectedPeriod;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 1.0),
+                child: ChoiceChip(
+                  label: Text(period),
+                  selected: isSelected,
+                  onSelected: (_) => onPeriodChanged(period),
+                  selectedColor: Colors.white,
+                  backgroundColor: Colors.grey[200],
+                  labelStyle: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 10,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+              );
+            }).toList(),
       ),
     );
   }
 }
 
 /// Widget for displaying a data-driven graphic bar chart.
-class GraphicBarChart extends StatelessWidget {
+class GraphicBarChartKonsulen extends StatelessWidget {
   final List<Map<String, dynamic>> data;
   final String xKey;
   final String yKey;
   final Color barColor;
   final double labelFontSize;
 
-  const GraphicBarChart({
+  const GraphicBarChartKonsulen({
     super.key,
     required this.data,
     required this.xKey,
@@ -87,15 +87,16 @@ class GraphicBarChart extends StatelessWidget {
           position: graphic.Varset(xKey) * graphic.Varset(yKey),
           color: graphic.ColorEncode(value: barColor),
           label: graphic.LabelEncode(
-            encoder: (tuple) => graphic.Label(
-              tuple[yKey].toString(),
-              graphic.LabelStyle(
-                textStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: labelFontSize,
+            encoder:
+                (tuple) => graphic.Label(
+                  tuple[yKey].toString(),
+                  graphic.LabelStyle(
+                    textStyle: TextStyle(
+                      color: Colors.white,
+                      fontSize: labelFontSize,
+                    ),
+                  ),
                 ),
-              ),
-            ),
           ),
           transition: graphic.Transition(
             duration: const Duration(seconds: 1),
@@ -106,49 +107,32 @@ class GraphicBarChart extends StatelessWidget {
         ),
       ],
       transforms: [
-        graphic.Sort(
-          compare: (tuple1, tuple2) => tuple1[yKey] - tuple2[yKey],
-        ),
+        graphic.Sort(compare: (tuple1, tuple2) => tuple1[yKey] - tuple2[yKey]),
       ],
-      axes: [
-        graphic.Defaults.horizontalAxis,
-        graphic.Defaults.verticalAxis,
-      ],
+      axes: [graphic.Defaults.horizontalAxis, graphic.Defaults.verticalAxis],
       coord: graphic.RectCoord(),
     );
   }
 }
 
 /// Section widget that combines period picker and bar chart (uses the above).
-class GraphicBarSection extends StatelessWidget {
+class GraphicBarSectionKonsulen extends StatelessWidget {
   final String selectedPeriod;
   final ValueChanged<String> onPeriodChanged;
   final Map<String, List<Map<String, dynamic>>> dataByPeriod;
   final List<String> periods;
 
-  const GraphicBarSection({
+  const GraphicBarSectionKonsulen({
     super.key,
     required this.selectedPeriod,
     required this.onPeriodChanged,
     this.periods = const ['Week', 'Month', 'Year'],
     this.dataByPeriod = const {
       'Week': [
-        {'tab': 'A', 'value': 12},
-        {'tab': 'B', 'value': 8},
-        {'tab': 'C', 'value': 15},
-        {'tab': 'D', 'value': 6},
-      ],
-      'Month': [
-        {'tab': 'A', 'value': 120},
-        {'tab': 'B', 'value': 80},
-        {'tab': 'C', 'value': 100},
-        {'tab': 'D', 'value': 60},
-      ],
-      'Year': [
-        {'tab': 'A', 'value': 100},
-        {'tab': 'B', 'value': 800},
-        {'tab': 'C', 'value': 1500},
-        {'tab': 'D', 'value': 600},
+        {'x': 'A', 'y': 12},
+        {'x': 'B', 'y': 8},
+        {'x': 'C', 'y': 15},
+        {'x': 'D', 'y': 6},
       ],
     },
   });
@@ -175,7 +159,7 @@ class GraphicBarSection extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 8, left: 16, right: 16),
-              child: PeriodTabBar(
+              child: PeriodTabBarKonsulen(
                 periods: periods,
                 selectedPeriod: selectedPeriod,
                 onPeriodChanged: onPeriodChanged,
@@ -184,10 +168,10 @@ class GraphicBarSection extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: GraphicBarChart(
+                child: GraphicBarChartKonsulen(
                   data: data,
-                  xKey: 'tab',
-                  yKey: 'value',
+                  xKey: 'x',
+                  yKey: 'y',
                 ),
               ),
             ),

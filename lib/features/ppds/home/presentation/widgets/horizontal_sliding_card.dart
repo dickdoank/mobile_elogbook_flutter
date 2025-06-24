@@ -21,26 +21,33 @@ class HorizontalSlidingCardList extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     double cardWidth;
+    // cardWidth = (screenWidth / icons.length) - 18;
     if (icons.length == 1) {
       cardWidth = screenWidth - 32;
     } else if (icons.length == 2) {
       cardWidth = (screenWidth / 2) - 32;
+    } else if (icons.length == 4) {
+      cardWidth = (screenWidth / 4) - 18;
     } else {
       cardWidth = 100; // fallback for more than 2 cards
     }
 
     return SizedBox(
-      height: 120, // Increased height for the card layout
+      height:
+          cardWidth < 85
+              ? 85
+              : cardWidth, // Increased height for the card layout
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: icons.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 16),
+        separatorBuilder: (_, __) => const SizedBox(width: 5),
         itemBuilder: (context, index) {
           return SlidingCard(
             icon: icons[index],
             number: numbers[index],
             text: texts[index],
             width: cardWidth,
+            index: index,
             onTap: () {
               nav.toDashboardDetailCard();
             },

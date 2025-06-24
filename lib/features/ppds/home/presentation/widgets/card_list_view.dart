@@ -32,7 +32,7 @@ class CardListSection extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       // Prevent nested scrolling, let parent scroll
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 6.h),
+      separatorBuilder: (_, __) => SizedBox(height: 5.h),
       itemBuilder: (context, idx) {
         final text = items[idx];
         return Material(

@@ -1,11 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:urolog/app/localization/app_localization.dart';
 
 class LanguageHelper {
   static const Map<String, String> _languages = {
     'en': 'English',
-    'bn': 'বাংলা', // Added Bangla (Bengali)
+    'id': 'Bahasa',
   };
 
   /// Converts a locale code to its corresponding language name.

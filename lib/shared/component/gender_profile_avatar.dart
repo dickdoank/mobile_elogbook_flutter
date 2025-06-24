@@ -15,7 +15,7 @@ class GenderProfileAvatar extends StatelessWidget {
   const GenderProfileAvatar({
     Key? key,
     this.gender,
-    this.size = 48,
+    this.size = 77,
     this.imageUrl,
     this.defaultAvatarAsset =
         'assets/images/default_avatar.png', // Change to your asset path

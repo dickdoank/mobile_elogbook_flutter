@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:urolog/features/konsulen/home/presentation/widgets/period_tab_bar.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
 class TabScreen extends StatefulWidget {
@@ -223,7 +224,7 @@ class _TabScreenState extends State<TabScreen>
               builder: (context) {
                 switch (widget.selectedTab) {
                   case 0:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
                       onPeriodChanged: (String value) {
                         setState(() {
@@ -233,7 +234,7 @@ class _TabScreenState extends State<TabScreen>
                       dataByPeriod: {},
                     );
                   case 1:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
                       onPeriodChanged: (String value) {
                         setState(() {
@@ -243,7 +244,7 @@ class _TabScreenState extends State<TabScreen>
                       dataByPeriod: {},
                     );
                   case 2:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
                       onPeriodChanged: (String value) {
                         setState(() {

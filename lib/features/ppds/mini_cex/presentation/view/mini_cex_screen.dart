@@ -699,7 +699,8 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                                       child: ElevatedButton(
                                         onPressed: () {
                                           Navigator.of(context).pop();
-                                          nav.toEpaProcedureLog();
+                                          nav.toHome();
+                                          nav.toMiniCexList();
                                         },
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Colors.blue,
