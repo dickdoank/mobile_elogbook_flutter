@@ -9,6 +9,7 @@ import 'package:urolog/features/ppds/home/presentation/widgets/horizontal_slidin
 import 'package:urolog/features/ppds/home/presentation/widgets/notification_card.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/tab_graphic.dart';
 import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/component/spacer_custom.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
@@ -81,6 +82,62 @@ class _HomeScreenBody extends StatelessWidget {
               SpacerCustom(),
               CardListSection(
                 items: vm.cardListItems,
+                iconBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return Icons.person;
+                    case 1:
+                      return Icons.settings;
+                    case 2:
+                      return Icons.notifications;
+                    case 3:
+                      return Icons.help_outline;
+                    default:
+                      return Icons.star;
+                  }
+                },
+                iconColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueSecondColor;
+                    case 1:
+                      return AppColors.mainGreenSecondColor;
+                    case 2:
+                      return AppColors.mainYellowSecondColor;
+                    case 3:
+                      return AppColors.mainPurpleSecondColor;
+                    default:
+                      return AppColors.mainBlueSecondColor;
+                  }
+                },
+                iconGradientColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueThirdColor;
+                    case 1:
+                      return AppColors.mainGreenThirdColor;
+                    case 2:
+                      return AppColors.mainYellowThirdColor;
+                    case 3:
+                      return AppColors.mainPurpleThirdColor;
+                    default:
+                      return AppColors.mainBlueThirdColor;
+                  }
+                },
+                cardColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueColor;
+                    case 1:
+                      return AppColors.mainGreenColor;
+                    case 2:
+                      return AppColors.mainYellowColor;
+                    case 3:
+                      return AppColors.mainPurpleColor;
+                    default:
+                      return AppColors.mainBlueColor;
+                  }
+                },
                 onItemTap: (index, text) {
                   if (index == 0) {
                     nav.toEpaProcedureLog();

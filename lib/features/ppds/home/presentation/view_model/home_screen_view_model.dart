@@ -25,7 +25,7 @@ class HomeScreenViewModel extends ChangeNotifier {
   ];
 
   final List<String> cardListItems = [
-    'Entrustable Professional Activity (EPA) Procedure Log',
+    'EPA Assessment',
     'Research',
     'Repository',
     'MINI CEX',

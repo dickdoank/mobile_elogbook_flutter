@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
+import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/component/gender_profile_avatar.dart';
 import 'package:urolog/shared/component/notification_icon.dart';
 import 'package:urolog/shared/component/text_custom.dart';
 import 'package:urolog/utils/di.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CardHeader extends StatelessWidget {
   final IconData profileImage;
@@ -38,104 +40,131 @@ class CardHeader extends StatelessWidget {
       builder: (context, constraints) {
         final cardWidth = constraints.maxWidth;
         final circleDiameter = cardWidth * 0.38;
-        return Stack(
-          children: [
-            Card(
-              color: AppColors.mainBlueColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-              elevation: 0,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    InkWell(
-                      onTap:
-                          onProfileTap ??
-                          () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ProfileScreen(),
-                              ),
-                            );
-                          },
-                      customBorder: const CircleBorder(),
-                      child: GenderProfileAvatar(
-                        gender: appData.read(kKeyGender),
-                        size: 70,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TextCustom(
-                            text: name,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          TextCustom(text: semester),
-                          TextCustom(text: position),
-                          TextCustom(text: university),
-                        ],
-                      ),
-                    ),
-                    InkWell(
-                      onTap: onNotificationTap,
-                      borderRadius: BorderRadius.circular(20),
-                      child: NotificationIcon(
-                        hasNotification: notificationIcon,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            gradient: RadialGradient(
+              center: Alignment.topLeft,
+              radius: 1.2,
+              colors: [Color(0xFF084287), Color(0xFF60B5FF)],
+              stops: [0.0, 1.0],
             ),
-            // Quarter circle background
-            Positioned(
-              top: 0,
-              right: 0,
-              child: SizedBox(
-                width: circleDiameter,
-                height: circleDiameter,
-                child: CustomPaint(
-                  painter: _QuarterCirclePainter(
-                    color: Colors.white.withOpacity(0.15),
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                left: 0,
+                top: -30,
+                child: SizedBox(
+                  width: 270,
+                  height: 200,
+                  child: Shimmer.fromColors(
+                    baseColor: Colors.white.withOpacity(0.48),
+                    highlightColor: Colors.white.withOpacity(0.98),
+                    child: Opacity(
+                      opacity: 0.80,
+                      child: Image.asset(
+                        Assets.images.waveLine.path,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+              Card(
+                color: Colors.transparent,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      InkWell(
+                        onTap:
+                            onProfileTap ??
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ProfileScreen(),
+                                ),
+                              );
+                            },
+                        customBorder: const CircleBorder(),
+                        child: GenderProfileAvatar(
+                          gender: appData.read(kKeyGender),
+                          size: 70,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextCustom(
+                              text: name,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            TextCustom(text: semester),
+                            TextCustom(text: position),
+                            TextCustom(text: university),
+                          ],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: onNotificationTap,
+                        borderRadius: BorderRadius.circular(20),
+                        child: NotificationIcon(
+                          hasNotification: notificationIcon,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
   }
 }
 
-class _QuarterCirclePainter extends CustomPainter {
+class _WaveLinePainter extends CustomPainter {
   final Color color;
-  _QuarterCirclePainter({required this.color});
+  _WaveLinePainter({required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint =
         Paint()
           ..color = color
-          ..style = PaintingStyle.fill;
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2;
+
     final path = Path();
-    // Draw top right quarter circle (circle center is at top right, visible part inside card)
-    path.moveTo(size.width, 0);
-    path.arcTo(
-      Rect.fromCircle(center: Offset(size.width, 0), radius: size.width),
-      math.pi,
-      -math.pi / 2,
-      false,
-    );
-    path.lineTo(size.width, 0);
-    canvas.drawPath(path, paint);
+
+    // Draw multiple wave lines like in the image
+    const int lineCount = 20;
+    for (int i = 0; i < lineCount; i++) {
+      double offset = i * 2.0; // spacing between lines
+      path.moveTo(0, size.height * 0.5 - offset);
+
+      path.cubicTo(
+        size.width * 0.25,
+        size.height * 0.1 - offset,
+        size.width * 0.75,
+        size.height * 0.9 - offset,
+        size.width,
+        size.height * 0.5 - offset,
+      );
+
+      canvas.drawPath(path, paint);
+      path.reset();
+    }
   }
 
   @override

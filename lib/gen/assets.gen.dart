@@ -244,6 +244,10 @@ class $AssetsImagesGen {
   AssetGenImage get urologLogo =>
       const AssetGenImage('assets/images/urolog_logo.png');
 
+  /// File path: assets/images/wave_line.png
+  AssetGenImage get waveLine =>
+      const AssetGenImage('assets/images/wave_line.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     onBoarding1,
@@ -257,6 +261,7 @@ class $AssetsImagesGen {
     placeholderImage,
     sliderItem1,
     urologLogo,
+    waveLine,
   ];
 }
 

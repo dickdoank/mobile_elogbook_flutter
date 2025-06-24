@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:graphic/graphic.dart' as graphic;
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
 /// Widget for displaying a data-driven graphic bar chart.
@@ -72,6 +73,7 @@ class GraphicBarSection extends StatelessWidget {
   final Map<String, List<Map<String, dynamic>>> dataByPeriod;
   final List<String> periods;
   final double barWidth;
+  final bool isLoading;
 
   const GraphicBarSection({
     super.key,
@@ -99,6 +101,7 @@ class GraphicBarSection extends StatelessWidget {
       ],
     },
     this.barWidth = 40,
+    this.isLoading = false,
   });
 
   @override
@@ -132,12 +135,33 @@ class GraphicBarSection extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: GraphicBarChart(
-                  data: data,
-                  xKey: 'x',
-                  yKey: 'y',
-                  barWidth: barWidth,
-                ),
+                child:
+                    isLoading
+                        ? Skeletonizer(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: List.generate(
+                              5,
+                              (index) => Skeleton.leaf(
+                                child: Container(
+                                  width: barWidth,
+                                  height: 80.0 + (index % 3) * 30.0,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[300],
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                        : GraphicBarChart(
+                          data: data,
+                          xKey: 'x',
+                          yKey: 'y',
+                          barWidth: barWidth,
+                        ),
               ),
             ),
           ],

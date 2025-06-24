@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/graphic_bar_chart.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
@@ -288,54 +289,46 @@ class _TabScreenState extends State<TabScreen>
                 ),
               ),
             ),
-            vm.isLoading
-                ? Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Container(
-                    height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                )
-                : Builder(
-                  builder: (context) {
-                    switch (widget.selectedTab) {
-                      case 0:
-                        return GraphicBarSection(
-                          selectedPeriod: _selectedPeriod,
-                          dataByPeriod: dataMap,
-                          onPeriodChanged: (String value) {
-                            setState(() async {
-                              _selectedPeriod = value;
-                              _fetchTabData(_tabController.index);
-                            });
-                          },
-                        );
-                      case 1:
-                        return GraphicBarSection(
-                          selectedPeriod: _selectedPeriod,
-                          onPeriodChanged: (String value) {
-                            setState(() {
-                              _selectedPeriod = value;
-                            });
-                          },
-                        );
-                      case 2:
-                        return GraphicBarSection(
-                          selectedPeriod: _selectedPeriod,
-                          onPeriodChanged: (String value) {
-                            setState(() {
-                              _selectedPeriod = value;
-                            });
-                          },
-                        );
-                      default:
-                        return const SizedBox.shrink();
-                    }
-                  },
-                ),
+            Builder(
+              builder: (context) {
+                switch (widget.selectedTab) {
+                  case 0:
+                    return GraphicBarSection(
+                      selectedPeriod: _selectedPeriod,
+                      dataByPeriod: dataMap,
+                      isLoading: vm.isLoading,
+                      onPeriodChanged: (String value) {
+                        setState(() async {
+                          _selectedPeriod = value;
+                          _fetchTabData(_tabController.index);
+                        });
+                      },
+                    );
+                  case 1:
+                    return GraphicBarSection(
+                      selectedPeriod: _selectedPeriod,
+                      isLoading: vm.isLoading,
+                      onPeriodChanged: (String value) {
+                        setState(() {
+                          _selectedPeriod = value;
+                        });
+                      },
+                    );
+                  case 2:
+                    return GraphicBarSection(
+                      selectedPeriod: _selectedPeriod,
+                      isLoading: vm.isLoading,
+                      onPeriodChanged: (String value) {
+                        setState(() {
+                          _selectedPeriod = value;
+                        });
+                      },
+                    );
+                  default:
+                    return const SizedBox.shrink();
+                }
+              },
+            ),
           ],
         ),
       ),
