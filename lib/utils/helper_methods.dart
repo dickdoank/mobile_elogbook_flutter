@@ -256,3 +256,13 @@ void rotation() {
   ]);
 }
 
+List<Map<String, dynamic>> transformToGraphicData(
+  List<dynamic> data,
+  List<dynamic> labels,
+) {
+  List<Map<String, dynamic>> weekData = [];
+  for (int i = 0; i < data.length && i < labels.length; i++) {
+    weekData.add({'x': labels[i].toString(), 'y': data[i]});
+  }
+  return weekData;
+}

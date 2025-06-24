@@ -1,5 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:urolog/features/ppds/home/presentation/widgets/graphic_bar_chart.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
+import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
+import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
+import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/utils/helper_methods.dart';
 
 class TabScreen extends StatefulWidget {
   final int selectedTab;
@@ -19,17 +27,19 @@ class _TabScreenState extends State<TabScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   String _selectedPeriod = 'Week';
-
-  final List<String> tabs = ['Procedure Log', 'Research', 'Exam Requirement'];
+  Map<String, dynamic> procedureLogData = {};
+  Map<String, List<Map<String, dynamic>>> dataMap = {};
+  // Removed invalid context usage at field level. Use inside build method.
+  final List<String> tabs = ['Procedure Log', 'Research', 'Mini CEX'];
   final List<Color> tabColors = [
-    const Color(0xFFBCDDFF),
-    const Color(0xFFC1FFEB),
-    const Color(0xFFD8C1FF),
+    AppColors.mainBlueColor,
+    AppColors.mainGreenColor,
+    AppColors.mainPurpleColor,
   ];
   final List<Color> tabColorsUnselect = [
-    Colors.lightBlue.shade100,
-    Colors.lightGreen.shade100,
-    Colors.purple.shade100,
+    AppColors.mainBlueSecondColor,
+    AppColors.mainGreenSecondColor,
+    AppColors.mainPurpleSecondColor,
   ];
 
   late List<GlobalKey> tabKeys;
@@ -44,6 +54,7 @@ class _TabScreenState extends State<TabScreen>
       vsync: this,
       initialIndex: widget.selectedTab,
     );
+    _fetchTabData(_tabController.index);
 
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
@@ -58,10 +69,64 @@ class _TabScreenState extends State<TabScreen>
   }
 
   void _fetchTabData(int tabIndex) async {
+    if (tabIndex == 0) {
+      if (_selectedPeriod == 'Week') {
+        // Fetch data for Procedure Log
+        final vm = context.read<HomeScreenViewModel>();
+        await vm.fetchProcedureLogChartData('week');
+
+        setState(() {
+          final resp = vm.procedureLogData;
+          final week = transformToGraphicData(resp['data'], resp['labels']);
+          dataMap = {'Week': week};
+          log(dataMap.toString());
+          _selectedPeriod = 'Week';
+        });
+      } else if (_selectedPeriod == 'Month') {
+        // Fetch data for Procedure Log
+        final vm = context.read<HomeScreenViewModel>();
+        await vm.fetchProcedureLogChartData('month');
+
+        setState(() {
+          final resp = vm.procedureLogData;
+          final month = transformToGraphicData(resp['data'], resp['labels']);
+          dataMap = {'Month': month};
+          log(dataMap.toString());
+          _selectedPeriod = 'Month';
+        });
+      } else if (_selectedPeriod == 'Year') {
+        // Fetch data for Procedure Log
+        final vm = context.read<HomeScreenViewModel>();
+        await vm.fetchProcedureLogChartData('year');
+
+        setState(() {
+          final resp = vm.procedureLogData;
+          final year = transformToGraphicData(resp['data'], resp['labels']);
+          dataMap = {'Year': year};
+          log(dataMap.toString());
+          _selectedPeriod = 'Year';
+        });
+      }
+
+      // Fetch data for Procedure Log
+      // Provider.of<HomeScreenViewModel>(
+      //   context,
+      //   listen: false,
+      // ).fetchProcedureLogChartData();
+    } else if (tabIndex == 1) {
+      // Fetch data for Research
+      // Provider.of<HomeScreenViewModel>(context, listen: false)
+      //     .fetchResearchChartData();
+    } else if (tabIndex == 2) {
+      // Fetch data for Mini CEX
+      // Provider.of<HomeScreenViewModel>(context, listen: false)
+      //     .fetchMiniCexChartData();
+    }
+
     // Example: API call (consider using async/await)
     // final result = await YourApi.getTabData(tab: tabs[tabIndex]);
     // setState(() { /* use result */ });
-    print("API call for tab $tabIndex: ${tabs[tabIndex]}");
+    // print("API call for tab $tabIndex: ${tabs[tabIndex]}");
   }
 
   @override
@@ -69,6 +134,7 @@ class _TabScreenState extends State<TabScreen>
     super.didUpdateWidget(oldWidget);
     if (widget.selectedTab != _tabController.index) {
       _tabController.index = widget.selectedTab;
+      _fetchTabData(_tabController.index);
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
   }
@@ -199,6 +265,7 @@ class _TabScreenState extends State<TabScreen>
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<HomeScreenViewModel>();
     // Outer container
     return Center(
       child: Container(
@@ -221,41 +288,54 @@ class _TabScreenState extends State<TabScreen>
                 ),
               ),
             ),
-            Builder(
-              builder: (context) {
-                switch (widget.selectedTab) {
-                  case 0:
-                    return GraphicBarSection(
-                      selectedPeriod: _selectedPeriod,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
-                      },
-                    );
-                  case 1:
-                    return GraphicBarSection(
-                      selectedPeriod: _selectedPeriod,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
-                      },
-                    );
-                  case 2:
-                    return GraphicBarSection(
-                      selectedPeriod: _selectedPeriod,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
-                      },
-                    );
-                  default:
-                    return const SizedBox.shrink();
-                }
-              },
-            ),
+            vm.isLoading
+                ? Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Container(
+                    height: 200,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[300],
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                )
+                : Builder(
+                  builder: (context) {
+                    switch (widget.selectedTab) {
+                      case 0:
+                        return GraphicBarSection(
+                          selectedPeriod: _selectedPeriod,
+                          dataByPeriod: dataMap,
+                          onPeriodChanged: (String value) {
+                            setState(() async {
+                              _selectedPeriod = value;
+                              _fetchTabData(_tabController.index);
+                            });
+                          },
+                        );
+                      case 1:
+                        return GraphicBarSection(
+                          selectedPeriod: _selectedPeriod,
+                          onPeriodChanged: (String value) {
+                            setState(() {
+                              _selectedPeriod = value;
+                            });
+                          },
+                        );
+                      case 2:
+                        return GraphicBarSection(
+                          selectedPeriod: _selectedPeriod,
+                          onPeriodChanged: (String value) {
+                            setState(() {
+                              _selectedPeriod = value;
+                            });
+                          },
+                        );
+                      default:
+                        return const SizedBox.shrink();
+                    }
+                  },
+                ),
           ],
         ),
       ),

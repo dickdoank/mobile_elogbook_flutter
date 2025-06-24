@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:urolog/app/localization/app_localization.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_list_view.dart';
@@ -9,8 +10,10 @@ import 'package:urolog/features/ppds/home/presentation/widgets/notification_card
 import 'package:urolog/features/ppds/home/presentation/widgets/tab_graphic.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
+import 'package:urolog/shared/component/spacer_custom.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/shared/widgets/logo_row.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -45,40 +48,28 @@ class _HomeScreenBody extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
           child: Column(
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(width: 10.w),
-                  Image.asset(
-                    Assets.images.urologLogo.path,
-                    height: 20.h,
-                    fit: BoxFit.contain,
-                  ),
-                ],
-              ),
-              SizedBox(height: 5.h),
+              LogoRow(imagePath: Assets.images.urologLogo.path),
+              SpacerCustom(),
               CardHeader(
                 profileImage: Icons.home,
                 name: vm.name,
                 position: vm.majorName,
                 semester: vm.semester,
                 university: vm.university,
-                notificationIconData: Icons.notifications,
                 onNotificationTap: () {
                   nav.toNotification();
                 },
               ),
-              // NotificationCard(
-              //   icon: Icons.campaign_rounded,
-              //   message: '3 new achievements!',
-              // ),
-              TitleText(text: "Dashboard", fontWeight: FontWeight.bold),
-              SizedBox(height: 5.h),
+              TitleText(
+                text: AppLocalization.of(context)!.translate("dashboard"),
+                fontWeight: FontWeight.bold,
+              ),
+              SpacerCustom(),
               TabScreen(
                 selectedTab: vm.selectedTab,
                 onTabChanged: vm.setSelectedTab,
               ),
-              SizedBox(height: 16.h),
+              SpacerCustom(),
               HorizontalSlidingCardList(
                 icons:
                     vm.iconPaths
@@ -87,7 +78,7 @@ class _HomeScreenBody extends StatelessWidget {
                 numbers: vm.numbers,
                 texts: vm.texts,
               ),
-              SizedBox(height: 16.h),
+              SpacerCustom(),
               CardListSection(
                 items: vm.cardListItems,
                 onItemTap: (index, text) {

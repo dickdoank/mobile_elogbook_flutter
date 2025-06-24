@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
-import 'package:urolog/shared/widgets/gender_profile_avatar.dart';
+import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/shared/component/gender_profile_avatar.dart';
+import 'package:urolog/shared/component/notification_icon.dart';
+import 'package:urolog/shared/component/text_custom.dart';
 import 'package:urolog/utils/di.dart';
 
 class CardHeader extends StatelessWidget {
@@ -13,6 +17,7 @@ class CardHeader extends StatelessWidget {
   final bool notificationIcon;
   final IconData notificationIconData;
   final VoidCallback? onNotificationTap;
+  final VoidCallback? onProfileTap;
 
   const CardHeader({
     super.key,
@@ -24,94 +29,115 @@ class CardHeader extends StatelessWidget {
     required this.semester,
     required this.university,
     this.onNotificationTap,
+    this.onProfileTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: const Color(0xFF084287), // Set the card background color here
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth = constraints.maxWidth;
+        final circleDiameter = cardWidth * 0.38;
+        return Stack(
           children: [
-            InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ProfileScreen()),
-                );
-              },
-              customBorder: const CircleBorder(),
-              child: GenderProfileAvatar(
-                gender: appData.read(kKeyGender), // "P", "L", or null
-                size: 70,
-                // imageUrl: optional, if you want to override kKeyImageUrlPath
-                // defaultAvatarAsset: optional, if you want to use a custom asset path
+            Card(
+              color: AppColors.mainBlueColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.white, // Make name text visible
-                      fontWeight: FontWeight.bold,
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    InkWell(
+                      onTap:
+                          onProfileTap ??
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ProfileScreen(),
+                              ),
+                            );
+                          },
+                      customBorder: const CircleBorder(),
+                      child: GenderProfileAvatar(
+                        gender: appData.read(kKeyGender),
+                        size: 70,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    semester,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color:
-                          Colors
-                              .white70, // Make position text visible but slightly muted
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TextCustom(
+                            text: name,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          TextCustom(text: semester),
+                          TextCustom(text: position),
+                          TextCustom(text: university),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    position,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color:
-                          Colors
-                              .white70, // Make position text visible but slightly muted
+                    InkWell(
+                      onTap: onNotificationTap,
+                      borderRadius: BorderRadius.circular(20),
+                      child: NotificationIcon(
+                        hasNotification: notificationIcon,
+                      ),
                     ),
-                  ),
-
-                  const SizedBox(height: 4),
-                  Text(
-                    university,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color:
-                          Colors
-                              .white70, // Make position text visible but slightly muted
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (notificationIcon)
-              InkWell(
-                onTap: onNotificationTap,
-                borderRadius: BorderRadius.circular(20),
-                child: Icon(
-                  notificationIconData,
-                  size: 28,
-                  color: Colors.white,
+                  ],
                 ),
               ),
-            // Make icon visible
+            ),
+            // Quarter circle background
+            Positioned(
+              top: 0,
+              right: 0,
+              child: SizedBox(
+                width: circleDiameter,
+                height: circleDiameter,
+                child: CustomPaint(
+                  painter: _QuarterCirclePainter(
+                    color: Colors.white.withOpacity(0.15),
+                  ),
+                ),
+              ),
+            ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
+}
+
+class _QuarterCirclePainter extends CustomPainter {
+  final Color color;
+  _QuarterCirclePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint =
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.fill;
+    final path = Path();
+    // Draw top right quarter circle (circle center is at top right, visible part inside card)
+    path.moveTo(size.width, 0);
+    path.arcTo(
+      Rect.fromCircle(center: Offset(size.width, 0), radius: size.width),
+      math.pi,
+      -math.pi / 2,
+      false,
+    );
+    path.lineTo(size.width, 0);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

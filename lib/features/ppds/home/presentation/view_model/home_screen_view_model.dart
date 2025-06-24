@@ -1,8 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/app/localization/app_localization.dart';
+// import 'package:urolog/features/ppds/home/data/repositories/dashboard_ppds_rx.dart';
+import 'package:urolog/features/ppds/home/data/repositories/dashboard_graphic_rx.dart';
 import 'package:urolog/features/ppds/home/data/repositories/dashboard_ppds_rx.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
+import 'package:urolog/features/ppds/home/model/procedure_log_chart_response_model.dart';
 import 'package:urolog/utils/di.dart';
 
 class HomeScreenViewModel extends ChangeNotifier {
@@ -52,6 +56,7 @@ class HomeScreenViewModel extends ChangeNotifier {
     <String, dynamic>{},
   ]; // Remove final to allow updates
 
+  Map<String, dynamic> procedureLogData = {};
   List<int> numbers = [0, 0, 0, 0];
 
   final List<String> texts = [
@@ -73,6 +78,31 @@ class HomeScreenViewModel extends ChangeNotifier {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  Future<void> fetchProcedureLogChartData(String period) async {
+    try {
+      _isLoading = true;
+      notifyListeners();
+
+      final dashboarGraphicdRx = DashboardGraphicRx(
+        empty: ProcedureLogChartResponseModel(),
+        dataFetcher: BehaviorSubject<ProcedureLogChartResponseModel>(),
+      );
+
+      final procedureLogChartData = await dashboarGraphicdRx.api
+          .getProcedureLogChart(periodicFilter: period);
+      final responseData = procedureLogChartData.data;
+
+      procedureLogData = responseData?.procedureLogChart.toJson() ?? {};
+
+      _isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      _isLoading = false;
+      notifyListeners();
+      rethrow;
+    }
+  }
 
   Future<void> fetchDashboardData() async {
     try {

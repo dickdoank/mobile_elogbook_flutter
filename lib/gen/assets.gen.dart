@@ -9,6 +9,13 @@
 
 import 'package:flutter/widgets.dart';
 
+class $LibGen {
+  const $LibGen();
+
+  /// Directory path: lib/shared
+  $LibSharedGen get shared => const $LibSharedGen();
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -144,50 +151,50 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
-        xiaomi,
-        account,
-        apple,
-        backArrow,
-        backNavigator,
-        calender,
-        category,
-        completedIcon,
-        contactUs,
-        deleteAccount,
-        deleteIcon,
-        delevered,
-        doneIcon,
-        epaIcon,
-        favourite,
-        favouriteFill,
-        female,
-        filter,
-        home,
-        inTransit,
-        logout,
-        male,
-        menu,
-        myOrder,
-        navigationCreate,
-        navigationHome,
-        navigationSettings,
-        noticationTileWidget,
-        notification,
-        payment,
-        privecyPolicy,
-        privecyandsequrety,
-        proceduresIcon,
-        profile,
-        researchIcon,
-        returnAndReturn,
-        review,
-        search,
-        sequrity,
-        shareIcon,
-        shipping,
-        starIcon,
-        tramsAndCOndition
-      ];
+    xiaomi,
+    account,
+    apple,
+    backArrow,
+    backNavigator,
+    calender,
+    category,
+    completedIcon,
+    contactUs,
+    deleteAccount,
+    deleteIcon,
+    delevered,
+    doneIcon,
+    epaIcon,
+    favourite,
+    favouriteFill,
+    female,
+    filter,
+    home,
+    inTransit,
+    logout,
+    male,
+    menu,
+    myOrder,
+    navigationCreate,
+    navigationHome,
+    navigationSettings,
+    noticationTileWidget,
+    notification,
+    payment,
+    privecyPolicy,
+    privecyandsequrety,
+    proceduresIcon,
+    profile,
+    researchIcon,
+    returnAndReturn,
+    review,
+    search,
+    sequrity,
+    shareIcon,
+    shipping,
+    starIcon,
+    tramsAndCOndition,
+  ];
 }
 
 class $AssetsImagesGen {
@@ -239,18 +246,18 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        onBoarding1,
-        onBoarding2,
-        onBoarding3,
-        onBoarding4,
-        addItem,
-        defaultAvatar,
-        homeOfferBg,
-        icNotif,
-        placeholderImage,
-        sliderItem1,
-        urologLogo
-      ];
+    onBoarding1,
+    onBoarding2,
+    onBoarding3,
+    onBoarding4,
+    addItem,
+    defaultAvatar,
+    homeOfferBg,
+    icNotif,
+    placeholderImage,
+    sliderItem1,
+    urologLogo,
+  ];
 }
 
 class $AssetsLottieGen {
@@ -316,26 +323,50 @@ class $AssetsLottieGen {
 
   /// List of all assets
   List<String> get values => [
-        wedeAnimation,
-        addToCart,
-        birdRing,
-        cartIsEmpty,
-        favourite,
-        hamburger,
-        imageShimmer,
-        itemNotFound,
-        loading,
-        loadingIcecream,
-        loadingSpinner,
-        loadingSpinnerAlt,
-        lottieFoodLoading,
-        lottieListLoading,
-        lottieRoundFoodLoading,
-        rating,
-        removeFromCart,
-        restaurantLoading,
-        success
-      ];
+    wedeAnimation,
+    addToCart,
+    birdRing,
+    cartIsEmpty,
+    favourite,
+    hamburger,
+    imageShimmer,
+    itemNotFound,
+    loading,
+    loadingIcecream,
+    loadingSpinner,
+    loadingSpinnerAlt,
+    lottieFoodLoading,
+    lottieListLoading,
+    lottieRoundFoodLoading,
+    rating,
+    removeFromCart,
+    restaurantLoading,
+    success,
+  ];
+}
+
+class $LibSharedGen {
+  const $LibSharedGen();
+
+  /// Directory path: lib/shared/mockup
+  $LibSharedMockupGen get mockup => const $LibSharedMockupGen();
+}
+
+class $LibSharedMockupGen {
+  const $LibSharedMockupGen();
+
+  /// Directory path: lib/shared/mockup/ppds
+  $LibSharedMockupPpdsGen get ppds => const $LibSharedMockupPpdsGen();
+}
+
+class $LibSharedMockupPpdsGen {
+  const $LibSharedMockupPpdsGen();
+
+  /// File path: lib/shared/mockup/ppds/research_list.json
+  String get researchList => 'lib/shared/mockup/ppds/research_list.json';
+
+  /// List of all assets
+  List<String> get values => [researchList];
 }
 
 class Assets {
@@ -344,14 +375,11 @@ class Assets {
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
+  static const $LibGen lib = $LibGen();
 }
 
 class AssetGenImage {
-  const AssetGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  });
+  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
 
   final String _assetName;
 
@@ -411,15 +439,8 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({
-    AssetBundle? bundle,
-    String? package,
-  }) {
-    return AssetImage(
-      _assetName,
-      bundle: bundle,
-      package: package,
-    );
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
   }
 
   String get path => _assetName;

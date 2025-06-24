@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:urolog/features/konsulen/home/presentation/widgets/period_tab_bar.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
 class TabScreenKonsulen extends StatefulWidget {
@@ -223,8 +224,17 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
               builder: (context) {
                 switch (widget.selectedTab) {
                   case 0:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
+                      dataByPeriod: const {
+                        'Week': [
+                          {'x': 'Mon', 'y': 10},
+                          {'x': 'Tue', 'y': 20},
+                          {'x': 'Wed', 'y': 30},
+                          {'x': 'Thu', 'y': 40},
+                          {'x': 'Fri', 'y': 50},
+                        ],
+                      },
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
@@ -232,8 +242,17 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
                       },
                     );
                   case 1:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
+                      dataByPeriod: const {
+                        'Week': [
+                          {'x': 'Mon', 'y': 10},
+                          {'x': 'Tue', 'y': 20},
+                          {'x': 'Wed', 'y': 30},
+                          {'x': 'Thu', 'y': 40},
+                          {'x': 'Fri', 'y': 50},
+                        ],
+                      },
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
@@ -241,8 +260,17 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
                       },
                     );
                   case 2:
-                    return GraphicBarSection(
+                    return GraphicBarSectionKonsulen(
                       selectedPeriod: _selectedPeriod,
+                      dataByPeriod: const {
+                        'Week': [
+                          {'x': 'Mon', 'y': 10},
+                          {'x': 'Tue', 'y': 20},
+                          {'x': 'Wed', 'y': 30},
+                          {'x': 'Thu', 'y': 40},
+                          {'x': 'Fri', 'y': 50},
+                        ],
+                      },
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;

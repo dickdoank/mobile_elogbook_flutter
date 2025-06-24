@@ -1,6 +1,6 @@
 // ignore_for_file: constant_identifier_names
 
-const String url = "https://e-loogbook.devapbatech.com/api";
+const String url = "https://e-loogbook.devapbatech.com/api/";
 const String imageUrl = "";
 
 final class NetworkConstants {
@@ -17,8 +17,10 @@ final class NetworkConstants {
 
 final class Endpoints {
   Endpoints._();
-  static String login() => "/auth/loginToken";
-  static String dashboardPpds() => "/dashboard/ppds";
-  static String signup() => "/signup";
-  static String procedure() => "/tindakan";
+  static String login() => "auth/loginToken";
+  static String dashboardPpds() => "dashboard/ppds";
+  static String signup() => "signup";
+  static String procedure() => "tindakan";
+  static String profile() => "profile";
+  static String ppdsDashboard() => "ppds-dashboard";
 }

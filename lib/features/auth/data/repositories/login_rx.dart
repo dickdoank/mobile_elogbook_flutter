@@ -1,11 +1,16 @@
+import 'dart:convert';
 import 'dart:developer';
 
+import 'package:dio/dio.dart';
 import 'package:rxdart/streams.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/features/auth/data/services/login_api.dart';
 import 'package:urolog/features/auth/data/services/login_local_service.dart';
+import 'package:urolog/features/auth/data/services/profile_api.dart';
+import 'package:urolog/features/auth/model/konsulen_profile_response_model.dart';
 import 'package:urolog/features/auth/model/local/login_local_model.dart';
 import 'package:urolog/features/auth/model/login_response_model.dart';
+import 'package:urolog/features/auth/model/mahasiswa_profile_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/di.dart';
@@ -13,6 +18,7 @@ import 'package:urolog/utils/toast.dart';
 
 final class LoginRx extends RxResponseInt<LoginResponseModel> {
   final api = LoginApi.instance;
+  final profileApi = ProfileApi.instance;
 
   LoginRx({required super.empty, required super.dataFetcher});
 
@@ -33,13 +39,22 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     }
   }
 
+  Future<Response?> getProfile({required String role}) async {
+    try {
+      dynamic data = await profileApi.profile(role: role);
+      return data;
+    } catch (error) {
+      return null;
+    }
+  }
+
   @override
   handleSuccessWithReturn(data) async {
     log('message');
     LoginResponseModel response = data;
     String? accessToken = data.accessToken;
     await appData.write(kKeyAccessToken, accessToken);
-
+    DioSingleton.instance.update(accessToken!);
     if (data.user is MahasiswaUser) {
       final user = data.user as MahasiswaUser;
       await appData.write(kKeyUserID, user.id);
@@ -47,12 +62,31 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "PPDS");
+      await appData.write(kKeyMajorName, "Urologi");
+      await getProfile(role: "PPDS").then((value) async {
+        if (value != null) {
+          try {
+            var resp = MahasiswaProfileResponseModel.fromJson(value.data);
+
+            await appData.write(
+              kKeySemesterName,
+              resp.data.mahasiswa.tahunAngkatan,
+            );
+            await appData.write(
+              kKeyUniversityName,
+              resp.data.mahasiswa.universitas?.nama,
+            );
+          } catch (e) {
+            await appData.write(kKeyIsLoggedIn, false);
+            DioSingleton.instance.update("");
+            log('Error saving profile image or phone: $e');
+          }
+        } else {
+          log('Failed to fetch profile');
+        }
+      });
+
       // await appData.write(kKeySemesterName, user.mahasiswa.tahunAngkatan);
-      await appData.write(kKeySemesterName, '2025');
-      // await appData.write(kKeyMajorName, user.mahasiswa.jurusan);
-      await appData.write(kKeyMajorName, 'Urologi');
-      // await appData.write(kKeyUniversityName, user.mahasiswa.universitas?.nama);
-      await appData.write(kKeyUniversityName, 'Universitas Indonesia');
 
       final item = LoginLocalModel(
         id: user.id.toString(),
@@ -71,17 +105,27 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
-      await appData.write(kKeyMajorName, 'RS Bunda Margonda');
-      // await appData.write(kKeyUniversityName, user.mahasiswa.universitas?.nama);
-      await appData.write(kKeyUniversityName, 'Universitas Indonesia');
-      // await appData.write(
-      //   kKeyHospitalName,
-      //   user.konsulen.rumahSakits != null &&
-      //           user.konsulen.rumahSakits!.isNotEmpty
-      //       ? user.konsulen.rumahSakits![0].nama
-      //       : null,
-      // );
-      // await appData.write(kKeyUniversityName, user.konsulen.lulusan);
+      // await appData.write(kKeyMajorName, 'RS Bunda Margonda');
+      // await appData.write(kKeyUniversityName, 'Universitas Indonesia');
+      await getProfile(role: "Konsulen").then((value) async {
+        if (value != null) {
+          try {
+            var resp = KonsulenProfileResponseModel.fromJson(value.data);
+
+            await appData.write(kKeyMajorName, '');
+            await appData.write(
+              kKeyUniversityName,
+              resp.data.konsulen.universitas?.nama,
+            );
+          } catch (e) {
+            await appData.write(kKeyIsLoggedIn, false);
+            DioSingleton.instance.update("");
+            log('Error saving profile image or phone: $e');
+          }
+        } else {
+          log('Failed to fetch profile');
+        }
+      });
 
       // You can create a LoginLocalModel for Konsulen if needed
     } else {

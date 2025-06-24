@@ -415,7 +415,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                   ),
                                   const SizedBox(height: 24),
                                   const Text(
-                                    "Mini CEX Submited",
+                                    "Research Submited",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
@@ -428,7 +428,8 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                     child: ElevatedButton(
                                       onPressed: () {
                                         Navigator.of(context).pop();
-                                        nav.toEpaProcedureLog();
+                                        nav.toHome();
+                                        nav.toResearchList();
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.blue,

@@ -97,6 +97,30 @@ class AppColors {
   /// Color: #FFFFF1C7
   static const Color cardRadioUnSelect = Color(0xFFFFF1C7);
 
+  /// Color: #FFBCDDFF
+  static const Color mainBlueColor = Color(0xFFBCDDFF);
+
+  /// Color: #FF60B5FF
+  static const Color mainBlueSecondColor = Color(0xFF60B5FF);
+
+  /// Color: #FFC1FFEB
+  static const Color mainGreenColor = Color(0xFFC1FFEB);
+
+  /// Color: #FF6EF1C7
+  static const Color mainGreenSecondColor = Color(0xFF6EF1C7);
+
+  /// Color: #FFD8C1FF
+  static const Color mainPurpleColor = Color(0xFFD8C1FF);
+
+  /// Color: #FFC1A0F8
+  static const Color mainPurpleSecondColor = Color(0xFFC1A0F8);
+
+  /// Color: #FFFFF1C7
+  static const Color mainYellowColor = Color(0xFFFFF1C7);
+
+  /// Color: #FFFFE183
+  static const Color mainYellowSecondColor = Color(0xFFFFE183);
+
   /// Color: #FF2084287
   static const Color primaryColor = Color(0xFF2084287);
 

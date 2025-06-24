@@ -32,6 +32,14 @@
     <color name="textInputFill">#FFF7FCFF</color>
     <color name="textInputBorder">#FFBCDDFF</color>
     <color name="cardRadioUnSelect">#FFFFF1C7</color>
+    <color name="mainBlueColor">#FFBCDDFF</color>
+    <color name="mainYellowColor">#FFFFF1C7</color>
+    <color name="mainGreenColor">#FFC1FFEB</color>
+    <color name="mainPurpleColor">#FFD8C1FF</color>
+    <color name="mainBlueSecondColor">#FF60B5FF</color>
+    <color name="mainYellowSecondColor">#FFFFE183</color>
+    <color name="mainGreenSecondColor">#FF6EF1C7</color>
+    <color name="mainPurpleSecondColor">#FFC1A0F8</color>
 
 
 
