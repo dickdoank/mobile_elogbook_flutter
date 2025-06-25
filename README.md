@@ -1,6 +1,6 @@
 # Urolog
 
-![Flutter](https://img.shields.io/badge/flutter-v3.22.1-blue?logo=flutter)
+![Flutter](https://img.shields.io/badge/flutter-v3.32.4-blue?logo=flutter)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-android%20%7C%20ios-blue)
 ![License](https://img.shields.io/badge/license-Commercial-red)
