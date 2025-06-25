@@ -41,6 +41,27 @@ class $AssetsIconsGen {
   /// File path: assets/icons/category.svg
   String get category => 'assets/icons/category.svg';
 
+  /// File path: assets/icons/colored_competency_icon.svg
+  String get coloredCompetencyIcon =>
+      'assets/icons/colored_competency_icon.svg';
+
+  /// File path: assets/icons/colored_epa_card_icon.svg
+  String get coloredEpaCardIcon => 'assets/icons/colored_epa_card_icon.svg';
+
+  /// File path: assets/icons/colored_mini_cex_icon.svg
+  String get coloredMiniCexIcon => 'assets/icons/colored_mini_cex_icon.svg';
+
+  /// File path: assets/icons/colored_procedured_perf_icon.svg
+  String get coloredProceduredPerfIcon =>
+      'assets/icons/colored_procedured_perf_icon.svg';
+
+  /// File path: assets/icons/colored_repository_icon.svg
+  String get coloredRepositoryIcon =>
+      'assets/icons/colored_repository_icon.svg';
+
+  /// File path: assets/icons/colored_research_icon.svg
+  String get coloredResearchIcon => 'assets/icons/colored_research_icon.svg';
+
   /// File path: assets/icons/completed_icon.svg
   String get completedIcon => 'assets/icons/completed_icon.svg';
 
@@ -58,6 +79,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/done_icon.svg
   String get doneIcon => 'assets/icons/done_icon.svg';
+
+  /// File path: assets/icons/epa_assessment_icon.svg
+  String get epaAssessmentIcon => 'assets/icons/epa_assessment_icon.svg';
 
   /// File path: assets/icons/epa_icon.svg
   String get epaIcon => 'assets/icons/epa_icon.svg';
@@ -89,6 +113,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/menu.svg
   String get menu => 'assets/icons/menu.svg';
 
+  /// File path: assets/icons/mini_cex_icon.svg
+  String get miniCexIcon => 'assets/icons/mini_cex_icon.svg';
+
   /// File path: assets/icons/my_order.svg
   String get myOrder => 'assets/icons/my_order.svg';
 
@@ -100,6 +127,18 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/navigation_settings.svg
   String get navigationSettings => 'assets/icons/navigation_settings.svg';
+
+  /// File path: assets/icons/new_epa_icon.svg
+  String get newEpaIcon => 'assets/icons/new_epa_icon.svg';
+
+  /// File path: assets/icons/new_minicex_icon.svg
+  String get newMinicexIcon => 'assets/icons/new_minicex_icon.svg';
+
+  /// File path: assets/icons/new_repository_icon.svg
+  String get newRepositoryIcon => 'assets/icons/new_repository_icon.svg';
+
+  /// File path: assets/icons/new_research_icon.svg
+  String get newResearchIcon => 'assets/icons/new_research_icon.svg';
 
   /// File path: assets/icons/notication_tile_widget.svg
   String get noticationTileWidget => 'assets/icons/notication_tile_widget.svg';
@@ -151,50 +190,62 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
-    xiaomi,
-    account,
-    apple,
-    backArrow,
-    backNavigator,
-    calender,
-    category,
-    completedIcon,
-    contactUs,
-    deleteAccount,
-    deleteIcon,
-    delevered,
-    doneIcon,
-    epaIcon,
-    favourite,
-    favouriteFill,
-    female,
-    filter,
-    home,
-    inTransit,
-    logout,
-    male,
-    menu,
-    myOrder,
-    navigationCreate,
-    navigationHome,
-    navigationSettings,
-    noticationTileWidget,
-    notification,
-    payment,
-    privecyPolicy,
-    privecyandsequrety,
-    proceduresIcon,
-    profile,
-    researchIcon,
-    returnAndReturn,
-    review,
-    search,
-    sequrity,
-    shareIcon,
-    shipping,
-    starIcon,
-    tramsAndCOndition,
-  ];
+        xiaomi,
+        account,
+        apple,
+        backArrow,
+        backNavigator,
+        calender,
+        category,
+        coloredCompetencyIcon,
+        coloredEpaCardIcon,
+        coloredMiniCexIcon,
+        coloredProceduredPerfIcon,
+        coloredRepositoryIcon,
+        coloredResearchIcon,
+        completedIcon,
+        contactUs,
+        deleteAccount,
+        deleteIcon,
+        delevered,
+        doneIcon,
+        epaAssessmentIcon,
+        epaIcon,
+        favourite,
+        favouriteFill,
+        female,
+        filter,
+        home,
+        inTransit,
+        logout,
+        male,
+        menu,
+        miniCexIcon,
+        myOrder,
+        navigationCreate,
+        navigationHome,
+        navigationSettings,
+        newEpaIcon,
+        newMinicexIcon,
+        newRepositoryIcon,
+        newResearchIcon,
+        noticationTileWidget,
+        notification,
+        payment,
+        privecyPolicy,
+        privecyandsequrety,
+        proceduresIcon,
+        profile,
+        researchIcon,
+        returnAndReturn,
+        review,
+        search,
+        sequrity,
+        shareIcon,
+        shipping,
+        starIcon,
+        tramsAndCOndition
+      ];
 }
 
 class $AssetsImagesGen {
@@ -219,6 +270,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/add_item.png
   AssetGenImage get addItem =>
       const AssetGenImage('assets/images/add_item.png');
+
+  /// File path: assets/images/background_listview.png
+  AssetGenImage get backgroundListview =>
+      const AssetGenImage('assets/images/background_listview.png');
 
   /// File path: assets/images/default_avatar.png
   AssetGenImage get defaultAvatar =>
@@ -250,19 +305,20 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-    onBoarding1,
-    onBoarding2,
-    onBoarding3,
-    onBoarding4,
-    addItem,
-    defaultAvatar,
-    homeOfferBg,
-    icNotif,
-    placeholderImage,
-    sliderItem1,
-    urologLogo,
-    waveLine,
-  ];
+        onBoarding1,
+        onBoarding2,
+        onBoarding3,
+        onBoarding4,
+        addItem,
+        backgroundListview,
+        defaultAvatar,
+        homeOfferBg,
+        icNotif,
+        placeholderImage,
+        sliderItem1,
+        urologLogo,
+        waveLine
+      ];
 }
 
 class $AssetsLottieGen {
@@ -328,26 +384,26 @@ class $AssetsLottieGen {
 
   /// List of all assets
   List<String> get values => [
-    wedeAnimation,
-    addToCart,
-    birdRing,
-    cartIsEmpty,
-    favourite,
-    hamburger,
-    imageShimmer,
-    itemNotFound,
-    loading,
-    loadingIcecream,
-    loadingSpinner,
-    loadingSpinnerAlt,
-    lottieFoodLoading,
-    lottieListLoading,
-    lottieRoundFoodLoading,
-    rating,
-    removeFromCart,
-    restaurantLoading,
-    success,
-  ];
+        wedeAnimation,
+        addToCart,
+        birdRing,
+        cartIsEmpty,
+        favourite,
+        hamburger,
+        imageShimmer,
+        itemNotFound,
+        loading,
+        loadingIcecream,
+        loadingSpinner,
+        loadingSpinnerAlt,
+        lottieFoodLoading,
+        lottieListLoading,
+        lottieRoundFoodLoading,
+        rating,
+        removeFromCart,
+        restaurantLoading,
+        success
+      ];
 }
 
 class $LibSharedGen {
@@ -384,7 +440,11 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
 
@@ -444,8 +504,15 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({AssetBundle? bundle, String? package}) {
-    return AssetImage(_assetName, bundle: bundle, package: package);
+  ImageProvider provider({
+    AssetBundle? bundle,
+    String? package,
+  }) {
+    return AssetImage(
+      _assetName,
+      bundle: bundle,
+      package: package,
+    );
   }
 
   String get path => _assetName;

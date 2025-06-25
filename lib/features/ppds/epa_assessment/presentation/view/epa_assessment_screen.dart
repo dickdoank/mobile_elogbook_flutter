@@ -5,6 +5,7 @@ import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_procedure.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class EpaAssessmentScreen extends StatefulWidget {
   const EpaAssessmentScreen({super.key});
@@ -176,16 +177,12 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('New Procedure Log'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'New Procedure Log',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       backgroundColor: Colors.white,
       body: SafeArea(

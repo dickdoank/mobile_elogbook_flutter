@@ -1,11 +1,27 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 
-class CardListSection extends StatelessWidget {
+class CardListSectionKonsulen extends StatelessWidget {
   final List<String> items;
   final void Function(int index, String text)? onItemTap;
+  final Color Function(int index)? cardColorBuilder;
+  final String Function(int index)? iconBuilder;
+  final Color Function(int index)? iconColorBuilder;
+  final Color Function(int index)? iconGradientColorBuilder;
 
-  const CardListSection({required this.items, this.onItemTap, super.key});
+  const CardListSectionKonsulen({
+    required this.items,
+    this.onItemTap,
+    this.cardColorBuilder,
+    this.iconBuilder,
+    this.iconColorBuilder,
+    this.iconGradientColorBuilder,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +40,13 @@ class CardListSection extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      // Prevent nested scrolling, let parent scroll
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 6.h),
+      separatorBuilder: (_, __) => SizedBox(height: 5.h),
       itemBuilder: (context, idx) {
         final text = items[idx];
+        final icon = iconBuilder != null ? iconBuilder!(idx) : Icons.star;
+        final iconColor =
+            iconColorBuilder != null ? iconColorBuilder!(idx) : Colors.blue;
         return Material(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(10.r),
@@ -36,44 +54,61 @@ class CardListSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(10.r),
             onTap: () => onItemTap?.call(idx, text),
             child: Card(
-              color: const Color(0xFFFFF1C7),
+              color: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
+                side: BorderSide(color: Colors.grey.shade300, width: 1),
               ),
               elevation: 0,
               child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 18.w),
-
+                padding: EdgeInsets.symmetric(vertical: 0.h, horizontal: 0.w),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
+                    Container(
+                      width: 55.w,
+                      height: 68.w,
+                      decoration: BoxDecoration(
+                        color:
+                            cardColorBuilder != null
+                                ? cardColorBuilder!(idx)
+                                : Colors.white,
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Center(
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Blurred shadow layer
 
+                            // Gradient icon layer
+                            SvgPicture.asset(
+                              iconBuilder!(idx),
+                              height: 20.w,
+                              width: 20.w,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 16.w),
+                    Expanded(
                       child: Text(
                         text,
                         style: TextStyle(
                           fontSize: 12,
-                          color: const Color(0xFF084287),
+                          fontWeight: FontWeight.w600,
                         ),
                         softWrap: true,
-                        // maxLines: 2, // optionally set max lines if you want, or remove for unlimited
                       ),
-
                     ),
-                    SizedBox(width: 12.w),
-                    CircleAvatar(
-                      radius: 18, // adjust as needed
-                      backgroundColor: Colors.white, // match your design
-                      child: const Icon(
-                        Icons.keyboard_arrow_right_outlined,
-                        size: 22,
-                        color: Color(0xFF084287),
-                        semanticLabel: 'Menu icon',
-                      ),
+                    SizedBox(width: 16.w),
+                    Icon(
+                      Icons.keyboard_arrow_right_outlined,
+                      size: 28,
+                      color: Colors.grey.shade500,
                     ),
                   ],
                 ),
-
               ),
             ),
           ),

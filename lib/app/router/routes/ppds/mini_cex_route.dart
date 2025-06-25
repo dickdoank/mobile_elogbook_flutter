@@ -28,7 +28,8 @@ class MiniCexRoute {
         path: '/filled_mini_cex_screen',
         name: 'filled_mini_cex_screen', // Added name
         builder: (context, state) {
-          return FilledMiniCexScreen();
+          final status = state.extra as int;
+          return FilledMiniCexScreen(status: status);
         },
       ),
     ];

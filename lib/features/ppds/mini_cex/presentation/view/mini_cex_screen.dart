@@ -11,6 +11,7 @@ import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
 import 'package:urolog/shared/common_widgets/division_picker.dart';
 import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
 class MiniCexScreen extends StatefulWidget {
@@ -260,26 +261,12 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Mini Clinical Evaluation Exercise',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        leading: IconButton(
-          icon: SvgPicture.asset(Assets.icons.backNavigator),
-          onPressed: () {
-            Navigator.of(context).pop();
-            // NavigationScreen();
-          },
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Mini Clinical Evaluation Exercise',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       backgroundColor: Colors.white,
       body: SafeArea(

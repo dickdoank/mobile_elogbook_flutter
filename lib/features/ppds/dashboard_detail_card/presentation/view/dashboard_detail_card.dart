@@ -7,6 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:graphic/graphic.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/data.dart';
 import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 Map<String, Color> getGroupColorMap(
   List<Map<String, dynamic>> chartData,
@@ -103,18 +104,12 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
     final groupColorMap = getGroupColorMap(chartData, palette);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard Detail Card'),
-        leading: IconButton(
-          icon: SvgPicture.asset(Assets.icons.backNavigator),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Dashboard Detail',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       backgroundColor: Colors.white,
       body: SafeArea(

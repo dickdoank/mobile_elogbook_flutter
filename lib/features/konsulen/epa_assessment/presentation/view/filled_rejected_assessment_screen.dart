@@ -1,0 +1,353 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/approve_assessment_view_model.dart';
+import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/shared/common_widgets/custom_form_field.dart';
+import 'package:urolog/shared/widgets/card_header.dart';
+import 'package:record/record.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
+
+class FilledRejectedAssessmentScreen extends StatefulWidget {
+  final int? status;
+  const FilledRejectedAssessmentScreen({super.key, required this.status});
+
+  @override
+  State<FilledRejectedAssessmentScreen> createState() =>
+      _FilledRejectedAssessmentScreenState();
+}
+
+int _selectedComplexity = 0;
+
+final entrustmentLevels = [
+  {
+    'label': 'Limited Participation',
+    'value':
+        'Resident has basic knowledge of the clinical knowledge and the procedure, but need full supervision or only allowed to observe.',
+  },
+  {
+    'label': 'Direct Supervision',
+    'value':
+        'Resident requires full supervision and guidance from the instructor to perform the procedure.',
+  },
+  {
+    'label': 'Indirect Supervision',
+    'value':
+        'Resident has gained proficiency but still requires supervision and guidance when needed from the instructor to perform the procedure.',
+  },
+  {
+    'label': 'Practice Ready',
+    'value':
+        'Resident can confidently perform the procedure and has gained proficiency, without needing additional supervision or guidance.',
+  },
+  {
+    'label': 'Can Teach',
+    'value':
+        'Resident can teach and guide their peers on how to perform the procedure.',
+  },
+];
+
+class _FilledRejectedAssessmentScreenState
+    extends State<FilledRejectedAssessmentScreen> {
+  static const _selectedEntrustmentLevel =
+      'Resident can teach and guide their peers on how to perform the procedure.';
+  final AudioRecorder _recorder = AudioRecorder();
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  bool _isRecording = false;
+  String? _audioPath;
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    _recorder.dispose();
+    super.dispose();
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      final hasPermission = await _recorder.hasPermission();
+      if (hasPermission) {
+        final dir = await getTemporaryDirectory();
+        final path =
+            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
+        await _recorder.start(
+          const RecordConfig(
+            encoder: AudioEncoder.aacLc,
+            bitRate: 128000,
+            sampleRate: 44100,
+          ),
+          path: path,
+        );
+        setState(() {
+          _isRecording = true;
+          _audioPath = path;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error starting recording: $e');
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _recorder.stop();
+      setState(() {
+        _isRecording = false;
+        if (path != null) _audioPath = path;
+      });
+    } catch (e) {
+      debugPrint('Error stopping recording: $e');
+    }
+  }
+
+  Future<void> _playAudio() async {
+    if (_audioPath != null && File(_audioPath!).existsSync()) {
+      try {
+        await _audioPlayer.setFilePath(_audioPath!);
+        await _audioPlayer.play();
+      } catch (e) {
+        print('Error playing audio: $e');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title:
+            (widget.status == 1)
+                ? 'Rejected Assessment'
+                : (widget.status == 2)
+                ? 'Approved Assessment'
+                : (widget.status == 3)
+                ? 'Expired Assessment'
+                : 'Approved Assessment',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
+      ),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Container(
+            color: Colors.white,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+              child: Column(
+                children: [
+                  SizedBox(height: 5.h),
+                  CardHeader(
+                    profileImage: Icons.home,
+                    name: 'Reno Pino Putra',
+                    position: 'PPDS Urologi',
+                    semester: 'Semester 4',
+                    university: 'Universitas Indonesia',
+                    notificationIcon: false,
+                    notificationIconData: Icons.notifications_none,
+                  ),
+                  Card(
+                    color: Color(0xFFFFF6DA),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    'Procedure Log',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(1, 0),
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      nav.toFilledEpaAssessment();
+                                    },
+                                    icon: const Text(
+                                      'Detail',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    label: const Icon(
+                                      Icons.arrow_forward_ios,
+                                      size: 12,
+                                    ),
+                                    style: OutlinedButton.styleFrom(
+                                      side: const BorderSide(
+                                        color: Colors.black,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(24),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 0,
+                                      ),
+                                      backgroundColor: Colors.transparent,
+                                      elevation: 0,
+                                      foregroundColor: Colors.black,
+                                      minimumSize: const Size(0, 30),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      107,
+                                      0,
+                                    ),
+                                    child: Text('Date'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    '20-04-2025',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      104,
+                                      0,
+                                    ),
+                                    child: Text('Time'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    '12.02',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      73,
+                                      0,
+                                    ),
+                                    child: Text('Procedure'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    'TURP',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      40,
+                                      0,
+                                    ),
+                                    child: Text('Notes'),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Container(
+                              width: 100,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(10),
+                                child: Text(
+                                  'During procedure I still have difficulty with hemostasis.',
+                                  textAlign: TextAlign.left,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

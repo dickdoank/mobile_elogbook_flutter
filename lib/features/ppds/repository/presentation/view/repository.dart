@@ -12,6 +12,8 @@ import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/shared/widgets/card_list_view_main.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class Repository extends StatelessWidget {
   const Repository({super.key});
@@ -39,56 +41,48 @@ class _RepositoryBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<HomeScreenViewModel>();
 
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Repository'),
-          leading: IconButton(
-            icon: SvgPicture.asset(Assets.icons.backNavigator),
-            onPressed: () {
-              nav.toHome();
-            },
-          ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-        ),
-        backgroundColor: Colors.white,
-        body: Container(
-          color: Colors.white,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-            child: Column(
-              children: [
-                CardListSection(
-                  items: vm.repositoryListItems,
-                  cardColorBuilder: (index) {
-                    // Example: alternate colors by index
-                    if (index == 0) {
-                      return Color(0xFFFFF1C7); // default color
-                    } else if (index == 1) {
-                      return Color(0xFFBCDDFF);
-                    } else if (index == 2) {
-                      return Color(0xFFE3E5E7);
-                    } else {
-                      return Color(0xFFE3E5E7); // fallback color
-                    }
-                  },
-                  onItemTap: (index, text) {
-                    if (index == 0) {
-                      nav.toTeachingStaff();
-                    } else if (index == 1) {
-                      nav.toResidentRepositori();
-                    } else if (index == 2) {
-                      nav.toEpaRepositoriKonsulen();
-                    }
-                    // nav.toEpaActiveAssessment();
-                    // Add your dynamic logic here (navigation, state update, etc.)
-                  },
-                ),
-              ],
-            ),
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: 'Repository',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          nav.toHome();
+        },
+      ),
+      backgroundColor: Colors.white,
+      body: Container(
+        color: Colors.white,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+          child: Column(
+            children: [
+              CardListViewMain(
+                items: vm.repositoryListItems,
+                cardColorBuilder: (index) {
+                  // Example: alternate colors by index
+                  if (index == 0) {
+                    return Color(0xFFFFF1C7); // default color
+                  } else if (index == 1) {
+                    return Color(0xFFBCDDFF);
+                  } else if (index == 2) {
+                    return Color(0xFFE3E5E7);
+                  } else {
+                    return Color(0xFFE3E5E7); // fallback color
+                  }
+                },
+                onItemTap: (index, text) {
+                  if (index == 0) {
+                    nav.toTeachingStaff();
+                  } else if (index == 1) {
+                    nav.toResidentRepositori();
+                  } else if (index == 2) {
+                    nav.toEpaRepositoriKonsulen();
+                  }
+                  // nav.toEpaActiveAssessment();
+                  // Add your dynamic logic here (navigation, state update, etc.)
+                },
+              ),
+            ],
           ),
         ),
       ),

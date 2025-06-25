@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/filled_rejected_assessment_screen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_detail_screen_konsulen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_screen_konsulen.dart';
+import 'package:urolog/features/ppds/active_assessment/presentation/view/approve_epa_rejected_assessment_feedback_screen.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_detail_screen.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
@@ -47,6 +49,21 @@ class ResearchRoute {
         builder: (context, state) {
           final status = state.extra as int;
           return ResearchDetailScreenKonsulen(status: status);
+        },
+      ),
+      GoRoute(
+        path: '/research_rejected_konsulen',
+        name: 'research_rejected_konsulen',
+        builder: (context, state) {
+          final status = state.extra as int;
+          return FilledRejectedAssessmentScreen(status: status);
+        },
+      ),
+      GoRoute(
+        path: '/approve_rejected_assessment_konsulen',
+        name: 'approve_rejected_assessment_konsulen',
+        builder: (context, state) {
+          return ApproveEpaRejectedAssessmentFeedbackScreen();
         },
       ),
     ];

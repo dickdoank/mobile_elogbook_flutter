@@ -11,8 +11,11 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
+
 class FilledApproveAssessmentScreen extends StatefulWidget {
-  const FilledApproveAssessmentScreen();
+  final int? status;
+  const FilledApproveAssessmentScreen({super.key, required this.status});
 
   @override
   State<FilledApproveAssessmentScreen> createState() =>
@@ -116,16 +119,19 @@ class _FilledApproveAssessmentScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Active Assessment'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title:
+            (widget.status == 1)
+                ? 'Rejected Assessment'
+                : (widget.status == 2)
+                ? 'Approved Assessment'
+                : (widget.status == 3)
+                ? 'Expired Assessment'
+                : 'Approved Assessment',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       body: SingleChildScrollView(
         child: SafeArea(

@@ -87,14 +87,11 @@ class SlidingCard extends StatelessWidget {
               Positioned(
                 left: 5,
                 top: 5,
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return usedBgGradient.createShader(bounds);
-                  },
-                  blendMode: BlendMode.srcIn,
-                  child: iconWidget,
-                ),
+                child: Opacity(opacity: 0.5, child: iconWidget),
               ),
+
+              // Gradient opacity overlay
+
               // Foreground content
               Stack(
                 children: [

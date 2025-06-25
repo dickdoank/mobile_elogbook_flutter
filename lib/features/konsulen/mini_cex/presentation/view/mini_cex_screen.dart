@@ -1,7 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/mini_cex_model.dart';
+import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/gen/colors.gen.dart';
+import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
 class MiniCexScreen extends StatefulWidget {
   const MiniCexScreen({super.key});
@@ -14,6 +25,66 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
   // Track which assessment is expanded
   int? _expandedSection;
   String? _expandedUser;
+
+  final AudioRecorder _recorder = AudioRecorder();
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  bool _isRecording = false;
+  String? _audioPath;
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    _recorder.dispose();
+    super.dispose();
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      final hasPermission = await _recorder.hasPermission();
+      if (hasPermission) {
+        final dir = await getTemporaryDirectory();
+        final path =
+            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
+        await _recorder.start(
+          const RecordConfig(
+            encoder: AudioEncoder.aacLc,
+            bitRate: 128000,
+            sampleRate: 44100,
+          ),
+          path: path,
+        );
+        setState(() {
+          _isRecording = true;
+          _audioPath = path;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error starting recording: $e');
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _recorder.stop();
+      setState(() {
+        _isRecording = false;
+        if (path != null) _audioPath = path;
+      });
+    } catch (e) {
+      debugPrint('Error stopping recording: $e');
+    }
+  }
+
+  Future<void> _playAudio() async {
+    if (_audioPath != null && File(_audioPath!).existsSync()) {
+      try {
+        await _audioPlayer.setFilePath(_audioPath!);
+        await _audioPlayer.play();
+      } catch (e) {
+        print('Error playing audio: $e');
+      }
+    }
+  }
 
   // Dummy data for demonstration
   List<UserMiniCexModel> dummyUsers = [
@@ -121,7 +192,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
       users: [],
     ),
     ActiveMiniCexModel(
-      title: 'Incompleted Mini Cex',
+      title: 'Rejected Mini Cex',
       date: 'Last entry: 10 April, 2025',
       status: 2,
       users: [],
@@ -131,11 +202,11 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
   Color getCardColor(int status) {
     switch (status) {
       case 0:
-        return Colors.yellow.shade300;
+        return Colors.yellow.shade100;
       case 1:
         return Colors.blue.shade300;
       case 2:
-        return Colors.red.shade300;
+        return Colors.red.shade200;
       case 3:
         return Colors.grey.shade300;
       default:
@@ -146,11 +217,11 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
   Color getUserCardColor(int status) {
     switch (status) {
       case 0:
-        return Colors.yellow.shade200;
+        return AppColors.mainYellowColor;
       case 1:
-        return Colors.blue.shade200;
+        return AppColors.mainBlueColor;
       case 2:
-        return Colors.red.shade200;
+        return Colors.red.shade100;
       case 3:
         return Colors.grey.shade200;
       default:
@@ -171,6 +242,160 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
       default:
         return Colors.grey.shade100;
     }
+  }
+
+  void _showRejectDialog(BuildContext context, String name) {
+    showDialog(
+      context: context,
+      builder:
+          (_) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            contentPadding: EdgeInsets.all(20),
+            content: StatefulBuilder(
+              builder:
+                  (context, setState) => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Confirmation',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+
+                      SizedBox(height: 12),
+                      Text(
+                        'Kindly Review your input before proceeding',
+                        style: TextStyle(
+                          fontWeight: FontWeight.normal,
+                          fontSize: 10,
+                        ),
+                      ),
+
+                      SizedBox(height: 12),
+
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Feedback (Optional)',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CustomFormField(
+                              hintText: "Enter your feedback here",
+                              onChanged: (value) {
+                                // Handle feedback input
+                              },
+                            ),
+                          ),
+                          SizedBox(width: 8),
+                          IconButton(
+                            icon: Icon(_isRecording ? Icons.stop : Icons.mic),
+                            color: Colors.blue,
+                            onPressed: () {
+                              if (_isRecording) {
+                                // Use parent setState to update icon
+                                setState(() {
+                                  _isRecording = false;
+                                  _stopRecording();
+                                });
+                              } else {
+                                setState(() {
+                                  _isRecording = true;
+                                  _startRecording();
+                                });
+                              }
+                            },
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.play_arrow),
+                            color: Colors.green,
+                            onPressed: _audioPath != null ? _playAudio : null,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 24),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // _speech.stop();
+                                Navigator.of(context).pop();
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.grey.shade400,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Text("Back"),
+                            ),
+                          ),
+                          SizedBox(width: 16),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // print('Date: $selectedDate');
+                                // print('Note: ${_noteController.text}');
+                                // _speech.stop();
+                                // Navigator.pop(context);
+                                Navigator.of(context).pop();
+                                _showSuccessDialog();
+                              },
+                              child: Text("Submit"),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Color(0xFF003366),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+            ),
+          ),
+    );
+  }
+
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder:
+          (context) => AlertDialog(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(Icons.close_rounded, color: Colors.red, size: 64),
+                SizedBox(height: 16),
+                Text(
+                  'Mini CEX Has Been Rejected!',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+    );
+    Future.delayed(Duration(seconds: 2), () {
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    });
   }
 
   @override
@@ -202,39 +427,71 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                               isExpanded ? null : assessment.status;
                         });
                       },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          vertical: 8.0,
-                          horizontal: 16,
+                      child: Card(
+                        color:
+                            (assessment.status == 0)
+                                ? const Color(0xFFFFF1C7)
+                                : (assessment.status == 1)
+                                ? const Color(0xFFBCDDFF)
+                                : (assessment.status == 2)
+                                ? const Color(0xFFFF9C9C)
+                                : const Color(0xFFE3E5E7),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.r),
                         ),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16.0,
-                          horizontal: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: getCardColor(assessment.status),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        elevation: 0,
+                        child: Stack(
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  assessment.title,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            Positioned(
+                              left: 0,
+                              top: 0,
+                              child: SizedBox(
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.white.withOpacity(0.6),
+                                  highlightColor: Colors.white,
+                                  child: Opacity(
+                                    opacity: 1,
+                                    child: Image.asset(
+                                      Assets.images.backgroundListview.path,
+                                      fit: BoxFit.contain,
+                                    ),
                                   ),
                                 ),
-                                Text(assessment.date),
-                              ],
+                              ),
                             ),
-                            Icon(
-                              isExpanded
-                                  ? Icons.keyboard_arrow_up
-                                  : Icons.keyboard_arrow_down,
-                              size: 28,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 16.h,
+                                right: 18.w,
+                                bottom: 12.h,
+                                top: 16.h,
+                              ),
+
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        assessment.title,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Text(assessment.date),
+                                    ],
+                                  ),
+                                  Icon(
+                                    isExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    size: 28,
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -393,6 +650,35 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                           // Show left Close and right Check
                                                           return Row(
                                                             children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  _showRejectDialog(
+                                                                    context,
+                                                                    'Reject Assessment',
+                                                                  );
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons.close,
+                                                                  color:
+                                                                      Colors
+                                                                          .red,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                  side: const BorderSide(
+                                                                    color:
+                                                                        Colors
+                                                                            .red,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                width: 8,
+                                                              ),
                                                               const SizedBox(
                                                                 width: 8,
                                                               ),
@@ -450,7 +736,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApprovedMiniCexKonsulen();
+                                                                  nav.toFilledRejectedMiniCexKonsulen();
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.close,
@@ -481,7 +767,9 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApproveAssessment();
+                                                                  nav.toFilledApproveAssessment(
+                                                                    1,
+                                                                  );
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons

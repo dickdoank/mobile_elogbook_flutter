@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/repository/model/model_view_teaching_stafff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 import '../../../../app/router/config/route_extention.dart';
 import '../../../../gen/assets.gen.dart';
@@ -17,18 +18,12 @@ class TeachingStaffScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: const Text('Teaching Staff'),
-        leading: IconButton(
-          icon: SvgPicture.asset(Assets.icons.backNavigator),
-          onPressed: () {
-            nav.toRepositoryKonsulen();
-          },
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Teaching Staff',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          nav.toRepository();
+        },
       ),
       body: Column(
         children: [
@@ -51,7 +46,10 @@ class TeachingStaffScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final doctor = doctorVM.doctors[index];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   child: Card(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),

@@ -12,10 +12,12 @@ import 'package:urolog/shared/common_widgets/division_picker.dart';
 import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
 class FilledMiniCexScreen extends StatefulWidget {
-  const FilledMiniCexScreen({super.key});
+  final int status;
+  const FilledMiniCexScreen({super.key, required this.status});
 
   @override
   State<FilledMiniCexScreen> createState() => _FilledMiniCexScreenState();
@@ -261,26 +263,12 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Mini Clinical Evaluation Exercise',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        leading: IconButton(
-          icon: SvgPicture.asset(Assets.icons.backNavigator),
-          onPressed: () {
-            Navigator.of(context).pop();
-            // NavigationScreen();
-          },
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Mini Clinical Evaluation Exercise',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -289,6 +277,40 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Card(
+                margin: const EdgeInsets.only(left: 0, right: 0),
+                elevation: 0,
+                color:
+                    (widget.status == 0)
+                        ? Colors.deepOrange.shade50
+                        : (widget.status == 1)
+                        ? Colors.green.shade50
+                        : (widget.status == 2)
+                        ? Colors.grey.shade50
+                        : Colors.deepOrange.shade50,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Text(
+                      (widget.status == 0)
+                          ? 'To Be Assessed'
+                          : (widget.status == 1)
+                          ? 'Approved'
+                          : (widget.status == 2)
+                          ? 'Rejected'
+                          : 'To Be Assessed',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               CustomTitleFormText(text: "Date"),
               CustomFormField(
                 isRead: true,

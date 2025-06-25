@@ -108,10 +108,10 @@ class _BottomNavBarWithSlidingIndicatorState
             duration: const Duration(milliseconds: 800),
             curve: Curves.easeOutCubic,
             left:
-                centerXs[widget.selectedIndex] -
-                widget.indicatorSize / 2 -
-                10, // ellipse wider than circle
-            bottom: 8, // a little lower for ellipse fitting
+                centerXs[widget.selectedIndex] - widget.indicatorSize / 2 - 10,
+            // ellipse wider than circle
+            bottom: 8,
+            // a little lower for ellipse fitting
             child: Container(
               width: widget.indicatorSize + 20, // ellipse: wider than circle
               height: widget.indicatorSize + 10, // ellipse: a bit taller
@@ -296,7 +296,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
           return NavBarIconData(
             iconAsset: item['icon']!,
             selectedColor: AppColors.primaryColor,
-            unselectedColor: AppColors.c737373,
+            unselectedColor: AppColors.primaryColor,
           );
         }).toList();
 
@@ -305,7 +305,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
       selectedIndex: _currentIndex,
       onTabSelected: _onItemTap,
       indicatorSize: 60,
-      iconSize: 24,
+      iconSize: 30,
       rowHeight: 64,
       horizontalPadding: 32,
     );
@@ -330,10 +330,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
         _showMiniCex = false;
       });
     }
-    if (label == "Account" && appData.read(kKeyIsLoggedIn) != true) {
-      nav.toLogin();
-      return;
-    }
+    // if (label == "Account" && appData.read(kKeyIsLoggedIn) != true) {
+    //   nav.toLogin();
+    //   return;
+    // }
     // Show popup when 'Add' tab is tapped
     if (label == "Add") {
       setState(() => _currentIndex = index);
@@ -399,79 +399,136 @@ class _NavigationScreenState extends State<NavigationScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black, // text color
-                      side: const BorderSide(
-                        color: Color(0xFFA7D6FF), // Border color #A7D6FF
-                        width: 1,
-                      ),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  elevation: 0,
+                  color: AppColors.mainBlueColor,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () {
                       Navigator.of(context).pop();
                       setState(() {
                         _currentIndex = 0;
                         nav.toEPA();
                       });
                     },
-                    child: const Text('EPA Assessment'),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 8,
+                          top: 8,
+                          child: Opacity(
+                            opacity: 0.20,
+                            child: SvgPicture.asset(
+                              Assets.icons.epaAssessmentIcon,
+                              height: 60,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 14),
+                          child: Center(
+                            child: Text(
+                              'EPA Assessment',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      side: const BorderSide(
-                        color: Color(0xFFA7D6FF),
-                        width: 1,
-                      ),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  elevation: 0,
+                  color: AppColors.mainGreenColor,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () {
                       Navigator.of(context).pop();
                       setState(() {
                         _currentIndex = 0;
                         nav.toResearch();
                       });
                     },
-                    child: const Text('Research'),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          right: 0,
+                          top: 8,
+                          child: Opacity(
+                            opacity: 0.60,
+                            child: SvgPicture.asset(
+                              Assets.icons.coloredResearchIcon,
+                              height: 40,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 14),
+                          child: Center(
+                            child: Text(
+                              'Research',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      side: const BorderSide(
-                        color: Color(0xFFA7D6FF),
-                        width: 1,
-                      ),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  elevation: 0,
+                  color: AppColors.mainPurpleColor,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () {
                       Navigator.of(context).pop();
                       setState(() {
                         _currentIndex = 0;
                         nav.toMiniEx();
                       });
                     },
-                    child: const Text('Mini CEX 3'),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 8,
+                          top: 8,
+                          child: Opacity(
+                            opacity: 0.60,
+                            child: SvgPicture.asset(
+                              Assets.icons.coloredMiniCexIcon,
+                              height: 40,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 14),
+                          child: Center(
+                            child: Text(
+                              'Mini CEX',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -483,6 +540,15 @@ class _NavigationScreenState extends State<NavigationScreen> {
     // Do NOT set _currentIndex = 0 here, so the Add tab stays selected
   }
 }
+
+final Gradient defaultBgGradient = LinearGradient(
+  colors: [
+    AppColors.mainBlueColor,
+    AppColors.mainBlueSecondColor.withOpacity(0.7),
+  ],
+  begin: Alignment.bottomLeft,
+  end: Alignment.topRight,
+);
 
 // unchanged:
 class UserGenaralPage extends StatelessWidget {

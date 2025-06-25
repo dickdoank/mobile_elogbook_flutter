@@ -2,12 +2,14 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 
 class CardListSection extends StatelessWidget {
   final List<String> items;
   final void Function(int index, String text)? onItemTap;
   final Color Function(int index)? cardColorBuilder;
-  final IconData Function(int index)? iconBuilder;
+  final String Function(int index)? iconBuilder;
   final Color Function(int index)? iconColorBuilder;
   final Color Function(int index)? iconGradientColorBuilder;
 
@@ -79,18 +81,10 @@ class CardListSection extends StatelessWidget {
                             // Blurred shadow layer
 
                             // Gradient icon layer
-                            ShaderMask(
-                              shaderCallback: (Rect bounds) {
-                                return LinearGradient(
-                                  colors: [
-                                    iconGradientColorBuilder!(idx),
-                                    iconColor,
-                                  ],
-                                  begin: Alignment.bottomLeft,
-                                  end: Alignment.topRight,
-                                ).createShader(bounds);
-                              },
-                              child: Icon(icon, color: Colors.white, size: 24),
+                            SvgPicture.asset(
+                              iconBuilder!(idx),
+                              height: 20.w,
+                              width: 20.w,
                             ),
                           ],
                         ),

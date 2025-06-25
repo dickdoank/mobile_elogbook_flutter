@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/konsulen/research/presentation/view_model/research_konsulen_model.dart';
+import 'package:urolog/gen/assets.gen.dart';
 
 class ResearchScreenKonsulen extends StatefulWidget {
   const ResearchScreenKonsulen({super.key});
@@ -158,39 +161,71 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                               isExpanded ? null : assessment.status;
                         });
                       },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          vertical: 8.0,
-                          horizontal: 16,
+                      child: Card(
+                        color:
+                            (assessment.status == 0)
+                                ? const Color(0xFFFFF1C7)
+                                : (assessment.status == 1)
+                                ? const Color(0xFFBCDDFF)
+                                : (assessment.status == 2)
+                                ? const Color(0xFFFF9C9C)
+                                : const Color(0xFFE3E5E7),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.r),
                         ),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16.0,
-                          horizontal: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: getCardColor(assessment.status),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        elevation: 0,
+                        child: Stack(
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  assessment.title,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            Positioned(
+                              left: 0,
+                              top: 0,
+                              child: SizedBox(
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.white.withOpacity(0.6),
+                                  highlightColor: Colors.white,
+                                  child: Opacity(
+                                    opacity: 1,
+                                    child: Image.asset(
+                                      Assets.images.backgroundListview.path,
+                                      fit: BoxFit.contain,
+                                    ),
                                   ),
                                 ),
-                                Text(assessment.date),
-                              ],
+                              ),
                             ),
-                            Icon(
-                              isExpanded
-                                  ? Icons.keyboard_arrow_up
-                                  : Icons.keyboard_arrow_down,
-                              size: 28,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 16.h,
+                                right: 18.w,
+                                bottom: 12.h,
+                                top: 16.h,
+                              ),
+
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        assessment.title,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Text(assessment.date),
+                                    ],
+                                  ),
+                                  Icon(
+                                    isExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    size: 28,
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),

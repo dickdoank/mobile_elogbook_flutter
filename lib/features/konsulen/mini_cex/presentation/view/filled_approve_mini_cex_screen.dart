@@ -160,6 +160,7 @@ class _FilledApproveMiniCexScreenBodyState
                     university: 'Universitas Indonesia',
                     notificationIcon: false,
                     notificationIconData: Icons.notifications_none,
+                    showNotification: false,
                   ),
                   Card(
                     color: Color(0xFFFFF6DA),
@@ -186,42 +187,6 @@ class _FilledApproveMiniCexScreenBodyState
                                     'Procedure Log',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(1, 0),
-                                  child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      nav.toFilledEpaAssessment();
-                                    },
-                                    icon: const Text(
-                                      'Detail',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                    label: const Icon(
-                                      Icons.arrow_forward_ios,
-                                      size: 12,
-                                    ),
-                                    style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(
-                                        color: Colors.black,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(24),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                        vertical: 0,
-                                      ),
-                                      backgroundColor: Colors.transparent,
-                                      elevation: 0,
-                                      foregroundColor: Colors.black,
-                                      minimumSize: const Size(0, 30),
                                     ),
                                   ),
                                 ),
@@ -296,13 +261,13 @@ class _FilledApproveMiniCexScreenBodyState
                                       73,
                                       0,
                                     ),
-                                    child: Text('Procedure'),
+                                    child: Text('Exam Number'),
                                   ),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional(-1, 0),
                                   child: Text(
-                                    'TURP',
+                                    '1',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -321,16 +286,16 @@ class _FilledApproveMiniCexScreenBodyState
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                       0,
                                       0,
-                                      30,
+                                      85,
                                       0,
                                     ),
-                                    child: Text('Entrusment Level'),
+                                    child: Text('Division'),
                                   ),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional(-1, 0),
                                   child: Text(
-                                    'Indirect Supervision',
+                                    'Oncology',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -339,6 +304,156 @@ class _FilledApproveMiniCexScreenBodyState
                               ],
                             ),
                             SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      97,
+                                      0,
+                                    ),
+                                    child: Text('Focus'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    'Collections',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 5.h),
+                  Card(
+                    color: Color(0xFFFFF6DA),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    'Assessment',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      107,
+                                      0,
+                                    ),
+                                    child: Text('Date'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    '20-04-2025',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      104,
+                                      0,
+                                    ),
+                                    child: Text('Time'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    '12.02',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                      0,
+                                      0,
+                                      73,
+                                      0,
+                                    ),
+                                    child: Text('Assessed By'),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(-1, 0),
+                                  child: Text(
+                                    'dr. Sanjaya',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            SizedBox(height: 4),
+
                             Row(
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.start,
@@ -367,9 +482,60 @@ class _FilledApproveMiniCexScreenBodyState
                               child: Padding(
                                 padding: EdgeInsets.all(10),
                                 child: Text(
-                                  'During procedure I still have difficulty with hemostasis.',
+                                  'Feedback notes: Resident has shown significant improvement in hemostasis techniques, but still needs to work on speed and efficiency during the procedure.',
                                   textAlign: TextAlign.left,
                                 ),
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Card(
+                              elevation: 0,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Play/Pause button
+                                  IconButton(
+                                    icon: Icon(
+                                      false
+                                          ? Icons.pause_circle_filled
+                                          : Icons.play_circle_fill,
+                                      color: Colors.blueAccent,
+                                      size: 36,
+                                    ),
+                                    onPressed: () {
+                                      // Toggle play/pause state
+                                    },
+                                  ),
+                                  SizedBox(width: 16),
+                                  // (Optional) Title or description
+                                  // Media length and progress bar
+                                  Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "01:23", // Replace with actual media length
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 200,
+                                        child: LinearProgressIndicator(
+                                          value:
+                                              0.4, // Replace with actual progress
+                                          backgroundColor: Colors.grey.shade200,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                Colors.blueAccent,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
                             SizedBox(height: 4),
@@ -496,11 +662,16 @@ class _FilledApproveMiniCexScreenBodyState
                               child: SizedBox(
                                 width: 1,
                                 child: CustomFormField(
-                                  isRead: true,
-                                  hintText: "0",
-                                  suffixIcon: Icon(
-                                    Icons.timer,
-                                    color: Colors.grey,
+                                  hintText: "30",
+                                  suffixIcon: Padding(
+                                    padding: EdgeInsets.only(
+                                      right: 8.0,
+                                      top: 15,
+                                    ),
+                                    child: Text(
+                                      'minutes',
+                                      style: TextStyle(color: Colors.grey),
+                                    ),
                                   ),
                                   onChanged: (value) {
                                     // Handle feedback input
@@ -519,24 +690,31 @@ class _FilledApproveMiniCexScreenBodyState
                             ),
                             SizedBox(width: 16),
                             Expanded(
-                              child: CustomFormField(
-                                isRead: true,
-                                width: 1.w,
-                                hintText: "0",
-                                suffixIcon: Icon(
-                                  Icons.timer,
-                                  color: Colors.grey,
+                              child: SizedBox(
+                                width: 1,
+                                child: CustomFormField(
+                                  hintText: "12",
+                                  suffixIcon: Padding(
+                                    padding: EdgeInsets.only(
+                                      right: 8.0,
+                                      top: 15,
+                                    ),
+                                    child: Text(
+                                      'minutes',
+                                      style: TextStyle(color: Colors.grey),
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    // Handle feedback input
+                                  },
                                 ),
-                                onChanged: (value) {
-                                  // Handle feedback input
-                                },
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 16),
                         CustomTitleFormText(
-                          text: "Student Satisfaction with MiniCEX",
+                          text: "Accessor Satisfaction with MiniCEX",
                         ),
                         RatingSelector(
                           enabled: false,
@@ -546,41 +724,6 @@ class _FilledApproveMiniCexScreenBodyState
                           },
                         ),
                         const SizedBox(height: 16),
-                        Text(
-                          "Feedback (Opsional)",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.sp,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: CustomFormField(
-                                isRead: true,
-                                hintText: "Enter your feedback here",
-                                onChanged: (value) {
-                                  // Handle feedback input
-                                },
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            IconButton(
-                              icon: Icon(_isRecording ? Icons.stop : Icons.mic),
-                              color: Colors.blue,
-                              disabledColor: Colors.grey,
-                              onPressed: null,
-                            ),
-                            IconButton(
-                              icon: Icon(Icons.play_arrow),
-                              color: Colors.green,
-                              disabledColor: Colors.grey,
-                              onPressed: null,
-                            ),
-                          ],
-                        ),
                       ],
                     ),
                   ),

@@ -26,7 +26,8 @@ class AssessmentKonsulenRoute {
         path: '/filled_approve_assessment',
         name: 'filled_approve_assessment', // Added name
         builder: (context, state) {
-          return FilledApproveAssessmentScreen();
+          final status = state.extra as int;
+          return FilledApproveAssessmentScreen(status: status);
         },
       ),
     ];

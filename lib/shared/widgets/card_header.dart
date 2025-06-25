@@ -20,6 +20,7 @@ class CardHeader extends StatelessWidget {
   final IconData notificationIconData;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onProfileTap;
+  final bool showNotification;
 
   const CardHeader({
     super.key,
@@ -27,6 +28,7 @@ class CardHeader extends StatelessWidget {
     required this.name,
     required this.position,
     this.notificationIcon = true,
+    this.showNotification = true,
     this.notificationIconData = Icons.notifications,
     required this.semester,
     required this.university,
@@ -114,13 +116,15 @@ class CardHeader extends StatelessWidget {
                           ],
                         ),
                       ),
-                      InkWell(
-                        onTap: onNotificationTap,
-                        borderRadius: BorderRadius.circular(20),
-                        child: NotificationIcon(
-                          hasNotification: notificationIcon,
-                        ),
-                      ),
+                      showNotification
+                          ? InkWell(
+                            onTap: onNotificationTap,
+                            borderRadius: BorderRadius.circular(20),
+                            child: NotificationIcon(
+                              hasNotification: notificationIcon,
+                            ),
+                          )
+                          : SizedBox(height: 0),
                     ],
                   ),
                 ),

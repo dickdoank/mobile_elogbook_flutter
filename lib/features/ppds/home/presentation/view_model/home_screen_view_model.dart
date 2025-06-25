@@ -7,6 +7,7 @@ import 'package:urolog/features/ppds/home/data/repositories/dashboard_graphic_rx
 import 'package:urolog/features/ppds/home/data/repositories/dashboard_ppds_rx.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
 import 'package:urolog/features/ppds/home/model/procedure_log_chart_response_model.dart';
+import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
 
 class HomeScreenViewModel extends ChangeNotifier {
@@ -33,7 +34,7 @@ class HomeScreenViewModel extends ChangeNotifier {
 
   final List<String> procedureLogListItems = [
     'Active Assessment',
-    'Completed Assessment',
+    'Accepted Assessment',
     'Expired Assessment',
   ];
 
@@ -67,10 +68,10 @@ class HomeScreenViewModel extends ChangeNotifier {
   ];
 
   final List<String> iconPaths = [
-    'assets/icons/epa_icon.svg',
-    'assets/icons/procedures_icon.svg',
-    'assets/icons/research_icon.svg',
-    'assets/icons/completed_icon.svg',
+    Assets.icons.coloredEpaCardIcon,
+    Assets.icons.coloredProceduredPerfIcon,
+    Assets.icons.coloredResearchIcon,
+    Assets.icons.coloredCompetencyIcon,
   ];
 
   int _selectedTab = 0;

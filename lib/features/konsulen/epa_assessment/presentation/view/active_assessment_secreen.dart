@@ -1,13 +1,18 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
+import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 import '../view_model/active_assessment_model.dart';
 
@@ -117,11 +122,11 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
       case 0:
         return 'Pending';
       case 1:
-        return 'Approved';
+        return 'Approve';
       case 2:
         return 'Rejected';
       default:
-        return 'Unknown';
+        return 'Expired';
     }
   }
 
@@ -200,7 +205,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   Color getCardColor(int status) {
     switch (status) {
       case 0:
-        return Colors.yellow.shade300;
+        return AppColors.mainYellowThirdColor;
       case 1:
         return Colors.blue.shade300;
       case 2:
@@ -215,11 +220,11 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   Color getUserCardColor(int status) {
     switch (status) {
       case 0:
-        return Colors.yellow.shade200;
+        return AppColors.mainYellowColor;
       case 1:
-        return Colors.blue.shade200;
+        return AppColors.mainBlueColor;
       case 2:
-        return Colors.red.shade200;
+        return Colors.red.shade100;
       case 3:
         return Colors.grey.shade200;
       default:
@@ -230,7 +235,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   Color getUserAssessmentCardColor(int status) {
     switch (status) {
       case 0:
-        return Colors.yellow.shade100;
+        return AppColors.mainYellowColor;
       case 1:
         return Colors.blue.shade100;
       case 2:
@@ -399,16 +404,12 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Procedure Log'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Procedure Log',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -425,39 +426,71 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                               isExpanded ? null : assessment.status;
                         });
                       },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          vertical: 8.0,
-                          horizontal: 16,
+                      child: Card(
+                        color:
+                            (assessment.status == 0)
+                                ? const Color(0xFFFFF1C7)
+                                : (assessment.status == 1)
+                                ? const Color(0xFFBCDDFF)
+                                : (assessment.status == 2)
+                                ? const Color(0xFFFF9C9C)
+                                : const Color(0xFFE3E5E7),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.r),
                         ),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16.0,
-                          horizontal: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: getCardColor(assessment.status),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        elevation: 0,
+                        child: Stack(
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  assessment.title,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            Positioned(
+                              left: 0,
+                              top: 0,
+                              child: SizedBox(
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.white.withOpacity(0.6),
+                                  highlightColor: Colors.white,
+                                  child: Opacity(
+                                    opacity: 1,
+                                    child: Image.asset(
+                                      Assets.images.backgroundListview.path,
+                                      fit: BoxFit.contain,
+                                    ),
                                   ),
                                 ),
-                                Text(assessment.date),
-                              ],
+                              ),
                             ),
-                            Icon(
-                              isExpanded
-                                  ? Icons.keyboard_arrow_up
-                                  : Icons.keyboard_arrow_down,
-                              size: 28,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 16.h,
+                                right: 18.w,
+                                bottom: 12.h,
+                                top: 16.h,
+                              ),
+
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        assessment.title,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Text(assessment.date),
+                                    ],
+                                  ),
+                                  Icon(
+                                    isExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    size: 28,
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -673,7 +706,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApproveAssessment();
+                                                                  nav.toApproveEpaAssessmentFeedback(
+                                                                    'approved',
+                                                                  );
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.check,
@@ -699,7 +734,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApproveAssessment();
+                                                                  nav.toApproveRejectedAssesmentKonsulen();
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.close,
@@ -724,13 +759,43 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                           );
                                                         } else if (assessment
                                                                 .status ==
-                                                            3) {
+                                                            2) {
                                                           // Show Expired
                                                           return Row(
                                                             children: [
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toFilledApproveAssessment();
+                                                                  nav.toResearchRejectedKonsulen(
+                                                                    2,
+                                                                  );
+                                                                },
+                                                                icon: const Icon(
+                                                                  Icons
+                                                                      .hourglass_empty,
+                                                                  color:
+                                                                      Colors
+                                                                          .grey,
+                                                                ),
+                                                                style: IconButton.styleFrom(
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .grey
+                                                                          .shade400,
+                                                                  shape:
+                                                                      const CircleBorder(),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        } else {
+                                                          // Show Expired
+                                                          return Row(
+                                                            children: [
+                                                              IconButton(
+                                                                onPressed: () {
+                                                                  nav.toResearchRejectedKonsulen(
+                                                                    3,
+                                                                  );
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons

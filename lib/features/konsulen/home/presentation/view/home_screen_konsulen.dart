@@ -3,16 +3,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_accordion_view.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_view.dart';
+
 import 'package:urolog/features/konsulen/home/presentation/widgets/horizontal_sliding_card.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/notification_card.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic_konsulen.dart';
 import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class HomeScreenKonsulen extends StatelessWidget {
   const HomeScreenKonsulen({super.key});
@@ -46,15 +48,16 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<HomeScreenKonsulenViewModel>();
 
-    return SafeArea(
-      child: Container(
-        color: Colors.white,
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: 10.h),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(width: 10.w),
                   Image.asset(
@@ -64,7 +67,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 5.h),
+              SizedBox(height: 10.h),
               CardHeader(
                 profileImage: Icons.home,
                 name: vm.name,
@@ -80,37 +83,98 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
               //   icon: Icons.campaign_rounded,
               //   message: '3 new achievements!',
               // ),
+              SizedBox(height: 16.h),
               TitleText(text: "Dashboard", fontWeight: FontWeight.bold),
-              SizedBox(height: 5.h),
+              SizedBox(height: 10.h),
               TabScreenKonsulen(
                 selectedTab: vm.selectedTab,
                 onTabChanged: vm.setSelectedTab,
               ),
               SizedBox(height: 16.h),
-              HorizontalSlidingCardList(
+              HorizontalSlidingCardListKonsulen(
                 icons:
                     vm.iconPathsKonsulen
-                        .map((path) => CardIcon.asset(path, isSvg: true))
+                        .map(
+                          (path) => CardIconKonsulen.asset(path, isSvg: true),
+                        )
                         .toList(),
                 numbers: vm.numbers,
                 texts: vm.texts,
               ),
               SizedBox(height: 16.h),
-              CardListSection(
+              CardListSectionKonsulen(
                 items: vm.cardListItems,
+                iconBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return Assets.icons.newEpaIcon;
+                    case 1:
+                      return Assets.icons.newResearchIcon;
+                    case 2:
+                      return Assets.icons.newRepositoryIcon;
+                    case 3:
+                      return Assets.icons.newMinicexIcon;
+                    default:
+                      return Assets.icons.newEpaIcon;
+                  }
+                },
+                iconColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueSecondColor;
+                    case 1:
+                      return AppColors.mainGreenSecondColor;
+                    case 2:
+                      return AppColors.mainYellowSecondColor;
+                    case 3:
+                      return AppColors.mainPurpleSecondColor;
+                    default:
+                      return AppColors.mainBlueSecondColor;
+                  }
+                },
+                iconGradientColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueThirdColor;
+                    case 1:
+                      return AppColors.mainGreenThirdColor;
+                    case 2:
+                      return AppColors.mainYellowThirdColor;
+                    case 3:
+                      return AppColors.mainPurpleThirdColor;
+                    default:
+                      return AppColors.mainBlueThirdColor;
+                  }
+                },
+                cardColorBuilder: (index) {
+                  switch (index) {
+                    case 0:
+                      return AppColors.mainBlueColor;
+                    case 1:
+                      return AppColors.mainGreenColor;
+                    case 2:
+                      return AppColors.mainYellowColor;
+                    case 3:
+                      return AppColors.mainPurpleColor;
+                    default:
+                      return AppColors.mainBlueColor;
+                  }
+                },
                 onItemTap: (index, text) {
-                  // nav.toEpaKonsulen();
                   if (index == 0) {
                     nav.toEpaKonsulen();
                   } else if (index == 1) {
                     nav.toResearchListKonsulen();
                   } else if (index == 2) {
-                    nav.toRepositoryKonsulen();
+                    nav.toRepository();
                   } else if (index == 3) {
                     nav.toMiniCexKonsulen();
                   }
+                  // nav.toEpaProcedureLog();
+                  // Add your dynamic logic here (navigation, state update, etc.)
                 },
               ),
+              SizedBox(height: 20.h),
             ],
           ),
         ),

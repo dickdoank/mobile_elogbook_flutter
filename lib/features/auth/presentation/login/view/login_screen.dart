@@ -321,40 +321,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.cF7F8FB,
-              foregroundColor: AppColors.primaryColor,
-              side: BorderSide(color: AppColors.cACB7BD, width: 0.4),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            onPressed: () {
-              _studentIdController.text = 'taufit23';
-              _passwordController.text = '12345678';
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.play_arrow),
-                SizedBox(width: 8),
-                Text(
-                  'Admin',
-                  style: TextFontStyle.headline12w600c0C89BFstyleLexend
-                      .copyWith(color: AppColors.c2A3A8F),
-                ),
-                SizedBox(width: 16),
-                Text(
-                  '(taufit23 / 12345678)',
-                  style: TextFontStyle.headline12w400cF1F1F1styleLexend,
-                ),
-              ],
-            ),
-          ),
-        ),
       ],
     );
   }

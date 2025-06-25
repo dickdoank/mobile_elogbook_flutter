@@ -14,6 +14,8 @@ import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_detail.dart';
 import 'package:urolog/shared/widgets/card_detail_two_button.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
+import 'package:urolog/shared/widgets/card_list_view_detail.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class ExpiredAssessment extends StatelessWidget {
   const ExpiredAssessment({super.key});
@@ -43,48 +45,28 @@ class _ExpiredAssessmentBody extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Expired Assessment'),
-          leading: IconButton(
-            icon: SvgPicture.asset(Assets.icons.backNavigator),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
+        appBar: CustomAppBar(
+          title: 'Expired Assessment',
+          onBackPressed: () {
+            // Custom back action or fallback to Navigator.pop()
+            Navigator.of(context).pop();
+          },
         ),
         backgroundColor: Colors.white,
-        body: Container(
-          color: Colors.white,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-            child: Column(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: 4.h, bottom: 8.h),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CardDetailTwoButton(
-                        leftTexts: [
-                          '01 -01-2025 09:30',
-                          'Operasi TURP',
-                          'dr.Sanjaya Sp.U. (K)',
-                        ],
-                        button1Icon: Icons.hourglass_empty,
-                        showButton2: false,
-                        onButton1Tap: () {
-                          // Handle button tap
-                          nav.toApproveEpaAssessment();
-                        },
-                      ),
-                    ],
-                  ),
-                ),
+        body: Padding(
+          padding: EdgeInsets.only(top: 4.h, bottom: 8.h),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: CardListViewDetail(
+              leftTexts: [
+                '01 -01-2025 09:30',
+                'Operasi TURP',
+                'dr.Sanjaya Sp.U. (K)',
               ],
+              status: 'expired',
+              onItemTap: (index, text) {
+                nav.toApproveEpaAssessment();
+              },
             ),
           ),
         ),

@@ -110,15 +110,15 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await getProfile(role: "Konsulen").then((value) async {
         if (value != null) {
           try {
-            var resp = KonsulenProfileResponseModel.fromJson(value.data);
-
             await appData.write(kKeyMajorName, '');
-            await appData.write(
-              kKeyUniversityName,
-              resp.data.konsulen.universitas?.nama,
-            );
+            // await appData.write(
+            //   kKeyUniversityName,
+            //   resp.data.konsulen.universitas?.nama,
+            // );
+            await appData.write(kKeyUniversityName, "");
+            // var resp = KonsulenProfileResponseModel.fromJson(value.data);
           } catch (e) {
-            await appData.write(kKeyIsLoggedIn, false);
+            // await appData.write(kKeyIsLoggedIn, false);
             DioSingleton.instance.update("");
             log('Error saving profile image or phone: $e');
           }

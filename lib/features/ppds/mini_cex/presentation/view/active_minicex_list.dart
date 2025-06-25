@@ -15,6 +15,8 @@ import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_detail.dart';
 import 'package:urolog/shared/widgets/card_detail_two_button.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
+import 'package:urolog/shared/widgets/card_list_view_detail.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class ActiveMinicexList extends StatefulWidget {
   final int status;
@@ -27,52 +29,51 @@ class ActiveMinicexList extends StatefulWidget {
 class _ActiveMinicexListBody extends State<ActiveMinicexList> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
+    return Scaffold(
+      appBar: CustomAppBar(
+        title:
             widget.status == 0
                 ? 'Active Mini CEX'
                 : widget.status == 1
                 ? 'Completed Mini CEX'
                 : 'Rejected Mini CEX',
-          ),
-          leading: IconButton(
-            icon: SvgPicture.asset(Assets.icons.backNavigator),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-        ),
-        backgroundColor: Colors.white,
-        body: Container(
-          color: Colors.white,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: CardDetailTwoButton(
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
+      ),
+      backgroundColor: Colors.white,
+      body: Container(
+        color: Colors.white,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              child: CardListViewDetail(
                 leftTexts: [
                   '01 -01-2025 09:30',
-                  'Exam Attempt Number 1',
+                  'EXAM ATTEMPT Number 1',
                   'dr.Sanjaya Sp.U. (K)',
                 ],
-                button1Icon:
-                    widget.status == 0
-                        ? Icons.timer
-                        : widget.status == 1
-                        ? Icons.check_circle
-                        : Icons.close,
-                button1Color: Colors.deepOrange.shade300,
-                showButton2: false,
-                onButton1Tap: () {
-                  // Handle button tap
-                  nav.toFiledMiniCex();
+                onItemTap: (index, text) {
+                  widget.status == 0
+                      ? nav.toFiledMiniCex(0)
+                      : widget.status == 1
+                      ? nav.toFiledMiniCex(1)
+                      : widget.status == 2
+                      ? nav.toFiledMiniCex(2)
+                      : nav.toFiledMiniCex(0);
                 },
+                status:
+                    widget.status == 0
+                        ? 'active'
+                        : widget.status == 1
+                        ? 'completed'
+                        : widget.status == 2
+                        ? 'rejected'
+                        : 'active',
               ),
             ),
           ),

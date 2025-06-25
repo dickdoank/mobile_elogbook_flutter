@@ -22,6 +22,17 @@ class ApproveMiniCexScreen extends StatefulWidget {
 }
 
 int _expandedIndex = -1;
+final List<String> overallScoreOptions = [
+  'A',
+  'A-',
+  'B+',
+  'B',
+  'B-',
+  'C+',
+  'C',
+  'D',
+  'E',
+];
 final List<Map<String, String>> gradeOptions = [
   {'value': 'A', 'desc': '85-100: Superior'},
   {'value': 'A-', 'desc': '80-84: Superior'},
@@ -181,7 +192,7 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                                   alignment: AlignmentDirectional(1, 0),
                                   child: OutlinedButton.icon(
                                     onPressed: () {
-                                      nav.toFilledEpaAssessment();
+                                      nav.toFilledApprovedMiniCexKonsulen();
                                     },
                                     icon: const Text(
                                       'Detail',
@@ -494,14 +505,30 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                             ),
                             SizedBox(width: 16),
                             Expanded(
-                              child: CustomFormField(
-                                hintText: "0",
-                                suffixIcon: Icon(
-                                  Icons.timer,
-                                  color: Colors.grey,
+                              child: DropdownButtonFormField<String>(
+                                value: null,
+                                decoration: InputDecoration(
+                                  hintText: '',
+                                  border: OutlineInputBorder(),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
                                 ),
+                                items: [
+                                  DropdownMenuItem<String>(
+                                    value: null,
+                                    child: Text(''),
+                                  ),
+                                  ...overallScoreOptions.map(
+                                    (val) => DropdownMenuItem<String>(
+                                      value: val,
+                                      child: Text(val),
+                                    ),
+                                  ),
+                                ],
                                 onChanged: (value) {
-                                  // Handle feedback input
+                                  // Handle dropdown value change
                                 },
                               ),
                             ),
@@ -529,9 +556,15 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                                 width: 1,
                                 child: CustomFormField(
                                   hintText: "0",
-                                  suffixIcon: Icon(
-                                    Icons.timer,
-                                    color: Colors.grey,
+                                  suffixIcon: Padding(
+                                    padding: EdgeInsets.only(
+                                      right: 8.0,
+                                      top: 15,
+                                    ),
+                                    child: Text(
+                                      'minutes',
+                                      style: TextStyle(color: Colors.grey),
+                                    ),
                                   ),
                                   onChanged: (value) {
                                     // Handle feedback input
@@ -553,9 +586,12 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                               child: CustomFormField(
                                 width: 1.w,
                                 hintText: "0",
-                                suffixIcon: Icon(
-                                  Icons.timer,
-                                  color: Colors.grey,
+                                suffixIcon: Padding(
+                                  padding: EdgeInsets.only(right: 8.0, top: 15),
+                                  child: Text(
+                                    'minutes',
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
                                 ),
                                 onChanged: (value) {
                                   // Handle feedback input
@@ -566,7 +602,7 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                         ),
                         const SizedBox(height: 16),
                         CustomTitleFormText(
-                          text: "Student Satisfaction with MiniCEX",
+                          text: "Accessor Satisfaction with MiniCEX",
                         ),
                         RatingSelector(
                           onChanged: (value) {
@@ -575,7 +611,7 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          "Feedback (Opsional)",
+                          "Notes (Opsional)",
                           textAlign: TextAlign.left,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,

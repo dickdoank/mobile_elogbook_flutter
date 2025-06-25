@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
 
 class HomeScreenKonsulenViewModel extends ChangeNotifier {
@@ -18,19 +19,19 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   ];
 
   final List<String> cardListItems = [
-    'Entrustable Professional Activity (EPA) Procedure Log',
+    'EPA Assessment',
     'Research',
     'Repository',
-    'MINI CEK',
+    'MINI CEX',
   ];
 
-  final List<int> numbers = [0, 0, 0, 0];
+  final List<int> numbers = [0, 0];
 
-  final List<String> texts = ["EPA Assesed", "Procedures Performed"];
+  final List<String> texts = ["EPA Assessed", "Research Assessed"];
 
   final List<String> iconPathsKonsulen = [
-    'assets/icons/epa_icon.svg',
-    'assets/icons/procedures_icon.svg',
+    Assets.icons.coloredEpaCardIcon,
+    Assets.icons.coloredProceduredPerfIcon,
   ];
 
   int _selectedTab = 0;

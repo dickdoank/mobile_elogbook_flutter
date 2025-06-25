@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class NotificationPpdsScreen extends StatefulWidget {
   const NotificationPpdsScreen({super.key});
@@ -83,16 +84,12 @@ class _NotificationPpdsScreenState extends State<NotificationPpdsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Notification'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+      appBar: CustomAppBar(
+        title: 'Notification',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          Navigator.of(context).pop();
+        },
       ),
       body: ListView(
         children:

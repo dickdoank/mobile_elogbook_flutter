@@ -25,15 +25,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Procedure Log',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      title: 'Procedure Logs',
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const ActiveAssessmentSecreen(),
     );
   }
 }
-  /*const _EpaAssessmentBody();
+
+/*const _EpaAssessmentBody();
 
   @override
   Widget build(BuildContext context) {
