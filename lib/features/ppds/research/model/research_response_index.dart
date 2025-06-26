@@ -82,6 +82,8 @@ class Datum {
   String mahasiswaId;
   @HiveField(10)
   String nama;
+  @HiveField(11)
+  StateStatuses stateStatus;
 
   Datum({
     required this.desc,
@@ -94,6 +96,7 @@ class Datum {
     required this.mahasiswa,
     required this.mahasiswaId,
     required this.nama,
+    required this.stateStatus,
   });
 
   Datum copyWith({
@@ -107,6 +110,7 @@ class Datum {
     Mahasiswa? mahasiswa,
     String? mahasiswaId,
     String? nama,
+    StateStatuses? stateStatus,
   }) => Datum(
     desc: desc ?? this.desc,
     fileLink: fileLink ?? this.fileLink,
@@ -118,6 +122,7 @@ class Datum {
     mahasiswa: mahasiswa ?? this.mahasiswa,
     mahasiswaId: mahasiswaId ?? this.mahasiswaId,
     nama: nama ?? this.nama,
+    stateStatus: stateStatus ?? this.stateStatus,
   );
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
@@ -133,6 +138,7 @@ class Datum {
     mahasiswa: Mahasiswa.fromJson(json["mahasiswa"]),
     mahasiswaId: json["mahasiswa_id"],
     nama: json["nama"],
+    stateStatus: StateStatuses.fromJson(json["state_status"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -146,6 +152,7 @@ class Datum {
     "mahasiswa": mahasiswa.toJson(),
     "mahasiswa_id": mahasiswaId,
     "nama": nama,
+    "state_status": stateStatus.toJson(),
   };
 }
 
@@ -616,5 +623,57 @@ class Mahasiswa {
     "universitas_id": universitasId,
     "user_id": userId,
     "village_id": villageId,
+  };
+}
+
+@HiveType(typeId: 8)
+class StateStatuses {
+  @HiveField(1)
+  String category;
+  @HiveField(2)
+  String desc;
+  @HiveField(3)
+  int id;
+  @HiveField(4)
+  String name;
+  @HiveField(5)
+  String type;
+
+  StateStatuses({
+    required this.category,
+    required this.desc,
+    required this.id,
+    required this.name,
+    required this.type,
+  });
+
+  StateStatus copyWith({
+    String? category,
+    String? desc,
+    int? id,
+    String? name,
+    String? type,
+  }) => StateStatus(
+    category: category ?? this.category,
+    desc: desc ?? this.desc,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    type: type ?? this.type,
+  );
+
+  factory StateStatuses.fromJson(Map<String, dynamic> json) => StateStatuses(
+    category: json["category"],
+    desc: json["desc"],
+    id: json["id"],
+    name: json["name"],
+    type: json["type"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "category": category,
+    "desc": desc,
+    "id": id,
+    "name": name,
+    "type": type,
   };
 }

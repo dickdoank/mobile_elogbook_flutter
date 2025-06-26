@@ -35,6 +35,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2024-07-15 13:30:34",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -175,6 +182,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2024-06-04 05:47:50",
+      "state_status": {
+        "id": 16,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Inisiated",
+        "desc": "Inisiated For Uncheck UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -315,6 +329,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2024-12-19 21:49:03",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -455,6 +476,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2025-05-22 20:11:36",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      }  ,
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -595,6 +623,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2025-04-24 04:23:45",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -735,6 +770,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2024-08-21 03:22:27",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -875,6 +917,13 @@
       "desc": null,
       "file_link": null,
       "inisiate_date": "2024-09-13 05:08:49",
+      "state_status": {
+        "id": 17,
+        "type": "Research",
+        "category": "Research State Status",
+        "name": "Prosesed",
+        "desc": "Prosessed For orange Check UI"
+      },
       "mahasiswa": {
         "id": 5,
         "user_id": "62",
@@ -986,426 +1035,6 @@
         {
           "id": 1471,
           "research_id": "367",
-          "status_id": "15",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 15,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Finalization / Review",
-            "desc": "Finalization / Review"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        }
-      ]
-    },
-    {
-      "id": 368,
-      "mahasiswa_id": "5",
-      "konsulen_id": "9",
-      "nama": "Research Research Pengaruh Evaluasi",
-      "desc": null,
-      "file_link": null,
-      "inisiate_date": "2024-08-21 21:18:39",
-      "mahasiswa": {
-        "id": 5,
-        "user_id": "62",
-        "universitas_id": "16",
-        "nama": "R.A. Puti Dongoran",
-        "nik": "NIM837419",
-        "nim": "NIM837419",
-        "tempat_lahir": "Mataram",
-        "jenis_kelamin": "P",
-        "tanggal_lahir": "2004-06-03",
-        "no_telp": "083056159221",
-        "tahun_angkatan": "2022",
-        "avatar": null,
-        "jurusan": null,
-        "province_id": null,
-        "city_id": null,
-        "district_id": null,
-        "village_id": null,
-        "postal_code": null,
-        "alamat": "Jl. Kenangan No. 123, Sijunjung",
-        "status_akademis": null
-      },
-      "konsulen": {
-        "id": 9,
-        "nama": "dr. Hadi Pratama, Sp.PD",
-        "kode": "KNS004",
-        "kode_bpjs": "BPJS004",
-        "lulusan": "Universitas Gadjah Mada",
-        "spesialisasi": "Penyakit Dalam",
-        "avatar": "https://yourdomain.com/uploads/avatars/hadi_pratama.jpg",
-        "nik": "3201234567890456",
-        "nip": "199102152023050003",
-        "user_id": "108",
-        "alamat": "Jalan Suka Maju No. 45, Surabaya",
-        "postal_code": "60222",
-        "village_id": "3571011001",
-        "district_id": "180212",
-        "city_id": "3571",
-        "province_id": "35",
-        "no_telp": null
-      },
-      "history": [
-        {
-          "id": 1472,
-          "research_id": "368",
-          "status_id": "12",
-          "state_status_id": "17",
-          "desc": null,
-          "tanggal_waktu": "2025-05-27 10:27:21",
-          "status": {
-            "id": 12,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Conceptualization/Protocol",
-            "desc": "Conceptualization/Protocol"
-          },
-          "state_status": {
-            "id": 17,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Prosesed",
-            "desc": "Prosessed For orange Check UI"
-          }
-        },
-        {
-          "id": 1473,
-          "research_id": "368",
-          "status_id": "13",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 13,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Data Collection",
-            "desc": "Data Collection"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1474,
-          "research_id": "368",
-          "status_id": "14",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 14,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Manuscript Writing",
-            "desc": "Manuscript Writing"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1475,
-          "research_id": "368",
-          "status_id": "15",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 15,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Finalization / Review",
-            "desc": "Finalization / Review"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        }
-      ]
-    },
-    {
-      "id": 369,
-      "mahasiswa_id": "5",
-      "konsulen_id": "8",
-      "nama": "Mahasiswa Pengaruh Aplikasi Aplikasi",
-      "desc": null,
-      "file_link": null,
-      "inisiate_date": "2024-09-29 22:45:16",
-      "mahasiswa": {
-        "id": 5,
-        "user_id": "62",
-        "universitas_id": "16",
-        "nama": "R.A. Puti Dongoran",
-        "nik": "NIM837419",
-        "nim": "NIM837419",
-        "tempat_lahir": "Mataram",
-        "jenis_kelamin": "P",
-        "tanggal_lahir": "2004-06-03",
-        "no_telp": "083056159221",
-        "tahun_angkatan": "2022",
-        "avatar": null,
-        "jurusan": null,
-        "province_id": null,
-        "city_id": null,
-        "district_id": null,
-        "village_id": null,
-        "postal_code": null,
-        "alamat": "Jl. Kenangan No. 123, Sijunjung",
-        "status_akademis": null
-      },
-      "konsulen": {
-        "id": 8,
-        "nama": "dr. Clara Sari, Sp.KJ",
-        "kode": "KNS003",
-        "kode_bpjs": "BPJS003",
-        "lulusan": "Universitas Airlangga",
-        "spesialisasi": "Kedokteran Jiwa",
-        "avatar": "https://yourdomain.com/uploads/avatars/clara_sari.jpg",
-        "nik": "3201234567890123",
-        "nip": "198906052023052002",
-        "user_id": "107",
-        "alamat": "Jalan Suka Maju No. 45, Surabaya",
-        "postal_code": "60222",
-        "village_id": "3571011001",
-        "district_id": "180212",
-        "city_id": "3571",
-        "province_id": "35",
-        "no_telp": null
-      },
-      "history": [
-        {
-          "id": 1476,
-          "research_id": "369",
-          "status_id": "12",
-          "state_status_id": "17",
-          "desc": null,
-          "tanggal_waktu": "2025-05-27 10:27:22",
-          "status": {
-            "id": 12,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Conceptualization/Protocol",
-            "desc": "Conceptualization/Protocol"
-          },
-          "state_status": {
-            "id": 17,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Prosesed",
-            "desc": "Prosessed For orange Check UI"
-          }
-        },
-        {
-          "id": 1477,
-          "research_id": "369",
-          "status_id": "13",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 13,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Data Collection",
-            "desc": "Data Collection"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1478,
-          "research_id": "369",
-          "status_id": "14",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 14,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Manuscript Writing",
-            "desc": "Manuscript Writing"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1479,
-          "research_id": "369",
-          "status_id": "15",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 15,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Finalization / Review",
-            "desc": "Finalization / Review"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        }
-      ]
-    },
-    {
-      "id": 370,
-      "mahasiswa_id": "5",
-      "konsulen_id": "9",
-      "nama": "Evaluasi Evaluasi Pengaruh Evaluasi",
-      "desc": null,
-      "file_link": null,
-      "inisiate_date": "2024-08-28 09:31:40",
-      "mahasiswa": {
-        "id": 5,
-        "user_id": "62",
-        "universitas_id": "16",
-        "nama": "R.A. Puti Dongoran",
-        "nik": "NIM837419",
-        "nim": "NIM837419",
-        "tempat_lahir": "Mataram",
-        "jenis_kelamin": "P",
-        "tanggal_lahir": "2004-06-03",
-        "no_telp": "083056159221",
-        "tahun_angkatan": "2022",
-        "avatar": null,
-        "jurusan": null,
-        "province_id": null,
-        "city_id": null,
-        "district_id": null,
-        "village_id": null,
-        "postal_code": null,
-        "alamat": "Jl. Kenangan No. 123, Sijunjung",
-        "status_akademis": null
-      },
-      "konsulen": {
-        "id": 9,
-        "nama": "dr. Hadi Pratama, Sp.PD",
-        "kode": "KNS004",
-        "kode_bpjs": "BPJS004",
-        "lulusan": "Universitas Gadjah Mada",
-        "spesialisasi": "Penyakit Dalam",
-        "avatar": "https://yourdomain.com/uploads/avatars/hadi_pratama.jpg",
-        "nik": "3201234567890456",
-        "nip": "199102152023050003",
-        "user_id": "108",
-        "alamat": "Jalan Suka Maju No. 45, Surabaya",
-        "postal_code": "60222",
-        "village_id": "3571011001",
-        "district_id": "180212",
-        "city_id": "3571",
-        "province_id": "35",
-        "no_telp": null
-      },
-      "history": [
-        {
-          "id": 1480,
-          "research_id": "370",
-          "status_id": "12",
-          "state_status_id": "17",
-          "desc": null,
-          "tanggal_waktu": "2025-05-27 10:27:23",
-          "status": {
-            "id": 12,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Conceptualization/Protocol",
-            "desc": "Conceptualization/Protocol"
-          },
-          "state_status": {
-            "id": 17,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Prosesed",
-            "desc": "Prosessed For orange Check UI"
-          }
-        },
-        {
-          "id": 1481,
-          "research_id": "370",
-          "status_id": "13",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 13,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Data Collection",
-            "desc": "Data Collection"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1482,
-          "research_id": "370",
-          "status_id": "14",
-          "state_status_id": "16",
-          "desc": null,
-          "tanggal_waktu": null,
-          "status": {
-            "id": 14,
-            "type": "Research",
-            "category": "Research Status",
-            "name": "Manuscript Writing",
-            "desc": "Manuscript Writing"
-          },
-          "state_status": {
-            "id": 16,
-            "type": "Research",
-            "category": "Research State Status",
-            "name": "Inisiated",
-            "desc": "Inisiated For Uncheck UI"
-          }
-        },
-        {
-          "id": 1483,
-          "research_id": "370",
           "status_id": "15",
           "state_status_id": "16",
           "desc": null,

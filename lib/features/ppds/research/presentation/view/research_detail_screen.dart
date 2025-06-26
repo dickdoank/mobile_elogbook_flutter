@@ -367,11 +367,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                         ),
                                         SizedBox(height: 2),
                                         Text(
-                                          widget
-                                                  .datum
-                                                  .history[i]
-                                                  .stateStatus
-                                                  .desc ??
+                                          widget.datum.history[i].status.name ??
                                               '-',
                                           style: TextStyle(
                                             color: Colors.blueGrey[700],

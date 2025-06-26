@@ -38,6 +38,13 @@ class _ResearchDetailScreenKonsulenState
       fileLink: null,
       konsulenId: "4",
       mahasiswaId: '5',
+      stateStatus: StateStatuses(
+        id: 16,
+        type: "Research",
+        category: "Research State Status",
+        name: "Inisiated",
+        desc: "Inisiated For Uncheck UI",
+      ),
       mahasiswa: Mahasiswa(
         id: 5,
         userId: "62",
@@ -436,7 +443,7 @@ class _ResearchDetailScreenKonsulenState
                             if (datum.history[i].statusId == '13') {
                               cardColor = Colors.yellow[700]!;
                             } else if (datum.history[i].statusId == '12') {
-                              cardColor = Colors.blue[300]!;
+                              cardColor = AppColors.mainBlueColor;
                             } else {
                               cardColor = Colors.grey[200]!;
                             }
@@ -444,8 +451,7 @@ class _ResearchDetailScreenKonsulenState
                               onTap: () async {
                                 if (datum.history[i].statusId != '12') {
                                   final descController = TextEditingController(
-                                    text:
-                                        datum.history[i].stateStatus.desc ?? '',
+                                    text: datum.history[i].status.name ?? '',
                                   );
                                   final freeTextController =
                                       TextEditingController();
@@ -559,6 +565,7 @@ class _ResearchDetailScreenKonsulenState
                                 }
                               },
                               child: Card(
+                                elevation: 0,
                                 color: cardColor,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
@@ -571,24 +578,55 @@ class _ResearchDetailScreenKonsulenState
                                   ),
                                   child: Row(
                                     children: [
-                                      // Left: Description
-                                      Expanded(
-                                        child: Text(
-                                          datum.history[i].stateStatus.desc ??
-                                              '-',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 15,
-                                            color: Colors.black87,
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          if (datum.history[i].statusId == '12')
+                                            Text(
+                                              datePart,
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                color: Colors.black87,
+                                              ),
+                                            ),
+                                          // Left: Description
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              top: 4.0,
+                                            ),
+                                            child: Text(
+                                              datum.history[i].status.name,
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 12,
+                                                color: Colors.black87,
+                                              ),
+                                            ),
                                           ),
-                                        ),
+
+                                          if (datum.history[i].statusId == '12')
+                                            Text(
+                                              'dr. Andi Nugraha',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                color: Colors.black87,
+                                              ),
+                                            ),
+                                        ],
                                       ),
                                       // Right: Checked icon (only if statusId == '12')
+                                      Spacer(),
                                       if (datum.history[i].statusId == '12')
-                                        Icon(
-                                          Icons.check_circle,
-                                          color: Colors.green[700],
-                                          size: 28,
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 8.0,
+                                          ),
+                                          child: Icon(
+                                            Icons.check_circle,
+                                            color: Colors.green[700],
+                                            size: 28,
+                                          ),
                                         ),
                                     ],
                                   ),

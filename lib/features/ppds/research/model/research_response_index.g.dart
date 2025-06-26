@@ -70,13 +70,14 @@ class DatumAdapter extends TypeAdapter<Datum> {
       mahasiswa: fields[8] as Mahasiswa,
       mahasiswaId: fields[9] as String,
       nama: fields[10] as String,
+      stateStatus: fields[11] as StateStatuses,
     );
   }
 
   @override
   void write(BinaryWriter writer, Datum obj) {
     writer
-      ..writeByte(10)
+      ..writeByte(11)
       ..writeByte(1)
       ..write(obj.desc)
       ..writeByte(2)
@@ -96,7 +97,9 @@ class DatumAdapter extends TypeAdapter<Datum> {
       ..writeByte(9)
       ..write(obj.mahasiswaId)
       ..writeByte(10)
-      ..write(obj.nama);
+      ..write(obj.nama)
+      ..writeByte(11)
+      ..write(obj.stateStatus);
   }
 
   @override
@@ -426,6 +429,52 @@ class MahasiswaAdapter extends TypeAdapter<Mahasiswa> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MahasiswaAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class StateStatusesAdapter extends TypeAdapter<StateStatuses> {
+  @override
+  final int typeId = 8;
+
+  @override
+  StateStatuses read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return StateStatuses(
+      category: fields[1] as String,
+      desc: fields[2] as String,
+      id: fields[3] as int,
+      name: fields[4] as String,
+      type: fields[5] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, StateStatuses obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(1)
+      ..write(obj.category)
+      ..writeByte(2)
+      ..write(obj.desc)
+      ..writeByte(3)
+      ..write(obj.id)
+      ..writeByte(4)
+      ..write(obj.name)
+      ..writeByte(5)
+      ..write(obj.type);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StateStatusesAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
