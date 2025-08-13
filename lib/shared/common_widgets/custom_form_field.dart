@@ -9,6 +9,7 @@ import '../../gen/colors.gen.dart';
 
 final class CustomFormField extends StatelessWidget {
   final String? hintText;
+  final double? width;
   final double? hintFontSize;
   final String? labelText;
   final TextEditingController? controller;
@@ -73,11 +74,13 @@ final class CustomFormField extends StatelessWidget {
     this.contentPadding,
     this.borderCOlor,
     this.onSave,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: width,
       padding: padding ?? EdgeInsets.zero,
       child: TextFormField(
         readOnly: isRead,

@@ -11,12 +11,12 @@ class LoginViewModel extends ChangeNotifier {
   bool isObscure = false;
   bool isRememberMe = false;
 
-  toggleObscure() {
+  void toggleObscure() {
     isObscure = !isObscure;
     notifyListeners();
   }
 
-  toggleRememberMe() {
+  void toggleRememberMe() {
     isRememberMe = !isRememberMe;
     notifyListeners();
   }
@@ -57,7 +57,7 @@ class LoginViewModel extends ChangeNotifier {
     }
   }
 
-  checklogin(bool value) {
+  void checklogin(bool value) {
     isLogin = value;
     notifyListeners();
   }

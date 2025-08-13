@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -6,11 +5,10 @@ import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/auth/data/services/login_local_service.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
-import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
 import 'package:urolog/utils/di.dart';
-import 'package:urolog/utils/ui_helpers.dart';
 
-import '../../../auth/presentation/profile/edit_profile_screen.dart';
+import 'package:urolog/features/auth/presentation/profile/edit_profile_screen.dart';
+import 'package:urolog/navigation_screen.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -28,9 +26,7 @@ class _SettingScreenState extends State<SettingScreen> {
         child: Container(
           decoration: const BoxDecoration(
             color: Color(0xFF084287),
-            borderRadius: BorderRadius.vertical(
-              bottom: Radius.circular(30),
-            ),
+            borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
           ),
           child: SafeArea(
             child: Center(
@@ -61,10 +57,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  side: const BorderSide(
-                    color: Color(0xFFA7D6FF),
-                    width: 1,
-                  ),
+                  side: const BorderSide(color: Color(0xFFA7D6FF), width: 1),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -72,9 +65,12 @@ class _SettingScreenState extends State<SettingScreen> {
                 ),
                 onPressed: () {
                   Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => EditProfileScreen()),
-                );},
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => EditProfileScreen(),
+                    ),
+                  );
+                },
                 child: const Text('Edit Profile'),
               ),
             ),
@@ -85,10 +81,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  side: const BorderSide(
-                    color: Color(0xFFA7D6FF),
-                    width: 1,
-                  ),
+                  side: const BorderSide(color: Color(0xFFA7D6FF), width: 1),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -105,10 +98,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  side: const BorderSide(
-                    color: Color(0xFFA7D6FF),
-                    width: 1,
-                  ),
+                  side: const BorderSide(color: Color(0xFFA7D6FF), width: 1),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -126,10 +116,7 @@ class _SettingScreenState extends State<SettingScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  side: const BorderSide(
-                    color: Color(0xFFA7D6FF),
-                    width: 1,
-                  ),
+                  side: const BorderSide(color: Color(0xFFA7D6FF), width: 1),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -138,15 +125,18 @@ class _SettingScreenState extends State<SettingScreen> {
                 onPressed: () async {
                   await LoginLocalService.removeLoginItem();
 
-                  Provider.of<LoginViewModel>(context, listen: false)
-                      .checklogin(false);
+                  Provider.of<LoginViewModel>(
+                    context,
+                    listen: false,
+                  ).checklogin(false);
                   // await totalDataClean();
                   await appData.remove(kKeyIsLoggedIn);
+                  await appData.remove(kKeyAccessToken);
+                  nav.toNavigation(index: 0);
                   nav.toLogin();
                 },
                 child: const Text('Logout'),
               ),
-
             ),
           ],
         ),

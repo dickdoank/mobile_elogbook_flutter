@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -9,7 +8,6 @@ import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/utils/ui_helpers.dart';
-import 'package:urolog/utils/validator.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,10 +33,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _validateText(String? value) {
     if (value == null || value.isEmpty) return 'Student ID is required';
-    final textLimitRegExp =  RegExp('^.{0,13}\$');
+    final textLimitRegExp = RegExp('^.{0,13}\$');
     if (!textLimitRegExp.hasMatch(value)) {
       return 'Text must be between 0 and 13 characters';
     }
+    return null;
   }
 
   String? _validatePassword(String? value) {
@@ -67,7 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   // Image/logo at the top instead of 'Sign In' text
                   Image.asset(
-                    Assets.images.urologLogo.path, // <-- Replace with your actual image path
+                    Assets
+                        .images
+                        .urologLogo
+                        .path, // <-- Replace with your actual image path
                     height: 50.sp,
                     fit: BoxFit.contain,
                   ),
@@ -91,18 +93,18 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: TextFontStyle
                                   .headline12w400cF1F1F1styleLexend
                                   .copyWith(
-                                color: AppColors.c737373,
-                                fontSize: 10.sp,
-                              ),
+                                    color: AppColors.c737373,
+                                    fontSize: 10.sp,
+                                  ),
                             ),
                             TextSpan(
                               text: 'Privacy Policy',
                               style: TextFontStyle
                                   .headline12w400cF1F1F1styleLexend
                                   .copyWith(
-                                color: AppColors.c2A3A8F,
-                                fontSize: 10.sp,
-                              ),
+                                    color: AppColors.c2A3A8F,
+                                    fontSize: 10.sp,
+                                  ),
                             ),
                           ],
                         ),
@@ -124,18 +126,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: TextFontStyle
                                     .headline12w400cF1F1F1styleLexend
                                     .copyWith(
-                                  color: AppColors.c737373,
-                                  fontSize: 12.sp,
-                                ),
+                                      color: AppColors.c737373,
+                                      fontSize: 12.sp,
+                                    ),
                               ),
                               TextSpan(
                                 text: 'Sign Up',
                                 style: TextFontStyle
                                     .headline12w400cF1F1F1styleLexend
                                     .copyWith(
-                                  color: AppColors.c2A3A8F,
-                                  fontSize: 12.sp,
-                                ),
+                                      color: AppColors.c2A3A8F,
+                                      fontSize: 12.sp,
+                                    ),
                               ),
                             ],
                           ),
@@ -151,7 +153,6 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
 
   Widget _buildPhoneField() {
     return Column(
@@ -272,9 +273,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(width: 8),
                 Text(
                   'Test PPDS',
-                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
-                    color: AppColors.c2A3A8F,
-                  ),
+                  style: TextFontStyle.headline12w600c0C89BFstyleLexend
+                      .copyWith(color: AppColors.c2A3A8F),
                 ),
                 SizedBox(width: 16),
                 Text(
@@ -308,9 +308,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(width: 8),
                 Text(
                   'Test Konsulen',
-                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
-                    color: AppColors.c2A3A8F,
-                  ),
+                  style: TextFontStyle.headline12w600c0C89BFstyleLexend
+                      .copyWith(color: AppColors.c2A3A8F),
                 ),
                 SizedBox(width: 16),
                 Text(
@@ -322,41 +321,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.cF7F8FB,
-              foregroundColor: AppColors.primaryColor,
-              side: BorderSide(color: AppColors.cACB7BD, width: 0.4),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            onPressed: () {
-              _studentIdController.text = 'taufit23';
-              _passwordController.text = '12345678';
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.play_arrow),
-                SizedBox(width: 8),
-                Text(
-                  'Admin',
-                  style: TextFontStyle.headline12w600c0C89BFstyleLexend.copyWith(
-                    color: AppColors.c2A3A8F,
-                  ),
-                ),
-                SizedBox(width: 16),
-                Text(
-                  '(taufit23 / 12345678)',
-                  style: TextFontStyle.headline12w400cF1F1F1styleLexend,
-                ),
-              ],
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -377,9 +341,8 @@ class _LoginScreenState extends State<LoginScreen> {
               );
               if (success) {
                 vm.checklogin(true); // <-- Tell the provider you're logged in
-                nav.toNavigation(); // <-- Go back to AccountScreen
+                nav.toNavigation(index: 0); // <-- Go back to AccountScreen
               }
-
             }
           },
           child: Container(

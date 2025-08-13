@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 2,
+  "data": [
+    {
+      "id": 1,
+      "name": "Emergency Department (ED)",
+      "desc": "A unit that provides immediate treatment to patients with acute illnesses or injuries."
+    },
+    {
+      "id": 2,
+      "name": "Outpatient Clinic",
+      "desc": "A department where patients receive consultation and care without being admitted to the hospital."
+    }
+  ]
+}

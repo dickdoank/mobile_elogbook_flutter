@@ -27,9 +27,10 @@ class CustomPickerWidget extends StatefulWidget {
   final bool isLoading;
   final String? error;
   final VoidCallback onRetry;
+  final bool enabled;
 
   const CustomPickerWidget({
-    Key? key,
+    super.key,
     required this.items,
     required this.onSelect,
     required this.isLoading,
@@ -39,7 +40,8 @@ class CustomPickerWidget extends StatefulWidget {
     this.selectedText,
     this.inputDecoration,
     this.validator,
-  }) : super(key: key);
+    this.enabled = true,
+  });
 
   @override
   State<CustomPickerWidget> createState() => _CustomPickerWidgetState();
@@ -185,13 +187,18 @@ class _CustomPickerWidgetState extends State<CustomPickerWidget> {
   Widget build(BuildContext context) {
     final valueText = _selectedItem?.nama ?? widget.selectedText ?? '';
     return GestureDetector(
-      onTap: _showPickerDialog,
+      onTap: widget.enabled ? _showPickerDialog : null,
       child: AbsorbPointer(
         child: TextFormField(
           cursorHeight: 20.h,
           decoration: (widget.inputDecoration ??
                   _defaultInputDecoration(widget.title))
-              .copyWith(hintText: widget.title),
+              .copyWith(
+                hintText: widget.title,
+                enabled: widget.enabled,
+                // fillColor: widget.enabled ? null : Colors.grey.shade200,
+                filled: !widget.enabled,
+              ),
           controller: TextEditingController(text: valueText),
           validator: widget.validator,
           style: TextFontStyle.headline12w400cF1F1F1styleLexend.copyWith(
@@ -199,6 +206,7 @@ class _CustomPickerWidgetState extends State<CustomPickerWidget> {
             color: AppColors.c202020,
           ),
           readOnly: true,
+          enabled: widget.enabled,
         ),
       ),
     );

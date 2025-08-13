@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 1,
+  "data": [
+    {
+      "id": 1,
+      "name": "Internal Medicine",
+      "desc": "Diagnosis and management of adult medical diseases including cardiovascular, endocrine, \nand infectious conditions.",
+      "rumah_sakit_id": "1"
+    }
+  ]
+}

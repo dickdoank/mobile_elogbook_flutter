@@ -6,6 +6,7 @@ class RatingSelector extends StatefulWidget {
   final int max;
   final int initialValue;
   final ValueChanged<int> onChanged;
+  final bool enabled;
 
   const RatingSelector({
     super.key,
@@ -13,6 +14,7 @@ class RatingSelector extends StatefulWidget {
     this.max = 10,
     this.initialValue = 0,
     required this.onChanged,
+    this.enabled = true,
   });
 
   @override
@@ -41,7 +43,7 @@ class _RatingSelectorState extends State<RatingSelector> {
         (MediaQuery.of(context).size.width / widget.max) - (74 / widget.max);
 
     return GestureDetector(
-      onTap: () => _updateValue(value),
+      onTap: widget.enabled ? () => _updateValue(value) : null,
       child: Container(
         width: width,
         height: width * 1.5,
@@ -71,24 +73,30 @@ class _RatingSelectorState extends State<RatingSelector> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onHorizontalDragUpdate: (details) {
-        // Calculate drag value based on local position
-        RenderBox box = context.findRenderObject() as RenderBox;
-        double localX = box.globalToLocal(details.globalPosition).dx;
-        int index =
-            ((localX / box.size.width) * (widget.max - widget.min + 1))
-                .floor() +
-            widget.min;
-        _updateValue(index);
-      },
+      onHorizontalDragUpdate:
+          widget.enabled
+              ? (details) {
+                // Calculate drag value based on local position
+                RenderBox box = context.findRenderObject() as RenderBox;
+                double localX = box.globalToLocal(details.globalPosition).dx;
+                int index =
+                    ((localX / box.size.width) * (widget.max - widget.min + 1))
+                        .floor() +
+                    widget.min;
+                _updateValue(index);
+              }
+              : null,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              widget.max - widget.min + 1,
-              (index) => _buildNumber(context, widget.min + index),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                widget.max - widget.min + 1,
+                (index) => _buildNumber(context, widget.min + index),
+              ),
             ),
           ),
           const SizedBox(height: 8),

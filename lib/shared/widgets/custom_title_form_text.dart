@@ -10,14 +10,14 @@ class CustomTitleFormText extends StatelessWidget {
   final TextStyle? style;
 
   const CustomTitleFormText({
-    Key? key,
+    super.key,
     required this.text,
     this.topSpacing = 16,
     this.bottomSpacing = 4,
     this.fontSize = 14,
     this.fontWeight = FontWeight.bold,
     this.style,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

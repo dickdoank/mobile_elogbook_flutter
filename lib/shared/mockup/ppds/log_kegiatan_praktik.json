@@ -1,0 +1,507 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 4,
+  "data": [
+    {
+      "id": 587,
+      "mahasiswa_praktik_id": "623",
+      "status_id": "8",
+      "tindakan_id": "103",
+      "konsulen_id": "6",
+      "nama_kegiatan": "R.A. Puti Dongoran - Intravesical Therapy",
+      "deskripsi": "Catatan 123",
+      "tanggal_waktu_log": "2025-06-13 10:08:00",
+      "nilai": null,
+      "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749784339_audio_1749784338.ogg",
+      "created_at": "2025-06-13T03:09:36.000000Z",
+      "medical_record_number": "123",
+      "patient_name": "test123",
+      "self_reflection": "Catatan khusus 123",
+      "mahasiswa_praktik": {
+        "id": 623,
+        "mahasiswa_id": "5",
+        "praktik_id": "75",
+        "rumah_sakit_id": "2",
+        "status_applikasi_id": "2",
+        "pelatihan_mahasiswa_id": "10",
+        "tanggal_waktu_mulai": "2025-06-13 09:08:00",
+        "tanggal_waktu_selesai": "2025-06-13 10:08:00",
+        "konsulen_id": "6"
+      },
+      "status": {
+        "id": 8,
+        "type": "Praktik",
+        "category": "Log Praktik",
+        "name": "Rejected",
+        "desc": "Assesed"
+      },
+      "tindakan": {
+        "id": 103,
+        "nama": "Intravesical Therapy",
+        "deskripsi": "Pemberian obat langsung ke kandung kemih",
+        "group_id": "4"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "rating": [
+        {
+          "id": 1341,
+          "log_kegiatan_praktik_id": "587",
+          "rating_id": "3",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rater_role_name": "PPDS",
+          "rater": {
+            "id": 62,
+            "name": "R.A. Puti Dongoran",
+            "username": "NIM837419",
+            "email": "osaragih@yahoo.com",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:49:41",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-14T23:54:53.000000Z",
+            "updated_at": "2025-06-13T10:54:49.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 3,
+            "name": "Simple",
+            "romawi_grader": null,
+            "desc": "Tugas mudah yang bisa dilakukan oleh pemula.",
+            "type": "difficulty",
+            "groub": "clinical-skill",
+            "order": "1"
+          }
+        },
+        {
+          "id": 1342,
+          "log_kegiatan_praktik_id": "587",
+          "rating_id": "7",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rater_role_name": "PPDS",
+          "rater": {
+            "id": 62,
+            "name": "R.A. Puti Dongoran",
+            "username": "NIM837419",
+            "email": "osaragih@yahoo.com",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:49:41",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-14T23:54:53.000000Z",
+            "updated_at": "2025-06-13T10:54:49.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 7,
+            "name": "Limited Participant",
+            "romawi_grader": null,
+            "desc": "Hanya diperbolehkan melihat atau membantu dalam kapasitas terbatas.",
+            "type": "entrustment",
+            "groub": "entrustment-level",
+            "order": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": 585,
+      "mahasiswa_praktik_id": "621",
+      "status_id": "8",
+      "tindakan_id": "103",
+      "konsulen_id": "6",
+      "nama_kegiatan": "R.A. Puti Dongoran - Intravesical Therapy",
+      "deskripsi": "Catatan Cech",
+      "tanggal_waktu_log": "2025-06-12 17:48:00",
+      "nilai": null,
+      "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749725483_audio_1749725482.ogg",
+      "created_at": "2025-06-12T10:49:44.000000Z",
+      "medical_record_number": "CH1",
+      "patient_name": "Cech",
+      "self_reflection": "Catatan Khusu Cech",
+      "mahasiswa_praktik": {
+        "id": 621,
+        "mahasiswa_id": "5",
+        "praktik_id": "75",
+        "rumah_sakit_id": "2",
+        "status_applikasi_id": "2",
+        "pelatihan_mahasiswa_id": "10",
+        "tanggal_waktu_mulai": "2025-06-12 16:48:00",
+        "tanggal_waktu_selesai": "2025-06-12 17:48:00",
+        "konsulen_id": "6"
+      },
+      "status": {
+        "id": 8,
+        "type": "Praktik",
+        "category": "Log Praktik",
+        "name": "Rejected",
+        "desc": "Assesed"
+      },
+      "tindakan": {
+        "id": 103,
+        "nama": "Intravesical Therapy",
+        "deskripsi": "Pemberian obat langsung ke kandung kemih",
+        "group_id": "4"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "rating": [
+        {
+          "id": 1337,
+          "log_kegiatan_praktik_id": "585",
+          "rating_id": "5",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rater_role_name": "PPDS",
+          "rater": {
+            "id": 62,
+            "name": "R.A. Puti Dongoran",
+            "username": "NIM837419",
+            "email": "osaragih@yahoo.com",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:49:41",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-14T23:54:53.000000Z",
+            "updated_at": "2025-06-13T10:54:49.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 5,
+            "name": "Complex",
+            "romawi_grader": null,
+            "desc": "Tugas kompleks yang memerlukan pengalaman dan kemampuan analisis.",
+            "type": "difficulty",
+            "groub": "clinical-skill",
+            "order": "3"
+          }
+        },
+        {
+          "id": 1338,
+          "log_kegiatan_praktik_id": "585",
+          "rating_id": "6",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rater_role_name": "PPDS",
+          "rater": {
+            "id": 62,
+            "name": "R.A. Puti Dongoran",
+            "username": "NIM837419",
+            "email": "osaragih@yahoo.com",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:49:41",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-14T23:54:53.000000Z",
+            "updated_at": "2025-06-13T10:54:49.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 6,
+            "name": "Can Teach-Other",
+            "romawi_grader": null,
+            "desc": "Level di mana seseorang sudah mampu mengajarkan prosedur kepada orang lain.",
+            "type": "entrustment",
+            "groub": "entrustment-level",
+            "order": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": 276,
+      "mahasiswa_praktik_id": "312",
+      "status_id": "8",
+      "tindakan_id": "101",
+      "konsulen_id": "6",
+      "nama_kegiatan": "Lintang Wibowo - Stent Placement",
+      "deskripsi": "Log-NUEN8",
+      "tanggal_waktu_log": "2025-05-11 17:00:00",
+      "nilai": null,
+      "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749543458_sample-9s.mp3",
+      "created_at": "2025-05-16T03:01:00.000000Z",
+      "medical_record_number": "ERN-5CM5",
+      "patient_name": "Gita Syah",
+      "self_reflection": "TEST SELF REFLECTION",
+      "mahasiswa_praktik": {
+        "id": 312,
+        "mahasiswa_id": "14",
+        "praktik_id": "75",
+        "rumah_sakit_id": null,
+        "status_applikasi_id": "2",
+        "pelatihan_mahasiswa_id": "12",
+        "tanggal_waktu_mulai": "2025-05-11 16:00:00",
+        "tanggal_waktu_selesai": "2025-05-11 17:00:00",
+        "konsulen_id": "6"
+      },
+      "status": {
+        "id": 8,
+        "type": "Praktik",
+        "category": "Log Praktik",
+        "name": "Rejected",
+        "desc": "Assesed"
+      },
+      "tindakan": {
+        "id": 101,
+        "nama": "Stent Placement",
+        "deskripsi": "Pemasangan stent di saluran kemih",
+        "group_id": "4"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "rating": [
+        {
+          "id": 571,
+          "log_kegiatan_praktik_id": "276",
+          "rating_id": "5",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "71",
+          "rater_role_name": "Mahasiswa / PPDS",
+          "rater": {
+            "id": 71,
+            "name": "Lintang Wibowo",
+            "username": "B879033482",
+            "email": "fyolanda@pd.co.id",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:27:16",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-15T00:42:30.000000Z",
+            "updated_at": "2025-06-13T10:27:16.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 5,
+            "name": "Complex",
+            "romawi_grader": null,
+            "desc": "Tugas kompleks yang memerlukan pengalaman dan kemampuan analisis.",
+            "type": "difficulty",
+            "groub": "clinical-skill",
+            "order": "3"
+          }
+        },
+        {
+          "id": 572,
+          "log_kegiatan_praktik_id": "276",
+          "rating_id": "7",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "71",
+          "rater_role_name": "Mahasiswa / PPDS",
+          "rater": {
+            "id": 71,
+            "name": "Lintang Wibowo",
+            "username": "B879033482",
+            "email": "fyolanda@pd.co.id",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:27:16",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-15T00:42:30.000000Z",
+            "updated_at": "2025-06-13T10:27:16.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 7,
+            "name": "Limited Participant",
+            "romawi_grader": null,
+            "desc": "Hanya diperbolehkan melihat atau membantu dalam kapasitas terbatas.",
+            "type": "entrustment",
+            "groub": "entrustment-level",
+            "order": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "mahasiswa_praktik_id": "236",
+      "status_id": "8",
+      "tindakan_id": "91",
+      "konsulen_id": "6",
+      "nama_kegiatan": "Lintang Wibowo - TURP",
+      "deskripsi": "Log-LE6F4",
+      "tanggal_waktu_log": "2025-05-11 17:00:00",
+      "nilai": null,
+      "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749622187_sample-3.ogg",
+      "created_at": "2025-05-16T03:00:16.000000Z",
+      "medical_record_number": "ERN-E2HJ",
+      "patient_name": "Hadi Rahma",
+      "self_reflection": "TEST SELF REFLECTION",
+      "mahasiswa_praktik": {
+        "id": 236,
+        "mahasiswa_id": "14",
+        "praktik_id": "75",
+        "rumah_sakit_id": null,
+        "status_applikasi_id": "2",
+        "pelatihan_mahasiswa_id": "12",
+        "tanggal_waktu_mulai": "2025-05-11 16:00:00",
+        "tanggal_waktu_selesai": "2025-05-11 17:00:00",
+        "konsulen_id": "6"
+      },
+      "status": {
+        "id": 8,
+        "type": "Praktik",
+        "category": "Log Praktik",
+        "name": "Rejected",
+        "desc": "Assesed"
+      },
+      "tindakan": {
+        "id": 91,
+        "nama": "TURP",
+        "deskripsi": "Transurethral Resection of the Prostate",
+        "group_id": "2"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "rating": [
+        {
+          "id": 419,
+          "log_kegiatan_praktik_id": "200",
+          "rating_id": "5",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "71",
+          "rater_role_name": "Mahasiswa / PPDS",
+          "rater": {
+            "id": 71,
+            "name": "Lintang Wibowo",
+            "username": "B879033482",
+            "email": "fyolanda@pd.co.id",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:27:16",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-15T00:42:30.000000Z",
+            "updated_at": "2025-06-13T10:27:16.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 5,
+            "name": "Complex",
+            "romawi_grader": null,
+            "desc": "Tugas kompleks yang memerlukan pengalaman dan kemampuan analisis.",
+            "type": "difficulty",
+            "groub": "clinical-skill",
+            "order": "3"
+          }
+        },
+        {
+          "id": 420,
+          "log_kegiatan_praktik_id": "200",
+          "rating_id": "7",
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "71",
+          "rater_role_name": "Mahasiswa / PPDS",
+          "rater": {
+            "id": 71,
+            "name": "Lintang Wibowo",
+            "username": "B879033482",
+            "email": "fyolanda@pd.co.id",
+            "status": "1",
+            "login_status": "1",
+            "last_login": "2025-06-13 17:27:16",
+            "verification_at": null,
+            "verification_code": null,
+            "lang_id": "2",
+            "created_at": "2025-04-15T00:42:30.000000Z",
+            "updated_at": "2025-06-13T10:27:16.000000Z",
+            "logout_time": null
+          },
+          "rate": {
+            "id": 7,
+            "name": "Limited Participant",
+            "romawi_grader": null,
+            "desc": "Hanya diperbolehkan melihat atau membantu dalam kapasitas terbatas.",
+            "type": "entrustment",
+            "groub": "entrustment-level",
+            "order": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

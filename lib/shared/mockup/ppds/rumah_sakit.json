@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully displayed.",
+  "data": {
+    "id": 1,
+    "nama": "RSU Harapan Sehat",
+    "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+    "jenis": "Rumah Sakit Umum",
+    "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+    "postal_code": "40123",
+    "village_id": "1114082011",
+    "city_id": "1105",
+    "province_id": "11",
+    "district_id": "111408",
+    "is_deletable": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 4,
+  "data": [
+    {
+      "id": 1,
+      "nama": "Laparoscopy and Robotic Surgery",
+      "image": "https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622311_0c7be8419588a31bed6ff4231e1026560fceb676.png",
+      "tindakan": [
+        {
+          "id": 84,
+          "nama": "Laparoscopic Nephrectomy",
+          "deskripsi": "Pengangkatan ginjal menggunakan laparoskopi",
+          "group_id": "1"
+        },
+        {
+          "id": 85,
+          "nama": "Robotic Prostatectomy",
+          "deskripsi": "Pengangkatan prostat dengan bantuan robot",
+          "group_id": "1"
+        },
+        {
+          "id": 86,
+          "nama": "Laparoscopic Cystectomy",
+          "deskripsi": "Pengangkatan kandung kemih dengan laparoskopi",
+          "group_id": "1"
+        },
+        {
+          "id": 87,
+          "nama": "Laparoscopic Pyeloplasty",
+          "deskripsi": "Perbaikan penyempitan pelvis ginjal",
+          "group_id": "1"
+        },
+        {
+          "id": 88,
+          "nama": "Robotic Nephroureterectomy",
+          "deskripsi": "Pengangkatan ginjal dan ureter dengan bantuan robot",
+          "group_id": "1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nama": "Endoscopy",
+      "image": "https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622149_51e7f6085f42fa4886498704e49a46ba125fa255.png",
+      "tindakan": [
+        {
+          "id": 89,
+          "nama": "Ureteroscopy",
+          "deskripsi": "Pemeriksaan dan tindakan di ureter menggunakan endoskop",
+          "group_id": "2"
+        },
+        {
+          "id": 90,
+          "nama": "Cystoscopy",
+          "deskripsi": "Pemeriksaan kandung kemih dengan endoskop",
+          "group_id": "2"
+        },
+        {
+          "id": 91,
+          "nama": "TURP",
+          "deskripsi": "Transurethral Resection of the Prostate",
+          "group_id": "2"
+        },
+        {
+          "id": 92,
+          "nama": "TURBT",
+          "deskripsi": "Transurethral Resection of Bladder Tumor",
+          "group_id": "2"
+        },
+        {
+          "id": 93,
+          "nama": "Laser Lithotripsy",
+          "deskripsi": "Pemecahan batu ginjal dengan laser",
+          "group_id": "2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nama": "Open Surgery",
+      "image": "https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622232_76129ac57de9329ea780f743e014111885d5feab.png",
+      "tindakan": [
+        {
+          "id": 94,
+          "nama": "Radical Nephrectomy",
+          "deskripsi": "Pengangkatan ginjal secara terbuka",
+          "group_id": "3"
+        },
+        {
+          "id": 95,
+          "nama": "Partial Nephrectomy",
+          "deskripsi": "Pengangkatan sebagian ginjal",
+          "group_id": "3"
+        },
+        {
+          "id": 96,
+          "nama": "Penectomy",
+          "deskripsi": "Pengangkatan penis",
+          "group_id": "3"
+        },
+        {
+          "id": 97,
+          "nama": "Orchiectomy",
+          "deskripsi": "Pengangkatan testis",
+          "group_id": "3"
+        },
+        {
+          "id": 98,
+          "nama": "Cystectomy",
+          "deskripsi": "Pengangkatan kandung kemih",
+          "group_id": "3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nama": "Other",
+      "image": "https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746670300_c7b8f9bd306294aa62d5d3cdd9554f0a4d36b4d1.png",
+      "tindakan": [
+        {
+          "id": 99,
+          "nama": "Urodynamic Study",
+          "deskripsi": "Pengukuran tekanan dan aliran urin",
+          "group_id": "4"
+        },
+        {
+          "id": 100,
+          "nama": "Biopsy Prostat",
+          "deskripsi": "Pengambilan sampel jaringan prostat",
+          "group_id": "4"
+        },
+        {
+          "id": 101,
+          "nama": "Stent Placement",
+          "deskripsi": "Pemasangan stent di saluran kemih",
+          "group_id": "4"
+        },
+        {
+          "id": 102,
+          "nama": "Peritoneal Dialysis Catheter Insertion",
+          "deskripsi": "Pemasangan kateter untuk dialisis peritoneal",
+          "group_id": "4"
+        },
+        {
+          "id": 103,
+          "nama": "Intravesical Therapy",
+          "deskripsi": "Pemberian obat langsung ke kandung kemih",
+          "group_id": "4"
+        }
+      ]
+    }
+  ]
+}

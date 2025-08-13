@@ -1,8 +1,24 @@
 import 'package:go_router/go_router.dart';
-import 'package:urolog/features/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
-import 'package:urolog/features/epa_assessment/presentation/view/epa_assessment_screen.dart';
-import 'package:urolog/features/mini_cex/presentation/view/mini_cex_screen.dart';
-import 'package:urolog/features/research/presentation/view/research_screen.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_assessment.dart';
+import 'package:urolog/features/konsulen/home/presentation/view/home_screen_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repo_kons_screen.dart';
+import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
+import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
+import 'package:urolog/features/konsulen/repository/view/resident/resident_repository_screen.dart';
+import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
+import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
+import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
+import 'package:urolog/features/ppds/completed_assessment/presentation/view/completed_assessment.dart';
+import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
+import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
+import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
+import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
+import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
+import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {
@@ -34,18 +50,97 @@ class HomeRoute {
       ),
 
       GoRoute(
-        path: '/research',
-        name: 'research', // Added name
-        builder: (context, state) {
-          return ResearchScreen();
-        },
-      ),
-
-      GoRoute(
         path: '/dashboard_detail_card',
         name: 'dashboard_detail_card', // Added name
         builder: (context, state) {
           return DashboardDetailCardScreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_konsulen',
+        name: 'epa_konsulen', // Added name
+        builder: (context, state) {
+          return ActiveAssessmentSecreen();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_procedure_log',
+        name: 'epa_procedure_log', // Added name
+        builder: (context, state) {
+          return EpaProcedureLog();
+        },
+      ),
+
+      GoRoute(
+        path: '/epa_assessment_active',
+        name: 'epa_assessment_active', // Added name
+        builder: (context, state) {
+          return EpaActiveAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/completed_assessment',
+        name: 'completed_assessment', // Added name
+        builder: (context, state) {
+          return CompletedAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/expired_assessment',
+        name: 'expired_assessment', // Added name
+        builder: (context, state) {
+          return ExpiredAssessment();
+        },
+      ),
+
+      GoRoute(
+        path: '/repository',
+        name: 'repository', // Added name
+        builder: (context, state) {
+          return Repository();
+        },
+      ),
+
+      //shidik tambahan
+      GoRoute(
+        path: '/repository_konsulen',
+        name: 'repository_konsulen', // Added name
+        builder: (context, state) {
+          return RepositoryKonsulen();
+        },
+      ),
+
+      GoRoute(
+        path: '/teaching_staff',
+        name: 'teaching_staff', // Added name
+        builder: (context, state) {
+          return TeachingStaff();
+        },
+      ),
+      GoRoute(
+        path: '/teaching_staff_detail',
+        name: 'teaching_staff_detail', // Added name
+        builder: (context, state) {
+          return TeachingStaffDetail();
+        },
+      ),
+
+      GoRoute(
+        path: '/resident_repository',
+        name: 'resident_repository', // Added name
+        builder: (context, state) {
+          return ResidentRepository();
+        },
+      ),
+      GoRoute(
+        path: '/epa_repository_konsulen',
+        name: 'epa_repository_konsulen', // Added name
+        builder: (context, state) {
+          return EpaRepositoriK();
         },
       ),
     ];

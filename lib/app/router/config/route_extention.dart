@@ -1,5 +1,6 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
 import 'package:urolog/utils/di.dart';
+import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
 /// Global instance of NavigationService
 final nav = locator<NavigationService>();
@@ -16,6 +17,53 @@ extension NavHelpers on NavigationService {
   void toEPA() => pushNamed('epa_assessment');
   void toResearch() => pushNamed('research');
   void toDashboardDetailCard() => pushNamed('dashboard_detail_card');
+  void toEpaKonsulen() => pushNamed('epa_konsulen');
+  void toEpaProcedureLog() => pushNamed('epa_procedure_log');
+  void toEpaActiveAssessment() => pushNamed('epa_assessment_active');
+  void toCompletedAssessment() => pushNamed('completed_assessment');
+  void toExpiredAssessment() => pushNamed('expired_assessment');
+  void toRepository() => pushNamed('repository');
+  void toResearchList() => pushNamed('research_list');
+  void toResearchDetail(Datum datum) =>
+      pushNamedWithExtra('research-detail', extra: datum);
+  void toResearchListKonsulen() => pushNamed('research_list_konsulen');
+  void toResearchDetailKonsulen(int status) =>
+      pushNamedWithExtra('research_detail_konsulen', extra: status);
+  void toApproveAssessment() => pushNamed('approve_assessment');
+  void toFilledEpaAssessment() => pushNamed('filled_epa_assessment');
+  void toFilledApproveAssessment(int status) =>
+      pushNamedWithExtra('filled_approve_assessment', extra: status);
+  void toMiniCexKonsulen() => pushNamed('mini_cex_list_konsulent');
+  void toApproveMiniCexKonsulen() =>
+      pushNamed('approve_mini_cex_list_konsulent');
+  void toNotificationKonsulen() => pushNamed('notification_konsulen');
+  void toNotification() => pushNamed('notification');
+  void toApproveEpaAssessment() => pushNamed('epa_assessment_active_detail');
+  void toApproveEpaAssessmentFeedback(String status) => pushNamedWithExtra(
+    'epa_assessment_active_feedback_detail',
+    extra: status,
+  );
+  void toMiniCexList() => pushNamed('mini_cex_list');
+  void toActiveMiniCex(int status) =>
+      pushNamedWithExtra('active_mini_cex_list', extra: status);
+  void toFiledMiniCex(int status) =>
+      pushNamedWithExtra('filled_mini_cex_screen', extra: status);
+
+  //tambahan shidik Teaching Staff
+  void toRepositoryKonsulen() => pushNamed('repository_konsulen');
+  void toTeachingStaff() => pushNamed('teaching_staff');
+  void toResident() => pushNamed('research_list');
+  void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');
+  void toResidentRepositori() => pushNamed('resident_repository');
+  void toResearchRejectedKonsulen(int status) =>
+      pushNamedWithExtra('research_rejected_konsulen', extra: status);
+  void toApproveRejectedAssesmentKonsulen() =>
+      pushNamed('approve_rejected_assessment_konsulen');
+  void toEpaRepositoriKonsulen() => pushNamed('epa_repository_konsulen');
+  void toFilledRejectedMiniCexKonsulen() =>
+      pushNamed('filled_rejected_mini_cex_list_konsulent');
+  void toFilledApprovedMiniCexKonsulen() =>
+      pushNamed('filled_mini_cex_list_konsulent');
 
   void goBack() => pop();
 }
