@@ -8,11 +8,13 @@ final Map<String, Map<String, String>> translations = {
     'welcome': 'Welcome!',
     'goodbye': 'Goodbye!',
     'Category': 'Category',
+    'dashboard': 'Dashboard',
   },
   kKeyBahasa: {
     'hello-world': 'halo dunia!',
     'welcome': 'selamat datang!',
     'goodbye': 'selamat tinggal!',
     'Category': 'kategori',
+    'dashboard': 'Dashboard',
   },
 };

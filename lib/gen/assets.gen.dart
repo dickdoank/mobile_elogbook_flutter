@@ -9,6 +9,13 @@
 
 import 'package:flutter/widgets.dart';
 
+class $LibGen {
+  const $LibGen();
+
+  /// Directory path: lib/shared
+  $LibSharedGen get shared => const $LibSharedGen();
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -25,18 +32,38 @@ class $AssetsIconsGen {
   AssetGenImage get backArrow =>
       const AssetGenImage('assets/icons/back_arrow.png');
 
-  /// File path: assets/icons/bdbeponi-logo.png
-  AssetGenImage get bdbeponiLogo =>
-      const AssetGenImage('assets/icons/bdbeponi-logo.png');
+  /// File path: assets/icons/back_navigator.svg
+  String get backNavigator => 'assets/icons/back_navigator.svg';
 
   /// File path: assets/icons/calender.svg
   String get calender => 'assets/icons/calender.svg';
 
-  /// File path: assets/icons/cart.svg
-  String get cart => 'assets/icons/cart.svg';
-
   /// File path: assets/icons/category.svg
   String get category => 'assets/icons/category.svg';
+
+  /// File path: assets/icons/colored_competency_icon.svg
+  String get coloredCompetencyIcon =>
+      'assets/icons/colored_competency_icon.svg';
+
+  /// File path: assets/icons/colored_epa_card_icon.svg
+  String get coloredEpaCardIcon => 'assets/icons/colored_epa_card_icon.svg';
+
+  /// File path: assets/icons/colored_mini_cex_icon.svg
+  String get coloredMiniCexIcon => 'assets/icons/colored_mini_cex_icon.svg';
+
+  /// File path: assets/icons/colored_procedured_perf_icon.svg
+  String get coloredProceduredPerfIcon =>
+      'assets/icons/colored_procedured_perf_icon.svg';
+
+  /// File path: assets/icons/colored_repository_icon.svg
+  String get coloredRepositoryIcon =>
+      'assets/icons/colored_repository_icon.svg';
+
+  /// File path: assets/icons/colored_research_icon.svg
+  String get coloredResearchIcon => 'assets/icons/colored_research_icon.svg';
+
+  /// File path: assets/icons/completed_icon.svg
+  String get completedIcon => 'assets/icons/completed_icon.svg';
 
   /// File path: assets/icons/contact_us.svg
   String get contactUs => 'assets/icons/contact_us.svg';
@@ -53,13 +80,11 @@ class $AssetsIconsGen {
   /// File path: assets/icons/done_icon.svg
   String get doneIcon => 'assets/icons/done_icon.svg';
 
-  /// File path: assets/icons/edit_profile.png
-  AssetGenImage get editProfile =>
-      const AssetGenImage('assets/icons/edit_profile.png');
+  /// File path: assets/icons/epa_assessment_icon.svg
+  String get epaAssessmentIcon => 'assets/icons/epa_assessment_icon.svg';
 
-  /// File path: assets/icons/empty_box.png
-  AssetGenImage get emptyBox =>
-      const AssetGenImage('assets/icons/empty_box.png');
+  /// File path: assets/icons/epa_icon.svg
+  String get epaIcon => 'assets/icons/epa_icon.svg';
 
   /// File path: assets/icons/favourite.svg
   String get favourite => 'assets/icons/favourite.svg';
@@ -67,11 +92,11 @@ class $AssetsIconsGen {
   /// File path: assets/icons/favourite_fill.svg
   String get favouriteFill => 'assets/icons/favourite_fill.svg';
 
+  /// File path: assets/icons/female.svg
+  String get female => 'assets/icons/female.svg';
+
   /// File path: assets/icons/filter.svg
   String get filter => 'assets/icons/filter.svg';
-
-  /// File path: assets/icons/google.png
-  AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
   /// File path: assets/icons/home.svg
   String get home => 'assets/icons/home.svg';
@@ -82,11 +107,38 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logout.svg
   String get logout => 'assets/icons/logout.svg';
 
+  /// File path: assets/icons/male.svg
+  String get male => 'assets/icons/male.svg';
+
   /// File path: assets/icons/menu.svg
   String get menu => 'assets/icons/menu.svg';
 
+  /// File path: assets/icons/mini_cex_icon.svg
+  String get miniCexIcon => 'assets/icons/mini_cex_icon.svg';
+
   /// File path: assets/icons/my_order.svg
   String get myOrder => 'assets/icons/my_order.svg';
+
+  /// File path: assets/icons/navigation_create.svg
+  String get navigationCreate => 'assets/icons/navigation_create.svg';
+
+  /// File path: assets/icons/navigation_home.svg
+  String get navigationHome => 'assets/icons/navigation_home.svg';
+
+  /// File path: assets/icons/navigation_settings.svg
+  String get navigationSettings => 'assets/icons/navigation_settings.svg';
+
+  /// File path: assets/icons/new_epa_icon.svg
+  String get newEpaIcon => 'assets/icons/new_epa_icon.svg';
+
+  /// File path: assets/icons/new_minicex_icon.svg
+  String get newMinicexIcon => 'assets/icons/new_minicex_icon.svg';
+
+  /// File path: assets/icons/new_repository_icon.svg
+  String get newRepositoryIcon => 'assets/icons/new_repository_icon.svg';
+
+  /// File path: assets/icons/new_research_icon.svg
+  String get newResearchIcon => 'assets/icons/new_research_icon.svg';
 
   /// File path: assets/icons/notication_tile_widget.svg
   String get noticationTileWidget => 'assets/icons/notication_tile_widget.svg';
@@ -103,8 +155,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/privecyandsequrety.svg
   String get privecyandsequrety => 'assets/icons/privecyandsequrety.svg';
 
+  /// File path: assets/icons/procedures_icon.svg
+  String get proceduresIcon => 'assets/icons/procedures_icon.svg';
+
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
+
+  /// File path: assets/icons/research_icon.svg
+  String get researchIcon => 'assets/icons/research_icon.svg';
 
   /// File path: assets/icons/return_and _return.svg
   String get returnAndReturn => 'assets/icons/return_and _return.svg';
@@ -136,32 +194,49 @@ class $AssetsIconsGen {
     account,
     apple,
     backArrow,
-    bdbeponiLogo,
+    backNavigator,
     calender,
-    cart,
     category,
+    coloredCompetencyIcon,
+    coloredEpaCardIcon,
+    coloredMiniCexIcon,
+    coloredProceduredPerfIcon,
+    coloredRepositoryIcon,
+    coloredResearchIcon,
+    completedIcon,
     contactUs,
     deleteAccount,
     deleteIcon,
     delevered,
     doneIcon,
-    editProfile,
-    emptyBox,
+    epaAssessmentIcon,
+    epaIcon,
     favourite,
     favouriteFill,
+    female,
     filter,
-    google,
     home,
     inTransit,
     logout,
+    male,
     menu,
+    miniCexIcon,
     myOrder,
+    navigationCreate,
+    navigationHome,
+    navigationSettings,
+    newEpaIcon,
+    newMinicexIcon,
+    newRepositoryIcon,
+    newResearchIcon,
     noticationTileWidget,
     notification,
     payment,
     privecyPolicy,
     privecyandsequrety,
+    proceduresIcon,
     profile,
+    researchIcon,
     returnAndReturn,
     review,
     search,
@@ -196,12 +271,21 @@ class $AssetsImagesGen {
   AssetGenImage get addItem =>
       const AssetGenImage('assets/images/add_item.png');
 
-  /// File path: assets/images/applogo.png
-  AssetGenImage get applogo => const AssetGenImage('assets/images/applogo.png');
+  /// File path: assets/images/background_listview.png
+  AssetGenImage get backgroundListview =>
+      const AssetGenImage('assets/images/background_listview.png');
+
+  /// File path: assets/images/default_avatar.png
+  AssetGenImage get defaultAvatar =>
+      const AssetGenImage('assets/images/default_avatar.png');
 
   /// File path: assets/images/home_offer_bg.png
   AssetGenImage get homeOfferBg =>
       const AssetGenImage('assets/images/home_offer_bg.png');
+
+  /// File path: assets/images/ic_notif.png
+  AssetGenImage get icNotif =>
+      const AssetGenImage('assets/images/ic_notif.png');
 
   /// File path: assets/images/placeholder_image.jpeg
   AssetGenImage get placeholderImage =>
@@ -215,6 +299,10 @@ class $AssetsImagesGen {
   AssetGenImage get urologLogo =>
       const AssetGenImage('assets/images/urolog_logo.png');
 
+  /// File path: assets/images/wave_line.png
+  AssetGenImage get waveLine =>
+      const AssetGenImage('assets/images/wave_line.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     onBoarding1,
@@ -222,11 +310,14 @@ class $AssetsImagesGen {
     onBoarding3,
     onBoarding4,
     addItem,
-    applogo,
+    backgroundListview,
+    defaultAvatar,
     homeOfferBg,
+    icNotif,
     placeholderImage,
     sliderItem1,
     urologLogo,
+    waveLine,
   ];
 }
 
@@ -315,12 +406,37 @@ class $AssetsLottieGen {
   ];
 }
 
+class $LibSharedGen {
+  const $LibSharedGen();
+
+  /// Directory path: lib/shared/mockup
+  $LibSharedMockupGen get mockup => const $LibSharedMockupGen();
+}
+
+class $LibSharedMockupGen {
+  const $LibSharedMockupGen();
+
+  /// Directory path: lib/shared/mockup/ppds
+  $LibSharedMockupPpdsGen get ppds => const $LibSharedMockupPpdsGen();
+}
+
+class $LibSharedMockupPpdsGen {
+  const $LibSharedMockupPpdsGen();
+
+  /// File path: lib/shared/mockup/ppds/research_list.json
+  String get researchList => 'lib/shared/mockup/ppds/research_list.json';
+
+  /// List of all assets
+  List<String> get values => [researchList];
+}
+
 class Assets {
   const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
+  static const $LibGen lib = $LibGen();
 }
 
 class AssetGenImage {

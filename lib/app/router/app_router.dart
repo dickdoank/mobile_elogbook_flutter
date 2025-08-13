@@ -32,14 +32,19 @@
 // lib/app/router/app_router.dart
 
 import 'package:go_router/go_router.dart';
+import 'package:urolog/app/router/routes/assessment_konsulen_route.dart';
+import 'package:urolog/app/router/routes/konsulen/mini_cex_konsulen_route.dart';
+import 'package:urolog/app/router/routes/konsulen/notification_route.dart';
+import 'package:urolog/app/router/routes/ppds/assessment_route.dart';
+import 'package:urolog/app/router/routes/ppds/mini_cex_route.dart';
+import 'package:urolog/app/router/routes/ppds/notification_route.dart';
+import 'package:urolog/app/router/routes/research_route.dart';
 import 'package:urolog/loading_screen.dart';
 import 'package:urolog/utils/di.dart';
-
 
 import 'config/navigation_service.dart';
 import 'routes/account_route.dart';
 import 'routes/auth_route.dart';
-import 'routes/cart_route.dart';
 import 'routes/home_route.dart';
 
 class AppRouter {
@@ -55,6 +60,13 @@ class AppRouter {
         ...AuthRouter.routes,
         ...HomeRoute.routes,
         ...AccountRoute.routes,
+        ...ResearchRoute.routes,
+        ...AssessmentKonsulenRoute.routes,
+        ...MiniCexKonsulenRoute.routes,
+        ...NotificationKonsulenRoute.routes,
+        ...NotificationRoute.routes,
+        ...AssessmentRoute.routes,
+        ...MiniCexRoute.routes,
       ],
     );
 

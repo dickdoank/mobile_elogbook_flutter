@@ -1,0 +1,133 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 21,
+  "data": [
+    {
+      "id": 55,
+      "nama": "Nefrektomi",
+      "deskripsi": "Pengangkatan ginjal yang rusak atau terkena tumor",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 56,
+      "nama": "Sistoskopi",
+      "deskripsi": "Pemeriksaan kandung kemih menggunakan sistoskop",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 57,
+      "nama": "Vasectomy",
+      "deskripsi": "Prosedur kontrasepsi pria dengan memotong saluran sperma",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 58,
+      "nama": "Prostatektomi",
+      "deskripsi": "Pengangkatan sebagian atau seluruh kelenjar prostat",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 59,
+      "nama": "Litotripsi",
+      "deskripsi": "Penghancuran batu ginjal menggunakan gelombang kejut",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 60,
+      "nama": "Ureteroskopi",
+      "deskripsi": "Prosedur memasukkan alat ke ureter untuk mengangkat batu",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 61,
+      "nama": "Orkiektomi",
+      "deskripsi": "Pengangkatan satu atau kedua testis",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 62,
+      "nama": "TURP",
+      "deskripsi": "Transurethral Resection of the Prostate, pengangkatan sebagian prostat",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 63,
+      "nama": "Biopsi Prostat",
+      "deskripsi": "Pengambilan sampel jaringan prostat untuk pemeriksaan kanker",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 64,
+      "nama": "Pyeloplasti",
+      "deskripsi": "Rekonstruksi pelvis ginjal untuk memperbaiki sumbatan",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 65,
+      "nama": "Nefrektomi Parsial",
+      "deskripsi": "Pengangkatan sebagian ginjal yang rusak atau terkena tumor.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 66,
+      "nama": "Nefrektomi Radikal",
+      "deskripsi": "Pengangkatan seluruh ginjal bersama jaringan di sekitarnya.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 67,
+      "nama": "Transurethral Resection of the Prostate (TURP)",
+      "deskripsi": "Prosedur untuk mengangkat bagian dari kelenjar prostat.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 68,
+      "nama": "Litotripsi",
+      "deskripsi": "Pemecahan batu ginjal atau saluran kemih menggunakan gelombang kejut.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 69,
+      "nama": "Ureteroskopi",
+      "deskripsi": "Pemeriksaan dan pengobatan batu atau masalah pada ureter menggunakan alat khusus.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 70,
+      "nama": "Vasectomy",
+      "deskripsi": "Prosedur sterilisasi pria dengan memotong saluran sperma.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 71,
+      "nama": "Cystectomy",
+      "deskripsi": "Pengangkatan kandung kemih, sering dilakukan karena kanker.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 72,
+      "nama": "Prostatektomi",
+      "deskripsi": "Pengangkatan sebagian atau seluruh kelenjar prostat.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 73,
+      "nama": "Pyeloplasti",
+      "deskripsi": "Perbaikan saluran ginjal yang menyempit atau tersumbat.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 74,
+      "nama": "Orchiectomy",
+      "deskripsi": "Pengangkatan satu atau kedua testis.",
+      "kategori": "Urologi"
+    },
+    {
+      "id": 75,
+      "nama": "Operasi Urology",
+      "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+      "kategori": "Urologi"
+    }
+  ]
+}

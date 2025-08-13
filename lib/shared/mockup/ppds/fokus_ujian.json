@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 2,
+  "data": [
+    {
+      "id": 1,
+      "name": "Radiology",
+      "desc": "Interpretation of imaging (X-ray, CT, MRI, Ultrasound); basics of diagnostic and interventional radiology."
+    },
+    {
+      "id": 2,
+      "name": "Rehabilitation Medicine",
+      "desc": "Management of physical disabilities; physiotherapy, occupational therapy, and pain management."
+    }
+  ]
+}

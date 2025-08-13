@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-
 import 'package:flutter/material.dart';
 import 'package:urolog/features/auth/presentation/login/view/login_screen.dart';
 import 'package:urolog/features/auth/presentation/on_boarding/view/on_boarding_screen.dart';
@@ -11,7 +10,6 @@ import 'app/constants/app_constants.dart';
 import 'shared/networks/dio/dio.dart';
 import 'utils/di.dart';
 import 'utils/helper_methods.dart';
-
 
 final class Loading extends StatefulWidget {
   const Loading({super.key});
@@ -34,8 +32,11 @@ class _LoadingState extends State<Loading> {
 
     if (appData.read(kKeyIsLoggedIn)) {
       final String token = appData.read(kKeyAccessToken);
-      // DioSingleton.instance.update(token);
+      DioSingleton.instance.update(token);
       // LocalNotificationService.getToken(); // Uncomment when needed
+    } else {
+      DioSingleton.instance.update("");
+      await appData.remove(kKeyAccessToken);
     }
 
     // _loadWishlistData();
@@ -70,13 +71,11 @@ class _LoadingState extends State<Loading> {
 
     if (isLoggedIn) {
       return NavigationScreen();
-    }else if (isExploring) {
+    } else if (isExploring) {
       return LoginScreen();
     } else {
       return OnboardingScreen();
     }
     // return (isLoggedIn || isExploring) ? const NavigationScreen() : const LoginScreen();
-
-
   }
 }

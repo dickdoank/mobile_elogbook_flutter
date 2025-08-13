@@ -1,0 +1,1200 @@
+{
+  "status": 200,
+  "statusMessage": "Data has been successfully retrieved.",
+  "dataCount": 10,
+  "meta": {
+    "current_page": 1,
+    "total_pages": 54,
+    "per_page": 10,
+    "total_count": 534,
+    "next_page_url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=2",
+    "prev_page_url": null,
+    "first_page_url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=1",
+    "last_page_url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=54",
+    "page_links": [
+      {
+        "page": 1,
+        "url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=1"
+      },
+      {
+        "page": 2,
+        "url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=2"
+      },
+      {
+        "page": 3,
+        "url": "https://e-loogbook.devapbatech.com/api/mahasiswa-praktik?page=3"
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": 623,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-13 09:08:00",
+      "tanggal_waktu_selesai": "2025-06-13 10:08:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 587,
+          "mahasiswa_praktik_id": "623",
+          "status_id": "8",
+          "tindakan_id": "103",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Intravesical Therapy",
+          "deskripsi": "Catatan 123",
+          "tanggal_waktu_log": "2025-06-13 10:08:00",
+          "nilai": null,
+          "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749784339_audio_1749784338.ogg",
+          "medical_record_number": "123",
+          "patient_name": "test123",
+          "self_reflection": "Catatan khusus 123"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1337,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "623",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1338,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "7",
+          "praktik_mahasiswa_id": "623",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 622,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-13 08:49:00",
+      "tanggal_waktu_selesai": "2025-06-13 09:49:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 586,
+          "mahasiswa_praktik_id": "622",
+          "status_id": "3",
+          "tindakan_id": "84",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Laparoscopic Nephrectomy",
+          "deskripsi": "Catatan pasien1306",
+          "tanggal_waktu_log": "2025-06-13 09:49:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "P130601",
+          "patient_name": "pasien130601",
+          "self_reflection": "Catatan khusus pasien1306"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1335,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "622",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1336,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "7",
+          "praktik_mahasiswa_id": "622",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 621,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-12 16:48:00",
+      "tanggal_waktu_selesai": "2025-06-12 17:48:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 585,
+          "mahasiswa_praktik_id": "621",
+          "status_id": "8",
+          "tindakan_id": "103",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Intravesical Therapy",
+          "deskripsi": "Catatan Cech",
+          "tanggal_waktu_log": "2025-06-12 17:48:00",
+          "nilai": null,
+          "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749725483_audio_1749725482.ogg",
+          "medical_record_number": "CH1",
+          "patient_name": "Cech",
+          "self_reflection": "Catatan Khusu Cech"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1333,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "5",
+          "praktik_mahasiswa_id": "621",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1334,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "6",
+          "praktik_mahasiswa_id": "621",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 620,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-12 16:45:00",
+      "tanggal_waktu_selesai": "2025-06-12 17:45:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 584,
+          "mahasiswa_praktik_id": "620",
+          "status_id": "7",
+          "tindakan_id": "85",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Robotic Prostatectomy",
+          "deskripsi": "Catatan Buffon",
+          "tanggal_waktu_log": "2025-06-12 17:45:00",
+          "nilai": "2",
+          "deskripsi_nilai": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749725266_audio_1749725266.ogg",
+          "medical_record_number": "GB1",
+          "patient_name": "Buffon",
+          "self_reflection": "Catatan Khusus Buffon"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [
+        {
+          "id": 52,
+          "nama": "Penilaian Laporan Log Kegiatan Praktik",
+          "deskripsi": "Penilaian Laporan Log Kegiatan Praktik",
+          "kategori": "Default",
+          "nilai": {
+            "mahasiswa_praktik_id": "620",
+            "penilaian_id": "52",
+            "nilai": "2",
+            "deskripsi": "https://e-loogbook.devapbatech.com/uploads/deskripsiAudio/1749725266_audio_1749725266.ogg"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "id": 1329,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "620",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1330,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "7",
+          "praktik_mahasiswa_id": "620",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1331,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "104",
+          "rating_id": "4",
+          "praktik_mahasiswa_id": "620",
+          "rater_role_name": "Konsulen"
+        },
+        {
+          "id": 1332,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "104",
+          "rating_id": "8",
+          "praktik_mahasiswa_id": "620",
+          "rater_role_name": "Konsulen"
+        }
+      ]
+    },
+    {
+      "id": 619,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 16:02:00",
+      "tanggal_waktu_selesai": "2025-06-11 17:02:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 583,
+          "mahasiswa_praktik_id": "619",
+          "status_id": "9",
+          "tindakan_id": "90",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Cystoscopy",
+          "deskripsi": "Test",
+          "tanggal_waktu_log": "2025-06-11 17:02:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "alkdawlkd",
+          "patient_name": "lkadaklwd",
+          "self_reflection": "Test"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1327,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "4",
+          "praktik_mahasiswa_id": "619",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1328,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "8",
+          "praktik_mahasiswa_id": "619",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 618,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 16:01:00",
+      "tanggal_waktu_selesai": "2025-06-11 17:01:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 582,
+          "mahasiswa_praktik_id": "618",
+          "status_id": "9",
+          "tindakan_id": "86",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Laparoscopic Cystectomy",
+          "deskripsi": "l,kawdlkawdkljawd",
+          "tanggal_waktu_log": "2025-06-11 17:01:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "asdklasdl",
+          "patient_name": "askldjas",
+          "self_reflection": "kjasdkjasd"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1325,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "4",
+          "praktik_mahasiswa_id": "618",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1326,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "9",
+          "praktik_mahasiswa_id": "618",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 617,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 15:55:00",
+      "tanggal_waktu_selesai": "2025-06-11 16:55:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 581,
+          "mahasiswa_praktik_id": "617",
+          "status_id": "9",
+          "tindakan_id": "84",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Laparoscopic Nephrectomy",
+          "deskripsi": "kl;asdkjasdlk",
+          "tanggal_waktu_log": "2025-06-11 16:55:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "kl;asdklasd",
+          "patient_name": "askl;dsadkl",
+          "self_reflection": "kl;askl;asdkl;as"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1323,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "617",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1324,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "7",
+          "praktik_mahasiswa_id": "617",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 616,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 15:35:00",
+      "tanggal_waktu_selesai": "2025-06-11 16:35:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 580,
+          "mahasiswa_praktik_id": "616",
+          "status_id": "9",
+          "tindakan_id": "86",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Laparoscopic Cystectomy",
+          "deskripsi": "kljfeskle  seljkseflkjeselsjk;f",
+          "tanggal_waktu_log": "2025-06-11 16:35:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "ANDI1223",
+          "patient_name": "Pasien Dr Andi",
+          "self_reflection": "2l;kwejlksdkljsefkljsef"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1321,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "616",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1322,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "8",
+          "praktik_mahasiswa_id": "616",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 615,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 15:06:00",
+      "tanggal_waktu_selesai": "2025-06-11 16:06:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 579,
+          "mahasiswa_praktik_id": "615",
+          "status_id": "9",
+          "tindakan_id": "85",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Robotic Prostatectomy",
+          "deskripsi": "Test Notif",
+          "tanggal_waktu_log": "2025-06-11 16:06:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "TestNotif",
+          "patient_name": "Test Notif",
+          "self_reflection": "Test Notif"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1319,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "5",
+          "praktik_mahasiswa_id": "615",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1320,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "9",
+          "praktik_mahasiswa_id": "615",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    },
+    {
+      "id": 614,
+      "mahasiswa_id": "5",
+      "praktik_id": "75",
+      "rumah_sakit_id": "2",
+      "status_applikasi_id": "2",
+      "pelatihan_mahasiswa_id": "10",
+      "tanggal_waktu_mulai": "2025-06-11 15:00:00",
+      "tanggal_waktu_selesai": "2025-06-11 16:00:00",
+      "konsulen_id": "6",
+      "rumah_sakit": {
+        "id": 2,
+        "nama": "RSU Harapan Sehat 2",
+        "deskripsi": "Rumah sakit umum yang melayani berbagai kebutuhan medis masyarakat.",
+        "jenis": "Rumah Sakit Umum",
+        "alamat": "Jl. Merdeka No. 10, Kelurahan Sukamaju",
+        "postal_code": "40123",
+        "village_id": "1114082011",
+        "city_id": "1105",
+        "province_id": "11",
+        "district_id": "111408"
+      },
+      "status": {
+        "id": 2,
+        "type": "Praktik",
+        "category": "Praktik",
+        "name": "Pendaftaran Praktik",
+        "desc": "Pendaftaran Praktik"
+      },
+      "log_kegiatan_praktik": [
+        {
+          "id": 578,
+          "mahasiswa_praktik_id": "614",
+          "status_id": "9",
+          "tindakan_id": "84",
+          "konsulen_id": "6",
+          "nama_kegiatan": "R.A. Puti Dongoran - Laparoscopic Nephrectomy",
+          "deskripsi": "Testing Notif",
+          "tanggal_waktu_log": "2025-06-11 16:00:00",
+          "nilai": null,
+          "deskripsi_nilai": null,
+          "medical_record_number": "ANDI1223",
+          "patient_name": "Pasien Dr Andi",
+          "self_reflection": "Testing Notif"
+        }
+      ],
+      "mahasiswa": {
+        "id": 5,
+        "user_id": "62",
+        "universitas_id": "16",
+        "nama": "R.A. Puti Dongoran",
+        "nik": "NIM837419",
+        "nim": "NIM837419",
+        "tempat_lahir": "Mataram",
+        "jenis_kelamin": "P",
+        "tanggal_lahir": "2004-06-03",
+        "no_telp": "083056159221",
+        "tahun_angkatan": "2022",
+        "avatar": null,
+        "jurusan": null,
+        "province_id": null,
+        "city_id": null,
+        "district_id": null,
+        "village_id": null,
+        "postal_code": null,
+        "alamat": "Jl. Kenangan No. 123, Sijunjung",
+        "status_akademis": null
+      },
+      "pelatihan": null,
+      "praktik": {
+        "id": 75,
+        "nama": "Operasi Urology",
+        "deskripsi": "Kategori umum untuk berbagai jenis prosedur bedah di bidang urologi.",
+        "kategori": "Urologi"
+      },
+      "konsulen": {
+        "id": 6,
+        "nama": "dr. Andi Nugraha, Sp.U",
+        "kode": "KNS001",
+        "kode_bpjs": "BPJS001",
+        "lulusan": "Universitas Indonesia",
+        "spesialisasi": "Urologi",
+        "avatar": "https://yourdomain.com/uploads/avatars/andi_nugraha.jpg",
+        "nik": "3201123456789012",
+        "nip": "198506152022031001",
+        "user_id": "104",
+        "alamat": null,
+        "postal_code": null,
+        "village_id": null,
+        "district_id": null,
+        "city_id": null,
+        "province_id": null,
+        "no_telp": null
+      },
+      "penilaian": [],
+      "ratings": [
+        {
+          "id": 1317,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "3",
+          "praktik_mahasiswa_id": "614",
+          "rater_role_name": "PPDS"
+        },
+        {
+          "id": 1318,
+          "rater_type": "App\\Models\\Auth\\User",
+          "rater_id": "62",
+          "rating_id": "8",
+          "praktik_mahasiswa_id": "614",
+          "rater_role_name": "PPDS"
+        }
+      ]
+    }
+  ]
+}
