@@ -7,6 +7,7 @@ import 'package:urolog/database/model/procedure/level_of_complexity_request_mode
 import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/level_of_complexity_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/procedure_group_action_api.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
@@ -14,8 +15,10 @@ import 'package:urolog/shared/common_widgets/custom_procedure.dart';
 import 'package:urolog/shared/common_widgets/new_custom_procedure.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
+import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
 import '../../../../../shared/common_widgets/new_custom_procedure.dart' as pick;
 import '../../data/repositories/level_of_complexity_rx.dart';
+import '../../data/services/konsulen_api.dart';
 import '../../model/level_of_complexity_response_model.dart';
 
 class EpaAssessmentScreen extends StatefulWidget {
@@ -27,15 +30,18 @@ class EpaAssessmentScreen extends StatefulWidget {
 
 class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   final _formKey = GlobalKey<FormState>();
+  List<DataKonsulenResponse> _konsulens = [];
   List<DataProcedureGroup> _groups = [];
   int? _selectedGroupIdx;
   List<ProcedureAction> _currentTindakan = [];
   ProcedureAction? _selectedTindakan;
   List<DataLevelOfComplexity> _complexityItems = [];
   DataLevelOfComplexity? _selectedComplexityItem;
-
+  DataKonsulenResponse? _selectedKonsulen;
+  bool _loadingKonsulen = false;
   List<DataLevelOfComplexity> _entrustmentItems = [];
   DataLevelOfComplexity? _selectedEntrustmentItem;
+  List<Map<String, String>> supervisorOptions = [];
 
   // Controllers
   final TextEditingController dateController = TextEditingController();
@@ -57,12 +63,6 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     {'id': '4', 'label': 'Nephrectomy'},
   ];
 
-  final List<Map<String, String>> supervisorOptions = [
-    {'id': '1', 'label': 'dr. Andi Nugraha, Sp.U'},
-    {'id': '2', 'label': 'dr. Clara Sari, Sp.KJ'},
-    {'id': '3', 'label': 'dr. Hadi Pratama, Sp.PD'},
-  ];
-
   // State for complexity & entrustment (radio lists)
   int _selectedComplexity = 0;
   int _selectedEntrustment = 0;
@@ -74,6 +74,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     super.initState();
     _loadComplexityAndEntrustment();
     _loadGroups();
+    _loadKonsulen();
   }
 
   // Date and time pick
@@ -112,6 +113,46 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
         _currentTindakan = _groups.first.tindakan;
       }
     });
+  }
+
+  Future<void> _loadKonsulen() async {
+    try {
+      final resp = await KonsulenApi.instance.call(
+        KonsulenRequestModel(
+          showRelatedData: false,
+          filterData: true,
+          keyName: "rumahSakits.id",
+          keyOperator: "=",
+          keyValue: "2", // atau parameter dinamis kalau mau
+          orderBy: "id",
+          orderType: "asc",
+        ),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        supervisorOptions =
+            resp.data
+                .map(
+                  (k) => {
+                    "value": k.id.toString(),
+                    "label": k.nama, // pastikan field `nama` ada di model
+                  },
+                )
+                .toList();
+
+        // set default selection
+        if (supervisorOptions.isNotEmpty) {
+          supervisorSearchController.text = supervisorOptions.first['label']!;
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
+    }
   }
 
   Future<void> _loadComplexityAndEntrustment() async {
@@ -610,7 +651,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                   onTap:
                       () => _showSearchDialog(
                         title: "Select Supervisor",
-                        options: supervisorOptions,
+                        options: supervisorOptions, // ✅ sudah keisi dari API
                         controller: supervisorSearchController,
                         onSelect:
                             (selected) => setState(

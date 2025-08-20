@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:rxdart/streams.dart';
 import 'package:urolog/app/constants/app_constants.dart';
-import 'package:urolog/database/model/konsulen/konsulen_request_model.dart';
+import 'package:urolog/database/model/konsulen/supervisor_request_model.dart';
 
 import 'package:urolog/features/ppds/epa_assessment/data/services/Supervisor_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/Supervisor_response_model.dart';

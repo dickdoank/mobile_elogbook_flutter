@@ -5,7 +5,7 @@
 import 'package:hive/hive.dart';
 import 'dart:convert';
 
-part 'konsulen_request_model.g.dart';
+part 'supervisor_request_model.g.dart';
 
 SupervisorRequestModel supervisorRequestModelFromJson(String str) =>
     SupervisorRequestModel.fromJson(json.decode(str));

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'konsulen_request_model.dart';
+part of 'supervisor_request_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator

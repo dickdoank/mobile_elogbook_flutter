@@ -21,6 +21,7 @@ final class Endpoints {
   static String dashboardPpds() => "dashboard/ppds";
   static String signup() => "signup";
   static String procedure() => "tindakan";
+  static String konsulen() => 'konsulen';
   static String levelOfComplexity() => '/rating';
   static String procedureGroup() => 'group-tindakan';
   static String profile() => "profile";

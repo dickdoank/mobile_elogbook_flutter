@@ -1,10 +1,12 @@
 import 'package:dio/dio.dart';
-import 'package:urolog/database/model/konsulen/konsulen_request_model.dart';
+
 import 'package:urolog/features/ppds/epa_assessment/model/Supervisor_response_model.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';
+
+import '../../../../../database/model/konsulen/supervisor_request_model.dart';
 
 final class SupervisorApi {
   SupervisorApi._internal();
