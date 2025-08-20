@@ -2,8 +2,10 @@ import 'dart:developer';
 
 import 'package:rxdart/streams.dart';
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
 import 'package:urolog/database/model/procedure/procedures_request_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/procedure_api.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/procedure_response_model.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';

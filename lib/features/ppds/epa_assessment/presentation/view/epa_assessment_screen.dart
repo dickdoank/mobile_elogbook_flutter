@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:rxdart/subjects.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/database/model/procedure/level_of_complexity_request_model.dart';
+import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
+import 'package:urolog/features/ppds/epa_assessment/data/services/level_of_complexity_api.dart';
+import 'package:urolog/features/ppds/epa_assessment/data/services/procedure_group_action_api.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_procedure.dart';
+import 'package:urolog/shared/common_widgets/new_custom_procedure.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
+
+import '../../../../../shared/common_widgets/new_custom_procedure.dart' as pick;
+import '../../data/repositories/level_of_complexity_rx.dart';
+import '../../model/level_of_complexity_response_model.dart';
 
 class EpaAssessmentScreen extends StatefulWidget {
   const EpaAssessmentScreen({super.key});
@@ -16,7 +27,16 @@ class EpaAssessmentScreen extends StatefulWidget {
 
 class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   final _formKey = GlobalKey<FormState>();
-  int? _selectedImageCardIdx;
+  List<DataProcedureGroup> _groups = [];
+  int? _selectedGroupIdx;
+  List<ProcedureAction> _currentTindakan = [];
+  ProcedureAction? _selectedTindakan;
+  List<DataLevelOfComplexity> _complexityItems = [];
+  DataLevelOfComplexity? _selectedComplexityItem;
+
+  List<DataLevelOfComplexity> _entrustmentItems = [];
+  DataLevelOfComplexity? _selectedEntrustmentItem;
+
   // Controllers
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
@@ -48,28 +68,13 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   int _selectedEntrustment = 0;
 
   // Card list with images
-  final List<Map<String, String>> imageCards = [
-    {
-      'image':
-          'https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622311_0c7be8419588a31bed6ff4231e1026560fceb676.png',
-      'label': 'Laparoscopy and Robotic Surgery',
-    },
-    {
-      'image':
-          'https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622149_51e7f6085f42fa4886498704e49a46ba125fa255.png',
-      'label': 'Endoscopy',
-    },
-    {
-      'image':
-          'https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746622232_76129ac57de9329ea780f743e014111885d5feab.png',
-      'label': 'Open Surgery',
-    },
-    {
-      'image':
-          'https://e-loogbook.devapbatech.com/uploads/group_tindakan_images/1746670300_c7b8f9bd306294aa62d5d3cdd9554f0a4d36b4d1.png',
-      'label': 'Other',
-    },
-  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadComplexityAndEntrustment();
+    _loadGroups();
+  }
 
   // Date and time pick
   Future<void> _pickDate() async {
@@ -91,6 +96,65 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     );
     if (picked != null) {
       timeController.text = picked.format(context);
+    }
+  }
+
+  void _loadGroups() async {
+    final req = ProcedureGroupActionRequestModel(
+      showRelatedData: true,
+      excludeColumn: const ['desc', 'tindakan.group_id'],
+    );
+    final res = await ProcedureGroupActionApi.instance.call(req);
+    setState(() {
+      _groups = res.data;
+      if (_groups.isNotEmpty) {
+        _selectedGroupIdx = 0;
+        _currentTindakan = _groups.first.tindakan;
+      }
+    });
+  }
+
+  Future<void> _loadComplexityAndEntrustment() async {
+    final rx = LevelOfComplexityRx(
+      empty: LevelOfComplexityResponse(
+        status: 0,
+        statusMessage: '',
+        dataCount: 0,
+        data: [],
+      ),
+      dataFetcher: BehaviorSubject<LevelOfComplexityResponse>(),
+    );
+
+    try {
+      // ✅ Ambil data via Rx dengan parameter keyValue
+      final LevelOfComplexityResponse complexityResp = await rx.call(
+        keyValue: "difficulty",
+      );
+      final LevelOfComplexityResponse entrustmentResp = await rx.call(
+        keyValue: "entrustment",
+      );
+
+      // ✅ Sort kalau field "order" dikirim String
+      int _num(String s) => int.tryParse(s) ?? 0;
+      complexityResp.data.sort(
+        (a, b) => _num(a.order).compareTo(_num(b.order)),
+      );
+      entrustmentResp.data.sort(
+        (a, b) => _num(a.order).compareTo(_num(b.order)),
+      );
+
+      setState(() {
+        _complexityItems = complexityResp.data;
+        _entrustmentItems = entrustmentResp.data;
+
+        _selectedComplexityItem =
+            _complexityItems.isNotEmpty ? _complexityItems.first : null;
+        _selectedEntrustmentItem =
+            _entrustmentItems.isNotEmpty ? _entrustmentItems.first : null;
+      });
+    } catch (e) {
+      // TODO: tampilkan snackbar/toast
+      // debugPrint(e.toString());
     }
   }
 
@@ -287,45 +351,30 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                   ),
                 ),
                 SizedBox(height: 4),
-                ProcedurePicker(
-                  title: "Select Procedure",
-                  inputDecoration: InputDecoration(
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    fillColor: AppColors.textInputFill,
-                    filled: true,
-                  ),
-                  validator:
-                      (s) =>
-                          (s == null || s.trim().isEmpty) ? 'Required' : null,
-                  selectedProcedureText: procedureSearchController.text,
-                  onSelect: (selectedProcedure) {
-                    setState(() {
-                      procedureSearchController.text =
-                          selectedProcedure
-                              .nama; // or keep the whole object if needed!
-                    });
-                    // Optionally save selectedProcedure.id, etc. as part of your form state.
-                  },
-                ),
 
-                SizedBox(height: 20),
                 // Card list: image+text (horizontal)
                 SizedBox(
                   height: 120,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    itemCount: imageCards.length,
-                    separatorBuilder: (_, __) => SizedBox(width: 14),
+                    itemCount: _groups.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 14),
                     itemBuilder: (context, idx) {
-                      final c = imageCards[idx];
-                      final isSelected = _selectedImageCardIdx == idx;
-                      return GestureDetector(
-                        onTap:
-                            () => setState(() => _selectedImageCardIdx = idx),
-                        child: SizedBox(
-                          width: 110,
+                      final g = _groups[idx];
+                      final isSelected = _selectedGroupIdx == idx;
+
+                      return SizedBox(
+                        width: 110,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            setState(() {
+                              _selectedGroupIdx = idx;
+                              _currentTindakan = g.tindakan;
+                              _selectedTindakan = null;
+                              procedureSearchController.clear();
+                            });
+                          },
                           child: Card(
                             color:
                                 isSelected
@@ -342,42 +391,30 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                                       : BorderSide.none,
                             ),
                             child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Expanded(
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.vertical(
+                                    borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(12),
                                     ),
                                     child: Image.network(
-                                      c['image']!,
-                                      width: 110,
-                                      height: 70,
+                                      g.image,
+                                      width: 120,
+                                      height: 100,
                                       fit: BoxFit.cover,
                                     ),
                                   ),
                                 ),
                                 Container(
                                   width: double.infinity,
-                                  padding: EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.vertical(
-                                      bottom: Radius.circular(12),
-                                    ),
-                                    color:
-                                        isSelected
-                                            ? AppColors.textInputFill
-                                            : Colors.white,
-                                  ),
+                                  padding: const EdgeInsets.all(6),
                                   child: Text(
-                                    c['label']!,
+                                    g.nama,
                                     textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 13,
-                                      color:
-                                          isSelected
-                                              ? Colors.black
-                                              : Colors.black,
+                                      fontSize: 12,
                                       fontWeight:
                                           isSelected
                                               ? FontWeight.bold
@@ -393,10 +430,47 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                     },
                   ),
                 ),
+
                 SizedBox(height: 22),
+                NewCustomProcedure(
+                  key: ValueKey(_selectedGroupIdx),
+                  title: "Select Procedure",
+
+                  items:
+                      _currentTindakan
+                          .map((t) => pick.Procedure(id: t.id, nama: t.nama))
+                          .toList(),
+                  value:
+                      _selectedTindakan == null
+                          ? null
+                          : pick.Procedure(
+                            id: _selectedTindakan!.id,
+                            nama: _selectedTindakan!.nama,
+                          ),
+                  inputDecoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    fillColor: AppColors.textInputFill,
+                    filled: true,
+                  ),
+                  validator:
+                      (s) =>
+                          (s == null || s.trim().isEmpty) ? 'Required' : null,
+                  selectedProcedureText: procedureSearchController.text,
+                  onSelect: (p) {
+                    final picked = _currentTindakan.firstWhere(
+                      (t) => t.id == p.id,
+                    );
+                    setState(() => _selectedTindakan = picked);
+                    procedureSearchController.text = p.nama;
+                  },
+                ),
+
+                SizedBox(height: 20),
                 // Level of complexity
                 Text(
-                  "Level of Complexity",
+                  "Level Of Complexity",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 14.sp,
@@ -405,49 +479,59 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                 SizedBox(height: 8),
                 SizedBox(
                   height: 70,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 3,
-                    separatorBuilder: (_, __) => SizedBox(width: 10),
-                    itemBuilder: (context, idx) {
-                      final labels = ['Simple', 'Moderate', 'Complex'];
-                      return GestureDetector(
-                        onTap: () => setState(() => _selectedComplexity = idx),
-                        child: Card(
-                          color:
-                              _selectedComplexity == idx
-                                  ? AppColors.cardRadioUnSelect
-                                  : AppColors.cardRadioUnSelect,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Radio<int>(
-                                  value: idx,
-                                  groupValue: _selectedComplexity,
-                                  onChanged:
-                                      (v) => setState(
-                                        () => _selectedComplexity = v!,
-                                      ),
+                  child:
+                      _complexityItems.isEmpty
+                          ? const Center(child: Text("Loading..."))
+                          : ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: _complexityItems.length,
+                            separatorBuilder:
+                                (_, __) => const SizedBox(width: 10),
+                            itemBuilder: (context, idx) {
+                              final item = _complexityItems[idx];
+                              final isSelected =
+                                  _selectedComplexityItem?.id == item.id;
+
+                              return GestureDetector(
+                                onTap:
+                                    () => setState(
+                                      () => _selectedComplexityItem = item,
+                                    ),
+                                child: Card(
+                                  color: AppColors.cardRadioUnSelect,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 8,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Radio<int>(
+                                          value: item.id,
+                                          groupValue:
+                                              _selectedComplexityItem?.id,
+                                          onChanged:
+                                              (_) => setState(
+                                                () =>
+                                                    _selectedComplexityItem =
+                                                        item,
+                                              ),
+                                        ),
+                                        Text(
+                                          item.name,
+                                          style: const TextStyle(fontSize: 13),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                                Text(
-                                  labels[idx],
-                                  style: const TextStyle(fontSize: 13),
-                                ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
-                        ),
-                      );
-                    },
-                  ),
                 ),
                 SizedBox(height: 22),
                 // Entrusment Level
