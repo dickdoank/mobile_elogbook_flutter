@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_model.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';

@@ -1,9 +1,7 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 
 class CardListSectionKonsulen extends StatelessWidget {
   final List<String> items;

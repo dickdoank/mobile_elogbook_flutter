@@ -1,8 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_accordion_view.dart';
 
 import 'active_assessment_secreen.dart';
 

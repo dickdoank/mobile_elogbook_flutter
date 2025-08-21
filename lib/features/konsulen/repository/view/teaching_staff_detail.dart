@@ -1,5 +1,4 @@
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail_screen.dart';
@@ -19,6 +18,8 @@ class TeachingStaffDetail extends StatelessWidget {
 }
 
 class MyAppTeaching extends StatelessWidget {
+  const MyAppTeaching({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

@@ -12,7 +12,7 @@ class TextCustom extends StatelessWidget {
   final TextOverflow? overflow;
 
   const TextCustom({
-    Key? key,
+    super.key,
     required this.text,
     this.fontSize = 12,
     this.color = Colors.black,
@@ -22,7 +22,7 @@ class TextCustom extends StatelessWidget {
     this.bottomSpacing = 4,
     this.softWrap = true,
     this.overflow,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

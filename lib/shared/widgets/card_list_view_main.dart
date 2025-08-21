@@ -59,7 +59,7 @@ class CardListViewMain extends StatelessWidget {
                     top: 0,
                     child: SizedBox(
                       child: Shimmer.fromColors(
-                        baseColor: Colors.white.withOpacity(0.6),
+                        baseColor: Colors.white.withValues(alpha: 0.6),
                         highlightColor: Colors.white,
                         child: Opacity(
                           opacity: 1,

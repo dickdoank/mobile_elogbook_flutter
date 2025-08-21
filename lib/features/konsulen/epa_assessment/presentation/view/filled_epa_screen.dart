@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/procedure_group_action_api.dart';
@@ -74,27 +73,27 @@ class _FilledEpaScreenState extends State<FilledEpaScreen> {
   int _selectedEntrustment = 0;
 
   // Date and time pick
-  Future<void> _pickDate() async {
-    DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2022),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) {
-      dateController.text = DateFormat('yyyy-MM-dd').format(picked);
-    }
-  }
+  // Future<void> _pickDate() async {
+  //   DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: DateTime.now(),
+  //     firstDate: DateTime(2022),
+  //     lastDate: DateTime(2100),
+  //   );
+  //   if (picked != null) {
+  //     dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+  //   }
+  // }
 
-  Future<void> _pickTime() async {
-    TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-    if (picked != null) {
-      timeController.text = picked.format(context);
-    }
-  }
+  // Future<void> _pickTime() async {
+  //   TimeOfDay? picked = await showTimePicker(
+  //     context: context,
+  //     initialTime: TimeOfDay.now(),
+  //   );
+  //   if (picked != null) {
+  //     timeController.text = picked.format(context);
+  //   }
+  // }
 
   void _loadGroups() async {
     final req = ProcedureGroupActionRequestModel(
@@ -111,73 +110,73 @@ class _FilledEpaScreenState extends State<FilledEpaScreen> {
     });
   }
 
-  Future<void> _showSearchDialog({
-    required String title,
-    required List<Map<String, String>> options,
-    required TextEditingController controller,
-    required void Function(Map<String, String>) onSelect,
-  }) async {
-    String searchValue = '';
-    List<Map<String, String>> filtered = [...options];
+  // Future<void> _showSearchDialog({
+  //   required String title,
+  //   required List<Map<String, String>> options,
+  //   required TextEditingController controller,
+  //   required void Function(Map<String, String>) onSelect,
+  // }) async {
+  //   String searchValue = '';
+  //   List<Map<String, String>> filtered = [...options];
 
-    await showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (ctx, setState) {
-            return AlertDialog(
-              title: Text(title),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      hintText: "Find ...",
-                      prefixIcon: Icon(Icons.search),
-                    ),
-                    onChanged: (value) {
-                      setState(() {
-                        searchValue = value;
-                        filtered =
-                            options
-                                .where(
-                                  (e) => (e['label'] ?? '')
-                                      .toLowerCase()
-                                      .contains(searchValue.toLowerCase()),
-                                )
-                                .toList();
-                      });
-                    },
-                  ),
-                  SizedBox(height: 14),
-                  SizedBox(
-                    width: double.maxFinite,
-                    height: 200,
-                    child:
-                        filtered.isEmpty
-                            ? Center(child: Text("No results"))
-                            : ListView.builder(
-                              itemCount: filtered.length,
-                              itemBuilder: (_, idx) {
-                                return ListTile(
-                                  title: Text(filtered[idx]['label'] ?? ''),
-                                  onTap: () {
-                                    onSelect(filtered[idx]);
-                                    Navigator.of(context).pop();
-                                  },
-                                );
-                              },
-                            ),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
+  //   await showDialog(
+  //     context: context,
+  //     builder: (BuildContext context) {
+  //       return StatefulBuilder(
+  //         builder: (ctx, setState) {
+  //           return AlertDialog(
+  //             title: Text(title),
+  //             content: Column(
+  //               mainAxisSize: MainAxisSize.min,
+  //               children: [
+  //                 TextField(
+  //                   autofocus: true,
+  //                   decoration: InputDecoration(
+  //                     hintText: "Find ...",
+  //                     prefixIcon: Icon(Icons.search),
+  //                   ),
+  //                   onChanged: (value) {
+  //                     setState(() {
+  //                       searchValue = value;
+  //                       filtered =
+  //                           options
+  //                               .where(
+  //                                 (e) => (e['label'] ?? '')
+  //                                     .toLowerCase()
+  //                                     .contains(searchValue.toLowerCase()),
+  //                               )
+  //                               .toList();
+  //                     });
+  //                   },
+  //                 ),
+  //                 SizedBox(height: 14),
+  //                 SizedBox(
+  //                   width: double.maxFinite,
+  //                   height: 200,
+  //                   child:
+  //                       filtered.isEmpty
+  //                           ? Center(child: Text("No results"))
+  //                           : ListView.builder(
+  //                             itemCount: filtered.length,
+  //                             itemBuilder: (_, idx) {
+  //                               return ListTile(
+  //                                 title: Text(filtered[idx]['label'] ?? ''),
+  //                                 onTap: () {
+  //                                   onSelect(filtered[idx]);
+  //                                   Navigator.of(context).pop();
+  //                                 },
+  //                               );
+  //                             },
+  //                           ),
+  //                 ),
+  //               ],
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
   @override
   void dispose() {

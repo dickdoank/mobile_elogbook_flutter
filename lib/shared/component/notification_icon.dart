@@ -6,10 +6,10 @@ class NotificationIcon extends StatefulWidget {
   final double size;
 
   const NotificationIcon({
-    Key? key,
+    super.key,
     this.hasNotification = false,
     this.size = 51.0,
-  }) : super(key: key);
+  });
 
   @override
   _NotificationIconState createState() => _NotificationIconState();

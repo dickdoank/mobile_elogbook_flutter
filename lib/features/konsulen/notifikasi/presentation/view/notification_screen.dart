@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
-import 'package:urolog/features/konsulen/mini_cex/model/mini_cex_model.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/konsulen/research/presentation/view_model/research_konsulen_model.dart';
 import 'package:urolog/gen/assets.gen.dart';
 
@@ -181,7 +180,9 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                               top: 0,
                               child: SizedBox(
                                 child: Shimmer.fromColors(
-                                  baseColor: Colors.white.withOpacity(0.6),
+                                  baseColor: Colors.white.withValues(
+                                    alpha: 0.6,
+                                  ),
                                   highlightColor: Colors.white,
                                   child: Opacity(
                                     opacity: 1,
@@ -258,7 +259,9 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                                         boxShadow: [
                                           BoxShadow(
                                             blurRadius: 5,
-                                            color: Colors.grey.withOpacity(0.2),
+                                            color: Colors.grey.withValues(
+                                              alpha: 0.2,
+                                            ),
                                           ),
                                         ],
                                       ),

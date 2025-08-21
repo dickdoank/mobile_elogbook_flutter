@@ -1,12 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
-import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_assessment.dart';
-import 'package:urolog/features/konsulen/home/presentation/view/home_screen_konsulen.dart';
-import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repo_kons_screen.dart';
 import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
-import 'package:urolog/features/konsulen/repository/view/resident/resident_repository_screen.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
 import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
@@ -17,8 +13,6 @@ import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_pro
 import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
-import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
-import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
 class HomeRoute {

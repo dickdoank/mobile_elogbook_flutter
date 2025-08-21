@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/approve_assessment_view_model.dart';
-import 'package:urolog/gen/colors.gen.dart';
-import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:record/record.dart';
 import 'package:just_audio/just_audio.dart';
@@ -22,7 +18,7 @@ class FilledRejectedAssessmentScreen extends StatefulWidget {
       _FilledRejectedAssessmentScreenState();
 }
 
-int _selectedComplexity = 0;
+// int _selectedComplexity = 0;
 
 final entrustmentLevels = [
   {
@@ -54,8 +50,8 @@ final entrustmentLevels = [
 
 class _FilledRejectedAssessmentScreenState
     extends State<FilledRejectedAssessmentScreen> {
-  static const _selectedEntrustmentLevel =
-      'Resident can teach and guide their peers on how to perform the procedure.';
+  // static const _selectedEntrustmentLevel =
+  //     'Resident can teach and guide their peers on how to perform the procedure.';
   final AudioRecorder _recorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isRecording = false;

@@ -8,12 +8,12 @@ class LogoRow extends StatelessWidget {
   final CrossAxisAlignment crossAxisAlignment;
 
   const LogoRow({
-    Key? key,
+    super.key,
     required this.imagePath,
     this.spacing = 10,
     this.imageHeight = 20,
     this.crossAxisAlignment = CrossAxisAlignment.start,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

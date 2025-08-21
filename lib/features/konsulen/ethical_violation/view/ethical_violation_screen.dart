@@ -4,11 +4,8 @@ import 'package:record/record.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
-import '../../../../utils/logger.dart' show AppLogger;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
@@ -36,7 +33,7 @@ class _EthicalViolationScreenState extends State<EthicalViolationScreen>
 
   // Speech to Text
   late stt.SpeechToText _speech;
-  bool _isListening = false;
+  final bool _isListening = false;
 
   final List<Map<String, String>> ppdsList = [
     {
@@ -265,13 +262,13 @@ class _EthicalViolationScreenState extends State<EthicalViolationScreen>
                                 // _speech.stop();
                                 Navigator.pop(context);
                               },
-                              child: Text("Submit"),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFF003366),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
+                              child: Text("Submit"),
                             ),
                           ),
                         ],

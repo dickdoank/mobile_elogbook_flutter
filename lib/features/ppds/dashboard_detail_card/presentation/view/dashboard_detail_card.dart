@@ -3,10 +3,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:graphic/graphic.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/data.dart';
-import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 Map<String, Color> getGroupColorMap(

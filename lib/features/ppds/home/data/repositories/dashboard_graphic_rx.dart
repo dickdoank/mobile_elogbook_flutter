@@ -1,8 +1,5 @@
-import 'dart:developer';
 
-import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
 import 'package:urolog/features/ppds/home/data/services/dashboard_ppds_api.dart';
 import 'package:urolog/features/ppds/home/model/procedure_log_chart_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
@@ -25,14 +22,14 @@ final class DashboardGraphicRx
   }
 
   @override
-  handleSuccessWithReturn(data) async {
+  Future<ProcedureLogChartResponseModel> handleSuccessWithReturn(data) async {
     ProcedureLogChartResponseModel response = data;
     ToastUtil.showShortToast('Data Fetched ✔');
     return response;
   }
 
   @override
-  handleErrorWithReturn(error) {
+  dynamic handleErrorWithReturn(error) {
     ToastUtil.showShortToast('Login Failuar ❌');
 
     // ProcedureLogChartResponseModel errorResponse = ProcedureLogChartResponseModel();

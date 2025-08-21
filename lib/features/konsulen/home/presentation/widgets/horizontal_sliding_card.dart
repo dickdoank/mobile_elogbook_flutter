@@ -1,9 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/sliding_card_konsulen.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/sliding_card.dart';
 
 class HorizontalSlidingCardListKonsulen extends StatelessWidget {
   final List<CardIconKonsulen> icons;

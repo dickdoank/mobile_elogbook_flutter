@@ -22,14 +22,14 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _studentIdController = TextEditingController();
 
-  String? _validatePhone(String? value) {
-    if (value == null || value.isEmpty) return 'Student ID is required';
-    final phoneRegex = RegExp(r'^\d{10}$');
-    if (!phoneRegex.hasMatch(value)) {
-      return 'Enter a valid 10-digit phone number';
-    }
-    return null;
-  }
+  // String? _validatePhone(String? value) {
+  //   if (value == null || value.isEmpty) return 'Student ID is required';
+  //   final phoneRegex = RegExp(r'^\d{10}$');
+  //   if (!phoneRegex.hasMatch(value)) {
+  //     return 'Enter a valid 10-digit phone number';
+  //   }
+  //   return null;
+  // }
 
   String? _validateText(String? value) {
     if (value == null || value.isEmpty) return 'Student ID is required';

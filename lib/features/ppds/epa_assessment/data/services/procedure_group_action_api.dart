@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
-import 'package:urolog/database/model/procedure/procedures_request_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
-import 'package:urolog/features/ppds/epa_assessment/model/procedure_response_model.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';

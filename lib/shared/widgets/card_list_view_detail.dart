@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:shimmer/shimmer.dart';
-import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 
 class CardListViewDetail extends StatelessWidget {
@@ -36,7 +33,7 @@ class CardListViewDetail extends StatelessWidget {
       );
     }
 
-    Color _getStatusColor(String status) {
+    Color getStatusColor(String status) {
       switch (status) {
         case 'active':
           return AppColors.mainYellowColor;
@@ -51,7 +48,7 @@ class CardListViewDetail extends StatelessWidget {
       }
     }
 
-    Color _getStatusColorIcon(String status) {
+    Color getStatusColorIcon(String status) {
       switch (status) {
         case 'active':
           return Colors.deepOrange.shade300;
@@ -66,7 +63,7 @@ class CardListViewDetail extends StatelessWidget {
       }
     }
 
-    IconData _getStatusIcon(String status) {
+    IconData getStatusIcon(String status) {
       switch (status) {
         case 'active':
           return Icons.timer_outlined;
@@ -81,7 +78,7 @@ class CardListViewDetail extends StatelessWidget {
       }
     }
 
-    String _getStatusText(String status) {
+    String getStatusText(String status) {
       switch (status) {
         case 'active':
           return 'Pending';
@@ -127,8 +124,8 @@ class CardListViewDetail extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            _getStatusColor(status),
-                            Colors.white.withOpacity(0.0),
+                            getStatusColor(status),
+                            Colors.white.withValues(alpha: 0.0),
                           ],
                           begin: Alignment.bottomRight,
                           end: Alignment.topLeft,
@@ -166,12 +163,12 @@ class CardListViewDetail extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  _getStatusIcon(status),
+                                  getStatusIcon(status),
                                   size: 20.w,
-                                  color: _getStatusColorIcon(status),
+                                  color: getStatusColorIcon(status),
                                 ),
                                 Text(
-                                  _getStatusText(status),
+                                  getStatusText(status),
                                   style: TextStyle(
                                     fontSize: 8,
                                     color: Colors.grey.shade600,

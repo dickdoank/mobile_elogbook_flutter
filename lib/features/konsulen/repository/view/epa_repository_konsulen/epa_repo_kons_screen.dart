@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/konsulen/repository/model/epa_repository_konsulen/model_view_epa_repository.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
-import '../../../../../gen/assets.gen.dart';
 import 'epa_repo_list_screen.dart';
 
 class EpaRepoKonsScreen extends StatelessWidget {

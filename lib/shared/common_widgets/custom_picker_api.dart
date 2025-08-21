@@ -75,17 +75,17 @@ class _CustomPickerWidgetState extends State<CustomPickerWidget> {
       hintText: title,
       hintStyle: TextFontStyle.headline12w400cF1F1F1styleLexend.copyWith(
         fontSize: 14.sp,
-        color: AppColors.c202020.withOpacity(.6),
+        color: AppColors.c202020.withValues(alpha: .6),
       ),
       labelStyle: TextFontStyle.headline12w400cF1F1F1styleLexend.copyWith(
         fontSize: 14.sp,
-        color: AppColors.c202020.withOpacity(.6),
+        color: AppColors.c202020.withValues(alpha: .6),
       ),
       errorStyle: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w400),
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(
-          color: AppColors.textInputBorder.withOpacity(0.19),
+          color: AppColors.textInputBorder.withValues(alpha: 0.19),
         ),
       ),
       errorBorder: OutlineInputBorder(

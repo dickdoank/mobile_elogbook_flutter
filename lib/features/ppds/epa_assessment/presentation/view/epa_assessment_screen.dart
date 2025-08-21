@@ -3,22 +3,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:rxdart/subjects.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/database/model/procedure/level_of_complexity_request_model.dart';
 import 'package:urolog/database/model/procedure/procedure_group_action_request_model.dart';
-import 'package:urolog/features/ppds/epa_assessment/data/services/level_of_complexity_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/procedure_group_action_api.dart';
-import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
-import 'package:urolog/shared/common_widgets/custom_procedure.dart';
 import 'package:urolog/shared/common_widgets/new_custom_procedure.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
+import '../../../../../database/model/procedure/create_procedure_log_request_model.dart';
 import '../../../../../shared/common_widgets/new_custom_procedure.dart' as pick;
 import '../../data/repositories/level_of_complexity_rx.dart';
+import '../../data/services/create_procedure_log_api.dart';
 import '../../data/services/konsulen_api.dart';
+import '../../model/create_procedure_log_response_model.dart' as cpl;
 import '../../model/level_of_complexity_response_model.dart';
 
 class EpaAssessmentScreen extends StatefulWidget {
@@ -30,15 +29,16 @@ class EpaAssessmentScreen extends StatefulWidget {
 
 class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   final _formKey = GlobalKey<FormState>();
-  List<DataKonsulenResponse> _konsulens = [];
+  // final List<DataKonsulenResponse> _konsulens = [];
+  int? _selectedKonsulenId;
   List<DataProcedureGroup> _groups = [];
   int? _selectedGroupIdx;
   List<ProcedureAction> _currentTindakan = [];
   ProcedureAction? _selectedTindakan;
   List<DataLevelOfComplexity> _complexityItems = [];
   DataLevelOfComplexity? _selectedComplexityItem;
-  DataKonsulenResponse? _selectedKonsulen;
-  bool _loadingKonsulen = false;
+  // DataKonsulenResponse? _selectedKonsulen;
+  // final bool _loadingKonsulen = false;
   List<DataLevelOfComplexity> _entrustmentItems = [];
   DataLevelOfComplexity? _selectedEntrustmentItem;
   List<Map<String, String>> supervisorOptions = [];
@@ -64,7 +64,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   ];
 
   // State for complexity & entrustment (radio lists)
-  int _selectedComplexity = 0;
+  final int _selectedComplexity = 0;
   int _selectedEntrustment = 0;
 
   // Card list with images
@@ -123,7 +123,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
           filterData: true,
           keyName: "rumahSakits.id",
           keyOperator: "=",
-          keyValue: "2", // atau parameter dinamis kalau mau
+          keyValue: "2",
           orderBy: "id",
           orderType: "asc",
         ),
@@ -134,17 +134,13 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
       setState(() {
         supervisorOptions =
             resp.data
-                .map(
-                  (k) => {
-                    "value": k.id.toString(),
-                    "label": k.nama, // pastikan field `nama` ada di model
-                  },
-                )
+                .map((k) => {"value": k.id.toString(), "label": k.nama})
                 .toList();
 
         // set default selection
         if (supervisorOptions.isNotEmpty) {
           supervisorSearchController.text = supervisorOptions.first['label']!;
+          _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
         }
       });
     } catch (e) {
@@ -167,7 +163,6 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     );
 
     try {
-      // ✅ Ambil data via Rx dengan parameter keyValue
       final LevelOfComplexityResponse complexityResp = await rx.call(
         keyValue: "difficulty",
       );
@@ -175,14 +170,9 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
         keyValue: "entrustment",
       );
 
-      // ✅ Sort kalau field "order" dikirim String
-      int _num(String s) => int.tryParse(s) ?? 0;
-      complexityResp.data.sort(
-        (a, b) => _num(a.order).compareTo(_num(b.order)),
-      );
-      entrustmentResp.data.sort(
-        (a, b) => _num(a.order).compareTo(_num(b.order)),
-      );
+      int num(String s) => int.tryParse(s) ?? 0;
+      complexityResp.data.sort((a, b) => num(a.order).compareTo(num(b.order)));
+      entrustmentResp.data.sort((a, b) => num(a.order).compareTo(num(b.order)));
 
       setState(() {
         _complexityItems = complexityResp.data;
@@ -196,6 +186,134 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     } catch (e) {
       // TODO: tampilkan snackbar/toast
       // debugPrint(e.toString());
+    }
+  }
+
+  String _composeTimestamp() {
+    final d = dateController.text.trim(); // ex: 2025-05-05
+    final t = timeController.text.trim(); // ex: 09:30 atau 9:30 AM
+
+    // Coba 24 jam dulu
+    DateTime? ts;
+    try {
+      final date = DateFormat('yyyy-MM-dd').parseStrict(d);
+      try {
+        final tm = DateFormat('HH:mm').parseStrict(t);
+        ts = DateTime(date.year, date.month, date.day, tm.hour, tm.minute);
+      } catch (_) {
+        // fallback 12-jam: 9:30 AM/PM
+        final tm = DateFormat('h:mm a').parseStrict(t);
+        ts = DateTime(date.year, date.month, date.day, tm.hour, tm.minute);
+      }
+    } catch (_) {}
+
+    ts ??= DateTime.now();
+    return DateFormat('yyyy-MM-dd HH:mm:ss').format(ts);
+  }
+
+  Future<void> _createProcedureLog() async {
+    // Validasi minimal
+    if (_selectedTindakan == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Silakan pilih tindakan.")));
+      return;
+    }
+    if (_selectedKonsulenId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Silakan pilih supervisor.")),
+      );
+      return;
+    }
+    if (_selectedComplexityItem == null || _selectedEntrustmentItem == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Silakan pilih complexity & entrustment."),
+        ),
+      );
+      return;
+    }
+
+    final timestamp = _composeTimestamp();
+
+    // Map rating: difficulty + entrustment → rating_id[]
+    final ratingIds = <int>[
+      _selectedComplexityItem!.id,
+      _selectedEntrustmentItem!.id,
+    ];
+
+    final req = CreateProcedureLogRequestModel(
+      tindakanId: _selectedTindakan!.id,
+      tanggalWaktuLog: timestamp,
+      deskripsi:
+          selfReflectionController.text.trim().isEmpty
+              ? null
+              : selfReflectionController.text.trim(),
+      konsulenId: _selectedKonsulenId!,
+      ratingId: ratingIds,
+      medicalRecordNumber:
+          medicalRecordController.text.trim().isEmpty
+              ? null
+              : medicalRecordController.text.trim(),
+      patientName:
+          patientNameController.text.trim().isEmpty
+              ? null
+              : patientNameController.text.trim(),
+      selfReflection:
+          selfReflectionController.text.trim().isEmpty
+              ? null
+              : selfReflectionController.text.trim(),
+      mahasiswaPraktikId: null, // isi jika memang ada ID praktik
+      namaKegiatan: null, // isi kalau mau override nama kegiatan
+    );
+
+    // (opsional) tampilkan loading sederhana
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final cpl.CreateProcedureLogResponseModel res =
+          await CreateProcedureLogApi.instance.call(req);
+
+      if (!mounted) return;
+      Navigator.of(context).pop(); // tutup loading
+
+      // Cek status dari BE
+      if (res.status == 200 || res.status == 201) {
+        // Berhasil
+        await showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder:
+              (_) => AlertDialog(
+                title: const Text('Success'),
+                content: Text(res.statusMessage),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // tutup dialog success
+                      nav.toEpaProcedureLog(); // navigasi sesuai flow-mu
+                    },
+                    child: const Text('OK'),
+                  ),
+                ],
+              ),
+        );
+      } else {
+        // Gagal dari sisi BE (status bukan 200/201)
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(res.statusMessage)));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      Navigator.of(context).pop(); // tutup loading
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal membuat log: $e')));
     }
   }
 
@@ -784,10 +902,12 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                                             width: 100,
                                             height: 40,
                                             child: ElevatedButton(
-                                              onPressed:
-                                                  () => Navigator.of(
-                                                    context,
-                                                  ).pop(true),
+                                              onPressed: () async {
+                                                // tutup dialog konfirmasi dulu
+                                                Navigator.of(context).pop(true);
+                                                // lalu kirim ke BE
+                                                await _createProcedureLog();
+                                              },
                                               style: ElevatedButton.styleFrom(
                                                 backgroundColor: Colors.blue,
                                                 shape: RoundedRectangleBorder(
@@ -811,7 +931,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                           );
 
                           if (confirmed == true) {
-                            // Do submit logic here
+                            await _createProcedureLog();
                             await showDialog(
                               context: context,
                               barrierDismissible: false,

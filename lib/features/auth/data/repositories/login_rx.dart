@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
@@ -7,7 +6,6 @@ import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/features/auth/data/services/login_api.dart';
 import 'package:urolog/features/auth/data/services/login_local_service.dart';
 import 'package:urolog/features/auth/data/services/profile_api.dart';
-import 'package:urolog/features/auth/model/konsulen_profile_response_model.dart';
 import 'package:urolog/features/auth/model/local/login_local_model.dart';
 import 'package:urolog/features/auth/model/login_response_model.dart';
 import 'package:urolog/features/auth/model/mahasiswa_profile_response_model.dart';
@@ -35,7 +33,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       );
       return await handleSuccessWithReturn(data);
     } catch (error) {
-      return await handleErrorWithReturn(error);
+      return handleErrorWithReturn(error);
     }
   }
 
@@ -49,7 +47,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
   }
 
   @override
-  handleSuccessWithReturn(data) async {
+  Future<LoginResponseModel> handleSuccessWithReturn(data) async {
     log('message');
     LoginResponseModel response = data;
     String? accessToken = data.accessToken;
@@ -136,13 +134,13 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       return errorResponse;
     }
 
-    DioSingleton.instance.update(accessToken!);
+    DioSingleton.instance.update(accessToken);
     ToastUtil.showShortToast('✔ Login Success');
     return response;
   }
 
   @override
-  handleErrorWithReturn(error) {
+  LoginResponseModel handleErrorWithReturn(error) {
     ToastUtil.showShortToast('Login Failuar ❌');
 
     LoginResponseModel errorResponse = LoginResponseModel();

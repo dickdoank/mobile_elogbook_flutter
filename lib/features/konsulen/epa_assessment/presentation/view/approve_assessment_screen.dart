@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/approve_assessment_view_model.dart';
-import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:record/record.dart';
@@ -14,7 +11,7 @@ import 'dart:io';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class ApproveAssessmentScreen extends StatefulWidget {
-  const ApproveAssessmentScreen();
+  const ApproveAssessmentScreen({super.key});
 
   @override
   State<ApproveAssessmentScreen> createState() =>
@@ -51,7 +48,7 @@ final entrustmentLevels = [
   },
 ];
 
-String? _selectedEntrustmentLevel;
+// String? _selectedEntrustmentLevel;
 
 class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
   String? _selectedEntrustmentLevel;

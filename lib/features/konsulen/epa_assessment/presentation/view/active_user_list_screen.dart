@@ -4,7 +4,7 @@ import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/
 class ActiveUserListScreen extends StatelessWidget {
   final ActiveAssessmentModel assessment;
 
-  const ActiveUserListScreen({Key? key, required this.assessment}) : super(key: key);
+  const ActiveUserListScreen({super.key, required this.assessment});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,7 @@ class ActiveUserListScreen extends StatelessWidget {
                     boxShadow: [
                       BoxShadow(
                         blurRadius: 5,
-                        color: Colors.grey.withOpacity(0.2),
+                        color: Colors.grey.withValues(alpha: 0.2),
                       ),
                     ],
                   ),

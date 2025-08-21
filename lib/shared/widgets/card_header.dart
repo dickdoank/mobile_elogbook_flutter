@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dart:math' as math;
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/features/auth/presentation/profile/profile_screen.dart';
 import 'package:urolog/gen/assets.gen.dart';
-import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/component/gender_profile_avatar.dart';
 import 'package:urolog/shared/component/notification_icon.dart';
 import 'package:urolog/shared/component/text_custom.dart';
@@ -61,8 +59,8 @@ class CardHeader extends StatelessWidget {
                   width: 270,
                   height: 200,
                   child: Shimmer.fromColors(
-                    baseColor: Colors.white.withOpacity(0.48),
-                    highlightColor: Colors.white.withOpacity(0.98),
+                    baseColor: Colors.white.withValues(alpha: 0.48),
+                    highlightColor: Colors.white.withValues(alpha: 0.98),
                     child: Opacity(
                       opacity: 0.80,
                       child: Image.asset(

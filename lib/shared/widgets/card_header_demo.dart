@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'card_header.dart';
 
 class CardHeaderDemo extends StatefulWidget {
-  const CardHeaderDemo({Key? key}) : super(key: key);
+  const CardHeaderDemo({super.key});
 
   @override
   State<CardHeaderDemo> createState() => _CardHeaderDemoState();

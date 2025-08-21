@@ -8,7 +8,6 @@ import 'package:urolog/features/auth/presentation/login/view_model/login_view_mo
 import 'package:urolog/utils/di.dart';
 
 import 'package:urolog/features/auth/presentation/profile/edit_profile_screen.dart';
-import 'package:urolog/navigation_screen.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:graphic/graphic.dart' as graphic;
 
 /// Widget for period tab bar selection (Week, Month, Year, etc)
 class PeriodTabBar extends StatelessWidget {

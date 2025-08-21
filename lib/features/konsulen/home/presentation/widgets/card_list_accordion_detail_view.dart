@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:urolog/shared/widgets/card_detail.dart';
-import 'package:urolog/shared/widgets/card_header.dart';
 
 class CardListAccordionDetailSection extends StatefulWidget {
   final List<String> items;

@@ -6,9 +6,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
@@ -32,7 +30,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
   final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isRecording = false;
   String? _audioPath;
-  late stt.SpeechToText _speech;
+  // late stt.SpeechToText _speech;
 
   @override
   void dispose() {
@@ -446,7 +444,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                               top: 0,
                               child: SizedBox(
                                 child: Shimmer.fromColors(
-                                  baseColor: Colors.white.withOpacity(0.6),
+                                  baseColor: Colors.white.withValues(
+                                    alpha: 0.6,
+                                  ),
                                   highlightColor: Colors.white,
                                   child: Opacity(
                                     opacity: 1,
@@ -537,7 +537,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                         boxShadow: [
                                           BoxShadow(
                                             blurRadius: 5,
-                                            color: Colors.grey.withOpacity(0.2),
+                                            color: Colors.grey.withValues(
+                                              alpha: 0.2,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -546,7 +548,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                           backgroundImage: NetworkImage(
                                             user.imageUrl,
                                           ),
-                                          onBackgroundImageError: (_, __) {},
+                                          onBackgroundImageError: (_, _) {},
                                         ),
                                         title: Text(user.name),
                                         subtitle: Column(

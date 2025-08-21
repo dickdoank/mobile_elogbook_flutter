@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/period_tab_bar.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
 class TabScreenKonsulen extends StatefulWidget {
   final int selectedTab;

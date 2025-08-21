@@ -2,11 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/graphic_bar_chart.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/utils/helper_methods.dart';
 

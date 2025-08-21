@@ -18,7 +18,6 @@ import 'package:urolog/app/provider/register/register_provider.dart';
 import 'package:urolog/app/router/app_router.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/auth/model/local/login_local_model.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/helper_methods.dart';

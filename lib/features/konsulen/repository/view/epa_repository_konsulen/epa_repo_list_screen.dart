@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class EpaRepoListScreen extends StatelessWidget {
   final String departmentName;
 
-  const EpaRepoListScreen({Key? key, required this.departmentName}) : super(key: key);
+  const EpaRepoListScreen({super.key, required this.departmentName});
 
   @override
   Widget build(BuildContext context) {

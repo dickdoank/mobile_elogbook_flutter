@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:urolog/app/router/config/route_extention.dart';
 
-import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
 import 'package:urolog/shared/common_widgets/division_picker.dart';
 import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
-import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
@@ -33,7 +29,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   final TextEditingController patientNameController = TextEditingController();
   final TextEditingController genderSearchController = TextEditingController();
   DateTime? _selectedDate;
-  int _selectedComplexity = 0;
+  final int _selectedComplexity = 0;
   bool? check2 = false;
 
   final List<Map<String, String>> supervisorOptions = [
@@ -175,73 +171,73 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     }
   }
 
-  Future<void> _showSearchDialog({
-    required String title,
-    required List<Map<String, String>> options,
-    required TextEditingController controller,
-    required void Function(Map<String, String>) onSelect,
-  }) async {
-    String searchValue = '';
-    List<Map<String, String>> filtered = [...options];
+  // Future<void> _showSearchDialog({
+  //   required String title,
+  //   required List<Map<String, String>> options,
+  //   required TextEditingController controller,
+  //   required void Function(Map<String, String>) onSelect,
+  // }) async {
+  //   String searchValue = '';
+  //   List<Map<String, String>> filtered = [...options];
 
-    await showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (ctx, setState) {
-            return AlertDialog(
-              title: Text(title),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      hintText: "Find ...",
-                      prefixIcon: Icon(Icons.search),
-                    ),
-                    onChanged: (value) {
-                      setState(() {
-                        searchValue = value;
-                        filtered =
-                            options
-                                .where(
-                                  (e) => (e['label'] ?? '')
-                                      .toLowerCase()
-                                      .contains(searchValue.toLowerCase()),
-                                )
-                                .toList();
-                      });
-                    },
-                  ),
-                  SizedBox(height: 14),
-                  SizedBox(
-                    width: double.maxFinite,
-                    height: 200,
-                    child:
-                        filtered.isEmpty
-                            ? Center(child: Text("No results"))
-                            : ListView.builder(
-                              itemCount: filtered.length,
-                              itemBuilder: (_, idx) {
-                                return ListTile(
-                                  title: Text(filtered[idx]['label'] ?? ''),
-                                  onTap: () {
-                                    onSelect(filtered[idx]);
-                                    Navigator.of(context).pop();
-                                  },
-                                );
-                              },
-                            ),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
+  //   await showDialog(
+  //     context: context,
+  //     builder: (BuildContext context) {
+  //       return StatefulBuilder(
+  //         builder: (ctx, setState) {
+  //           return AlertDialog(
+  //             title: Text(title),
+  //             content: Column(
+  //               mainAxisSize: MainAxisSize.min,
+  //               children: [
+  //                 TextField(
+  //                   autofocus: true,
+  //                   decoration: InputDecoration(
+  //                     hintText: "Find ...",
+  //                     prefixIcon: Icon(Icons.search),
+  //                   ),
+  //                   onChanged: (value) {
+  //                     setState(() {
+  //                       searchValue = value;
+  //                       filtered =
+  //                           options
+  //                               .where(
+  //                                 (e) => (e['label'] ?? '')
+  //                                     .toLowerCase()
+  //                                     .contains(searchValue.toLowerCase()),
+  //                               )
+  //                               .toList();
+  //                     });
+  //                   },
+  //                 ),
+  //                 SizedBox(height: 14),
+  //                 SizedBox(
+  //                   width: double.maxFinite,
+  //                   height: 200,
+  //                   child:
+  //                       filtered.isEmpty
+  //                           ? Center(child: Text("No results"))
+  //                           : ListView.builder(
+  //                             itemCount: filtered.length,
+  //                             itemBuilder: (_, idx) {
+  //                               return ListTile(
+  //                                 title: Text(filtered[idx]['label'] ?? ''),
+  //                                 onTap: () {
+  //                                   onSelect(filtered[idx]);
+  //                                   Navigator.of(context).pop();
+  //                                 },
+  //                               );
+  //                             },
+  //                           ),
+  //                 ),
+  //               ],
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
   @override
   void initState() {

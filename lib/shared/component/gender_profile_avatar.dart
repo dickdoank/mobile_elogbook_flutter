@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/gen/assets.gen.dart';
-import 'package:urolog/utils/di.dart';
 
 class GenderProfileAvatar extends StatelessWidget {
   final String? gender;
@@ -13,7 +11,7 @@ class GenderProfileAvatar extends StatelessWidget {
   final double borderWidth;
 
   const GenderProfileAvatar({
-    Key? key,
+    super.key,
     this.gender,
     this.size = 77,
     this.imageUrl,
@@ -21,7 +19,7 @@ class GenderProfileAvatar extends StatelessWidget {
         'assets/images/default_avatar.png', // Change to your asset path
     this.borderColor = Colors.white,
     this.borderWidth = 1.0,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +29,7 @@ class GenderProfileAvatar extends StatelessWidget {
         'https://lh3.googleusercontent.com/a/ACg8ocJI50U2J8pIUUJ3GXQ11k_jI4RAahaGAmSfVxZt_QiciWkBaIwpPQ=s288-c-no';
 
     Widget avatarChild;
-    if (url != null && url.isNotEmpty) {
+    if (url.isNotEmpty) {
       avatarChild = CircleAvatar(
         radius: size / 2,
         backgroundImage: NetworkImage(url),

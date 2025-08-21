@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/component/text_custom.dart';
 

@@ -1,13 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/repository/model/model_view_teaching_stafff.dart';
-import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 import '../../../../app/router/config/route_extention.dart';
-import '../../../../gen/assets.gen.dart';
 
 class TeachingStaffScreen extends StatelessWidget {
   const TeachingStaffScreen({super.key});

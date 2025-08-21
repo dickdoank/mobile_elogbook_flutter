@@ -8,7 +8,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/mini_cex_model.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
@@ -353,13 +352,13 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                 Navigator.of(context).pop();
                                 _showSuccessDialog();
                               },
-                              child: Text("Submit"),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFF003366),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
+                              child: Text("Submit"),
                             ),
                           ),
                         ],
@@ -447,7 +446,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                               top: 0,
                               child: SizedBox(
                                 child: Shimmer.fromColors(
-                                  baseColor: Colors.white.withOpacity(0.6),
+                                  baseColor: Colors.white.withValues(alpha:0.6),
                                   highlightColor: Colors.white,
                                   child: Opacity(
                                     opacity: 1,
@@ -538,7 +537,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                         boxShadow: [
                                           BoxShadow(
                                             blurRadius: 5,
-                                            color: Colors.grey.withOpacity(0.2),
+                                            color: Colors.grey.withValues(alpha:0.2),
                                           ),
                                         ],
                                       ),
@@ -635,7 +634,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                                           'Date: ${assessment.date}',
                                                         ),
                                                         Text(
-                                                          '${assessment.procedure}',
+                                                          assessment.procedure,
                                                         ),
                                                         Text(
                                                           'dr. Andi Nugraha, Sp.U',

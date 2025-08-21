@@ -54,7 +54,7 @@ class _NewCustomProcedureState extends State<NewCustomProcedure> {
   }
 
   Future<void> _openDialog() async {
-    List<Procedure> _filter(String s) =>
+    List<Procedure> filter(String s) =>
         widget.items
             .where((e) => e.nama.toLowerCase().contains(s.toLowerCase()))
             .toList();
@@ -62,7 +62,7 @@ class _NewCustomProcedureState extends State<NewCustomProcedure> {
     await showDialog(
       context: context,
       builder: (ctx) {
-        var list = _filter(_search);
+        var list = filter(_search);
         return StatefulBuilder(
           builder: (ctx, setDialog) {
             return AlertDialog(
@@ -80,7 +80,7 @@ class _NewCustomProcedureState extends State<NewCustomProcedure> {
                       onChanged: (v) {
                         setDialog(() {
                           _search = v;
-                          list = _filter(v);
+                          list = filter(v);
                         });
                       },
                     ),

@@ -51,12 +51,12 @@ class SlidingCardKonsulen extends StatelessWidget {
             ? AppColors.mainGreenColor
             : AppColors.mainPurpleColor,
         index == 0
-            ? AppColors.mainBlueSecondColor.withOpacity(0.7)
+            ? AppColors.mainBlueSecondColor.withValues(alpha: 0.7)
             : index == 1
-            ? AppColors.mainYellowSecondColor.withOpacity(0.7)
+            ? AppColors.mainYellowSecondColor.withValues(alpha: 0.7)
             : index == 2
-            ? AppColors.mainGreenSecondColor.withOpacity(0.7)
-            : AppColors.mainPurpleSecondColor.withOpacity(0.7),
+            ? AppColors.mainGreenSecondColor.withValues(alpha: 0.7)
+            : AppColors.mainPurpleSecondColor.withValues(alpha: 0.7),
       ],
       begin: Alignment.bottomLeft,
       end: Alignment.topRight,

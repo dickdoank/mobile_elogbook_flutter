@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
@@ -24,19 +23,19 @@ final class DashboardPPDSRx extends RxResponseInt<DashboardPpdsResponse> {
       );
       return await handleSuccessWithReturn(data);
     } catch (error) {
-      return await handleErrorWithReturn(error);
+      return handleErrorWithReturn(error);
     }
   }
 
   @override
-  handleSuccessWithReturn(data) async {
+  Future<DashboardPpdsResponse> handleSuccessWithReturn(data) async {
     DashboardPpdsResponse response = data;
     ToastUtil.showShortToast('Data Fetched ✔');
     return response;
   }
 
   @override
-  handleErrorWithReturn(error) {
+  DashboardPpdsResponse handleErrorWithReturn(error) {
     ToastUtil.showShortToast('Login Failuar ❌');
 
     DashboardPpdsResponse errorResponse = DashboardPpdsResponse();

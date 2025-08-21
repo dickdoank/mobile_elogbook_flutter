@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:urolog/features/auth/model/login_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';

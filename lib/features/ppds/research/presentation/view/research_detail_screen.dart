@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
@@ -425,10 +424,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                   final TextEditingController descController =
                       TextEditingController(
                         text:
-                            firstNon12 != null &&
-                                    firstNon12.stateStatus.desc != null
-                                ? firstNon12.stateStatus.desc
-                                : '',
+                            firstNon12.stateStatus.desc ?? '',
                       );
                   final TextEditingController freeTextController =
                       TextEditingController();

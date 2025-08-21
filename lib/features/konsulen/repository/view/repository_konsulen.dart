@@ -3,14 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_list_view.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/horizontal_sliding_card.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/notification_card.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/tab_graphic.dart';
 import 'package:urolog/gen/assets.gen.dart';
-import 'package:urolog/shared/common_widgets/title_text.dart';
-import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 
 class RepositoryKonsulen extends StatelessWidget {

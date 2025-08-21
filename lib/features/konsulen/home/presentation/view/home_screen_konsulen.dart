@@ -6,15 +6,12 @@ import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dar
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_view.dart';
 
 import 'package:urolog/features/konsulen/home/presentation/widgets/horizontal_sliding_card.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/notification_card.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/tab_graphic_konsulen.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class HomeScreenKonsulen extends StatelessWidget {
   const HomeScreenKonsulen({super.key});
@@ -30,13 +27,13 @@ class HomeScreenKonsulen extends StatelessWidget {
 
 class DetailScreen extends StatelessWidget {
   final String itemText;
-  const DetailScreen({Key? key, required this.itemText}) : super(key: key);
+  const DetailScreen({super.key, required this.itemText});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Detail')),
-      body: Center(child: Text('Tapped item: ' + itemText)),
+      body: Center(child: Text('Tapped item: $itemText')),
     );
   }
 }
