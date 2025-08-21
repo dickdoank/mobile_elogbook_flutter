@@ -22,6 +22,8 @@ final class Endpoints {
   static String signup() => "signup";
   static String procedure() => "tindakan";
   static String konsulen() => 'konsulen';
+  static String researchList() => 'research';
+  static String createResearch() => 'research/create';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
   static String levelOfComplexity() => '/rating';
