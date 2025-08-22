@@ -1,6 +1,6 @@
 // To parse this JSON data, do
 //
-//     final procedureLogChartResponseModel = procedureLogChartResponseModelFromJson(jsonString);
+// final model = ProcedureLogChartResponseModel.fromJson(jsonMap);
 
 import 'dart:convert';
 
@@ -12,12 +12,11 @@ String procedureLogChartResponseModelToJson(
   ProcedureLogChartResponseModel data,
 ) => json.encode(data.toJson());
 
-///Request
 class ProcedureLogChartResponseModel {
-  Data? data;
-  int? dataCount;
-  int? status;
-  String? statusMessage;
+  final Data? data;
+  final int? dataCount;
+  final int? status;
+  final String? statusMessage;
 
   ProcedureLogChartResponseModel({
     this.data,
@@ -25,6 +24,15 @@ class ProcedureLogChartResponseModel {
     this.status,
     this.statusMessage,
   });
+
+  /// Default kosong aman
+  factory ProcedureLogChartResponseModel.empty() =>
+      ProcedureLogChartResponseModel(
+        data: Data.empty(),
+        dataCount: 0,
+        status: 0,
+        statusMessage: '',
+      );
 
   ProcedureLogChartResponseModel copyWith({
     Data? data,
@@ -38,13 +46,20 @@ class ProcedureLogChartResponseModel {
     statusMessage: statusMessage ?? this.statusMessage,
   );
 
-  factory ProcedureLogChartResponseModel.fromJson(Map<String, dynamic> json) =>
-      ProcedureLogChartResponseModel(
-        data: Data.fromJson(json["data"]),
-        dataCount: json["dataCount"],
-        status: json["status"],
-        statusMessage: json["statusMessage"],
-      );
+  factory ProcedureLogChartResponseModel.fromJson(Map<String, dynamic> json) {
+    return ProcedureLogChartResponseModel(
+      data: json["data"] == null ? Data.empty() : Data.fromJson(json["data"]),
+      dataCount:
+          json["dataCount"] is int
+              ? json["dataCount"]
+              : int.tryParse("${json["dataCount"]}"),
+      status:
+          json["status"] is int
+              ? json["status"]
+              : int.tryParse("${json["status"]}"),
+      statusMessage: json["statusMessage"]?.toString(),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "data": data?.toJson(),
@@ -55,15 +70,20 @@ class ProcedureLogChartResponseModel {
 }
 
 class Data {
-  ProcedureLogChart procedureLogChart;
+  final ProcedureLogChart procedureLogChart;
 
   Data({required this.procedureLogChart});
+
+  factory Data.empty() => Data(procedureLogChart: ProcedureLogChart.empty());
 
   Data copyWith({ProcedureLogChart? procedureLogChart}) =>
       Data(procedureLogChart: procedureLogChart ?? this.procedureLogChart);
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    procedureLogChart: ProcedureLogChart.fromJson(json["procedureLogChart"]),
+    procedureLogChart:
+        json["procedureLogChart"] == null
+            ? ProcedureLogChart.empty()
+            : ProcedureLogChart.fromJson(json["procedureLogChart"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -72,18 +92,32 @@ class Data {
 }
 
 class ProcedureLogChart {
-  List<int> data;
-  List<String> labels;
+  final List<int> data;
+  final List<String> labels;
 
   ProcedureLogChart({required this.data, required this.labels});
+
+  factory ProcedureLogChart.empty() =>
+      ProcedureLogChart(data: const [], labels: const []);
 
   ProcedureLogChart copyWith({List<int>? data, List<String>? labels}) =>
       ProcedureLogChart(data: data ?? this.data, labels: labels ?? this.labels);
 
   factory ProcedureLogChart.fromJson(Map<String, dynamic> json) =>
       ProcedureLogChart(
-        data: List<int>.from(json["data"].map((x) => x)),
-        labels: List<String>.from(json["labels"].map((x) => x.toString())),
+        data:
+            (json["data"] as List?)?.map((x) {
+              if (x is int) return x;
+              // kalau datangnya string/num, coba konversi
+              if (x is num) return x.toInt();
+              return int.tryParse("$x") ?? 0;
+            }).toList() ??
+            const [],
+        labels:
+            (json["labels"] as List?)
+                ?.map((x) => x?.toString() ?? '')
+                .toList() ??
+            const [],
       );
 
   Map<String, dynamic> toJson() => {

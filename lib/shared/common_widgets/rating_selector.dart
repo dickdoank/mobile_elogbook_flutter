@@ -4,7 +4,7 @@ import 'package:urolog/gen/colors.gen.dart';
 class RatingSelector extends StatefulWidget {
   final int min;
   final int max;
-  final int initialValue;
+  final int initialValue; // 0 = belum pilih
   final ValueChanged<int> onChanged;
   final bool enabled;
 
@@ -27,35 +27,52 @@ class _RatingSelectorState extends State<RatingSelector> {
   @override
   void initState() {
     super.initState();
-    _currentValue = widget.initialValue;
+    _currentValue = widget.initialValue.clamp(0, widget.max);
+  }
+
+  // Sinkron kalau parent ubah initialValue/min/max
+  @override
+  void didUpdateWidget(covariant RatingSelector oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialValue != widget.initialValue ||
+        oldWidget.min != widget.min ||
+        oldWidget.max != widget.max) {
+      _currentValue = widget.initialValue.clamp(0, widget.max);
+    }
   }
 
   void _updateValue(int value) {
-    if (value >= widget.min && value <= widget.max) {
-      setState(() => _currentValue = value);
+    if (!widget.enabled) return;
+    // Clamp agar tetap di rentang [min..max]
+    final clamped = value.clamp(widget.min, widget.max);
+    if (_currentValue != clamped) {
+      setState(() => _currentValue = clamped);
       widget.onChanged(_currentValue);
     }
   }
 
   Widget _buildNumber(BuildContext context, int value) {
-    final isFilled = value <= _currentValue;
+    final bool isSelected = value == _currentValue; // <<— cuma 1 yang aktif
     final double width =
         (MediaQuery.of(context).size.width / widget.max) - (74 / widget.max);
 
     return GestureDetector(
       onTap: widget.enabled ? () => _updateValue(value) : null,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 120),
         width: width,
         height: width * 1.5,
         alignment: Alignment.center,
         margin: const EdgeInsets.symmetric(horizontal: 2),
         decoration: BoxDecoration(
           color:
-              isFilled
-                  ? AppColors
-                      .cardRadioUnSelect // use highlighted color
-                  : AppColors.textInputFill, // use normal color
-          border: Border.all(color: AppColors.textInputBorder),
+              isSelected
+                  ? AppColors.cardRadioUnSelect
+                  : AppColors.textInputFill,
+          border: Border.all(
+            color: isSelected ? AppColors.c0C89BF : AppColors.textInputBorder,
+            width: isSelected ? 2 : 1,
+          ),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
@@ -63,7 +80,7 @@ class _RatingSelectorState extends State<RatingSelector> {
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 12,
-            color: isFilled ? Colors.black : Colors.black54,
+            color: isSelected ? Colors.black : Colors.black54,
           ),
         ),
       ),
@@ -72,17 +89,16 @@ class _RatingSelectorState extends State<RatingSelector> {
 
   @override
   Widget build(BuildContext context) {
+    final count = (widget.max - widget.min + 1).clamp(0, 1000);
     return GestureDetector(
       onHorizontalDragUpdate:
           widget.enabled
               ? (details) {
-                // Calculate drag value based on local position
-                RenderBox box = context.findRenderObject() as RenderBox;
-                double localX = box.globalToLocal(details.globalPosition).dx;
-                int index =
-                    ((localX / box.size.width) * (widget.max - widget.min + 1))
-                        .floor() +
-                    widget.min;
+                final box = context.findRenderObject() as RenderBox;
+                final localX = box.globalToLocal(details.globalPosition).dx;
+                final w = box.size.width;
+                if (w <= 0) return;
+                int index = ((localX / w) * count).floor() + widget.min;
                 _updateValue(index);
               }
               : null,
@@ -94,8 +110,8 @@ class _RatingSelectorState extends State<RatingSelector> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
-                widget.max - widget.min + 1,
-                (index) => _buildNumber(context, widget.min + index),
+                count,
+                (i) => _buildNumber(context, widget.min + i),
               ),
             ),
           ),

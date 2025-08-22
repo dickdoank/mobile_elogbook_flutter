@@ -52,13 +52,17 @@ class _TabScreenState extends State<TabScreen>
       vsync: this,
       initialIndex: widget.selectedTab,
     );
-    _fetchTabData(_tabController.index);
+
+    // JANGAN langsung _fetchTabData di sini.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchTabData(_tabController.index); // <-- pertama kali load
+    });
 
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
         widget.onTabChanged(_tabController.index);
         setState(() {});
-        _fetchTabData(_tabController.index); // <-- Add your action here
+        _fetchTabData(_tabController.index);
       }
     });
 

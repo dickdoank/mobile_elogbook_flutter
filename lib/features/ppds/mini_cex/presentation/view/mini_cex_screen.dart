@@ -305,20 +305,22 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     }
   }
 
+  void _safeSnack(String msg) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      messenger?.showSnackBar(SnackBar(content: Text(msg)));
+    });
+  }
+
   Future<void> _loadExamIndex() async {
     try {
-      final int? mhsId = mahasiswauser?.id; // <- ganti sesuai sumber id kamu
-      if (mhsId == null) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('User (mahasiswa) tidak ditemukan / id null'),
-          ),
-        );
-        return;
-      }
+      // final int? mhsId = mahasiswauser?.id;
+      // if (mhsId == null) {
+      //   _safeSnack('User (mahasiswa) tidak ditemukan / id null');
+      //   return;
+      // }
 
-      // Bangun request sesuai kebutuhan BE
       final req = ExamIndexRequestModel(
         usePaginator: true,
         getDataLengthPagitor: 10,
@@ -326,7 +328,8 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
         orderBy: 'id',
         orderType: 'asc',
         filterData: true,
-        keyName: 'mahasiswa.user.id', // <- pakai mahasiswa.user.id
+        keyName:
+            'mahasiswa.user.id', // atau 'konsulen.user.id' sesuai kebutuhan
         keyOperator: '=',
         keyValue: '107',
         keyLogic: 'and',
@@ -339,20 +342,15 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
         excludedRelations: const ["pelatihanMahasiswa"],
       );
 
-      // Panggil API
       final resp = await ExamIndexApi.instance.call(req);
       if (!mounted) return;
 
-      // Simpan ke state: total & response (buat dipakai di UI)
       setState(() {
         examResponse = resp;
         _examTotal = resp.dataCount;
       });
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat exam index: $e")));
+      _safeSnack("Gagal memuat exam index: $e");
     }
   }
 
@@ -714,16 +712,18 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   @override
   void initState() {
     super.initState();
-    _fetchDataLocation();
-    _fetchDataFocus();
-    _loadKonsulen();
-    _loadComplexityAndEntrustment();
-    _loadFocusExam();
-    _loadDivisionExam();
-    _loadPatientType();
-    _loadLocation();
-    _loadRatingMiniCex();
-    _loadExamIndex();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadExamIndex();
+      _fetchDataLocation();
+      _fetchDataFocus();
+      _loadKonsulen();
+      _loadComplexityAndEntrustment();
+      _loadFocusExam();
+      _loadDivisionExam();
+      _loadPatientType();
+      _loadLocation();
+      _loadRatingMiniCex();
+    });
   }
 
   @override
@@ -1081,10 +1081,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                 CustomTitleFormText(text: "Student Satisfaction with MiniCEX"),
                 RatingSelector(
                   min: 1,
-                  max:
-                      _ratingItems.isEmpty
-                          ? 10
-                          : _ratingItems.length, // sesuai data BE
+                  max: _ratingItems.isEmpty ? 10 : _ratingItems.length,
                   initialValue: _satisfactionDisplay,
                   enabled: _ratingItems.isNotEmpty,
                   onChanged: (value) {
@@ -1092,9 +1089,9 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                       final idx = (value - 1).clamp(0, _ratingItems.length - 1);
                       final selected = _ratingItems[idx];
                       setState(() {
-                        _satisfactionDisplay = value; // angka 1..N buat UI
+                        _satisfactionDisplay = value; // 1..N untuk UI
                         _satisfactionRateId =
-                            selected.id; // <<=== ID rating dari BE
+                            selected.id; // ID rating untuk submit
                       });
                     } else {
                       setState(() {
