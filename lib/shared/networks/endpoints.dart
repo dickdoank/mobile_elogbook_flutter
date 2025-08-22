@@ -24,10 +24,18 @@ final class Endpoints {
   static String konsulen() => 'konsulen';
   static String researchList() => 'research';
   static String createResearch() => 'research/create';
+  static String createMiniCex() => 'ujian/create';
+  static String focusExam() => 'focus-ujian';
+  static String location() => 'departement-ujian';
+  static String patientType() => 'type-pasien';
+  static String divisionExam() => 'divisi-ujian';
+  static String ratingMiniCex() => 'rating';
+  static String examIndex() => 'ujian';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
   static String levelOfComplexity() => '/rating';
   static String procedureGroup() => 'group-tindakan';
+  static String notificationsRefresh() => 'notifications/refresh';
   static String profile() => "profile";
   static String ppdsDashboard() => "ppds-dashboard";
 }

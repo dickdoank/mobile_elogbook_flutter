@@ -11,12 +11,13 @@ class Gender {
   }
 }
 
-typedef GenderSelected = void Function(Gender Gender);
+/// Callback sekarang mengembalikan 'L' atau 'P'
+typedef GenderSelected = void Function(String genderCode);
 
 class GenderPicker extends StatefulWidget {
   final String title;
   final String? selectedGenderText;
-  final GenderSelected onSelect;
+  final GenderSelected onSelect; // <— kirim 'L'/'P'
   final InputDecoration? inputDecoration;
   final FormFieldValidator<String>? validator;
   final bool enabled;
@@ -36,7 +37,7 @@ class GenderPicker extends StatefulWidget {
 }
 
 class _GenderPickerState extends State<GenderPicker> {
-  List<Gender> _Genders = [];
+  List<Gender> _genders = [];
   bool _loading = true;
   String? _error;
   String _searchValue = '';
@@ -55,33 +56,48 @@ class _GenderPickerState extends State<GenderPicker> {
     });
 
     try {
-      // TODO: Replace with your actual API call
-      // Simulating a response delay
-      await Future.delayed(Duration(seconds: 1));
+      // simulasi fetch
+      await Future.delayed(const Duration(seconds: 1));
 
-      // Replace this mock list with real API data
-      List<Map<String, dynamic>> responseData = [
+      // Contoh data; backend kamu boleh tetap hanya id/nama
+      final responseData = <Map<String, dynamic>>[
         {'id': 1, 'nama': 'Male'},
         {'id': 2, 'nama': 'Female'},
       ];
 
       setState(() {
-        _Genders = responseData.map((e) => Gender.fromJson(e)).toList();
+        _genders = responseData.map((e) => Gender.fromJson(e)).toList();
         _loading = false;
       });
     } catch (e) {
       setState(() {
-        _error = "Failed to fetch Genders! (${e.toString()})";
+        _error = "Failed to fetch genders! (${e.toString()})";
         _loading = false;
       });
     }
   }
 
+  /// Map Gender -> 'L' / 'P'
+  String _genderToCode(Gender g) {
+    // Utamakan id jika konsisten (misal 1=L, 2=P)
+    if (g.id == 1) return 'L';
+    if (g.id == 2) return 'P';
+
+    // Fallback by name
+    final n = g.nama.toLowerCase();
+    if (n.contains('male') || n.contains('laki')) return 'L';
+    if (n.contains('female') || n.contains('perempuan')) return 'P';
+
+    // Default fallback (silakan ubah sesuai kebutuhan)
+    return 'L';
+    // atau: throw Exception('Unknown gender');
+  }
+
   Future<void> _showPickerDialog() async {
     List<Gender> filtered(String s) =>
-        _Genders.where(
-          (div) => div.nama.toLowerCase().contains(s.toLowerCase()),
-        ).toList();
+        _genders
+            .where((g) => g.nama.toLowerCase().contains(s.toLowerCase()))
+            .toList();
 
     await showDialog(
       context: context,
@@ -116,7 +132,7 @@ class _GenderPickerState extends State<GenderPicker> {
                           children: [
                             TextField(
                               decoration: const InputDecoration(
-                                hintText: "Search Genders...",
+                                hintText: "Search genders...",
                                 prefixIcon: Icon(Icons.search),
                               ),
                               onChanged: (value) {
@@ -135,14 +151,19 @@ class _GenderPickerState extends State<GenderPicker> {
                                       : ListView.builder(
                                         itemCount: searchList.length,
                                         itemBuilder: (_, idx) {
-                                          final div = searchList[idx];
+                                          final g = searchList[idx];
                                           return ListTile(
-                                            title: Text(div.nama),
+                                            title: Text(g.nama),
                                             onTap: () {
-                                              setState(() {
-                                                _selectedGender = div;
-                                              });
-                                              widget.onSelect(div);
+                                              final code = _genderToCode(
+                                                g,
+                                              ); // 'L' / 'P'
+                                              setState(
+                                                () => _selectedGender = g,
+                                              );
+                                              widget.onSelect(
+                                                code,
+                                              ); // <-- kirim ke parent
                                               Navigator.of(context).pop();
                                             },
                                           );
@@ -169,9 +190,9 @@ class _GenderPickerState extends State<GenderPicker> {
           decoration: (widget.inputDecoration?.copyWith(
                     hintText: widget.title,
                   ) ??
-                  InputDecoration(
-                    hintText: widget.title,
-                    suffixIcon: const Icon(Icons.search),
+                  const InputDecoration(
+                    hintText: "Select Gender",
+                    suffixIcon: Icon(Icons.search),
                   ))
               .copyWith(enabled: widget.enabled, filled: !widget.enabled),
           controller: TextEditingController(text: valueText),

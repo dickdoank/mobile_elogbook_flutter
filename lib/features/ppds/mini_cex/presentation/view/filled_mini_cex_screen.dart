@@ -11,6 +11,9 @@ import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
+import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
+import '../../../epa_assessment/data/services/konsulen_api.dart';
+
 class FilledMiniCexScreen extends StatefulWidget {
   final int status;
   const FilledMiniCexScreen({super.key, required this.status});
@@ -24,20 +27,17 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   final TextEditingController dateController = TextEditingController();
   final TextEditingController divisionSearchController =
       TextEditingController();
-  final TextEditingController supervisorSearchController =
+  final TextEditingController _supervisorSearchController =
       TextEditingController();
   final TextEditingController patientNameController = TextEditingController();
   final TextEditingController genderSearchController = TextEditingController();
   DateTime? _selectedDate;
   final int _selectedComplexity = 0;
+  int? _selectedKonsulenId;
   bool? check2 = false;
+  String? _selectedGenderCode;
 
-  final List<Map<String, String>> supervisorOptions = [
-    {'id': '1', 'label': 'Dr. Ahmed Ali'},
-    {'id': '2', 'label': 'Dr. Sara Khan'},
-    {'id': '3', 'label': 'Dr. Chen Lee'},
-    {'id': '4', 'label': 'Dr. Markus Z.'},
-  ];
+  List<Map<String, String>> supervisorOptions = [];
 
   // Date and time pick
   Future<void> _pickDate() async {
@@ -49,6 +49,42 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     );
     if (picked != null) {
       dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+    }
+  }
+
+  Future<void> _loadKonsulen() async {
+    try {
+      final resp = await KonsulenApi.instance.call(
+        KonsulenRequestModel(
+          showRelatedData: false,
+          filterData: true,
+          keyName: "rumahSakits.id",
+          keyOperator: "=",
+          keyValue: "2",
+          orderBy: "id",
+          orderType: "asc",
+        ),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        supervisorOptions =
+            resp.data
+                .map((k) => {"value": k.id.toString(), "label": k.nama})
+                .toList();
+
+        // set default selection
+        if (supervisorOptions.isNotEmpty) {
+          _supervisorSearchController.text = supervisorOptions.first['label']!;
+          _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
     }
   }
 
@@ -244,6 +280,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     super.initState();
     _fetchDataLocation();
     _fetchDataFocus();
+    _loadKonsulen();
   }
 
   @override
@@ -252,7 +289,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     timeController.dispose();
     patientNameController.dispose();
     divisionSearchController.dispose();
-    supervisorSearchController.dispose();
+    _supervisorSearchController.dispose();
     super.dispose();
   }
 
@@ -344,7 +381,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
               ),
               CustomTitleFormText(text: "Supervisor Name"),
               CustomFormField(
-                controller: supervisorSearchController..text = 'Dr. Ahmed Ali',
+                controller: _supervisorSearchController..text = 'Dr. Ahmed Ali',
                 borderCOlor: AppColors.textInputBorder,
                 fillColor: AppColors.textInputFill,
                 hintText: 'Search supervisor',
@@ -397,7 +434,11 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
                 validator:
                     (s) => (s == null || s.trim().isEmpty) ? 'Required' : null,
                 selectedGenderText: 'Male',
-                onSelect: (Gender Gender) {},
+                onSelect: (code) {
+                  // code akan 'L' atau 'P'
+                  // simpan ke state untuk dikirim ke API
+                  _selectedGenderCode = code;
+                },
                 // disables selection
               ),
               CustomTitleFormText(text: "Patient Type"),
