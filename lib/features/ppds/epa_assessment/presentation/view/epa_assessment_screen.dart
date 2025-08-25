@@ -58,18 +58,14 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   void initState() {
     super.initState();
 
-    // Tunda panggil VM sampai provider sudah tersedia
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final vm = context.read<EpaAssesmentViewModel>();
-
-      // TODO sesuaikan param
       await vm.initAll(
         rumahSakitIdForKonsulen: '2',
         mahasiswaId: 5,
         statusId: 7,
         perPage: 10,
       );
-
       _loadGroups();
       _loadKonsulen();
       _loadComplexityAndEntrustment();

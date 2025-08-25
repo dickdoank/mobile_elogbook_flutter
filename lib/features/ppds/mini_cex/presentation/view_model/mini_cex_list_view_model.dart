@@ -1,17 +1,58 @@
-import 'package:flutter/cupertino.dart';
-import 'package:rxdart/rxdart.dart';
+// lib/features/ppds/mini_cex/presentation/view_model/mini_cex_list_view_model.dart
+import 'package:flutter/foundation.dart';
+import 'package:rxdart/rxdart.dart'; // kalau dipakai di tempat lain
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/database/model/konsulen/konsulen_reqyest_model.dart';
+import 'package:urolog/utils/di.dart';
+import 'package:urolog/utils/toast.dart';
+
+// Dashboard (sudah ada)
 import 'package:urolog/features/ppds/home/data/repositories/dashboard_ppds_rx.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
-import 'package:urolog/utils/di.dart';
 
+// ==== APIs Mini-CEX ====
+import 'package:urolog/features/ppds/mini_cex/data/services/rating_mini_cex_api.dart';
+import 'package:urolog/features/ppds/mini_cex/data/services/patient_type_api.dart';
+import 'package:urolog/features/ppds/mini_cex/data/services/focus_exam_api.dart';
+import 'package:urolog/features/ppds/mini_cex/data/services/division_exam_api.dart';
+import 'package:urolog/features/ppds/mini_cex/data/services/create_mini_cex_api.dart';
+
+// ==== Requests Mini-CEX ====
+import 'package:urolog/database/model/mini_cex/rating_mini_cex_request_model.dart';
+import 'package:urolog/database/model/mini_cex/exam_index_request_model.dart';
+import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
+import 'package:urolog/database/model/mini_cex/create_exam_request_model.dart';
+
+// ==== Responses Mini-CEX ====
+import 'package:urolog/features/ppds/mini_cex/model/rating_mini_cex_response_model.dart';
+import 'package:urolog/features/ppds/mini_cex/model/patient_type_response_model.dart';
+import 'package:urolog/features/ppds/mini_cex/model/exam_index_response_model.dart';
+import 'package:urolog/features/ppds/mini_cex/model/focus_exam_response_model.dart';
+import 'package:urolog/features/ppds/mini_cex/model/division_exam_response_model.dart';
+import 'package:urolog/features/ppds/mini_cex/model/create_mini_cex_response_model.dart'
+    as cmc;
+
+import '../../../../../database/model/procedure/level_of_complexity_request_model.dart';
+import '../../../epa_assessment/data/services/konsulen_api.dart';
+import '../../../epa_assessment/data/services/level_of_complexity_api.dart';
+import '../../../epa_assessment/model/konsulen_response_response_model.dart';
+import '../../../epa_assessment/model/level_of_complexity_response_model.dart';
+import '../../data/services/index_exam_api.dart';
+import '../../data/services/location_api.dart';
+import '../../model/location_response_model.dart';
+
+/// ViewModel gabungan:
+/// - Dashboard cards (sudah ada)
+/// - Master & submit Mini-CEX (rating, patient type, exam index, focus exam, division exam, create)
 class MiniCexListViewModel extends ChangeNotifier {
+  // ======== Profile (sudah ada) ========
   final String name = appData.read(kKeyName);
   final String roleName = appData.read(kKeyRoleName);
   final String semester = appData.read(kKeySemesterName) ?? '';
   final String university = appData.read(kKeyUniversityName) ?? '';
   final String majorName = appData.read(kKeyMajorName) ?? '';
 
+  // ======== UI static (sudah ada) ========
   final List<String> cardTexts = [
     'Left Card',
     'Center Card',
@@ -19,26 +60,22 @@ class MiniCexListViewModel extends ChangeNotifier {
     'Card 4',
     'Card 5',
   ];
-
   final List<String> cardListItems = [
     'Entrustable Professional Activity (EPA) Procedure Log',
     'Research',
     'Repository',
     'MINI CEX',
   ];
-
   final List<String> procedureLogListItems = [
     'Active Mini CEX',
     'Completed Mini CEX',
     'Rejected Mini CEX',
   ];
-
   final List<String> repositoryListItems = [
     'Teaching Staff',
     'Resident',
     'EPA Assessment',
   ];
-
   final List<String> repository = [
     'Teaching Staff',
     'Resident',
@@ -50,8 +87,7 @@ class MiniCexListViewModel extends ChangeNotifier {
     <String, dynamic>{},
     <String, dynamic>{},
     <String, dynamic>{},
-  ]; // Remove final to allow updates
-
+  ];
   List<int> numbers = [0, 0, 0, 0];
 
   final List<String> texts = [
@@ -60,7 +96,6 @@ class MiniCexListViewModel extends ChangeNotifier {
     "Research Completed",
     "Competency Reached",
   ];
-
   final List<String> iconPaths = [
     'assets/icons/epa_icon.svg',
     'assets/icons/procedures_icon.svg',
@@ -71,9 +106,20 @@ class MiniCexListViewModel extends ChangeNotifier {
   int _selectedTab = 0;
   int get selectedTab => _selectedTab;
 
-  bool _isLoading = false;
-  bool get isLoading => _isLoading;
+  // ======== State umum ========
+  bool _isLoading = false; // loading utama (init dsb)
+  bool _isSubmitting = false; // loading submit Mini-CEX
+  String? _error;
+  bool _loadingExam = false;
+  String? _examError;
+  ExamIndexResponseModel? _examResp;
+  int _examTotal = 0;
 
+  bool get isLoading => _isLoading;
+  bool get isSubmitting => _isSubmitting;
+  String? get error => _error;
+
+  // ======== Dashboard ========
   Future<void> fetchDashboardData() async {
     try {
       _isLoading = true;
@@ -83,7 +129,6 @@ class MiniCexListViewModel extends ChangeNotifier {
         empty: DashboardPpdsResponse(),
         dataFetcher: BehaviorSubject<DashboardPpdsResponse>(),
       );
-
       final dashboardData = await dashboardRx.fetchDashboardData();
       final responseData = dashboardData.data;
 
@@ -100,17 +145,231 @@ class MiniCexListViewModel extends ChangeNotifier {
         responseData?.cardCountGroub?.researchCompleted.count ?? 0,
         responseData?.cardCountGroub?.competencyReached.count ?? 0,
       ];
+    } finally {
       _isLoading = false;
       notifyListeners();
-    } catch (e) {
-      _isLoading = false;
-      notifyListeners();
-      rethrow;
     }
   }
 
   void setSelectedTab(int index) {
     _selectedTab = index;
     notifyListeners();
+  }
+
+  // ======== API Singletons Mini-CEX ========
+  final _ratingApi = RatingMiniCexApi.instance;
+  final _patientTypeApi = PatientTypeApi.instance;
+  final _examIndexApi = ExamIndexApi.instance;
+  final _focusExamApi = FocusExamApi.instance;
+  final _divisionExamApi = DivisionExamApi.instance;
+  final _createMiniCexApi = CreateMiniCexApi.instance;
+  final _konsulenApi = KonsulenApi.instance;
+  final _levelApi = LevelOfComplexityApi.instance;
+  final _locationApi = LocationApi.instance;
+
+  // ======== Data Mini-CEX ========
+  RatingMiniCexResponseModel? _rating;
+  PatientTypeResponseModel? _patientTypes;
+  ExamIndexResponseModel? _examIndex;
+  FocusExamResponseModel? _focusExam;
+  DivisionExamResponseModel? _divisionExam;
+  KonsulenResponseModel? _konsulens;
+  LevelOfComplexityResponse? _complexity; // difficulty
+  LocationResponseModel? _locations;
+
+  RatingMiniCexResponseModel? get rating => _rating;
+  PatientTypeResponseModel? get patientTypes => _patientTypes;
+  ExamIndexResponseModel? get examIndex => _examIndex;
+  FocusExamResponseModel? get focusExam => _focusExam;
+  DivisionExamResponseModel? get divisionExam => _divisionExam;
+  KonsulenResponseModel? get konsulens => _konsulens;
+  LevelOfComplexityResponse? get complexityDifficulty => _complexity;
+  LocationResponseModel? get locations => _locations;
+
+  // ======== Data tambahan untuk form ========
+
+  /// Init seluruh master Mini-CEX (dipanggil sekali pas buka halaman).
+  /// Request2 yang butuh parameter bisa kamu lempar dari caller.
+  // ======== Init masters Mini-CEX (rapi) ========
+  Future<void> initMiniCexMasters({
+    bool loadPatientTypes = true,
+    bool loadFocusExam = true,
+
+    // yang pakai parameter:
+    ExamIndexRequestModel? examIndexReq,
+    DivisionExamRequestModel? divisionReq,
+    RatingMiniCexRequestModel? ratingReq,
+
+    // Tambahan:
+    String? konsulenRumahSakitId, // filter konsulen by RS
+    bool loadLocation = false,
+    bool loadComplexity = true, // difficulty
+  }) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final futures = <Future<void>>[];
+
+      if (loadPatientTypes) futures.add(_loadPatientTypes());
+      if (loadFocusExam) futures.add(_loadFocusExam());
+      if (examIndexReq != null) futures.add(_loadExamIndex(examIndexReq));
+      if (divisionReq != null) futures.add(_loadDivisionExam(divisionReq));
+      if (ratingReq != null) futures.add(_loadRating(ratingReq));
+
+      if (konsulenRumahSakitId != null && konsulenRumahSakitId.isNotEmpty) {
+        futures.add(_loadKonsulen());
+      }
+      if (loadLocation) futures.add(_loadLocation());
+      if (loadComplexity) futures.add(_loadComplexityDifficulty());
+
+      await Future.wait(futures);
+      ToastUtil.showShortToast('Master Mini-CEX siap ✔');
+    } catch (e) {
+      _error = e.toString();
+      ToastUtil.showShortToast('Gagal memuat master Mini-CEX ❌');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  // ======== Loaders privat (tanpa duplikasi) ========
+
+  Future<void> _loadPatientTypes() async {
+    final resp = await _patientTypeApi.call();
+    _patientTypes = resp;
+  }
+
+  Future<void> _loadFocusExam() async {
+    final resp = await _focusExamApi.call();
+    _focusExam = resp;
+  }
+
+  Future<void> _loadExamIndex(ExamIndexRequestModel req) async {
+    final resp = await _examIndexApi.call(req);
+    _examIndex = resp;
+  }
+
+  Future<void> _loadDivisionExam(DivisionExamRequestModel req) async {
+    final resp = await _divisionExamApi.call(req);
+    _divisionExam = resp;
+  }
+
+  Future<void> _loadRating(RatingMiniCexRequestModel req) async {
+    final resp = await _ratingApi.call(req);
+    _rating = resp;
+  }
+
+  Future<void> _loadKonsulen() async {
+    final req = KonsulenRequestModel(
+      showRelatedData: false,
+      filterData: true,
+      keyName: "rumahSakits.id",
+      keyOperator: "=",
+      keyValue: '2',
+      orderBy: "id",
+      orderType: "asc",
+    );
+    final resp = await _konsulenApi.call(req);
+    _konsulens = resp;
+  }
+
+  Future<void> _loadLocation() async {
+    final resp = await _locationApi.call();
+    _locations = resp;
+  }
+
+  Future<void> _loadComplexityDifficulty() async {
+    final resp = await _levelApi.call(
+      LevelOfComplexityRequestModel(
+        filterData: true,
+        keyName: "type",
+        keyOperator: "=",
+        keyValue: "difficulty",
+        orderBy: "order",
+        orderType: "asc",
+      ),
+    );
+    _complexity = resp;
+  }
+
+  // ======== Submit/Create Mini-CEX ========
+  Future<cmc.CreateMiniCexResponseModel?> submitMiniCex(
+    CreateExamRequestModel payload,
+  ) async {
+    _isSubmitting = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final resp = await _createMiniCexApi.call(payload);
+      // BE kamu biasanya 200/201 ketika sukses
+      if (resp.status == 200 || resp.status == 201) {
+        ToastUtil.showShortToast('Mini-CEX berhasil dibuat ✔');
+      } else {
+        ToastUtil.showShortToast(resp.statusMessage);
+      }
+      return resp;
+    } catch (e) {
+      _error = e.toString();
+      ToastUtil.showShortToast('Gagal membuat Mini-CEX ❌');
+      return null;
+    } finally {
+      _isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadExamIndexForLoggedUser({
+    int page = 1,
+    int perPage = 10,
+  }) async {
+    try {
+      _loadingExam = true;
+      _examError = null;
+      notifyListeners();
+
+      final dynamic _authId = appData.read(kKeyUserID); // user.id
+      final int? authUserId =
+          (_authId is int) ? _authId : int.tryParse('$_authId');
+
+      final keyName = 'mahasiswa.user.id';
+      final keyValueId = (authUserId ?? 0).toString();
+
+      final req = ExamIndexRequestModel(
+        usePaginator: true,
+        getDataLengthPagitor: perPage,
+        page: page,
+        orderBy: 'id',
+        orderType: 'asc',
+        filterData: true,
+        keyName: keyName,
+        keyOperator: '=',
+        keyValue: keyValueId,
+        keyLogic: 'and',
+        showRelatedData: true,
+        additionalRelations: const [
+          "levelOfComplexity.rate",
+          "satisfying.rate",
+          "mahasiswa",
+        ],
+        excludedRelations: const ["pelatihanMahasiswa"],
+      );
+
+      await _loadExamIndex(req);
+
+      // sync ke state “ringkas”
+      _examResp = _examIndex;
+      _examTotal = _examIndex?.dataCount ?? 0;
+    } catch (e) {
+      _examError = e.toString();
+      _examResp = null;
+      _examTotal = 0;
+    } finally {
+      _loadingExam = false;
+      notifyListeners();
+    }
   }
 }

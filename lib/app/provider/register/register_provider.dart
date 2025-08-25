@@ -4,6 +4,7 @@ import 'package:urolog/features/auth/presentation/forgot_password/view_model/for
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
+import 'package:urolog/features/ppds/mini_cex/presentation/view_model/mini_cex_list_view_model.dart';
 
 var providers = [
   ChangeNotifierProvider<CurrentData>(create: ((context) => CurrentData())),
@@ -16,6 +17,9 @@ var providers = [
   ),
   ChangeNotifierProvider<EpaAssesmentViewModel>(
     create: ((context) => EpaAssesmentViewModel()),
+  ),
+  ChangeNotifierProvider<MiniCexListViewModel>(
+    create: ((context) => MiniCexListViewModel()),
   ),
   ChangeNotifierProvider<ForgotPassViewModel>(
     create: ((context) => ForgotPassViewModel()),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
@@ -33,6 +34,7 @@ import '../../model/create_mini_cex_response_model.dart'
     show CreateMiniCexResponseModel;
 import '../../model/exam_index_response_model.dart';
 import '../../model/rating_mini_cex_response_model.dart';
+import '../view_model/mini_cex_list_view_model.dart';
 
 class MiniCexScreen extends StatefulWidget {
   const MiniCexScreen({super.key});
@@ -126,8 +128,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   CustomPickerApi? _selectedGender;
 
   Future<void> _submitMiniCex() async {
-    // 1) Validasi form fields
-
+    // 1) Validasi
     if (_selectedDivisionExamId == null ||
         _selectedKonsulenId == null ||
         _selectedPatientTypeId == null ||
@@ -140,21 +141,18 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       return;
     }
 
-    // 3) Compose estimate_tanggal_waktu_dilakukan = "yyyy-MM-dd HH:mm:ss"
-    //    a) Parse tanggal dari controller (dukung "dd-MM-yyyy" & "yyyy-MM-dd")
+    // 2) Parse tanggal
     DateTime parsedDate;
     try {
       final txt = dateController.text.trim();
       if (txt.isEmpty && _selectedDate == null) {
-        throw FormatException('Date is empty');
+        throw const FormatException('Date is empty');
       }
       if (_selectedDate != null) {
         parsedDate = _selectedDate!;
       } else if (txt.contains('-') && txt.split('-').first.length <= 2) {
-        // contoh: 01-06-2025
         parsedDate = DateFormat('dd-MM-yyyy').parse(txt);
       } else {
-        // contoh: 2025-06-01
         parsedDate = DateFormat('yyyy-MM-dd').parse(txt);
       }
     } catch (_) {
@@ -164,7 +162,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       return;
     }
 
-    //    b) Parse waktu dari controller (dukung "HH:mm" & "h:mm a")
+    // 3) Parse waktu
     int hour = 0, minute = 0;
     try {
       final t = timeController.text.trim();
@@ -173,7 +171,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
         hour = p.hour;
         minute = p.minute;
       } else {
-        final p = DateFormat('h:mm a').parse(t); // ex: 9:00 AM
+        final p = DateFormat('h:mm a').parse(t); // 9:00 AM
         hour = p.hour;
         minute = p.minute;
       }
@@ -192,25 +190,25 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       minute,
     );
     final estimatedStr = DateFormat('yyyy-MM-dd HH:mm:ss').format(estimatedDt);
-
-    // 4) Bangun payload
+    final nextExamNumber = (examResponse?.dataCount ?? 0) + 1;
+    // 4) Build payload
     final req = CreateExamRequestModel(
-      examName: 'Exam number ${examResponse?.dataCount}', // unique name
+      examName: 'Exam number $nextExamNumber',
       estimatedDateTime: estimatedStr,
-      division: _selectedDivisionExamId!, // divisi
-      supervisorId: _selectedKonsulenId!, // konsulen_id
-      patientName: patientNameController.text.trim(), // pasien
-      patientAge: int.parse(ageController.text.trim()), // umur_pasien
-      patientGender: _selectedGenderCode!, // 'L' atau 'P'
-      patientType: _selectedPatientTypeId!, // type_pasien
-      location: _selectedLocationId!, // location
-      complexityLevel: _selectedComplexityItem!.id, // level_complexity
-      focus: _selectedFocusExamId!, // focus
-      satisfaction: _satisfactionRateId!, // satisfying
-      description: null, // optional
+      division: _selectedDivisionExamId!,
+      supervisorId: _selectedKonsulenId!,
+      patientName: patientNameController.text.trim(),
+      patientAge: int.parse(ageController.text.trim()),
+      patientGender: _selectedGenderCode!, // 'L' / 'P'
+      patientType: _selectedPatientTypeId!,
+      location: _selectedLocationId!,
+      complexityLevel: _selectedComplexityItem!.id,
+      focus: _selectedFocusExamId!,
+      satisfaction: _satisfactionRateId!,
+      description: null,
     );
 
-    // 5) Tampilkan loading
+    // 5) Loading
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -218,18 +216,15 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     );
 
     try {
-      final rx = CreateMiniCexRx(
-        empty: CreateMiniCexResponseModel.empty(),
-        dataFetcher: BehaviorSubject<CreateMiniCexResponseModel>(),
-      );
-
-      final res = await rx.call(req);
+      // 🔗 Panggil lewat ViewModel (Provider)
+      final vm = context.read<MiniCexListViewModel>();
+      final res = await vm.submitMiniCex(req);
 
       if (!mounted) return;
       Navigator.of(context).pop(); // tutup loading
 
       // 6) Handle hasil
-      if (res.status == 200 || res.status == 201) {
+      if (res != null && (res.status == 200 || res.status == 201)) {
         await showDialog(
           context: context,
           barrierDismissible: false,
@@ -250,9 +245,11 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
               ),
         );
       } else {
+        final msg =
+            vm.error ?? res?.statusMessage ?? 'Failed to submit Mini-CEX';
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(res.statusMessage)));
+        ).showSnackBar(SnackBar(content: Text(msg)));
       }
     } catch (e) {
       if (!mounted) return;
@@ -272,67 +269,24 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   }
 
   Future<void> _loadExamIndex() async {
-    try {
-      // Ambil ID dari storage
-      final dynamic _authId = await appData.read(kKeyUserID); // user.id
-      final dynamic _mhsId = await appData.read(
-        'kKeyMahasiswaID',
-      ); // mahasiswa.id
+    final vm = context.read<MiniCexListViewModel>();
+    await vm.loadExamIndexForLoggedUser(page: 1, perPage: 10);
 
-      // Pastikan jadi int
-      final int? authUserId =
-          (_authId is int) ? _authId : int.tryParse('$_authId');
+    if (!mounted) return;
 
-      // Pilih filter yang benar sesuai API:
-      // Jika BE minta mahasiswa.user.id → pakai authUserId
-      final keyName = 'mahasiswa.user.id';
-      final keyValueId = authUserId.toString();
-
-      final req = ExamIndexRequestModel(
-        usePaginator: true,
-        getDataLengthPagitor: 10,
-        page: 1,
-        orderBy: 'id',
-        orderType: 'asc',
-        filterData: true,
-        keyName: keyName,
-        keyOperator: '=',
-        keyValue: keyValueId,
-        keyLogic: 'and',
-        showRelatedData: true,
-        additionalRelations: const [
-          "levelOfComplexity.rate",
-          "satisfying.rate",
-          "mahasiswa",
-        ],
-        excludedRelations: const ["pelatihanMahasiswa"],
-      );
-
-      developer.log('[_loadExamIndex] request=${req.toJson()}');
-
-      final resp = await ExamIndexApi.instance.call(req);
-
-      developer.log(
-        '[_loadExamIndex] status=${resp.status} dataCount=${resp.dataCount}',
-      );
-
-      if (!mounted) return;
-      setState(() {
-        examResponse = resp;
-        _examTotal = resp.dataCount ?? 0;
-      });
-    } catch (e, st) {
-      // Hindari named param 'stackTrace' kalau dianggap tidak dikenal
-      developer.log('[_loadExamIndex] ERROR: $e\n$st');
-      _safeSnack("Gagal memuat exam index: $e");
-    }
+    setState(() {
+      examResponse = vm.examIndex;
+      _examTotal = vm.examIndex?.dataCount ?? 0;
+    });
   }
 
   Future<void> _loadRatingMiniCex() async {
-    try {
-      // Kamu bisa pakai langsung API atau RX. Contoh ini pakai API langsung:
-      final resp = await RatingMiniCexApi.instance.call(
-        RatingMiniCexRequestModel(
+    final vm = context.read<MiniCexListViewModel>();
+
+    // Kalau rating belum di-load, kamu bisa trigger di sini (opsional):
+    if (vm.rating == null) {
+      await vm.initMiniCexMasters(
+        ratingReq: RatingMiniCexRequestModel(
           keyName: "type|groub",
           keyOperator: "=|=",
           keyValue: "Satisfaction with MiniCEX|minicek",
@@ -342,277 +296,266 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
           filterData: true,
           showRelatedData: true,
         ),
+        loadPatientTypes: false,
+        loadFocusExam: false,
+        loadLocation: false,
+        loadComplexity: false,
       );
+    }
 
-      if (!mounted) return;
+    if (!mounted) return;
 
-      // sort ascending by 'order' (order di response bertipe String)
-      int asInt(String s) => int.tryParse(s) ?? 0;
-      final items = List<RatingMiniCexResponseData>.from(resp.data)
-        ..sort((a, b) => asInt(a.order).compareTo(asInt(b.order)));
-
+    final resp = vm.rating;
+    if (resp == null || resp.data.isEmpty) {
       setState(() {
-        _ratingItems = items;
+        _ratingItems = [];
         _satisfactionDisplay = 0;
         _satisfactionRateId = null;
       });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Gagal memuat rating Mini-CEX: $e")),
-      );
+      return;
     }
+
+    int asInt(String s) => int.tryParse(s) ?? 0;
+    final items = List<RatingMiniCexResponseData>.from(resp.data)
+      ..sort((a, b) => asInt(a.order).compareTo(asInt(b.order)));
+
+    setState(() {
+      _ratingItems = items;
+      _satisfactionDisplay = 0;
+      _satisfactionRateId = null;
+    });
   }
 
   Future<void> _loadKonsulen() async {
-    try {
-      final resp = await KonsulenApi.instance.call(
-        KonsulenRequestModel(
-          showRelatedData: false,
-          filterData: true,
-          keyName: "rumahSakits.id",
-          keyOperator: "=",
-          keyValue: "2",
-          orderBy: "id",
-          orderType: "asc",
-        ),
+    final vm = context.read<MiniCexListViewModel>();
+
+    // Kalau konsulen belum ada, trigger load (RS id contoh "2")
+    if (vm.konsulens == null) {
+      await vm.initMiniCexMasters(
+        konsulenRumahSakitId: "2",
+        loadPatientTypes: false,
+        loadFocusExam: false,
+        loadLocation: false,
+        loadComplexity: false,
       );
-
-      if (!mounted) return;
-
-      setState(() {
-        supervisorOptions =
-            resp.data
-                .map((k) => {"value": k.id.toString(), "label": k.nama})
-                .toList();
-
-        // set default selection
-        if (supervisorOptions.isNotEmpty) {
-          _supervisorSearchController.text = supervisorOptions.first['label']!;
-          _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
-        }
-      });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
     }
+
+    if (!mounted) return;
+
+    final konsulenResp = vm.konsulens;
+    if (konsulenResp == null || konsulenResp.data.isEmpty) {
+      setState(() {
+        supervisorOptions = [];
+        _selectedKonsulenId = null;
+        _supervisorSearchController.clear();
+      });
+      return;
+    }
+
+    setState(() {
+      supervisorOptions =
+          konsulenResp.data
+              .map((k) => {"value": k.id.toString(), "label": k.nama})
+              .toList();
+
+      if (supervisorOptions.isNotEmpty) {
+        _supervisorSearchController.text = supervisorOptions.first['label']!;
+        _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
+      }
+    });
   }
 
   Future<void> _loadFocusExam() async {
-    try {
-      final resp = await FocusExamApi.instance.call();
+    final vm = context.read<MiniCexListViewModel>();
 
-      if (!mounted) return;
-
-      setState(() {
-        focusExamOptions =
-            resp.data
-                .map((k) => {"value": k.id.toString(), "label": k.name})
-                .toList();
-
-        // set default selection
-        if (focusExamOptions.isNotEmpty) {
-          _focusExamSearchController.text = focusExamOptions.first['label']!;
-          _selectedFocusExamId = int.tryParse(focusExamOptions.first['value']!);
-        }
-      });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
+    if (vm.focusExam == null) {
+      await vm.initMiniCexMasters(
+        loadFocusExam: true,
+        loadPatientTypes: false,
+        loadLocation: false,
+        loadComplexity: false,
+      );
     }
+
+    if (!mounted) return;
+
+    final resp = vm.focusExam;
+    if (resp == null || resp.data.isEmpty) {
+      setState(() {
+        focusExamOptions = [];
+        _selectedFocusExamId = null;
+        _focusExamSearchController.clear();
+      });
+      return;
+    }
+
+    setState(() {
+      focusExamOptions =
+          resp.data
+              .map((k) => {"value": k.id.toString(), "label": k.name})
+              .toList();
+
+      if (focusExamOptions.isNotEmpty) {
+        _focusExamSearchController.text = focusExamOptions.first['label']!;
+        _selectedFocusExamId = int.tryParse(focusExamOptions.first['value']!);
+      }
+    });
   }
 
   Future<void> _loadLocation() async {
-    try {
-      final resp = await LocationApi.instance.call();
+    final vm = context.read<MiniCexListViewModel>();
 
-      if (!mounted) return;
-
-      setState(() {
-        locationOptions =
-            resp.data
-                .map((k) => {"value": k.id.toString(), "label": k.name})
-                .toList();
-
-        // set default selection
-        if (locationOptions.isNotEmpty) {
-          _locationSearchController.text = locationOptions.first['label']!;
-          _selectedLocationId = int.tryParse(locationOptions.first['value']!);
-        }
-      });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
+    if (vm.locations == null) {
+      await vm.initMiniCexMasters(
+        loadLocation: true,
+        loadPatientTypes: false,
+        loadFocusExam: false,
+        loadComplexity: false,
+      );
     }
+
+    if (!mounted) return;
+
+    final resp = vm.locations;
+    if (resp == null || resp.data.isEmpty) {
+      setState(() {
+        locationOptions = [];
+        _selectedLocationId = null;
+        _locationSearchController.clear();
+      });
+      return;
+    }
+
+    setState(() {
+      locationOptions =
+          resp.data
+              .map((k) => {"value": k.id.toString(), "label": k.name})
+              .toList();
+
+      if (locationOptions.isNotEmpty) {
+        _locationSearchController.text = locationOptions.first['label']!;
+        _selectedLocationId = int.tryParse(locationOptions.first['value']!);
+      }
+    });
   }
 
   Future<void> _loadPatientType() async {
-    try {
-      final resp = await PatientTypeApi.instance.call();
+    final vm = context.read<MiniCexListViewModel>();
 
-      if (!mounted) return;
-
-      setState(() {
-        patientTypeOptions =
-            resp.data
-                .map((k) => {"value": k.id.toString(), "label": k.name})
-                .toList();
-
-        // set default selection
-        if (patientTypeOptions.isNotEmpty) {
-          _patientTypeSearchController.text =
-              patientTypeOptions.first['label']!;
-          _selectedPatientTypeId = int.tryParse(
-            patientTypeOptions.first['value']!,
-          );
-        }
-      });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
+    if (vm.patientTypes == null) {
+      await vm.initMiniCexMasters(
+        loadPatientTypes: true,
+        loadFocusExam: false,
+        loadLocation: false,
+        loadComplexity: false,
+      );
     }
+
+    if (!mounted) return;
+
+    final resp = vm.patientTypes;
+    if (resp == null || resp.data.isEmpty) {
+      setState(() {
+        patientTypeOptions = [];
+        _selectedPatientTypeId = null;
+        _patientTypeSearchController.clear();
+      });
+      return;
+    }
+
+    setState(() {
+      patientTypeOptions =
+          resp.data
+              .map((k) => {"value": k.id.toString(), "label": k.name})
+              .toList();
+
+      if (patientTypeOptions.isNotEmpty) {
+        _patientTypeSearchController.text = patientTypeOptions.first['label']!;
+        _selectedPatientTypeId = int.tryParse(
+          patientTypeOptions.first['value']!,
+        );
+      }
+    });
   }
 
   Future<void> _loadDivisionExam() async {
-    try {
-      final resp = await DivisionExamApi.instance.call(
-        DivisionExamRequestModel(
+    final vm = context.read<MiniCexListViewModel>();
+
+    if (vm.divisionExam == null) {
+      await vm.initMiniCexMasters(
+        divisionReq: DivisionExamRequestModel(
           filterData: true,
           keyName: "rumah_sakit_id",
           keyOperator: "=",
           keyValue: "1",
         ),
+        loadPatientTypes: false,
+        loadFocusExam: false,
+        loadLocation: false,
+        loadComplexity: false,
       );
-
-      if (!mounted) return;
-
-      setState(() {
-        divisionExamOptions =
-            resp.data
-                .map((k) => {"value": k.id.toString(), "label": k.name})
-                .toList();
-
-        // set default selection
-        if (divisionExamOptions.isNotEmpty) {
-          _divisionExamSearchController.text =
-              divisionExamOptions.first['label']!;
-          _selectedDivisionExamId = int.tryParse(
-            divisionExamOptions.first['value']!,
-          );
-        }
-      });
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
     }
-  }
 
-  // Contoh: kalau kamu simpan login response di provider / service lokal
-  // ganti bagian ini sesuai storage-mu
+    if (!mounted) return;
 
-  Future<void> _fetchDataFocus() async {
+    final resp = vm.divisionExam;
+    if (resp == null || resp.data.isEmpty) {
+      setState(() {
+        divisionExamOptions = [];
+        _selectedDivisionExamId = null;
+        _divisionExamSearchController.clear();
+      });
+      return;
+    }
+
     setState(() {
-      _loadingFocus = true;
-      _errorFocus = null;
+      divisionExamOptions =
+          resp.data
+              .map((k) => {"value": k.id.toString(), "label": k.name})
+              .toList();
+
+      if (divisionExamOptions.isNotEmpty) {
+        _divisionExamSearchController.text =
+            divisionExamOptions.first['label']!;
+        _selectedDivisionExamId = int.tryParse(
+          divisionExamOptions.first['value']!,
+        );
+      }
     });
-
-    try {
-      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
-
-      // Mock response
-      List<Map<String, dynamic>> responseData = [
-        {'id': 1, 'nama': 'Collection'},
-        {'id': 2, 'nama': 'Examination'},
-        {'id': 3, 'nama': 'Diagnosis'},
-        {'id': 4, 'nama': 'Treatment'},
-        {'id': 5, 'nama': 'Follow-up'},
-        {'id': 6, 'nama': 'Etc'},
-      ];
-
-      setState(() {
-        _itemsFocus =
-            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
-        _loadingFocus = false;
-      });
-    } catch (e) {
-      setState(() {
-        _errorFocus = "Failed to fetch items! (${e.toString()})";
-        _loadingFocus = false;
-      });
-    }
-  }
-
-  Future<void> _fetchDataGender() async {
-    setState(() {
-      _loadingGender = true;
-      _errorGender = null;
-    });
-
-    try {
-      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
-
-      // Mock response
-      List<Map<String, dynamic>> responseData = [
-        {'id': 1, 'nama': 'Collection'},
-        {'id': 2, 'nama': 'Examination'},
-        {'id': 3, 'nama': 'Diagnosis'},
-        {'id': 4, 'nama': 'Treatment'},
-        {'id': 5, 'nama': 'Follow-up'},
-        {'id': 6, 'nama': 'Etc'},
-      ];
-
-      setState(() {
-        _itemsGender =
-            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
-        _loadingGender = false;
-      });
-    } catch (e) {
-      setState(() {
-        _errorGender = "Failed to fetch items! (${e.toString()})";
-        _loadingGender = false;
-      });
-    }
   }
 
   Future<void> _loadComplexityAndEntrustment() async {
-    final rx = LevelOfComplexityRx(
-      empty: LevelOfComplexityResponse(
-        status: 0,
-        statusMessage: '',
-        dataCount: 0,
-        data: [],
-      ),
-      dataFetcher: BehaviorSubject<LevelOfComplexityResponse>(),
-    );
+    final vm = context.read<MiniCexListViewModel>();
 
-    try {
-      final LevelOfComplexityResponse complexityResp = await rx.call(
-        keyValue: "difficulty",
+    if (vm.complexityDifficulty == null) {
+      await vm.initMiniCexMasters(
+        loadPatientTypes: false,
+        loadFocusExam: false,
+        loadLocation: false,
+        loadComplexity: true, // ✅ difficulty
       );
-
-      int num(String s) => int.tryParse(s) ?? 0;
-      complexityResp.data.sort((a, b) => num(a.order).compareTo(num(b.order)));
-
-      setState(() {
-        _complexityItems = complexityResp.data;
-
-        _selectedComplexityItem =
-            _complexityItems.isNotEmpty ? _complexityItems.first : null;
-      });
-    } catch (e) {
-      // TODO: tampilkan snackbar/toast
-      // debugPrint(e.toString());
     }
+
+    if (!mounted) return;
+
+    final resp = vm.complexityDifficulty;
+    if (resp == null || resp.data.isEmpty) {
+      setState(() {
+        _complexityItems = [];
+        _selectedComplexityItem = null;
+      });
+      return;
+    }
+
+    int asNum(String s) => int.tryParse(s) ?? 0;
+    final items = [...resp.data]
+      ..sort((a, b) => asNum(a.order).compareTo(asNum(b.order)));
+
+    setState(() {
+      _complexityItems = items;
+      _selectedComplexityItem =
+          _complexityItems.isNotEmpty ? _complexityItems.first : null;
+    });
   }
 
   Future<void> _showSearchDialog({
@@ -688,7 +631,6 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadExamIndex();
-      _fetchDataFocus();
       _loadKonsulen();
       _loadComplexityAndEntrustment();
       _loadFocusExam();
