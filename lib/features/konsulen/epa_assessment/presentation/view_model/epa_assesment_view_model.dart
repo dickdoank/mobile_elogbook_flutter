@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/active_assessment_model.dart';
 
-class EpaAssesmentViewModel extends ChangeNotifier {
+class EpaAssesmentViewModels extends ChangeNotifier {
   final List<ActiveAssessmentModel> _assessments = [
     ActiveAssessmentModel(
       title: 'Initial Assessment',

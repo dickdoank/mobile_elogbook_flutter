@@ -1,9 +1,9 @@
-
 import 'package:provider/provider.dart';
 import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/features/auth/presentation/forgot_password/view_model/forgot_pass_view_model.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
+import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 
 var providers = [
   ChangeNotifierProvider<CurrentData>(create: ((context) => CurrentData())),
@@ -14,9 +14,10 @@ var providers = [
   ChangeNotifierProvider<SignupViewModel>(
     create: ((context) => SignupViewModel()),
   ),
-
+  ChangeNotifierProvider<EpaAssesmentViewModel>(
+    create: ((context) => EpaAssesmentViewModel()),
+  ),
   ChangeNotifierProvider<ForgotPassViewModel>(
     create: ((context) => ForgotPassViewModel()),
   ),
-
 ];

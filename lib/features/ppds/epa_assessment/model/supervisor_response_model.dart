@@ -12,7 +12,7 @@ String supervisorResponseModelToJson(SupervisorResponseModel data) =>
 
 ///Request
 class SupervisorResponseModel {
-  List<Datum> data;
+  List<SupervisorData> data;
   int dataCount;
   int status;
   String statusMessage;
@@ -25,7 +25,7 @@ class SupervisorResponseModel {
   });
 
   SupervisorResponseModel copyWith({
-    List<Datum>? data,
+    List<SupervisorData>? data,
     int? dataCount,
     int? status,
     String? statusMessage,
@@ -38,7 +38,9 @@ class SupervisorResponseModel {
 
   factory SupervisorResponseModel.fromJson(Map<String, dynamic> json) =>
       SupervisorResponseModel(
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        data: List<SupervisorData>.from(
+          json["data"].map((x) => SupervisorData.fromJson(x)),
+        ),
         dataCount: json["dataCount"],
         status: json["status"],
         statusMessage: json["statusMessage"],
@@ -52,7 +54,7 @@ class SupervisorResponseModel {
   };
 }
 
-class Datum {
+class SupervisorData {
   String? alamat;
   String avatar;
   String? cityId;
@@ -72,7 +74,7 @@ class Datum {
   String userId;
   String? villageId;
 
-  Datum({
+  SupervisorData({
     required this.alamat,
     required this.avatar,
     required this.cityId,
@@ -93,7 +95,7 @@ class Datum {
     required this.villageId,
   });
 
-  Datum copyWith({
+  SupervisorData copyWith({
     String? alamat,
     String? avatar,
     String? cityId,
@@ -112,7 +114,7 @@ class Datum {
     String? updatedAt,
     String? userId,
     String? villageId,
-  }) => Datum(
+  }) => SupervisorData(
     alamat: alamat ?? this.alamat,
     avatar: avatar ?? this.avatar,
     cityId: cityId ?? this.cityId,
@@ -133,7 +135,7 @@ class Datum {
     villageId: villageId ?? this.villageId,
   );
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory SupervisorData.fromJson(Map<String, dynamic> json) => SupervisorData(
     alamat: json["alamat"],
     avatar: json["avatar"],
     cityId: json["city_id"],

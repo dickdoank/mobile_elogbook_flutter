@@ -10,7 +10,7 @@ class EpaAssessment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => EpaAssesmentViewModel(),
+      create: (_) => EpaAssesmentViewModels(),
       child: const MyApp(),
     );
   }
