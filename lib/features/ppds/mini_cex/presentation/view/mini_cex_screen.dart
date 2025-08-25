@@ -1,3 +1,5 @@
+import 'dart:math' as dev;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -13,7 +15,7 @@ import 'package:urolog/features/ppds/mini_cex/data/services/index_exam_api.dart'
 import 'package:urolog/features/ppds/mini_cex/data/services/location_api.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/patient_type_api.dart';
 import 'package:urolog/features/ppds/mini_cex/model/focus_exam_response_model.dart';
-
+import 'dart:developer' as developer;
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
@@ -23,9 +25,11 @@ import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
+import '../../../../../app/constants/app_constants.dart';
 import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
 import '../../../../../database/model/mini_cex/create_exam_request_model.dart';
 import '../../../../../database/model/mini_cex/rating_mini_cex_request_model.dart';
+import '../../../../../utils/di.dart';
 import '../../../../auth/model/login_response_model.dart';
 import '../../../epa_assessment/data/repositories/level_of_complexity_rx.dart';
 import '../../../epa_assessment/data/services/konsulen_api.dart';
@@ -131,15 +135,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
   Future<void> _submitMiniCex() async {
     // 1) Validasi form fields
-    if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    // 2) Validasi pilihan non-TextFormField
-    if (_selectedGenderCode == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select gender')));
-      return;
-    }
     if (_selectedDivisionExamId == null ||
         _selectedKonsulenId == null ||
         _selectedPatientTypeId == null ||
@@ -207,7 +203,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
     // 4) Bangun payload
     final req = CreateExamRequestModel(
-      examName: 'Exam Number 9', // unique name
+      examName: 'Exam number ${examResponse?.dataCount}', // unique name
       estimatedDateTime: estimatedStr,
       division: _selectedDivisionExamId!, // divisi
       supervisorId: _selectedKonsulenId!, // konsulen_id
@@ -275,36 +271,6 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     }
   }
 
-  Future<void> _fetchDataLocation() async {
-    setState(() {
-      _loadingLocation = true;
-      _errorLocation = null;
-    });
-
-    try {
-      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
-
-      // Mock response
-      List<Map<String, dynamic>> responseData = [
-        {'id': 1, 'nama': 'Inpatient Care'},
-        {'id': 2, 'nama': 'Outpatient  Care'},
-        {'id': 3, 'nama': 'Emergency  Room'},
-        {'id': 4, 'nama': 'Etc'},
-      ];
-
-      setState(() {
-        _itemsLocation =
-            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
-        _loadingLocation = false;
-      });
-    } catch (e) {
-      setState(() {
-        _errorLocation = "Failed to fetch items! (${e.toString()})";
-        _loadingLocation = false;
-      });
-    }
-  }
-
   void _safeSnack(String msg) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -315,11 +281,28 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
   Future<void> _loadExamIndex() async {
     try {
-      // final int? mhsId = mahasiswauser?.id;
-      // if (mhsId == null) {
-      //   _safeSnack('User (mahasiswa) tidak ditemukan / id null');
-      //   return;
-      // }
+      // Ambil ID dari storage
+      final dynamic _authId = await appData.read(kKeyUserID); // user.id
+      final dynamic _mhsId = await appData.read(
+        'kKeyMahasiswaID',
+      ); // mahasiswa.id
+
+      // Pastikan jadi int
+      final int? authUserId =
+          (_authId is int) ? _authId : int.tryParse('$_authId');
+      final int? mhsId = (_mhsId is int) ? _mhsId : int.tryParse('$_mhsId');
+
+      developer.log('[_loadExamIndex] authUserId=$authUserId, mhsId=$mhsId');
+
+      if (authUserId == null) {
+        _safeSnack('User (auth) tidak ditemukan / id null');
+        return;
+      }
+
+      // Pilih filter yang benar sesuai API:
+      // Jika BE minta mahasiswa.user.id → pakai authUserId
+      final keyName = 'mahasiswa.user.id';
+      final keyValueId = authUserId.toString();
 
       final req = ExamIndexRequestModel(
         usePaginator: true,
@@ -328,10 +311,9 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
         orderBy: 'id',
         orderType: 'asc',
         filterData: true,
-        keyName:
-            'mahasiswa.user.id', // atau 'konsulen.user.id' sesuai kebutuhan
+        keyName: keyName,
         keyOperator: '=',
-        keyValue: '107',
+        keyValue: keyValueId,
         keyLogic: 'and',
         showRelatedData: true,
         additionalRelations: const [
@@ -342,14 +324,22 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
         excludedRelations: const ["pelatihanMahasiswa"],
       );
 
-      final resp = await ExamIndexApi.instance.call(req);
-      if (!mounted) return;
+      developer.log('[_loadExamIndex] request=${req.toJson()}');
 
+      final resp = await ExamIndexApi.instance.call(req);
+
+      developer.log(
+        '[_loadExamIndex] status=${resp.status} dataCount=${resp.dataCount}',
+      );
+
+      if (!mounted) return;
       setState(() {
         examResponse = resp;
-        _examTotal = resp.dataCount;
+        _examTotal = resp.dataCount ?? 0;
       });
-    } catch (e) {
+    } catch (e, st) {
+      // Hindari named param 'stackTrace' kalau dianggap tidak dikenal
+      developer.log('[_loadExamIndex] ERROR: $e\n$st');
       _safeSnack("Gagal memuat exam index: $e");
     }
   }
@@ -714,7 +704,6 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadExamIndex();
-      _fetchDataLocation();
       _fetchDataFocus();
       _loadKonsulen();
       _loadComplexityAndEntrustment();
@@ -743,6 +732,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLoadingExam = examResponse == null;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Mini Clinical Evaluation Exercise',

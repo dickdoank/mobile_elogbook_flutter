@@ -28,7 +28,7 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
         keyName: "konsulen.user.id",
         keyOperator: "=",
         keyLogic: 'and',
-        keyValue: '107',
+        keyValue: keyValue,
         showRelatedData: true,
         additionalRelations: [
           "levelOfComplexity.rate",

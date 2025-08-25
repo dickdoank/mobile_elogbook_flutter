@@ -62,6 +62,20 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyRoleName, "PPDS");
       await appData.write(kKeyMajorName, "Urologi");
       await getProfile(role: "PPDS").then((value) async {
+        if (data.user is MahasiswaUser) {
+          final user = data.user as MahasiswaUser;
+
+          // Sudah ada
+          await appData.write(
+            kKeyUserID,
+            user.id,
+          ); // <-- ini user.id (auth user)
+
+          final int? mahasiswaId = user.mahasiswa.id;
+          await appData.write('kKeyMahasiswaID', mahasiswaId);
+
+          await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
+        }
         if (value != null) {
           try {
             var resp = MahasiswaProfileResponseModel.fromJson(value.data);

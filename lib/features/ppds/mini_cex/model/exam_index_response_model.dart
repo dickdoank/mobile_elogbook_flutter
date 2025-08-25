@@ -1,147 +1,194 @@
-// To parse this JSON data, do
-//
-//     final examIndexResponseModel = examIndexResponseModelFromJson(jsonString);
-
+// exam_index_response_model_safe.dart
 import 'dart:convert';
 
 ExamIndexResponseModel examIndexResponseModelFromJson(String str) =>
-    ExamIndexResponseModel.fromJson(json.decode(str));
+    ExamIndexResponseModel.fromJson(json.decode(str) as Map<String, dynamic>);
 
 String examIndexResponseModelToJson(ExamIndexResponseModel data) =>
     json.encode(data.toJson());
 
+// ---------- Helpers ----------
+int? toInt(dynamic v) {
+  if (v == null) return null;
+  if (v is int) return v;
+  return int.tryParse(v.toString());
+}
+
+String? toStr(dynamic v) => v?.toString();
+DateTime? toDate(dynamic v) {
+  if (v == null) return null;
+  final s = v.toString();
+  try {
+    return DateTime.parse(s);
+  } catch (_) {
+    return null;
+  }
+}
+// -----------------------------
+
 class ExamIndexResponseModel {
-  int status;
-  String statusMessage;
-  int dataCount;
-  Meta meta;
-  List<ExamIndexResponseData> data;
+  final int? status;
+  final String? statusMessage;
+  final int? dataCount;
+  final Meta meta;
+  final List<ExamIndexResponseData> data;
 
   ExamIndexResponseModel({
-    required this.status,
-    required this.statusMessage,
-    required this.dataCount,
-    required this.meta,
-    required this.data,
-  });
+    this.status,
+    this.statusMessage,
+    this.dataCount,
+    Meta? meta,
+    List<ExamIndexResponseData>? data,
+  }) : meta = meta ?? Meta.empty(),
+       data = data ?? const [];
 
-  factory ExamIndexResponseModel.fromJson(Map<String, dynamic> json) =>
-      ExamIndexResponseModel(
-        status: json["status"],
-        statusMessage: json["statusMessage"],
-        dataCount: json["dataCount"],
-        meta: Meta.fromJson(json["meta"]),
-        data: List<ExamIndexResponseData>.from(
-          json["data"].map((x) => ExamIndexResponseData.fromJson(x)),
-        ),
-      );
+  factory ExamIndexResponseModel.fromJson(Map<String, dynamic> json) {
+    final rawData = json['data'];
+    return ExamIndexResponseModel(
+      status: toInt(json['status']),
+      statusMessage: toStr(json['statusMessage']),
+      dataCount: toInt(json['dataCount']),
+      meta: (json['meta'] is Map) ? Meta.fromJson(json['meta']) : Meta.empty(),
+      data:
+          (rawData is List)
+              ? rawData
+                  .whereType<Map<String, dynamic>>()
+                  .map(ExamIndexResponseData.fromJson)
+                  .toList()
+              : const [],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "status": status,
     "statusMessage": statusMessage,
     "dataCount": dataCount,
     "meta": meta.toJson(),
-    "data": List<dynamic>.from(data.map((x) => x.toJson())),
+    "data": data.map((x) => x.toJson()).toList(),
   };
 }
 
 class ExamIndexResponseData {
-  int id;
-  String pelatihanMahasiswaId;
-  String mahasiswaId;
-  String konsulenId;
-  String statusId;
-  String pasienId;
-  String divisiUjianId;
-  String departementId;
-  String focusUjianId;
-  String namaUjian;
-  DateTime tanggalWaktuDiajukan;
-  DateTime estimateTanggalWaktuDilakukan;
-  DateTime tanggalWaktuDisetujui;
-  dynamic tanggalWaktuDilakukan;
-  dynamic tanggalWaktuSelesai;
-  String desc;
-  String slug;
-  List<LevelOfComplexity> levelOfComplexity;
-  List<LevelOfComplexity> satisfying;
-  Mahasiswa mahasiswa;
-  Konsulen konsulen;
-  Status status;
-  Pasien pasien;
-  Departement divisi;
-  Departement departement;
-  Departement focus;
-  List<Penilaian> penilaian;
+  final int? id;
+  final String? pelatihanMahasiswaId;
+  final String? mahasiswaId;
+  final String? konsulenId;
+  final String? statusId;
+  final String? pasienId;
+  final String? divisiUjianId;
+  final String? departementId;
+  final String? focusUjianId;
+  final String? namaUjian;
+  final DateTime? tanggalWaktuDiajukan;
+  final DateTime? estimateTanggalWaktuDilakukan;
+  final DateTime? tanggalWaktuDisetujui;
+  final String?
+  tanggalWaktuDilakukan; // biarkan dynamic kalau dari BE bisa null/string
+  final String? tanggalWaktuSelesai; // idem
+  final String? desc;
+  final String? slug;
+  final List<LevelOfComplexity> levelOfComplexity;
+  final List<LevelOfComplexity> satisfying;
+  final Mahasiswa? mahasiswa;
+  final Konsulen? konsulen;
+  final Status? status;
+  final Pasien? pasien;
+  final Departement? divisi;
+  final Departement? departement;
+  final Departement? focus;
+  final List<Penilaian> penilaian;
 
   ExamIndexResponseData({
-    required this.id,
-    required this.pelatihanMahasiswaId,
-    required this.mahasiswaId,
-    required this.konsulenId,
-    required this.statusId,
-    required this.pasienId,
-    required this.divisiUjianId,
-    required this.departementId,
-    required this.focusUjianId,
-    required this.namaUjian,
-    required this.tanggalWaktuDiajukan,
-    required this.estimateTanggalWaktuDilakukan,
-    required this.tanggalWaktuDisetujui,
-    required this.tanggalWaktuDilakukan,
-    required this.tanggalWaktuSelesai,
-    required this.desc,
-    required this.slug,
-    required this.levelOfComplexity,
-    required this.satisfying,
-    required this.mahasiswa,
-    required this.konsulen,
-    required this.status,
-    required this.pasien,
-    required this.divisi,
-    required this.departement,
-    required this.focus,
-    required this.penilaian,
-  });
+    this.id,
+    this.pelatihanMahasiswaId,
+    this.mahasiswaId,
+    this.konsulenId,
+    this.statusId,
+    this.pasienId,
+    this.divisiUjianId,
+    this.departementId,
+    this.focusUjianId,
+    this.namaUjian,
+    this.tanggalWaktuDiajukan,
+    this.estimateTanggalWaktuDilakukan,
+    this.tanggalWaktuDisetujui,
+    this.tanggalWaktuDilakukan,
+    this.tanggalWaktuSelesai,
+    this.desc,
+    this.slug,
+    List<LevelOfComplexity>? levelOfComplexity,
+    List<LevelOfComplexity>? satisfying,
+    this.mahasiswa,
+    this.konsulen,
+    this.status,
+    this.pasien,
+    this.divisi,
+    this.departement,
+    this.focus,
+    List<Penilaian>? penilaian,
+  }) : levelOfComplexity = levelOfComplexity ?? const [],
+       satisfying = satisfying ?? const [],
+       penilaian = penilaian ?? const [];
 
-  factory ExamIndexResponseData.fromJson(Map<String, dynamic> json) =>
-      ExamIndexResponseData(
-        id: json["id"],
-        pelatihanMahasiswaId: json["pelatihan_mahasiswa_id"],
-        mahasiswaId: json["mahasiswa_id"],
-        konsulenId: json["konsulen_id"],
-        statusId: json["status_id"],
-        pasienId: json["pasien_id"],
-        divisiUjianId: json["divisi_ujian_id"],
-        departementId: json["departement_id"],
-        focusUjianId: json["focus_ujian_id"],
-        namaUjian: json["nama_ujian"],
-        tanggalWaktuDiajukan: DateTime.parse(json["tanggal_waktu_diajukan"]),
-        estimateTanggalWaktuDilakukan: DateTime.parse(
-          json["estimate_tanggal_waktu_dilakukan"],
-        ),
-        tanggalWaktuDisetujui: DateTime.parse(json["tanggal_waktu_disetujui"]),
-        tanggalWaktuDilakukan: json["tanggal_waktu_dilakukan"],
-        tanggalWaktuSelesai: json["tanggal_waktu_selesai"],
-        desc: json["desc"],
-        slug: json["slug"],
-        levelOfComplexity: List<LevelOfComplexity>.from(
-          json["level_of_complexity"].map((x) => LevelOfComplexity.fromJson(x)),
-        ),
-        satisfying: List<LevelOfComplexity>.from(
-          json["satisfying"].map((x) => LevelOfComplexity.fromJson(x)),
-        ),
-        mahasiswa: Mahasiswa.fromJson(json["mahasiswa"]),
-        konsulen: Konsulen.fromJson(json["konsulen"]),
-        status: Status.fromJson(json["status"]),
-        pasien: Pasien.fromJson(json["pasien"]),
-        divisi: Departement.fromJson(json["divisi"]),
-        departement: Departement.fromJson(json["departement"]),
-        focus: Departement.fromJson(json["focus"]),
-        penilaian: List<Penilaian>.from(
-          json["penilaian"].map((x) => Penilaian.fromJson(x)),
-        ),
-      );
+  factory ExamIndexResponseData.fromJson(
+    Map<String, dynamic> json,
+  ) => ExamIndexResponseData(
+    id: toInt(json["id"]),
+    pelatihanMahasiswaId: toStr(json["pelatihan_mahasiswa_id"]),
+    mahasiswaId: toStr(json["mahasiswa_id"]),
+    konsulenId: toStr(json["konsulen_id"]),
+    statusId: toStr(json["status_id"]),
+    pasienId: toStr(json["pasien_id"]),
+    divisiUjianId: toStr(json["divisi_ujian_id"]),
+    departementId: toStr(json["departement_id"]),
+    focusUjianId: toStr(json["focus_ujian_id"]),
+    namaUjian: toStr(json["nama_ujian"]),
+    tanggalWaktuDiajukan: toDate(json["tanggal_waktu_diajukan"]),
+    estimateTanggalWaktuDilakukan: toDate(
+      json["estimate_tanggal_waktu_dilakukan"],
+    ),
+    tanggalWaktuDisetujui: toDate(json["tanggal_waktu_disetujui"]),
+    tanggalWaktuDilakukan: json["tanggal_waktu_dilakukan"],
+    tanggalWaktuSelesai: json["tanggal_waktu_selesai"],
+    desc: toStr(json["desc"]),
+    slug: toStr(json["slug"]),
+    levelOfComplexity:
+        (json["level_of_complexity"] is List)
+            ? (json["level_of_complexity"] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(LevelOfComplexity.fromJson)
+                .toList()
+            : const [],
+    satisfying:
+        (json["satisfying"] is List)
+            ? (json["satisfying"] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(LevelOfComplexity.fromJson)
+                .toList()
+            : const [],
+    mahasiswa:
+        (json["mahasiswa"] is Map)
+            ? Mahasiswa.fromJson(json["mahasiswa"])
+            : null,
+    konsulen:
+        (json["konsulen"] is Map) ? Konsulen.fromJson(json["konsulen"]) : null,
+    status: (json["status"] is Map) ? Status.fromJson(json["status"]) : null,
+    pasien: (json["pasien"] is Map) ? Pasien.fromJson(json["pasien"]) : null,
+    divisi:
+        (json["divisi"] is Map) ? Departement.fromJson(json["divisi"]) : null,
+    departement:
+        (json["departement"] is Map)
+            ? Departement.fromJson(json["departement"])
+            : null,
+    focus: (json["focus"] is Map) ? Departement.fromJson(json["focus"]) : null,
+    penilaian:
+        (json["penilaian"] is List)
+            ? (json["penilaian"] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(Penilaian.fromJson)
+                .toList()
+            : const [],
+  );
 
   Map<String, dynamic> toJson() => {
     "id": id,
@@ -154,47 +201,40 @@ class ExamIndexResponseData {
     "departement_id": departementId,
     "focus_ujian_id": focusUjianId,
     "nama_ujian": namaUjian,
-    "tanggal_waktu_diajukan": tanggalWaktuDiajukan.toIso8601String(),
+    "tanggal_waktu_diajukan": tanggalWaktuDiajukan?.toIso8601String(),
     "estimate_tanggal_waktu_dilakukan":
-        estimateTanggalWaktuDilakukan.toIso8601String(),
-    "tanggal_waktu_disetujui": tanggalWaktuDisetujui.toIso8601String(),
+        estimateTanggalWaktuDilakukan?.toIso8601String(),
+    "tanggal_waktu_disetujui": tanggalWaktuDisetujui?.toIso8601String(),
     "tanggal_waktu_dilakukan": tanggalWaktuDilakukan,
     "tanggal_waktu_selesai": tanggalWaktuSelesai,
     "desc": desc,
     "slug": slug,
-    "level_of_complexity": List<dynamic>.from(
-      levelOfComplexity.map((x) => x.toJson()),
-    ),
-    "satisfying": List<dynamic>.from(satisfying.map((x) => x.toJson())),
-    "mahasiswa": mahasiswa.toJson(),
-    "konsulen": konsulen.toJson(),
-    "status": status.toJson(),
-    "pasien": pasien.toJson(),
-    "divisi": divisi.toJson(),
-    "departement": departement.toJson(),
-    "focus": focus.toJson(),
-    "penilaian": List<dynamic>.from(penilaian.map((x) => x.toJson())),
+    "level_of_complexity": levelOfComplexity.map((x) => x.toJson()).toList(),
+    "satisfying": satisfying.map((x) => x.toJson()).toList(),
+    "mahasiswa": mahasiswa?.toJson(),
+    "konsulen": konsulen?.toJson(),
+    "status": status?.toJson(),
+    "pasien": pasien?.toJson(),
+    "divisi": divisi?.toJson(),
+    "departement": departement?.toJson(),
+    "focus": focus?.toJson(),
+    "penilaian": penilaian.map((x) => x.toJson()).toList(),
   };
 }
 
 class Departement {
-  int id;
-  String name;
-  String desc;
-  String? rumahSakitId;
+  final int? id;
+  final String? name;
+  final String? desc;
+  final String? rumahSakitId;
 
-  Departement({
-    required this.id,
-    required this.name,
-    required this.desc,
-    this.rumahSakitId,
-  });
+  Departement({this.id, this.name, this.desc, this.rumahSakitId});
 
   factory Departement.fromJson(Map<String, dynamic> json) => Departement(
-    id: json["id"],
-    name: json["name"],
-    desc: json["desc"],
-    rumahSakitId: json["rumah_sakit_id"],
+    id: toInt(json["id"]),
+    name: toStr(json["name"]),
+    desc: toStr(json["desc"]),
+    rumahSakitId: toStr(json["rumah_sakit_id"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -206,61 +246,61 @@ class Departement {
 }
 
 class Konsulen {
-  int id;
-  String nama;
-  String kode;
-  String kodeBpjs;
-  String lulusan;
-  String spesialisasi;
-  String avatar;
-  String nik;
-  String nip;
-  String userId;
-  String alamat;
-  String postalCode;
-  String villageId;
-  String districtId;
-  String cityId;
-  String provinceId;
-  dynamic noTelp;
+  final int? id;
+  final String? nama;
+  final String? kode;
+  final String? kodeBpjs;
+  final String? lulusan;
+  final String? spesialisasi;
+  final String? avatar;
+  final String? nik;
+  final String? nip;
+  final String? userId;
+  final String? alamat;
+  final String? postalCode;
+  final String? villageId;
+  final String? districtId;
+  final String? cityId;
+  final String? provinceId;
+  final dynamic noTelp;
 
   Konsulen({
-    required this.id,
-    required this.nama,
-    required this.kode,
-    required this.kodeBpjs,
-    required this.lulusan,
-    required this.spesialisasi,
-    required this.avatar,
-    required this.nik,
-    required this.nip,
-    required this.userId,
-    required this.alamat,
-    required this.postalCode,
-    required this.villageId,
-    required this.districtId,
-    required this.cityId,
-    required this.provinceId,
-    required this.noTelp,
+    this.id,
+    this.nama,
+    this.kode,
+    this.kodeBpjs,
+    this.lulusan,
+    this.spesialisasi,
+    this.avatar,
+    this.nik,
+    this.nip,
+    this.userId,
+    this.alamat,
+    this.postalCode,
+    this.villageId,
+    this.districtId,
+    this.cityId,
+    this.provinceId,
+    this.noTelp,
   });
 
   factory Konsulen.fromJson(Map<String, dynamic> json) => Konsulen(
-    id: json["id"],
-    nama: json["nama"],
-    kode: json["kode"],
-    kodeBpjs: json["kode_bpjs"],
-    lulusan: json["lulusan"],
-    spesialisasi: json["spesialisasi"],
-    avatar: json["avatar"],
-    nik: json["nik"],
-    nip: json["nip"],
-    userId: json["user_id"],
-    alamat: json["alamat"],
-    postalCode: json["postal_code"],
-    villageId: json["village_id"],
-    districtId: json["district_id"],
-    cityId: json["city_id"],
-    provinceId: json["province_id"],
+    id: toInt(json["id"]),
+    nama: toStr(json["nama"]),
+    kode: toStr(json["kode"]),
+    kodeBpjs: toStr(json["kode_bpjs"]),
+    lulusan: toStr(json["lulusan"]),
+    spesialisasi: toStr(json["spesialisasi"]),
+    avatar: toStr(json["avatar"]),
+    nik: toStr(json["nik"]),
+    nip: toStr(json["nip"]),
+    userId: toStr(json["user_id"]),
+    alamat: toStr(json["alamat"]),
+    postalCode: toStr(json["postal_code"]),
+    villageId: toStr(json["village_id"]),
+    districtId: toStr(json["district_id"]),
+    cityId: toStr(json["city_id"]),
+    provinceId: toStr(json["province_id"]),
     noTelp: json["no_telp"],
   );
 
@@ -286,33 +326,33 @@ class Konsulen {
 }
 
 class LevelOfComplexity {
-  int id;
-  String ratingId;
-  String ujianId;
-  RaterRole raterRole;
-  RaterType raterType;
-  String raterId;
-  Rate rate;
+  final int? id;
+  final String? ratingId;
+  final String? ujianId;
+  final RaterRole? raterRole;
+  final RaterType? raterType;
+  final String? raterId;
+  final Rate? rate;
 
   LevelOfComplexity({
-    required this.id,
-    required this.ratingId,
-    required this.ujianId,
-    required this.raterRole,
-    required this.raterType,
-    required this.raterId,
-    required this.rate,
+    this.id,
+    this.ratingId,
+    this.ujianId,
+    this.raterRole,
+    this.raterType,
+    this.raterId,
+    this.rate,
   });
 
   factory LevelOfComplexity.fromJson(Map<String, dynamic> json) =>
       LevelOfComplexity(
-        id: json["id"],
-        ratingId: json["rating_id"],
-        ujianId: json["ujian_id"],
-        raterRole: raterRoleValues.map[json["rater_role"]]!,
-        raterType: raterTypeValues.map[json["rater_type"]]!,
-        raterId: json["rater_id"],
-        rate: Rate.fromJson(json["rate"]),
+        id: toInt(json["id"]),
+        ratingId: toStr(json["rating_id"]),
+        ujianId: toStr(json["ujian_id"]),
+        raterRole: raterRoleValues.map[toStr(json["rater_role"]) ?? ""],
+        raterType: raterTypeValues.map[toStr(json["rater_type"]) ?? ""],
+        raterId: toStr(json["rater_id"]),
+        rate: (json["rate"] is Map) ? Rate.fromJson(json["rate"]) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -322,37 +362,37 @@ class LevelOfComplexity {
     "rater_role": raterRoleValues.reverse[raterRole],
     "rater_type": raterTypeValues.reverse[raterType],
     "rater_id": raterId,
-    "rate": rate.toJson(),
+    "rate": rate?.toJson(),
   };
 }
 
 class Rate {
-  int id;
-  String name;
-  dynamic romawiGrader;
-  String desc;
-  Type type;
-  Groub groub;
-  String order;
+  final int? id;
+  final String? name;
+  final dynamic romawiGrader;
+  final String? desc;
+  final Type? type;
+  final Groub? groub;
+  final String? order;
 
   Rate({
-    required this.id,
-    required this.name,
-    required this.romawiGrader,
-    required this.desc,
-    required this.type,
-    required this.groub,
-    required this.order,
+    this.id,
+    this.name,
+    this.romawiGrader,
+    this.desc,
+    this.type,
+    this.groub,
+    this.order,
   });
 
   factory Rate.fromJson(Map<String, dynamic> json) => Rate(
-    id: json["id"],
-    name: json["name"],
+    id: toInt(json["id"]),
+    name: toStr(json["name"]),
     romawiGrader: json["romawi_grader"],
-    desc: json["desc"],
-    type: typeValues.map[json["type"]]!,
-    groub: groubValues.map[json["groub"]]!,
-    order: json["order"],
+    desc: toStr(json["desc"]),
+    type: typeValues.map[toStr(json["type"]) ?? ""],
+    groub: groubValues.map[toStr(json["groub"]) ?? ""],
+    order: toStr(json["order"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -394,70 +434,70 @@ final raterTypeValues = EnumValues({
 });
 
 class Mahasiswa {
-  int id;
-  String userId;
-  String universitasId;
-  String nama;
-  String nik;
-  String nim;
-  String tempatLahir;
-  String jenisKelamin;
-  DateTime tanggalLahir;
-  String noTelp;
-  String tahunAngkatan;
-  String avatar;
-  String? jurusan;
-  dynamic provinceId;
-  dynamic cityId;
-  dynamic districtId;
-  dynamic villageId;
-  dynamic postalCode;
-  String? alamat;
-  dynamic statusAkademis;
+  final int? id;
+  final String? userId;
+  final String? universitasId;
+  final String? nama;
+  final String? nik;
+  final String? nim;
+  final String? tempatLahir;
+  final String? jenisKelamin;
+  final DateTime? tanggalLahir;
+  final String? noTelp;
+  final String? tahunAngkatan;
+  final String? avatar;
+  final String? jurusan;
+  final dynamic provinceId;
+  final dynamic cityId;
+  final dynamic districtId;
+  final dynamic villageId;
+  final dynamic postalCode;
+  final String? alamat;
+  final dynamic statusAkademis;
 
   Mahasiswa({
-    required this.id,
-    required this.userId,
-    required this.universitasId,
-    required this.nama,
-    required this.nik,
-    required this.nim,
-    required this.tempatLahir,
-    required this.jenisKelamin,
-    required this.tanggalLahir,
-    required this.noTelp,
-    required this.tahunAngkatan,
-    required this.avatar,
-    required this.jurusan,
-    required this.provinceId,
-    required this.cityId,
-    required this.districtId,
-    required this.villageId,
-    required this.postalCode,
-    required this.alamat,
-    required this.statusAkademis,
+    this.id,
+    this.userId,
+    this.universitasId,
+    this.nama,
+    this.nik,
+    this.nim,
+    this.tempatLahir,
+    this.jenisKelamin,
+    this.tanggalLahir,
+    this.noTelp,
+    this.tahunAngkatan,
+    this.avatar,
+    this.jurusan,
+    this.provinceId,
+    this.cityId,
+    this.districtId,
+    this.villageId,
+    this.postalCode,
+    this.alamat,
+    this.statusAkademis,
   });
 
   factory Mahasiswa.fromJson(Map<String, dynamic> json) => Mahasiswa(
-    id: json["id"],
-    userId: json["user_id"],
-    universitasId: json["universitas_id"],
-    nama: json["nama"],
-    nik: json["nik"],
-    nim: json["nim"],
-    tempatLahir: json["tempat_lahir"],
-    jenisKelamin: json["jenis_kelamin"],
-    tanggalLahir: DateTime.parse(json["tanggal_lahir"]),
-    noTelp: json["no_telp"],
-    tahunAngkatan: json["tahun_angkatan"],
-    avatar: json["avatar"],
-    jurusan: json["jurusan"],
+    id: toInt(json["id"]),
+    userId: toStr(json["user_id"]),
+    universitasId: toStr(json["universitas_id"]),
+    nama: toStr(json["nama"]),
+    nik: toStr(json["nik"]),
+    nim: toStr(json["nim"]),
+    tempatLahir: toStr(json["tempat_lahir"]),
+    jenisKelamin: toStr(json["jenis_kelamin"]),
+    tanggalLahir: toDate(json["tanggal_lahir"]),
+    noTelp: toStr(json["no_telp"]),
+    tahunAngkatan: toStr(json["tahun_angkatan"]),
+    avatar: toStr(json["avatar"]),
+    jurusan: toStr(json["jurusan"]),
     provinceId: json["province_id"],
     cityId: json["city_id"],
     districtId: json["district_id"],
     villageId: json["village_id"],
     postalCode: json["postal_code"],
-    alamat: json["alamat"],
+    alamat: toStr(json["alamat"]),
     statusAkademis: json["status_akademis"],
   );
 
@@ -471,7 +511,9 @@ class Mahasiswa {
     "tempat_lahir": tempatLahir,
     "jenis_kelamin": jenisKelamin,
     "tanggal_lahir":
-        "${tanggalLahir.year.toString().padLeft(4, '0')}-${tanggalLahir.month.toString().padLeft(2, '0')}-${tanggalLahir.day.toString().padLeft(2, '0')}",
+        tanggalLahir == null
+            ? null
+            : "${tanggalLahir!.year.toString().padLeft(4, '0')}-${tanggalLahir!.month.toString().padLeft(2, '0')}-${tanggalLahir!.day.toString().padLeft(2, '0')}",
     "no_telp": noTelp,
     "tahun_angkatan": tahunAngkatan,
     "avatar": avatar,
@@ -487,29 +529,29 @@ class Mahasiswa {
 }
 
 class Pasien {
-  int id;
-  String rumahSakitId;
-  String typePasienId;
-  String namaPasien;
-  String jenisKelamin;
-  String usia;
+  final int? id;
+  final String? rumahSakitId;
+  final String? typePasienId;
+  final String? namaPasien;
+  final String? jenisKelamin;
+  final String? usia;
 
   Pasien({
-    required this.id,
-    required this.rumahSakitId,
-    required this.typePasienId,
-    required this.namaPasien,
-    required this.jenisKelamin,
-    required this.usia,
+    this.id,
+    this.rumahSakitId,
+    this.typePasienId,
+    this.namaPasien,
+    this.jenisKelamin,
+    this.usia,
   });
 
   factory Pasien.fromJson(Map<String, dynamic> json) => Pasien(
-    id: json["id"],
-    rumahSakitId: json["rumah_sakit_id"],
-    typePasienId: json["type_pasien_id"],
-    namaPasien: json["nama_pasien"],
-    jenisKelamin: json["jenis_kelamin"],
-    usia: json["usia"],
+    id: toInt(json["id"]),
+    rumahSakitId: toStr(json["rumah_sakit_id"]),
+    typePasienId: toStr(json["type_pasien_id"]),
+    namaPasien: toStr(json["nama_pasien"]),
+    jenisKelamin: toStr(json["jenis_kelamin"]),
+    usia: toStr(json["usia"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -523,35 +565,35 @@ class Pasien {
 }
 
 class Penilaian {
-  int id;
-  String ujianId;
-  String mahasiswaId;
-  String konsulenId;
-  String penilaianId;
-  String nilaiId;
-  String observationDuration;
-  String feedbackDuration;
+  final int? id;
+  final String? ujianId;
+  final String? mahasiswaId;
+  final String? konsulenId;
+  final String? penilaianId;
+  final String? nilaiId;
+  final String? observationDuration;
+  final String? feedbackDuration;
 
   Penilaian({
-    required this.id,
-    required this.ujianId,
-    required this.mahasiswaId,
-    required this.konsulenId,
-    required this.penilaianId,
-    required this.nilaiId,
-    required this.observationDuration,
-    required this.feedbackDuration,
+    this.id,
+    this.ujianId,
+    this.mahasiswaId,
+    this.konsulenId,
+    this.penilaianId,
+    this.nilaiId,
+    this.observationDuration,
+    this.feedbackDuration,
   });
 
   factory Penilaian.fromJson(Map<String, dynamic> json) => Penilaian(
-    id: json["id"],
-    ujianId: json["ujian_id"],
-    mahasiswaId: json["mahasiswa_id"],
-    konsulenId: json["konsulen_id"],
-    penilaianId: json["penilaian_id"],
-    nilaiId: json["nilai_id"],
-    observationDuration: json["observation_duration"],
-    feedbackDuration: json["feedback_duration"],
+    id: toInt(json["id"]),
+    ujianId: toStr(json["ujian_id"]),
+    mahasiswaId: toStr(json["mahasiswa_id"]),
+    konsulenId: toStr(json["konsulen_id"]),
+    penilaianId: toStr(json["penilaian_id"]),
+    nilaiId: toStr(json["nilai_id"]),
+    observationDuration: toStr(json["observation_duration"]),
+    feedbackDuration: toStr(json["feedback_duration"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -567,26 +609,20 @@ class Penilaian {
 }
 
 class Status {
-  int id;
-  String type;
-  String category;
-  String name;
-  String desc;
+  final int? id;
+  final String? type;
+  final String? category;
+  final String? name;
+  final String? desc;
 
-  Status({
-    required this.id,
-    required this.type,
-    required this.category,
-    required this.name,
-    required this.desc,
-  });
+  Status({this.id, this.type, this.category, this.name, this.desc});
 
   factory Status.fromJson(Map<String, dynamic> json) => Status(
-    id: json["id"],
-    type: json["type"],
-    category: json["category"],
-    name: json["name"],
-    desc: json["desc"],
+    id: toInt(json["id"]),
+    type: toStr(json["type"]),
+    category: toStr(json["category"]),
+    name: toStr(json["name"]),
+    desc: toStr(json["desc"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -599,27 +635,28 @@ class Status {
 }
 
 class Meta {
-  int currentPage;
-  int totalPages;
-  int perPage;
-  int totalCount;
-  dynamic nextPageUrl;
-  dynamic prevPageUrl;
-  String firstPageUrl;
-  String lastPageUrl;
-  List<PageLink> pageLinks;
+  final int? currentPage;
+  final int? totalPages;
+  final int? perPage;
+  final int? totalCount;
+  final dynamic nextPageUrl;
+  final dynamic prevPageUrl;
+  final String? firstPageUrl;
+  final String? lastPageUrl;
+  final List<PageLink> pageLinks;
 
   Meta({
-    required this.currentPage,
-    required this.totalPages,
-    required this.perPage,
-    required this.totalCount,
-    required this.nextPageUrl,
-    required this.prevPageUrl,
-    required this.firstPageUrl,
-    required this.lastPageUrl,
-    required this.pageLinks,
-  });
+    this.currentPage,
+    this.totalPages,
+    this.perPage,
+    this.totalCount,
+    this.nextPageUrl,
+    this.prevPageUrl,
+    this.firstPageUrl,
+    this.lastPageUrl,
+    List<PageLink>? pageLinks,
+  }) : pageLinks = pageLinks ?? const [];
+
   factory Meta.empty() => Meta(
     currentPage: 0,
     totalPages: 0,
@@ -629,20 +666,25 @@ class Meta {
     prevPageUrl: null,
     firstPageUrl: '',
     lastPageUrl: '',
-    pageLinks: <PageLink>[],
+    pageLinks: const [],
   );
+
   factory Meta.fromJson(Map<String, dynamic> json) => Meta(
-    currentPage: json["current_page"],
-    totalPages: json["total_pages"],
-    perPage: json["per_page"],
-    totalCount: json["total_count"],
+    currentPage: toInt(json["current_page"]),
+    totalPages: toInt(json["total_pages"]),
+    perPage: toInt(json["per_page"]),
+    totalCount: toInt(json["total_count"]),
     nextPageUrl: json["next_page_url"],
     prevPageUrl: json["prev_page_url"],
-    firstPageUrl: json["first_page_url"],
-    lastPageUrl: json["last_page_url"],
-    pageLinks: List<PageLink>.from(
-      json["page_links"].map((x) => PageLink.fromJson(x)),
-    ),
+    firstPageUrl: toStr(json["first_page_url"]),
+    lastPageUrl: toStr(json["last_page_url"]),
+    pageLinks:
+        (json["page_links"] is List)
+            ? (json["page_links"] as List)
+                .whereType<Map<String, dynamic>>()
+                .map(PageLink.fromJson)
+                .toList()
+            : const [],
   );
 
   Map<String, dynamic> toJson() => {
@@ -654,25 +696,25 @@ class Meta {
     "prev_page_url": prevPageUrl,
     "first_page_url": firstPageUrl,
     "last_page_url": lastPageUrl,
-    "page_links": List<dynamic>.from(pageLinks.map((x) => x.toJson())),
+    "page_links": pageLinks.map((x) => x.toJson()).toList(),
   };
 }
 
 class PageLink {
-  int page;
-  String url;
+  final int? page;
+  final String? url;
 
-  PageLink({required this.page, required this.url});
+  PageLink({this.page, this.url});
 
   factory PageLink.fromJson(Map<String, dynamic> json) =>
-      PageLink(page: json["page"], url: json["url"]);
+      PageLink(page: toInt(json["page"]), url: toStr(json["url"]));
 
   Map<String, dynamic> toJson() => {"page": page, "url": url};
 }
 
 class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
+  final Map<String, T> map;
+  late final Map<T, String> reverseMap;
 
   EnumValues(this.map);
 
