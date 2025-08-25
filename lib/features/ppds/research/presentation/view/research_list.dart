@@ -73,7 +73,7 @@ class _ResearchListBody extends StatelessWidget {
                       }
                     },
                     onItemTap: (index, item) {
-                      nav.toResearchDetail(item);
+                      nav.toResearchDetail(item.slug);
                     },
                   ),
                 ],

@@ -24,6 +24,7 @@ final class Endpoints {
   static String konsulen() => 'konsulen';
   static String researchList() => 'research';
   static String createResearch() => 'research/create';
+  static String researchDetail() => 'research/show';
   static String createMiniCex() => 'ujian/create';
   static String focusExam() => 'focus-ujian';
   static String location() => 'departement-ujian';

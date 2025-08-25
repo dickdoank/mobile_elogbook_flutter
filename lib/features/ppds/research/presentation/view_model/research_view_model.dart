@@ -45,7 +45,7 @@ class ResearchViewModel extends ChangeNotifier {
         // ⬇⬇ sesuai request baru
         keyName: "mahasiswa.id",
         keyOperator: "=",
-        keyValue: 'keyValueId',
+        keyValue: keyValueId,
         keyLogic: "and",
         orderBy: "inisiate_date",
         orderType: "desc",

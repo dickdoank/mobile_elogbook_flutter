@@ -25,8 +25,8 @@ extension NavHelpers on NavigationService {
   void toExpiredAssessment() => pushNamed('expired_assessment');
   void toRepository() => pushNamed('repository');
   void toResearchList() => pushNamed('research_list');
-  void toResearchDetail(ResearchListData datum) =>
-      pushNamedWithExtra('research-detail', extra: datum);
+  void toResearchDetail(String slug) =>
+      pushNamedWithExtra('research-detail', extra: slug);
   void toResearchListKonsulen() => pushNamed('research_list_konsulen');
   void toResearchDetailKonsulen(int status) =>
       pushNamedWithExtra('research_detail_konsulen', extra: status);
