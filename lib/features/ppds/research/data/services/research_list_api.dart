@@ -16,7 +16,7 @@ final class ResearchListApi {
     try {
       final data = requestData.toJson();
 
-      Response response = await postHttp(Endpoints.konsulen(), data);
+      Response response = await postHttp(Endpoints.researchList(), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         var data = ResearchListResponseModel.fromJson(response.data);

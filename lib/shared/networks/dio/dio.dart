@@ -44,6 +44,7 @@ final class DioSingleton {
       connectTimeout: const Duration(milliseconds: 100000),
       receiveTimeout: const Duration(milliseconds: 100000),
     );
+
     dio = Dio(options)..interceptors.add(Logger());
   }
 

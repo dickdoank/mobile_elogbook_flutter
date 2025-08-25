@@ -26,7 +26,7 @@ final class ResearchListRx extends RxResponseInt<ResearchListResponseModel> {
         filterData: true,
         keyName: "mahasiswa.universitas.id",
         keyOperator: "=",
-        keyValue: "16",
+        keyValue: keyValue,
         keyLogic: "and",
         orderBy: "inisiate_date",
         orderType: "desc",

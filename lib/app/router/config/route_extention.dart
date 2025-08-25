@@ -1,4 +1,5 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
+import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
@@ -24,7 +25,7 @@ extension NavHelpers on NavigationService {
   void toExpiredAssessment() => pushNamed('expired_assessment');
   void toRepository() => pushNamed('repository');
   void toResearchList() => pushNamed('research_list');
-  void toResearchDetail(Datum datum) =>
+  void toResearchDetail(ResearchListData datum) =>
       pushNamedWithExtra('research-detail', extra: datum);
   void toResearchListKonsulen() => pushNamed('research_list_konsulen');
   void toResearchDetailKonsulen(int status) =>

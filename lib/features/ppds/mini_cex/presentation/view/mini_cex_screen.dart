@@ -1,30 +1,23 @@
-import 'dart:math' as dev;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
 import 'package:urolog/database/model/mini_cex/exam_index_request_model.dart';
-import 'package:urolog/features/ppds/mini_cex/data/repositories/focus_exam_rx.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/division_exam_api.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/focus_exam_api.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/index_exam_api.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/location_api.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/patient_type_api.dart';
-import 'package:urolog/features/ppds/mini_cex/model/focus_exam_response_model.dart';
 import 'dart:developer' as developer;
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
-import 'package:urolog/shared/common_widgets/division_picker.dart';
 import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
-
 import '../../../../../app/constants/app_constants.dart';
 import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
 import '../../../../../database/model/mini_cex/create_exam_request_model.dart';
@@ -35,7 +28,6 @@ import '../../../epa_assessment/data/repositories/level_of_complexity_rx.dart';
 import '../../../epa_assessment/data/services/konsulen_api.dart';
 import '../../../epa_assessment/model/level_of_complexity_response_model.dart';
 import '../../data/repositories/create_mini_cex_rx.dart';
-import '../../data/repositories/exam_index_rx.dart';
 import '../../data/services/rating_mini_cex_api.dart';
 import '../../model/create_mini_cex_response_model.dart'
     show CreateMiniCexResponseModel;
@@ -290,14 +282,6 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       // Pastikan jadi int
       final int? authUserId =
           (_authId is int) ? _authId : int.tryParse('$_authId');
-      final int? mhsId = (_mhsId is int) ? _mhsId : int.tryParse('$_mhsId');
-
-      developer.log('[_loadExamIndex] authUserId=$authUserId, mhsId=$mhsId');
-
-      if (authUserId == null) {
-        _safeSnack('User (auth) tidak ditemukan / id null');
-        return;
-      }
 
       // Pilih filter yang benar sesuai API:
       // Jika BE minta mahasiswa.user.id → pakai authUserId

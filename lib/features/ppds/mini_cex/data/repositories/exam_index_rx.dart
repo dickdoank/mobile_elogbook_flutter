@@ -21,6 +21,7 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
       final req = ExamIndexRequestModel(
         usePaginator: true,
         getDataLengthPagitor: 10,
+        useUserId: true,
         orderBy: 'id',
         orderType: 'asc',
         page: 1,

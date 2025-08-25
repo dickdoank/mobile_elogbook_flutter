@@ -3,36 +3,63 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
 class CardListResearch extends StatelessWidget {
-  final List<Datum> items;
-  final void Function(int index, Datum item)? onItemTap;
+  final List<ResearchListData> items;
+  final void Function(int index, ResearchListData item)? onItemTap;
   final Color Function(int index)? cardColorBuilder;
 
-  Color getStateStatusColor(String statusName) {
-    switch (statusName.toLowerCase()) {
-      case 'prosesed':
+  // Warna chip berdasar "stage" (Accepted / Prosesed)
+  Color stageColor(String? stageRaw) {
+    final s = (stageRaw ?? '').toLowerCase().trim();
+    switch (s) {
+      case 'accepted':
         return Colors.green;
-      case 'inisiated':
+      case 'prosesed': // ejaan dari BE
         return Colors.orange;
-      case 'rejected':
-        return Colors.red;
       default:
         return Colors.grey;
     }
   }
 
-  IconData getStateStatusIcon(String statusName) {
-    switch (statusName.toLowerCase()) {
-      case 'initiated':
+  IconData stageIcon(String? stageRaw) {
+    final s = (stageRaw ?? '').toLowerCase().trim();
+    switch (s) {
+      case 'accepted':
         return Icons.check_circle;
       case 'prosesed':
         return Icons.hourglass_top;
-      case 'rejected':
-        return Icons.cancel;
       default:
         return Icons.info_outline;
+    }
+  }
+
+  // Label human-readable untuk status
+  String statusLabel(String? statusRaw) {
+    final s = (statusRaw ?? '').trim();
+    // BE sudah kirim string yang siap tampil, tapi kalau mau normalisasi:
+    switch (s) {
+      case 'Conceptualization/Protocol':
+        return 'Conceptualization/Protocol';
+      case 'Finalization / Review':
+        return 'Finalization / Review';
+      default:
+        return s.isEmpty ? '-' : s;
+    }
+  }
+
+  // Label untuk stage
+  String stageLabel(String? stageRaw) {
+    final s = (stageRaw ?? '').trim();
+    switch (s) {
+      case 'Accepted':
+        return 'Accepted';
+      case 'Prosesed':
+        return 'Prosesed';
+      default:
+        return s.isEmpty ? '-' : s;
     }
   }
 
@@ -64,7 +91,7 @@ class CardListResearch extends StatelessWidget {
       separatorBuilder: (_, __) => SizedBox(height: 0.h),
       itemBuilder: (context, idx) {
         final item = items[idx];
-        log(jsonEncode(item.history[0].toJson()));
+
         return Material(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(16.r),
@@ -90,7 +117,7 @@ class CardListResearch extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.inisiateDate,
+                      item.inisiateDate.toString(),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -107,7 +134,7 @@ class CardListResearch extends StatelessWidget {
                     ),
                     SizedBox(height: 5),
                     Text(
-                      item.konsulen.nama,
+                      item.konsulenNama,
                       style: TextStyle(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
@@ -118,36 +145,40 @@ class CardListResearch extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          width: 180,
-                          padding: EdgeInsets.symmetric(
+                          constraints: const BoxConstraints(minWidth: 160),
+                          padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: getStateStatusColor(item.stateStatus.name),
+                              color: stageColor(
+                                item.latestHistoryStageStatusName,
+                              ),
                             ),
                             borderRadius: BorderRadius.circular(8),
-                            color: getStateStatusColor(
-                              item.stateStatus.name,
+                            color: stageColor(
+                              item.latestHistoryStageStatusName,
                             ).withOpacity(0.1),
                           ),
                           child: Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                getStateStatusIcon(item.stateStatus.name),
-                                color: getStateStatusColor(
-                                  item.stateStatus.name,
+                                stageIcon(item.latestHistoryStageStatusName),
+                                color: stageColor(
+                                  item.latestHistoryStageStatusName,
                                 ),
                                 size: 18,
                               ),
-                              SizedBox(width: 6),
+                              const SizedBox(width: 6),
                               Text(
-                                item.stateStatus.name,
+                                // tampilkan label stage (Accepted/Prosesed)
+                                stageLabel(item.latestHistoryStageStatusName),
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: getStateStatusColor(
-                                    item.stateStatus.name,
+                                  color: stageColor(
+                                    item.latestHistoryStageStatusName,
                                   ),
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -158,15 +189,15 @@ class CardListResearch extends StatelessWidget {
                         Row(
                           children: [
                             IconButton(
-                              icon: Icon(Icons.edit),
+                              icon: const Icon(Icons.edit),
                               onPressed: () {
-                                // Edit functionality
+                                // TODO: Edit
                               },
                             ),
                             IconButton(
-                              icon: Icon(Icons.delete_outline),
+                              icon: const Icon(Icons.delete_outline),
                               onPressed: () {
-                                // Delete functionality
+                                // TODO: Delete
                               },
                             ),
                           ],

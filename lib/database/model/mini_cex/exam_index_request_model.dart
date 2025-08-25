@@ -4,6 +4,8 @@ class ExamIndexRequestModel {
   final bool usePaginator;
   final int? getDataLengthPagitor; // page size
   final int? page;
+  final bool useUserId; // <-- tambahin
+  final bool useMhsId;
 
   // ordering
   final String? orderBy; // "id"
@@ -23,6 +25,8 @@ class ExamIndexRequestModel {
 
   const ExamIndexRequestModel({
     this.usePaginator = true,
+    this.useUserId = false, // default false
+    this.useMhsId = false,
     this.getDataLengthPagitor,
     this.page,
     this.orderBy,
@@ -51,5 +55,7 @@ class ExamIndexRequestModel {
     "showRelatedData": showRelatedData,
     "additionalRelations": additionalRelations,
     "excludedRelations": excludedRelations,
+    "useUserId": useUserId, // <-- flag khusus
+    "useMhsId": useMhsId,
   };
 }

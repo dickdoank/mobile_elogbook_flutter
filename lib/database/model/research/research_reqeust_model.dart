@@ -1,7 +1,7 @@
+// lib/database/model/research/research_reqeust_model.dart
 class ResearchListRequestModel {
   final bool usePaginator;
   final int getDataLengthPagitor;
-
   final bool showRelatedData;
   final bool filterData;
   final String keyName;
@@ -10,13 +10,17 @@ class ResearchListRequestModel {
   final String keyLogic;
   final String orderBy;
   final String orderType;
-  final List<String> additionalRelations;
-  final List<String> excludedRelations;
 
-  ResearchListRequestModel({
+  // ⬇⬇ baru
+  final List<String> excludeColumn; // "excludeColumn"
+  final List<String> excludedRelations; // "excludedRelations"
+  final List<String> flattenKeys; // "flatten_keys"
+  final List<String> additionalRelations; // sudah ada? kalau belum tambahkan
+  final bool showLatestHistoryData; // "showLatestHistoryData"
+
+  const ResearchListRequestModel({
     required this.usePaginator,
     required this.getDataLengthPagitor,
-
     required this.showRelatedData,
     required this.filterData,
     required this.keyName,
@@ -25,8 +29,11 @@ class ResearchListRequestModel {
     required this.keyLogic,
     required this.orderBy,
     required this.orderType,
-    this.additionalRelations = const [],
+    this.excludeColumn = const [],
     this.excludedRelations = const [],
+    this.flattenKeys = const [],
+    this.additionalRelations = const [],
+    this.showLatestHistoryData = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -40,7 +47,12 @@ class ResearchListRequestModel {
     "key_logic": keyLogic,
     "order_by": orderBy,
     "order_type": orderType,
-    "additionalRelations": additionalRelations,
+
+    // ⬇⬇ mapping sesuai BE
+    "excludeColumn": excludeColumn,
     "excludedRelations": excludedRelations,
+    "flatten_keys": flattenKeys,
+    "additionalRelations": additionalRelations,
+    "showLatestHistoryData": showLatestHistoryData,
   };
 }
