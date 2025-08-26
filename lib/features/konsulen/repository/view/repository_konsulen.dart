@@ -17,7 +17,7 @@ class RepositoryKonsulen extends StatelessWidget {
         final viewModel = HomeScreenViewModel();
         // Fetch dashboard data when screen is created
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchDashboardData();
+          viewModel.fetchProcedureLogChartData('week');
         });
         return viewModel;
       },
@@ -40,7 +40,7 @@ class _RepositoryBody extends StatelessWidget {
           leading: IconButton(
             icon: SvgPicture.asset(Assets.icons.backNavigator),
             onPressed: () {
-             nav.toHome();
+              nav.toHome();
             },
           ),
           centerTitle: true,
