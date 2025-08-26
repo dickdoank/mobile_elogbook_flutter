@@ -7,15 +7,15 @@ import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart' show ToastUtil;
 
 final class DashboarGrafikdKonsulenRx
-    extends RxResponseInt<DasboardGrafikKonsulenResponse> {
+    extends RxResponseInt<DasboardGrafikKonseulenResponse> {
   final api = DashboardKonsulenApi.instance;
   DashboarGrafikdKonsulenRx({required super.empty, required super.dataFetcher});
 
   ValueStream get getFileData => dataFetcher.stream;
 
-  Future<DasboardGrafikKonsulenResponse> fetchDashboardData() async {
+  Future<DasboardGrafikKonseulenResponse> fetchDashboardData() async {
     try {
-      DasboardGrafikKonsulenResponse data =
+      DasboardGrafikKonseulenResponse data =
           await api.getProcedureLogChartKonsulen();
       return await handleSuccessWithReturn(data);
     } catch (error) {
@@ -24,14 +24,14 @@ final class DashboarGrafikdKonsulenRx
   }
 
   @override
-  Future<DasboardGrafikKonsulenResponse> handleSuccessWithReturn(data) async {
-    DasboardGrafikKonsulenResponse response = data;
+  Future<DasboardGrafikKonseulenResponse> handleSuccessWithReturn(data) async {
+    DasboardGrafikKonseulenResponse response = data;
     ToastUtil.showShortToast('Data Fetched ✔');
     return response;
   }
 
   @override
-  DasboardGrafikKonsulenResponse handleErrorWithReturn(error) {
+  DasboardGrafikKonseulenResponse handleErrorWithReturn(error) {
     ToastUtil.showShortToast('Login Failuar ❌');
 
     // DasboardGrafikKonsulenResponse errorResponse =

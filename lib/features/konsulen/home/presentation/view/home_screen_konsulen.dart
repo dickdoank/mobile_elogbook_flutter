@@ -22,7 +22,7 @@ class HomeScreenKonsulen extends StatelessWidget {
       create: (_) {
         final viewModel = HomeScreenKonsulenViewModel();
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchGrafikashboardKonsulen();
+          viewModel.fetchGrafikashboardKonsulen('week');
         });
         return viewModel;
       },

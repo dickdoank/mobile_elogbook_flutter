@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:urolog/database/model/dashboard/dashboard_chart_request_model.dart';
 import 'package:urolog/features/konsulen/home/model/dasboard_grafik_konsulen_response.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
@@ -10,25 +11,26 @@ final class DashboardKonsulenApi {
       DashboardKonsulenApi._internal();
   static DashboardKonsulenApi get instance => _singleton;
 
-  Future<DasboardGrafikKonsulenResponse> getProcedureLogChartKonsulen({
+  Future<DasboardGrafikKonseulenResponse> getProcedureLogChartKonsulen([
     String? periodicFilter,
-  }) async {
+  ]) async {
     try {
-      // Simulate API call
       dynamic data = {
         "showUpChart": "procedureLogChart",
         "periodicFilter": periodicFilter ?? 'week',
       };
-      Response response = await postHttp(Endpoints.ppdsDashboard(), data);
+
+      Response response = await postHttp(Endpoints.dashboardKonsulen(), data);
+
       if (response.statusCode == 200 || response.statusCode == 201) {
-        var data = DasboardGrafikKonsulenResponse.fromJson(response.data);
+        var data = DasboardGrafikKonseulenResponse.fromJson(response.data);
 
         return data;
       } else {
         throw DataSource.DEFAULT.getFailure();
       }
     } catch (error) {
-      throw Exception('Failed to fetch Procedure Log Chart data');
+      throw ErrorHandler.handle(error).failure;
     }
   }
 }

@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/features/konsulen/home/data/repositories/dashboard_grafik_konsulen_rx.dart';
+import 'package:urolog/features/konsulen/home/model/dasboard_grafik_konsulen_response.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
 
@@ -28,6 +31,7 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   final List<int> numbers = [0, 0];
 
   final List<String> texts = ["EPA Assessed", "Research Assessed"];
+  Map<String, dynamic> grafikDataDasboard = {};
 
   final List<String> iconPathsKonsulen = [
     Assets.icons.coloredEpaCardIcon,
@@ -40,16 +44,23 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  Future<void> fetchGrafikashboardKonsulen() async {
+  Future<void> fetchGrafikashboardKonsulen(String periodicFilter) async {
     _isLoading = true;
     notifyListeners();
     try {
       // Simulate a network call or data fetching
-      await Future.delayed(const Duration(seconds: 2));
+      final dashboardRx = DashboarGrafikdKonsulenRx(
+        empty: DasboardGrafikKonseulenResponse(),
+        dataFetcher: BehaviorSubject<DasboardGrafikKonseulenResponse>(),
+      );
+      final dasboardGrafikKonsulen = await dashboardRx.api
+          .getProcedureLogChartKonsulen(periodicFilter);
+      final responseData = dasboardGrafikKonsulen.data;
+      grafikDataDasboard = responseData?.procedureLogChart!.toJson() ?? {};
+      // buat sementara kita kasih paksa dulu tanpa nilai default null
 
-      // Update numbers with fetched data (dummy data for example)
-      numbers[0] = 42; // Example value for EPA Assessed
-      numbers[1] = 15; // Example value for Research Assessed
+      _isLoading = false;
+      notifyListeners();
     } catch (e) {
       _isLoading = false;
       notifyListeners();

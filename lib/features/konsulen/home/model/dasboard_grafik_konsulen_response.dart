@@ -1,26 +1,32 @@
+// To parse this JSON data, do
+//
+//     final dasboardGrafikKonseulenResponse = dasboardGrafikKonseulenResponseFromJson(jsonString);
+
 import 'dart:convert';
 
-DasboardGrafikKonsulenResponse welcomeFromJson(String str) =>
-    DasboardGrafikKonsulenResponse.fromJson(json.decode(str));
+DasboardGrafikKonseulenResponse dasboardGrafikKonseulenResponseFromJson(
+  String str,
+) => DasboardGrafikKonseulenResponse.fromJson(json.decode(str));
 
-String welcomeToJson(DasboardGrafikKonsulenResponse data) =>
-    json.encode(data.toJson());
+String dasboardGrafikKonseulenResponseToJson(
+  DasboardGrafikKonseulenResponse data,
+) => json.encode(data.toJson());
 
-class DasboardGrafikKonsulenResponse {
+class DasboardGrafikKonseulenResponse {
   int? status;
   String? statusMessage;
   int? dataCount;
   Data? data;
 
-  DasboardGrafikKonsulenResponse({
+  DasboardGrafikKonseulenResponse({
     this.status,
     this.statusMessage,
     this.dataCount,
     this.data,
   });
 
-  factory DasboardGrafikKonsulenResponse.fromJson(Map<String, dynamic> json) =>
-      DasboardGrafikKonsulenResponse(
+  factory DasboardGrafikKonseulenResponse.fromJson(Map<String, dynamic> json) =>
+      DasboardGrafikKonseulenResponse(
         status: json["status"],
         statusMessage: json["statusMessage"],
         dataCount: json["dataCount"],
@@ -43,7 +49,7 @@ class Data {
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     procedureLogChart:
         json["procedureLogChart"] == null
-            ? null
+            ? ProcedureLogChart.empty()
             : ProcedureLogChart.fromJson(json["procedureLogChart"]),
   );
 
@@ -57,6 +63,8 @@ class ProcedureLogChart {
   List<int>? data;
 
   ProcedureLogChart({this.labels, this.data});
+  factory ProcedureLogChart.empty() =>
+      ProcedureLogChart(data: const [], labels: const []);
 
   factory ProcedureLogChart.fromJson(Map<String, dynamic> json) =>
       ProcedureLogChart(
