@@ -40,4 +40,10 @@ final class Endpoints {
   static String notificationsRefresh() => 'notifications/refresh';
   static String profile() => "profile";
   static String ppdsDashboard() => "ppds-dashboard";
+
+  //========================//
+  //Konsulen
+  //======================//
+
+  static String dashboardKonsulen() => "/konsulen-dashboard";
 }

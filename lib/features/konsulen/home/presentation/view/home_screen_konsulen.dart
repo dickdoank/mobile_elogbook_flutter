@@ -19,7 +19,13 @@ class HomeScreenKonsulen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => HomeScreenKonsulenViewModel(),
+      create: (_) {
+        final viewModel = HomeScreenKonsulenViewModel();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          viewModel.fetchGrafikashboardKonsulen();
+        });
+        return viewModel;
+      },
       child: const _HomeScreenKonsulenBody(),
     );
   }

@@ -37,6 +37,26 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   int _selectedTab = 0;
   int get selectedTab => _selectedTab;
 
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  Future<void> fetchGrafikashboardKonsulen() async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      // Simulate a network call or data fetching
+      await Future.delayed(const Duration(seconds: 2));
+
+      // Update numbers with fetched data (dummy data for example)
+      numbers[0] = 42; // Example value for EPA Assessed
+      numbers[1] = 15; // Example value for Research Assessed
+    } catch (e) {
+      _isLoading = false;
+      notifyListeners();
+      rethrow;
+    }
+  }
+
   void setSelectedTab(int index) {
     _selectedTab = index;
     notifyListeners();
