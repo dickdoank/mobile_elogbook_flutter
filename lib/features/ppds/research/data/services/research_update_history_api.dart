@@ -16,11 +16,11 @@ final class ResearchUpdateHistoryApi {
     ResearchUpdateHistoryRequestModel requestData,
   ) async {
     try {
-      final data = await requestData.toFormData();
+      final formData = await requestData.toFormData();
 
-      Response response = await putHttp(
+      Response response = await postHttp(
         Endpoints.researchUpdate(),
-        data,
+        formData,
         Options(contentType: 'multipart/form-data'),
       );
 

@@ -27,7 +27,7 @@ final class Endpoints {
   static String setupIndexResearch() => 'setup/index';
   static String createResearch() => 'research/create';
   static String researchDetail() => 'research/show';
-  static String researchUpdate() => 'research/history/create';
+  static String researchUpdate() => 'research/history/update';
   static String createMiniCex() => 'ujian/create';
   static String focusExam() => 'focus-ujian';
   static String location() => 'departement-ujian';

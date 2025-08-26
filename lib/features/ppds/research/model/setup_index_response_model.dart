@@ -23,6 +23,15 @@ class SetupIndexResponseModel {
     this.data,
   });
 
+  /// ✅ fallback empty
+  factory SetupIndexResponseModel.empty([String? msg]) =>
+      SetupIndexResponseModel(
+        status: 0,
+        statusMessage: msg ?? "No data",
+        dataCount: 0,
+        data: const [],
+      );
+
   factory SetupIndexResponseModel.fromJson(Map<String, dynamic> json) =>
       SetupIndexResponseModel(
         status: json["status"],
@@ -59,6 +68,15 @@ class SetupIndexResponseData {
     this.normalName,
     this.type,
   });
+
+  /// ✅ fallback empty
+  factory SetupIndexResponseData.empty() => SetupIndexResponseData(
+    id: 0,
+    setupName: '',
+    setupValue: '',
+    normalName: '',
+    type: '',
+  );
 
   factory SetupIndexResponseData.fromJson(Map<String, dynamic> json) =>
       SetupIndexResponseData(
