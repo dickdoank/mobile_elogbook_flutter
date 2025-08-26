@@ -1,13 +1,16 @@
-// lib/features/ppds/research/presentation/screen/research_detail_screen.dart
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+// ganti sesuai project kamu:
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
-import '../view_model/research_detail_view_model.dart'; // VM yg muat detail
+import '../view_model/research_detail_view_model.dart';
 
 class ResearchDetailScreen extends StatefulWidget {
   final String slug;
@@ -21,6 +24,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
   final _dateController = TextEditingController();
   final _attachmentController = TextEditingController();
   String? _selectedAttachmentType; // 'file' | 'url'
+  File? _pickedFile;
 
   @override
   void dispose() {
@@ -35,11 +39,13 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
       create: (_) => ResearchDetailViewModel()..initDetail(widget.slug),
       child: Consumer<ResearchDetailViewModel>(
         builder: (context, vm, _) {
-          // sinkronkan tanggal ke controller kalau data sudah ada
-          if (!vm.isLoading && vm.detail.data != null) {
-            _dateController.text = DateFormat(
-              'yyyy-MM-dd',
-            ).format(vm.detail.data!.inisiateDate);
+          // sinkronkan tanggal ke controller bila data siap
+          final d = vm.detail;
+          if (!vm.isLoading && d != null) {
+            _dateController.text =
+                d.data.inisiateDate == null
+                    ? ''
+                    : DateFormat('yyyy-MM-dd').format(d.data.inisiateDate!);
           }
 
           return Scaffold(
@@ -63,135 +69,459 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                   if (vm.error != null) {
                     return Center(child: Text('Error: ${vm.error}'));
                   }
-                  final d = vm.detail.data; // ResearchDetailData?
                   if (d == null) {
                     return const Center(child: Text('No data'));
                   }
 
                   return SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        // 📅 Date
-                        CustomFormField(
-                          isRead: true,
-                          borderCOlor: AppColors.textInputBorder,
-                          fillColor: AppColors.textInputFill,
-                          borderRadius: 10.sp,
-                          controller: _dateController,
-                          suffixIcon: Icon(
-                            Icons.calendar_today,
-                            size: 21.sp,
-                            color: AppColors.c0C89BF,
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF084287),
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(30),
+                              bottomRight: Radius.circular(30),
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 16.h),
-
-                        // 📖 Title
-                        CustomFormField(isRead: true, hintText: d.nama),
-                        SizedBox(height: 16.h),
-
-                        // 👨‍🏫 Konsulen
-                        CustomFormField(isRead: true, hintText: d.konsulenNama),
-                        SizedBox(height: 16.h),
-
-                        // 📎 Attachment
-                        CustomFormField(
-                          controller: _attachmentController,
-                          isRead: true,
-                          hintText: 'Attachment',
-                          suffixIcon: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.attach_file),
-                                onPressed: () async {
-                                  final result =
-                                      await FilePicker.platform.pickFiles();
-                                  if (result != null &&
-                                      result.files.isNotEmpty) {
-                                    setState(() {
-                                      _selectedAttachmentType = 'file';
-                                      _attachmentController.text =
-                                          result.files.single.name;
-                                    });
-                                  }
-                                },
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 20,
+                              bottom: 20,
+                              right: 20,
+                            ),
+                            child: Card(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
                               ),
-                              IconButton(
-                                icon: const Icon(Icons.link),
-                                onPressed: () async {
-                                  final url = await showDialog<String>(
-                                    context: context,
-                                    builder: (context) {
-                                      final controller =
-                                          TextEditingController();
-                                      return AlertDialog(
-                                        title: const Text('Enter URL'),
-                                        content: TextField(
-                                          controller: controller,
-                                          decoration: const InputDecoration(
-                                            hintText: 'Paste or type URL',
+                              child: Padding(
+                                padding: const EdgeInsets.all(24.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    // Date
+                                    Text(
+                                      "Select Date",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    CustomFormField(
+                                      borderCOlor: AppColors.textInputBorder,
+                                      fillColor: AppColors.textInputFill,
+                                      borderRadius: 10.sp,
+                                      controller: _dateController,
+                                      suffixIcon: Icon(
+                                        Icons.calendar_today,
+                                        size: 21.sp,
+                                        color: AppColors.c0C89BF,
+                                      ),
+                                    ),
+                                    SizedBox(height: 16.h),
+
+                                    // Research Title
+                                    Text(
+                                      "Research Title",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    CustomFormField(
+                                      isRead: true,
+                                      hintText: d.data.nama,
+                                      borderRadius: 10.sp,
+                                      borderCOlor: AppColors.textInputBorder,
+                                      fillColor: AppColors.textInputFill,
+                                    ),
+                                    SizedBox(height: 16.h),
+
+                                    // Supervisor
+                                    Text(
+                                      "Supervisor",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    CustomFormField(
+                                      isRead: true,
+                                      hintText: d.data.konsulenNama,
+                                      borderRadius: 10.sp,
+                                      borderCOlor: AppColors.textInputBorder,
+                                      fillColor: AppColors.textInputFill,
+                                    ),
+                                    SizedBox(height: 16.h),
+
+                                    Text(
+                                      "Attachments",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    CustomFormField(
+                                      isRead: true,
+                                      controller: _attachmentController,
+                                      borderRadius: 10.sp,
+                                      borderCOlor: AppColors.textInputBorder,
+                                      fillColor: AppColors.textInputFill,
+                                      suffixIcon: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          // IconButton(
+                                          //   icon: Icon(
+                                          //     Icons.attach_file,
+                                          //     size: 21.sp,
+                                          //     color: AppColors.c0C89BF,
+                                          //   ),
+                                          //   onPressed: () async {
+                                          //     final result =
+                                          //         await FilePicker.platform
+                                          //             .pickFiles();
+                                          //     if (result != null &&
+                                          //         result.files.isNotEmpty) {
+                                          //       setState(() {
+                                          //         _selectedAttachmentType =
+                                          //             'file';
+                                          //         _attachmentController.text =
+                                          //             result.files.single.name;
+                                          //       });
+                                          //     }
+                                          //   },
+                                          // ),
+                                          IconButton(
+                                            icon: Icon(
+                                              Icons.attach_file,
+                                              size: 21.sp,
+                                              color: AppColors.c0C89BF,
+                                            ),
+                                            onPressed: () async {
+                                              final result =
+                                                  await FilePicker.platform
+                                                      .pickFiles();
+                                              if (result != null &&
+                                                  result.files.isNotEmpty) {
+                                                final f = result.files.single;
+                                                setState(() {
+                                                  _selectedAttachmentType =
+                                                      'file';
+                                                  _attachmentController.text =
+                                                      f.name;
+                                                  _pickedFile =
+                                                      (f.path != null)
+                                                          ? File(f.path!)
+                                                          : null; // ✅ penting
+                                                });
+                                              }
+                                            },
                                           ),
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed:
-                                                () =>
-                                                    Navigator.of(context).pop(),
-                                            child: const Text('Cancel'),
-                                          ),
-                                          ElevatedButton(
-                                            onPressed:
-                                                () => Navigator.of(
-                                                  context,
-                                                ).pop(controller.text),
-                                            child: const Text('Attach'),
-                                          ),
+                                          // left line + circle
                                         ],
-                                      );
-                                    },
-                                  );
-                                  if (url != null && url.trim().isNotEmpty) {
-                                    setState(() {
-                                      _selectedAttachmentType = 'url';
-                                      _attachmentController.text = url.trim();
-                                    });
-                                  }
-                                },
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                        SizedBox(height: 24.h),
 
-                        // 📜 History Timeline
-                        Column(
-                          children:
-                              d.history.map((h) {
-                                final dateStr =
-                                    (h.tanggalWaktu != null)
-                                        ? DateFormat(
-                                          'yyyy-MM-dd HH:mm',
-                                        ).format(h.tanggalWaktu!)
-                                        : '-';
-                                final isChecked = h.stateStatusId == '12';
-                                return ListTile(
-                                  leading: Icon(
-                                    Icons.check_circle,
-                                    color:
-                                        isChecked ? Colors.green : Colors.grey,
-                                  ),
-                                  title: Text(h.statusName),
-                                  subtitle: Text(dateStr),
-                                  trailing: Text(h.state),
-                                );
-                              }).toList(),
+                        // Timeline
+                        Padding(
+                          padding: const EdgeInsets.all(24.0),
+                          child: Column(
+                            children:
+                                d.data.history.map((h) {
+                                  final isChecked = h.id == '12';
+                                  final dateStr =
+                                      h.tanggalWaktu == null
+                                          ? '-'
+                                          : DateFormat(
+                                            'yyyy-MM-dd HH:mm',
+                                          ).format(h.tanggalWaktu!);
+                                  return Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // left line + circle
+                                      SizedBox(
+                                        width: 32,
+                                        height: 60,
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Positioned(
+                                              top: 14,
+                                              left: 0,
+                                              right: 0,
+                                              child: Container(
+                                                width: 32,
+                                                height: 32,
+                                                decoration: BoxDecoration(
+                                                  color:
+                                                      isChecked
+                                                          ? Colors.green
+                                                          : Colors.grey[400],
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: const Icon(
+                                                  Icons.check,
+                                                  color: Colors.white,
+                                                  size: 20,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      // center texts
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              dateStr.split(' ').first,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 14,
+                                                color: Colors.black87,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              h.statusName,
+                                              style: TextStyle(
+                                                color: Colors.blueGrey[700],
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      // right time
+                                      Text(
+                                        dateStr.split(' ').length > 1
+                                            ? dateStr.split(' ')[1]
+                                            : '',
+                                        style: TextStyle(
+                                          color: Colors.blueGrey[600],
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                }).toList(),
+                          ),
                         ),
                       ],
                     ),
                   );
                 },
+              ),
+            ),
+
+            // Bottom: Next Step
+            bottomNavigationBar: Container(
+              color: Colors.transparent,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24.0,
+                vertical: 16.0,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF084287),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      onPressed: () async {
+                        // (opsional) preview note sebelum mark
+                        final result = await showDialog<bool>(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) {
+                            return AlertDialog(
+                              title: const Text(
+                                "Next Step",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 19,
+                                  height: 1.3,
+                                ),
+                              ),
+                              content: const Text(
+                                "Confirm to mark the next step as completed.",
+                                textAlign: TextAlign.center,
+                              ),
+                              actionsAlignment: MainAxisAlignment.center,
+                              actions: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    OutlinedButton(
+                                      onPressed:
+                                          () =>
+                                              Navigator.of(context).pop(false),
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        backgroundColor: Colors.grey[300],
+                                        side: BorderSide.none,
+                                      ),
+                                      child: const Text(
+                                        "Back",
+                                        style: TextStyle(color: Colors.black),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    ElevatedButton(
+                                      onPressed: () async {
+                                        final vm =
+                                            context
+                                                .read<
+                                                  ResearchDetailViewModel
+                                                >();
+                                        final detail = vm.detail;
+
+                                        if (detail == null ||
+                                            detail.data.history.isEmpty) {
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'No history to update',
+                                              ),
+                                            ),
+                                          );
+                                          Navigator.of(
+                                            context,
+                                          ).pop(); // tutup dialog
+                                          return;
+                                        }
+
+                                        // cari step pertama yang belum selesai
+                                        final next = detail.data.history
+                                            .firstWhere(
+                                              (h) => h.stateStatusId != '12',
+                                              orElse:
+                                                  () =>
+                                                      detail.data.history.last,
+                                            );
+
+                                        if (next.stateStatusId == '12') {
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'All steps already completed',
+                                              ),
+                                            ),
+                                          );
+                                          Navigator.of(context).pop();
+                                          return;
+                                        }
+
+                                        // panggil submit ke API
+                                        final resp = await vm.updateHistory(
+                                          historyId: next.id,
+                                          stepStatusId:
+                                              int.tryParse(
+                                                next.stateStatusId,
+                                              ) ??
+                                              0,
+                                          tanggalWaktu: DateTime.now(),
+                                          desc:
+                                              _selectedAttachmentType == 'url'
+                                                  ? _attachmentController.text
+                                                  : null,
+                                          file: _pickedFile,
+                                          slugToRefresh: widget.slug,
+                                        );
+
+                                        if (!mounted) return;
+
+                                        if (resp != null &&
+                                            (resp.status == 200 ||
+                                                resp.status == 201)) {
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            SnackBar(
+                                              content: Text(resp.statusMessage),
+                                            ),
+                                          );
+                                          // reset lampiran setelah sukses
+                                          setState(() {
+                                            _pickedFile = null;
+                                            _selectedAttachmentType = null;
+                                            _attachmentController.clear();
+                                          });
+                                        } else {
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                vm.error ?? 'Update failed',
+                                              ),
+                                            ),
+                                          );
+                                        }
+
+                                        Navigator.of(
+                                          context,
+                                        ).pop(); // tutup dialog setelah submit
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.blue,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        elevation: 0,
+                                      ),
+                                      child: const Text("Confirm Next Step"),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            );
+                          },
+                        );
+
+                        // if (result == true && mounted) {
+                        //   // Update lokal via VM (kalau perlu, panggil API update status di sini juga)
+                        //   context
+                        //       .read<ResearchDetailViewModel>()
+                        //       .markNextStepAsDone();
+                        // }
+                      },
+                      child: const Text('Next Step'),
+                    ),
+                  ),
+                ],
               ),
             ),
           );
