@@ -79,26 +79,7 @@ class GraphicBarSection extends StatelessWidget {
     required this.selectedPeriod,
     required this.onPeriodChanged,
     this.periods = const ['Week', 'Month', 'Year'],
-    this.dataByPeriod = const {
-      'Week': [
-        {'tab': 'MON', 'value': 12},
-        {'tab': 'TUE', 'value': 8},
-        {'tab': 'WED', 'value': 15},
-        {'tab': 'THU', 'value': 2},
-      ],
-      'Month': [
-        {'tab': 'January', 'value': 120},
-        {'tab': 'February', 'value': 80},
-        {'tab': 'March', 'value': 100},
-        {'tab': 'April', 'value': 60},
-      ],
-      'Year': [
-        {'tab': '2025', 'value': 100},
-        {'tab': '2024', 'value': 0},
-        {'tab': '2023', 'value': 0},
-        {'tab': '2022', 'value': 0},
-      ],
-    },
+    this.dataByPeriod = const {},
     this.barWidth = 40,
     this.isLoading = false,
   });
