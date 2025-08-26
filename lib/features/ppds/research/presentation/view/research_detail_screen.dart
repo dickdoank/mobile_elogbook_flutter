@@ -36,7 +36,11 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => ResearchDetailViewModel()..initDetail(widget.slug),
+      create:
+          (_) =>
+              ResearchDetailViewModel()
+                ..initDetail(widget.slug)
+                ..prefetchDefaultStepStatusForPPDS(),
       child: Consumer<ResearchDetailViewModel>(
         builder: (context, vm, _) {
           // sinkronkan tanggal ke controller bila data siap
@@ -110,6 +114,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                     ),
                                     SizedBox(height: 4),
                                     CustomFormField(
+                                      isRead: true,
                                       borderCOlor: AppColors.textInputBorder,
                                       fillColor: AppColors.textInputFill,
                                       borderRadius: 10.sp,
@@ -402,59 +407,15 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                                 >();
                                         final detail = vm.detail;
 
-                                        if (detail == null ||
-                                            detail.data.history.isEmpty) {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            const SnackBar(
-                                              content: Text(
-                                                'No history to update',
-                                              ),
-                                            ),
-                                          );
-                                          Navigator.of(
-                                            context,
-                                          ).pop(); // tutup dialog
-                                          return;
-                                        }
+                                        final stepId =
+                                            vm.defaultStepStatusId ?? 12;
 
-                                        // cari step pertama yang belum selesai
-                                        final next = detail.data.history
-                                            .firstWhere(
-                                              (h) => h.stateStatusId != '12',
-                                              orElse:
-                                                  () =>
-                                                      detail.data.history.last,
-                                            );
-
-                                        if (next.stateStatusId == '12') {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            const SnackBar(
-                                              content: Text(
-                                                'All steps already completed',
-                                              ),
-                                            ),
-                                          );
-                                          Navigator.of(context).pop();
-                                          return;
-                                        }
-
-                                        // panggil submit ke API
                                         final resp = await vm.updateHistory(
-                                          historyId: next.id,
-                                          stepStatusId:
-                                              int.tryParse(
-                                                next.stateStatusId,
-                                              ) ??
-                                              0,
+                                          historyId:
+                                              detail.data.history.first.id,
+                                          stepStatusId: stepId,
                                           tanggalWaktu: DateTime.now(),
-                                          desc:
-                                              _selectedAttachmentType == 'url'
-                                                  ? _attachmentController.text
-                                                  : null,
+                                          desc: detail.data.history.first.desc,
                                           file: _pickedFile,
                                           slugToRefresh: widget.slug,
                                         );
@@ -473,8 +434,10 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                           );
                                           // reset lampiran setelah sukses
                                           setState(() {
-                                            _pickedFile = null;
-                                            _selectedAttachmentType = null;
+                                            _pickedFile =
+                                                null; // File? _pickedFile;
+                                            _selectedAttachmentType =
+                                                null; // 'file' | 'url'
                                             _attachmentController.clear();
                                           });
                                         } else {

@@ -104,40 +104,40 @@ class HomeScreenViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> fetchDashboardData() async {
-    try {
-      _isLoading = true;
-      notifyListeners();
+  // Future<void> fetchDashboardData() async {
+  //   try {
+  //     _isLoading = true;
+  //     notifyListeners();
 
-      final dashboardRx = DashboardPPDSRx(
-        empty: DashboardPpdsResponse(),
-        dataFetcher: BehaviorSubject<DashboardPpdsResponse>(),
-      );
+  //     final dashboardRx = DashboardPPDSRx(
+  //       empty: DashboardPpdsResponse(),
+  //       dataFetcher: BehaviorSubject<DashboardPpdsResponse>(),
+  //     );
 
-      final dashboardData = await dashboardRx.fetchDashboardData();
-      final responseData = dashboardData.data;
+  //     final dashboardData = await dashboardRx.fetchDashboardData();
+  //     final responseData = dashboardData.data;
 
-      datas = [
-        responseData?.procedureLogChart?.toJson() ?? {},
-        responseData?.researchChart?.toJson() ?? {},
-        responseData?.examRequiredChart?.toJson() ?? {},
-        responseData?.cardCountGroub?.toJson() ?? {},
-      ];
+  //     datas = [
+  //       responseData?.procedureLogChart?.toJson() ?? {},
+  //       responseData?.researchChart?.toJson() ?? {},
+  //       responseData?.examRequiredChart?.toJson() ?? {},
+  //       responseData?.cardCountGroub?.toJson() ?? {},
+  //     ];
 
-      numbers = [
-        responseData?.cardCountGroub?.epaAssessed.count ?? 0,
-        responseData?.cardCountGroub?.proceduresPerformed.count ?? 0,
-        responseData?.cardCountGroub?.researchCompleted.count ?? 0,
-        responseData?.cardCountGroub?.competencyReached.count ?? 0,
-      ];
-      _isLoading = false;
-      notifyListeners();
-    } catch (e) {
-      _isLoading = false;
-      notifyListeners();
-      rethrow;
-    }
-  }
+  //     numbers = [
+  //       responseData?.cardCountGroub?.epaAssessed.count ?? 0,
+  //       responseData?.cardCountGroub?.proceduresPerformed.count ?? 0,
+  //       responseData?.cardCountGroub?.researchCompleted.count ?? 0,
+  //       responseData?.cardCountGroub?.competencyReached.count ?? 0,
+  //     ];
+  //     _isLoading = false;
+  //     notifyListeners();
+  //   } catch (e) {
+  //     _isLoading = false;
+  //     notifyListeners();
+  //     rethrow;
+  //   }
+  // }
 
   void setSelectedTab(int index) {
     _selectedTab = index;

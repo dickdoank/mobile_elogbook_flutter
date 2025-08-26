@@ -16,7 +16,7 @@ class CompletedAssessment extends StatelessWidget {
         final viewModel = HomeScreenViewModel();
         // Fetch dashboard data when screen is created
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchDashboardData();
+          viewModel.fetchProcedureLogChartData('week');
         });
         return viewModel;
       },
