@@ -40,7 +40,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
           (_) =>
               ResearchDetailViewModel()
                 ..initDetail(widget.slug)
-                ..prefetchDefaultStepStatusForPPDS(),
+                ..fetchDefaultStepStatusForPPDS(),
       child: Consumer<ResearchDetailViewModel>(
         builder: (context, vm, _) {
           // sinkronkan tanggal ke controller bila data siap
@@ -51,6 +51,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                     ? ''
                     : DateFormat('yyyy-MM-dd').format(d.data.inisiateDate!);
           }
+          final canSubmit = !vm.isLoading && d.data.history.isNotEmpty;
 
           return Scaffold(
             appBar: AppBar(
@@ -398,64 +399,95 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 16),
+                                    // ====== di build() - bagian tombol ======
                                     ElevatedButton(
-                                      onPressed: () async {
-                                        final vm =
-                                            context
-                                                .read<
-                                                  ResearchDetailViewModel
-                                                >();
-                                        final detail = vm.detail;
+                                      onPressed:
+                                          canSubmit
+                                              ? () async {
+                                                final stepId =
+                                                    vm.defaultStepStatusId; // ✅ non-null
+                                                final historyId =
+                                                    d.data.history.first.id;
+                                                final tanggal = DateTime.now();
+                                                final desc =
+                                                    d.data.history.first.desc;
+                                                final file = _pickedFile;
+                                                final slug = widget.slug;
 
-                                        final stepId =
-                                            vm.defaultStepStatusId ?? 12;
+                                                // 🔵 print semua parameter yang dikirim ke BE
+                                                debugPrint(
+                                                  '--- PARAMETER updateHistory ---',
+                                                );
+                                                debugPrint(
+                                                  'historyId    : $historyId',
+                                                );
+                                                debugPrint(
+                                                  'stepStatusId : $stepId',
+                                                );
+                                                debugPrint(
+                                                  'tanggalWaktu : $tanggal',
+                                                );
+                                                debugPrint(
+                                                  'desc         : $desc',
+                                                );
+                                                debugPrint(
+                                                  'file         : ${file?.path}',
+                                                );
+                                                debugPrint(
+                                                  'slugToRefresh: $slug',
+                                                );
+                                                debugPrint(
+                                                  '--------------------------------',
+                                                );
 
-                                        final resp = await vm.updateHistory(
-                                          historyId:
-                                              detail.data.history.first.id,
-                                          stepStatusId: stepId,
-                                          tanggalWaktu: DateTime.now(),
-                                          desc: detail.data.history.first.desc,
-                                          file: _pickedFile,
-                                          slugToRefresh: widget.slug,
-                                        );
+                                                // (opsi A) pakai update generic
+                                                final resp = await vm
+                                                    .updateHistory(
+                                                      historyId: historyId,
+                                                      stepStatusId: stepId ?? 0,
+                                                      tanggalWaktu: tanggal,
+                                                      desc: desc,
+                                                      file: file,
+                                                      slugToRefresh: slug,
+                                                    );
 
-                                        if (!mounted) return;
+                                                if (!mounted) return;
 
-                                        if (resp != null &&
-                                            (resp.status == 200 ||
-                                                resp.status == 201)) {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(
-                                              content: Text(resp.statusMessage),
-                                            ),
-                                          );
-                                          // reset lampiran setelah sukses
-                                          setState(() {
-                                            _pickedFile =
-                                                null; // File? _pickedFile;
-                                            _selectedAttachmentType =
-                                                null; // 'file' | 'url'
-                                            _attachmentController.clear();
-                                          });
-                                        } else {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(
-                                              content: Text(
-                                                vm.error ?? 'Update failed',
-                                              ),
-                                            ),
-                                          );
-                                        }
+                                                if (resp != null &&
+                                                    (resp.status == 200 ||
+                                                        resp.status == 201)) {
+                                                  ScaffoldMessenger.of(
+                                                    context,
+                                                  ).showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        resp.statusMessage,
+                                                      ),
+                                                    ),
+                                                  );
+                                                  setState(() {
+                                                    _pickedFile = null;
+                                                    _selectedAttachmentType =
+                                                        null;
+                                                    _attachmentController
+                                                        .clear();
+                                                  });
+                                                } else {
+                                                  ScaffoldMessenger.of(
+                                                    context,
+                                                  ).showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        vm.error ??
+                                                            'Update failed',
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
 
-                                        Navigator.of(
-                                          context,
-                                        ).pop(); // tutup dialog setelah submit
-                                      },
+                                                Navigator.of(context).pop();
+                                              }
+                                              : null,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.blue,
                                         shape: RoundedRectangleBorder(

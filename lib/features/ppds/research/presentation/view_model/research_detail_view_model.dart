@@ -6,6 +6,7 @@ import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/database/model/research/research_detail_request_model.dart';
 import 'package:urolog/features/ppds/research/data/services/research_detail_api.dart';
 import 'package:urolog/features/ppds/research/model/research_detail_response_model.dart';
+import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
@@ -27,10 +28,12 @@ class ResearchDetailViewModel extends ChangeNotifier {
   bool _loading = false;
   String? _error;
   ResearchDetailResponseModel _detail = ResearchDetailResponseModel.empty();
+  SetupIndexResponseModel _stepValueIndex = SetupIndexResponseModel.empty();
 
   bool get isLoading => _loading;
   String? get error => _error;
   ResearchDetailResponseModel get detail => _detail;
+  SetupIndexResponseModel get stepValueInddex => _stepValueIndex;
   int? _defaultStepStatusId;
   int? get defaultStepStatusId => _defaultStepStatusId;
 
@@ -86,12 +89,8 @@ class ResearchDetailViewModel extends ChangeNotifier {
   }
 
   // ---------------- SETUP: ambil step_status_id default untuk PPDS ----------------
-  Future<void> prefetchDefaultStepStatusForPPDS() async {
-    _defaultStepStatusId = await fetchDefaultStepStatusIdForPPDS();
-    notifyListeners();
-  }
 
-  Future<int> fetchDefaultStepStatusIdForPPDS() async {
+  Future<void> fetchDefaultStepStatusForPPDS() async {
     try {
       final req = SetupIndexRequestModel(
         filterData: true,
@@ -104,17 +103,18 @@ class ResearchDetailViewModel extends ChangeNotifier {
         orderType: "asc",
       );
 
-      final SetupIndexResponseModel res = await _setupApi.call(req);
+      final res = await _setupApi.call(req);
+      _stepValueIndex = res; // simpan objeknya juga
 
-      final list = res.data ?? [];
-      if (list.isEmpty) return 12;
+      // ambil setup_value -> int
+      final list = res.data ?? const [];
+      final raw = (list.isNotEmpty ? list.first.setupValue : null) ?? '12';
+      _defaultStepStatusId = int.tryParse(raw) ?? 12;
 
-      final first = list.first;
-      final raw = (first.setupValue ?? '').toString();
-      final parsed = int.tryParse(raw);
-      return parsed ?? 12;
+      notifyListeners();
     } catch (_) {
-      return 12;
+      _defaultStepStatusId = 12; // fallback
+      notifyListeners();
     }
   }
 
@@ -169,15 +169,12 @@ class ResearchDetailViewModel extends ChangeNotifier {
     required DateTime tanggalWaktu,
     String? desc,
     File? file,
+    int? stepStatusId,
     String? slugToRefresh,
   }) async {
-    // ambil step_status_id dari setup
-    final stepStatusId = await fetchDefaultStepStatusIdForPPDS();
-
-    // teruskan ke update generic
     return updateHistory(
       historyId: historyId,
-      stepStatusId: stepStatusId,
+      stepStatusId: stepStatusId ?? 0,
       tanggalWaktu: tanggalWaktu,
       desc: desc,
       file: file,
