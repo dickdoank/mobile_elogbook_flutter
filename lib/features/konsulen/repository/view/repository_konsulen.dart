@@ -17,7 +17,7 @@ class RepositoryKonsulen extends StatelessWidget {
         final viewModel = HomeScreenViewModel();
         // Fetch dashboard data when screen is created
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('week');
+          viewModel.fetchProcedureLogChartData('week', '');
         });
         return viewModel;
       },

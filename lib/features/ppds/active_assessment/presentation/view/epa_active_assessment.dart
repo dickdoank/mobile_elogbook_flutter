@@ -15,7 +15,7 @@ class EpaActiveAssessment extends StatelessWidget {
         final viewModel = HomeScreenViewModel();
         // Fetch dashboard data when screen is created
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('wek');
+          viewModel.fetchProcedureLogChartData('week', '');
         });
         return viewModel;
       },

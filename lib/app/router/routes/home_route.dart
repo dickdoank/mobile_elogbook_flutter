@@ -91,13 +91,13 @@ class HomeRoute {
         },
       ),
 
-      GoRoute(
-        path: '/repository',
-        name: 'repository', // Added name
-        builder: (context, state) {
-          return Repository();
-        },
-      ),
+      // GoRoute(
+      //   path: '/repository',
+      //   name: 'repository', // Added name
+      //   builder: (context, state) {
+      //     return Repository();
+      //   },
+      // ),
 
       //shidik tambahan
       GoRoute(

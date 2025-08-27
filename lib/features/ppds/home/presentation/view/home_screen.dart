@@ -15,17 +15,39 @@ import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/shared/widgets/logo_row.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selectedTab = 0;
+  String currentPeriod = 'week'; // sinkron dengan UI
+
+  String getChartKeyFromTab(int tabIndex) {
+    switch (tabIndex) {
+      case 0:
+        return 'procedureLogChart';
+      case 1:
+        return 'researchChart';
+      case 2:
+        return 'examRequiredChart';
+      default:
+        return 'procedureLogChart';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) {
         final viewModel = HomeScreenViewModel();
-        // Fetch dashboard data when screen is created
+        // Fetch dashboard data ketika screen dibuat
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('week');
+          final initialChart = getChartKeyFromTab(selectedTab);
+          viewModel.fetchProcedureLogChartData(currentPeriod, initialChart);
         });
         return viewModel;
       },
@@ -149,8 +171,6 @@ class _HomeScreenBody extends StatelessWidget {
                     } else if (index == 3) {
                       nav.toMiniCexList();
                     }
-                    // nav.toEpaProcedureLog();
-                    // Add your dynamic logic here (navigation, state update, etc.)
                   },
                 ),
               ],

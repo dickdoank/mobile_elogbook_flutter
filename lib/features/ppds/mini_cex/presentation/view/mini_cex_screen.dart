@@ -270,13 +270,12 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
   Future<void> _loadExamIndex() async {
     final vm = context.read<MiniCexListViewModel>();
-    await vm.loadExamIndexForLoggedUser(page: 1, perPage: 10);
+    await vm.loadExamIndexForLoggedUser(page: 1, perPage: 999);
 
     if (!mounted) return;
 
     setState(() {
       examResponse = vm.examIndex;
-      _examTotal = vm.examIndex?.dataCount ?? 0;
     });
   }
 
