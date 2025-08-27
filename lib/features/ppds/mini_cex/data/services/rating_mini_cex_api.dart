@@ -4,9 +4,7 @@ import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';
 
-import '../../../../../database/model/mini_cex/division_exam_request_model.dart';
 import '../../../../../database/model/mini_cex/rating_mini_cex_request_model.dart';
-import '../../model/division_exam_response_model.dart';
 
 final class RatingMiniCexApi {
   RatingMiniCexApi._internal();

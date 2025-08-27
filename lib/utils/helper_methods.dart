@@ -87,6 +87,7 @@ Color statuscolor(StatusType status, String statusCode) {
 String language(String languageKey) {
   late String language;
 
+  // ignore: prefer_typing_uninitialized_variables
   var kKeyFrench;
   switch (languageKey) {
     case kKeyEnglish:

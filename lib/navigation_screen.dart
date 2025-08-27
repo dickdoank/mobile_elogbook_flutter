@@ -544,7 +544,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
 final Gradient defaultBgGradient = LinearGradient(
   colors: [
     AppColors.mainBlueColor,
-    AppColors.mainBlueSecondColor.withOpacity(0.7),
+    AppColors.mainBlueSecondColor.withValues(alpha: 0.7),
   ],
   begin: Alignment.bottomLeft,
   end: Alignment.topRight,

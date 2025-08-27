@@ -1,12 +1,10 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/location_api.dart';
-import 'package:urolog/features/ppds/mini_cex/model/focus_exam_response_model.dart';
 import 'package:urolog/features/ppds/mini_cex/model/location_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
-import '../services/focus_exam_api.dart';
 
 final class LocationRx extends RxResponseInt<LocationResponseModel> {
   final api = LocationApi.instance;

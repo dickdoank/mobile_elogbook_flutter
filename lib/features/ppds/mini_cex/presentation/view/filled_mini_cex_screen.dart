@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
@@ -40,17 +39,17 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   List<Map<String, String>> supervisorOptions = [];
 
   // Date and time pick
-  Future<void> _pickDate() async {
-    DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2022),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) {
-      dateController.text = DateFormat('yyyy-MM-dd').format(picked);
-    }
-  }
+  // Future<void> _pickDate() async {
+  //   DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: DateTime.now(),
+  //     firstDate: DateTime(2022),
+  //     lastDate: DateTime(2100),
+  //   );
+  //   if (picked != null) {
+  //     dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+  //   }
+  // }
 
   Future<void> _loadKonsulen() async {
     try {
@@ -88,15 +87,15 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     }
   }
 
-  Future<void> _pickTime() async {
-    TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-    if (picked != null) {
-      timeController.text = picked.format(context);
-    }
-  }
+  // Future<void> _pickTime() async {
+  //   TimeOfDay? picked = await showTimePicker(
+  //     context: context,
+  //     initialTime: TimeOfDay.now(),
+  //   );
+  //   if (picked != null) {
+  //     timeController.text = picked.format(context);
+  //   }
+  // }
 
   List<CustomPickerApi> _itemsLocation = [];
   bool _loadingLocation = true;
@@ -108,8 +107,8 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   String? _errorFocus;
   CustomPickerApi? _selectedFocus;
 
-  List<CustomPickerApi> _itemsGender = [];
-  bool _loadingGender = true;
+  final List<CustomPickerApi> _itemsGender = [];
+  final bool _loadingGender = true;
   String? _errorGender;
   CustomPickerApi? _selectedGender;
 
@@ -175,37 +174,37 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
     }
   }
 
-  Future<void> _fetchDataGender() async {
-    setState(() {
-      _loadingGender = true;
-      _errorGender = null;
-    });
+  // Future<void> _fetchDataGender() async {
+  //   setState(() {
+  //     _loadingGender = true;
+  //     _errorGender = null;
+  //   });
 
-    try {
-      await Future.delayed(const Duration(seconds: 1)); // Simulate delay
+  //   try {
+  //     await Future.delayed(const Duration(seconds: 1)); // Simulate delay
 
-      // Mock response
-      List<Map<String, dynamic>> responseData = [
-        {'id': 1, 'nama': 'Collection'},
-        {'id': 2, 'nama': 'Examination'},
-        {'id': 3, 'nama': 'Diagnosis'},
-        {'id': 4, 'nama': 'Treatment'},
-        {'id': 5, 'nama': 'Follow-up'},
-        {'id': 6, 'nama': 'Etc'},
-      ];
+  //     // Mock response
+  //     List<Map<String, dynamic>> responseData = [
+  //       {'id': 1, 'nama': 'Collection'},
+  //       {'id': 2, 'nama': 'Examination'},
+  //       {'id': 3, 'nama': 'Diagnosis'},
+  //       {'id': 4, 'nama': 'Treatment'},
+  //       {'id': 5, 'nama': 'Follow-up'},
+  //       {'id': 6, 'nama': 'Etc'},
+  //     ];
 
-      setState(() {
-        _itemsGender =
-            responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
-        _loadingGender = false;
-      });
-    } catch (e) {
-      setState(() {
-        _errorGender = "Failed to fetch items! (${e.toString()})";
-        _loadingGender = false;
-      });
-    }
-  }
+  //     setState(() {
+  //       _itemsGender =
+  //           responseData.map((e) => CustomPickerApi.fromJson(e)).toList();
+  //       _loadingGender = false;
+  //     });
+  //   } catch (e) {
+  //     setState(() {
+  //       _errorGender = "Failed to fetch items! (${e.toString()})";
+  //       _loadingGender = false;
+  //     });
+  //   }
+  // }
 
   // Future<void> _showSearchDialog({
   //   required String title,
@@ -470,7 +469,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: 3,
-                  separatorBuilder: (_, __) => SizedBox(width: 1),
+                  separatorBuilder: (_, _) => SizedBox(width: 1),
                   itemBuilder: (context, idx) {
                     final labels = ['Simple', 'Moderate', 'Complex'];
                     return Card(

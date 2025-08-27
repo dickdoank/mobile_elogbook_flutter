@@ -12,6 +12,7 @@ final class ProfileApi {
     dynamic data;
     try {
       if (role.isEmpty) {
+        // ignore: only_throw_errors
         throw DataSource.DEFAULT.getFailure();
       } else if (role.toLowerCase() == 'ppds') {
         data = {
@@ -22,6 +23,7 @@ final class ProfileApi {
           "additionalRelations": ["konsulen", "konsulen.universitas"],
         };
       } else {
+        // ignore: only_throw_errors
         throw DataSource.DEFAULT.getFailure();
       }
 
@@ -32,9 +34,11 @@ final class ProfileApi {
 
         return response;
       } else {
+        // ignore: only_throw_errors
         throw DataSource.DEFAULT.getFailure();
       }
     } catch (error) {
+      // ignore: only_throw_errors
       throw ErrorHandler.handle(error).failure;
     }
   }

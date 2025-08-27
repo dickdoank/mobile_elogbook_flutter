@@ -40,7 +40,7 @@ class HorizontalSlidingCardList extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: icons.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 5),
+        separatorBuilder: (_, _) => const SizedBox(width: 5),
         itemBuilder: (context, index) {
           return SlidingCard(
             icon: icons[index],

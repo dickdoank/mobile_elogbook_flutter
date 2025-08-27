@@ -444,13 +444,17 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                       borderRadius: BorderRadius.circular(18),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.grey.withOpacity(0.15),
+                                          color: Colors.grey.withValues(
+                                            alpha: 0.15,
+                                          ),
                                           blurRadius: 4,
                                           offset: const Offset(0, 2),
                                         ),
                                       ],
                                       border: Border.all(
-                                        color: entry.value.withOpacity(0.6),
+                                        color: entry.value.withValues(
+                                          alpha: 0.6,
+                                        ),
                                         width: 1.2,
                                       ),
                                     ),

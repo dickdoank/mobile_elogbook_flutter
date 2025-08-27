@@ -24,9 +24,11 @@ final class CreateProcedureLogApi {
 
         return data;
       } else {
+        // ignore: only_throw_errors
         throw DataSource.DEFAULT.getFailure();
       }
     } catch (error) {
+      // ignore: only_throw_errors
       throw ErrorHandler.handle(error).failure;
     }
   }

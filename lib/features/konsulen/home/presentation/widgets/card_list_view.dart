@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -39,12 +38,12 @@ class CardListSectionKonsulen extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 5.h),
+      separatorBuilder: (_, _) => SizedBox(height: 5.h),
       itemBuilder: (context, idx) {
         final text = items[idx];
-        final icon = iconBuilder != null ? iconBuilder!(idx) : Icons.star;
-        final iconColor =
-            iconColorBuilder != null ? iconColorBuilder!(idx) : Colors.blue;
+        // final icon = iconBuilder != null ? iconBuilder!(idx) : Icons.star;
+        // final iconColor =
+        //     iconColorBuilder != null ? iconColorBuilder!(idx) : Colors.blue;
         return Material(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(10.r),
