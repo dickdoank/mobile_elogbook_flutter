@@ -622,7 +622,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                               children: [
                                 // Top: Date & Time
                                 Text(
-                                  item['date'].toString() ?? "",
+                                  item['date'].toString(),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12,
@@ -635,7 +635,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     vertical: 2.0,
                                   ),
                                   child: Text(
-                                    item['procedure'].toString() ?? "",
+                                    item['procedure'].toString(),
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
@@ -645,7 +645,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 ),
                                 // Bottom: Name
                                 Text(
-                                  item['name'].toString() ?? "",
+                                  item['name'].toString(),
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: Colors.black54,
