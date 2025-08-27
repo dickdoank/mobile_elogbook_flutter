@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
+import '../../model/research_detail_response_model.dart';
 import '../view_model/research_detail_view_model.dart';
 
 class ResearchDetailScreen extends StatefulWidget {
@@ -33,6 +34,19 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
     super.dispose();
   }
 
+  History? nextUndone(List<History> hs) {
+    final idx = hs.indexWhere((h) => h.tanggalWaktu == null);
+    return (idx == -1) ? null : hs[idx];
+  }
+
+  int nextUndoneIndex(List<History> hs) {
+    return hs.indexWhere(
+      (h) => h.tanggalWaktu == null,
+    ); // -1 kalau semua selesai
+  }
+
+  int completedCount(List<History> hs) =>
+      hs.where((h) => h.tanggalWaktu != null).length;
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
@@ -52,6 +66,13 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                     : DateFormat('yyyy-MM-dd').format(d.data.inisiateDate!);
           }
           final canSubmit = !vm.isLoading && d.data.history.isNotEmpty;
+          final int activeIdx = nextUndoneIndex(d.data.history); // 0-based
+          final bool allDone = activeIdx == -1;
+          final totalSteps = d.data.history.length; // jumlah step
+          final doneSteps =
+              d.data.history.where((h) => h.tanggalWaktu != null).length;
+
+          final canEditAttachment = !allDone && (activeIdx == totalSteps - 1);
 
           return Scaffold(
             appBar: AppBar(
@@ -171,9 +192,10 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                         fontSize: 14.sp,
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    const SizedBox(height: 4),
                                     CustomFormField(
-                                      isRead: true,
+                                      isRead:
+                                          !canEditAttachment, // ✅ hanya editable di step 4
                                       controller: _attachmentController,
                                       borderRadius: 10.sp,
                                       borderCOlor: AppColors.textInputBorder,
@@ -181,57 +203,55 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                       suffixIcon: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          // IconButton(
-                                          //   icon: Icon(
-                                          //     Icons.attach_file,
-                                          //     size: 21.sp,
-                                          //     color: AppColors.c0C89BF,
-                                          //   ),
-                                          //   onPressed: () async {
-                                          //     final result =
-                                          //         await FilePicker.platform
-                                          //             .pickFiles();
-                                          //     if (result != null &&
-                                          //         result.files.isNotEmpty) {
-                                          //       setState(() {
-                                          //         _selectedAttachmentType =
-                                          //             'file';
-                                          //         _attachmentController.text =
-                                          //             result.files.single.name;
-                                          //       });
-                                          //     }
-                                          //   },
-                                          // ),
                                           IconButton(
                                             icon: Icon(
                                               Icons.attach_file,
                                               size: 21.sp,
                                               color: AppColors.c0C89BF,
                                             ),
-                                            onPressed: () async {
-                                              final result =
-                                                  await FilePicker.platform
-                                                      .pickFiles();
-                                              if (result != null &&
-                                                  result.files.isNotEmpty) {
-                                                final f = result.files.single;
-                                                setState(() {
-                                                  _selectedAttachmentType =
-                                                      'file';
-                                                  _attachmentController.text =
-                                                      f.name;
-                                                  _pickedFile =
-                                                      (f.path != null)
-                                                          ? File(f.path!)
-                                                          : null; // ✅ penting
-                                                });
-                                              }
-                                            },
+                                            onPressed:
+                                                canEditAttachment
+                                                    ? () async {
+                                                      final result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles();
+                                                      if (result != null &&
+                                                          result
+                                                              .files
+                                                              .isNotEmpty) {
+                                                        final f =
+                                                            result.files.single;
+                                                        setState(() {
+                                                          _selectedAttachmentType =
+                                                              'file';
+                                                          _attachmentController
+                                                              .text = f.name;
+                                                          _pickedFile =
+                                                              (f.path != null)
+                                                                  ? File(
+                                                                    f.path!,
+                                                                  )
+                                                                  : null;
+                                                        });
+                                                      }
+                                                    }
+                                                    : null, // ❌ disabled di step 1–3
                                           ),
-                                          // left line + circle
                                         ],
                                       ),
                                     ),
+                                    if (!canEditAttachment)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 6),
+                                        child: Text(
+                                          'Attachment hanya dapat diunggah pada langkah terakhir.',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.blueGrey[600],
+                                          ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),
@@ -243,89 +263,106 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                         Padding(
                           padding: const EdgeInsets.all(24.0),
                           child: Column(
-                            children:
-                                d.data.history.map((h) {
-                                  final isChecked = h.id == '12';
-                                  final dateStr =
-                                      h.tanggalWaktu == null
-                                          ? '-'
-                                          : DateFormat(
-                                            'yyyy-MM-dd HH:mm',
-                                          ).format(h.tanggalWaktu!);
-                                  return Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      // left line + circle
-                                      SizedBox(
-                                        width: 32,
-                                        height: 60,
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            Positioned(
-                                              top: 14,
-                                              left: 0,
-                                              right: 0,
-                                              child: Container(
-                                                width: 32,
-                                                height: 32,
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                      isChecked
-                                                          ? Colors.green
-                                                          : Colors.grey[400],
-                                                  shape: BoxShape.circle,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Status Research',
+                                style: TextTheme.of(context).bodyMedium!
+                                    .copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              Column(
+                                children:
+                                    d.data.history.asMap().entries.map((entry) {
+                                      final i = entry.key;
+                                      final h = entry.value;
+
+                                      final done =
+                                          h.tanggalWaktu !=
+                                          null; // ✅ ini penentu hijau/abu
+                                      final dateStr =
+                                          h.tanggalWaktu == null
+                                              ? '-'
+                                              : DateFormat(
+                                                'yyyy-MM-dd HH:mm',
+                                              ).format(h.tanggalWaktu!);
+
+                                      return Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          // bullet
+                                          SizedBox(
+                                            width: 32,
+                                            height: 60,
+                                            child: Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                Positioned(
+                                                  top: 14,
+                                                  left: 0,
+                                                  right: 0,
+                                                  child: Container(
+                                                    width: 32,
+                                                    height: 32,
+                                                    decoration: BoxDecoration(
+                                                      color:
+                                                          done
+                                                              ? Colors.green
+                                                              : Colors
+                                                                  .grey[400],
+                                                      shape: BoxShape.circle,
+                                                    ),
+                                                    child: Icon(
+                                                      done
+                                                          ? Icons.check
+                                                          : Icons.circle,
+                                                      color: Colors.white,
+                                                      size: 18,
+                                                    ),
+                                                  ),
                                                 ),
-                                                child: const Icon(
-                                                  Icons.check,
-                                                  color: Colors.white,
-                                                  size: 20,
+                                              ],
+                                            ),
+                                          ),
+                                          const SizedBox(width: 12),
+                                          // teks
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Step ${i + 1}',
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w600,
+                                                    color: Colors.black87,
+                                                  ),
                                                 ),
-                                              ),
+                                                const SizedBox(height: 2),
+                                                Text(
+                                                  h.statusName,
+                                                  style: TextStyle(
+                                                    color: Colors.blueGrey[700],
+                                                    fontSize: 13,
+                                                  ),
+                                                ),
+                                                if (done)
+                                                  Text(
+                                                    dateStr,
+                                                    style: TextStyle(
+                                                      color:
+                                                          Colors.blueGrey[500],
+                                                      fontSize: 12,
+                                                    ),
+                                                  ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      // center texts
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              dateStr.split(' ').first,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 14,
-                                                color: Colors.black87,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              h.statusName,
-                                              style: TextStyle(
-                                                color: Colors.blueGrey[700],
-                                                fontSize: 13,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      // right time
-                                      Text(
-                                        dateStr.split(' ').length > 1
-                                            ? dateStr.split(' ')[1]
-                                            : '',
-                                        style: TextStyle(
-                                          color: Colors.blueGrey[600],
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                }).toList(),
+                                          ),
+                                        ],
+                                      );
+                                    }).toList(),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -404,52 +441,44 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                                       onPressed:
                                           canSubmit
                                               ? () async {
+                                                final target = nextUndone(
+                                                  d.data.history,
+                                                );
+                                                if (target == null) {
+                                                  // semua sudah selesai
+                                                  ScaffoldMessenger.of(
+                                                    context,
+                                                  ).showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'All steps already completed',
+                                                      ),
+                                                    ),
+                                                  );
+                                                  Navigator.of(context).pop();
+                                                  return;
+                                                }
+
                                                 final stepId =
-                                                    vm.defaultStepStatusId; // ✅ non-null
-                                                final historyId =
-                                                    d.data.history.first.id;
-                                                final tanggal = DateTime.now();
-                                                final desc =
-                                                    d.data.history.first.desc;
-                                                final file = _pickedFile;
-                                                final slug = widget.slug;
-
-                                                // 🔵 print semua parameter yang dikirim ke BE
-                                                debugPrint(
-                                                  '--- PARAMETER updateHistory ---',
+                                                    vm.defaultStepStatusId ??
+                                                    12; // dari setup
+                                                final resp = await vm.updateHistory(
+                                                  historyId: target.id,
+                                                  stepStatusId: stepId,
+                                                  tanggalWaktu: DateTime.now(),
+                                                  desc:
+                                                      _attachmentController
+                                                              .text
+                                                              .isNotEmpty
+                                                          ? _attachmentController
+                                                              .text
+                                                          : target.desc,
+                                                  file:
+                                                      canEditAttachment
+                                                          ? _pickedFile
+                                                          : null,
+                                                  slugToRefresh: widget.slug,
                                                 );
-                                                debugPrint(
-                                                  'historyId    : $historyId',
-                                                );
-                                                debugPrint(
-                                                  'stepStatusId : $stepId',
-                                                );
-                                                debugPrint(
-                                                  'tanggalWaktu : $tanggal',
-                                                );
-                                                debugPrint(
-                                                  'desc         : $desc',
-                                                );
-                                                debugPrint(
-                                                  'file         : ${file?.path}',
-                                                );
-                                                debugPrint(
-                                                  'slugToRefresh: $slug',
-                                                );
-                                                debugPrint(
-                                                  '--------------------------------',
-                                                );
-
-                                                // (opsi A) pakai update generic
-                                                final resp = await vm
-                                                    .updateHistory(
-                                                      historyId: historyId,
-                                                      stepStatusId: stepId ?? 0,
-                                                      tanggalWaktu: tanggal,
-                                                      desc: desc,
-                                                      file: file,
-                                                      slugToRefresh: slug,
-                                                    );
 
                                                 if (!mounted) return;
 
