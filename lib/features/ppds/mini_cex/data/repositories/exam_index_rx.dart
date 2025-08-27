@@ -19,14 +19,13 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
   Future<ExamIndexResponseModel> call({required String keyValue}) async {
     try {
       final req = ExamIndexRequestModel(
-        usePaginator: true,
-        getDataLengthPagitor: 10,
-        useUserId: true,
+        usePaginator: false,
+        getDataLengthPagitor: 999,
         orderBy: 'id',
         orderType: 'asc',
         page: 1,
         filterData: true,
-        keyName: "konsulen.user.id",
+        keyName: "mahasiswa.user.id",
         keyOperator: "=",
         keyLogic: 'and',
         keyValue: keyValue,

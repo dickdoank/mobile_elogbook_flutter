@@ -71,64 +71,34 @@ class _TabScreenState extends State<TabScreen>
   }
 
   void _fetchTabData(int tabIndex) async {
-    if (tabIndex == 0) {
-      if (_selectedPeriod == 'Week') {
-        // Fetch data for Procedure Log
-        final vm = context.read<HomeScreenViewModel>();
-        await vm.fetchProcedureLogChartData('week');
+    // 1) tentukan showUpChart berdasar tab
+    final String showUpChart = switch (tabIndex) {
+      0 => 'procedureLogChart',
+      1 => 'researchChart',
+      2 => 'examRequiredChart',
+      _ => 'procedureLogChart',
+    };
 
-        setState(() {
-          final resp = vm.procedureLogData;
-          final week = transformToGraphicData(resp['data'], resp['labels']);
-          dataMap = {'Week': week};
-          log(dataMap.toString());
-          _selectedPeriod = 'Week';
-        });
-      } else if (_selectedPeriod == 'Month') {
-        // Fetch data for Procedure Log
-        final vm = context.read<HomeScreenViewModel>();
-        await vm.fetchProcedureLogChartData('month');
+    // 2) period dari UI: 'Week'|'Month'|'Year' -> 'week'|'month'|'year'
+    final String period = _selectedPeriod.toLowerCase();
 
-        setState(() {
-          final resp = vm.procedureLogData;
-          final month = transformToGraphicData(resp['data'], resp['labels']);
-          dataMap = {'Month': month};
-          log(dataMap.toString());
-          _selectedPeriod = 'Month';
-        });
-      } else if (_selectedPeriod == 'Year') {
-        // Fetch data for Procedure Log
-        final vm = context.read<HomeScreenViewModel>();
-        await vm.fetchProcedureLogChartData('year');
+    // 3) fetch sekali saja
+    final vm = context.read<HomeScreenViewModel>();
+    await vm.fetchProcedureLogChartData(
+      period,
+      showUpChart, // <-- tambahkan argumen ini
+    );
 
-        setState(() {
-          final resp = vm.procedureLogData;
-          final year = transformToGraphicData(resp['data'], resp['labels']);
-          dataMap = {'Year': year};
-          log(dataMap.toString());
-          _selectedPeriod = 'Year';
-        });
-      }
+    if (!mounted) return;
 
-      // Fetch data for Procedure Log
-      // Provider.of<HomeScreenViewModel>(
-      //   context,
-      //   listen: false,
-      // ).fetchProcedureLogChartData();
-    } else if (tabIndex == 1) {
-      // Fetch data for Research
-      // Provider.of<HomeScreenViewModel>(context, listen: false)
-      //     .fetchResearchChartData();
-    } else if (tabIndex == 2) {
-      // Fetch data for Mini CEX
-      // Provider.of<HomeScreenViewModel>(context, listen: false)
-      //     .fetchMiniCexChartData();
-    }
-
-    // Example: API call (consider using async/await)
-    // final result = await YourApi.getTabData(tab: tabs[tabIndex]);
-    // setState(() { /* use result */ });
-    // print("API call for tab $tabIndex: ${tabs[tabIndex]}");
+    // 4) mapping ke data chart
+    setState(() {
+      final resp = vm.procedureLogData; // { 'labels': [...], 'data': [...] }
+      final parsed = transformToGraphicData(resp['data'], resp['labels']);
+      dataMap = {
+        _selectedPeriod: parsed,
+      }; // ex: { 'Week': [ {'x':..,'y':..}, ... ] }
+    });
   }
 
   @override

@@ -324,7 +324,7 @@ class MiniCexListViewModel extends ChangeNotifier {
 
   Future<void> loadExamIndexForLoggedUser({
     int page = 1,
-    int perPage = 10,
+    int perPage = 999,
   }) async {
     try {
       _loadingExam = true;
@@ -339,7 +339,7 @@ class MiniCexListViewModel extends ChangeNotifier {
       final keyValueId = (authUserId ?? 0).toString();
 
       final req = ExamIndexRequestModel(
-        usePaginator: true,
+        usePaginator: false,
         getDataLengthPagitor: perPage,
         page: page,
         orderBy: 'id',

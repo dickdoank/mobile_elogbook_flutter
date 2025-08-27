@@ -42,11 +42,12 @@ final class DashboardPpdsApi {
 
   Future<ProcedureLogChartResponseModel> getProcedureLogChart({
     String? periodicFilter,
+    String? showUpChart,
   }) async {
     try {
       // Simulate API call
       dynamic data = {
-        "showUpChart": "procedureLogChart",
+        "showUpChart": showUpChart,
         "periodicFilter": periodicFilter ?? 'week',
       };
       Response response = await postHttp(Endpoints.ppdsDashboard(), data);

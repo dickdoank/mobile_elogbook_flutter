@@ -79,7 +79,10 @@ class HomeScreenViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  Future<void> fetchProcedureLogChartData(String period) async {
+  Future<void> fetchProcedureLogChartData(
+    String period,
+    String showupChart,
+  ) async {
     try {
       _isLoading = true;
       notifyListeners();
@@ -90,7 +93,10 @@ class HomeScreenViewModel extends ChangeNotifier {
       );
 
       final procedureLogChartData = await dashboarGraphicdRx.api
-          .getProcedureLogChart(periodicFilter: period);
+          .getProcedureLogChart(
+            periodicFilter: period,
+            showUpChart: showupChart,
+          );
       final responseData = procedureLogChartData.data;
 
       procedureLogData = responseData?.procedureLogChart.toJson() ?? {};
