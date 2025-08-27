@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
-import 'package:urolog/features/ppds/home/model/procedure_log_chart_response_model.dart';
+import 'package:urolog/features/ppds/home/model/dashboard_chart_ppds_response.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
@@ -40,7 +40,7 @@ final class DashboardPpdsApi {
     }
   }
 
-  Future<ProcedureLogChartResponseModel> getProcedureLogChart({
+  Future<DashboardChartPPPDSResponseModel> getProcedureLogChart({
     String? periodicFilter,
     String? showUpChart,
   }) async {
@@ -52,7 +52,7 @@ final class DashboardPpdsApi {
       };
       Response response = await postHttp(Endpoints.ppdsDashboard(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
-        var data = ProcedureLogChartResponseModel.fromJson(response.data);
+        var data = DashboardChartPPPDSResponseModel.fromJson(response.data);
 
         return data;
       } else {

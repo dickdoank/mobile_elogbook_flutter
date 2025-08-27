@@ -27,7 +27,7 @@ class _TabScreenState extends State<TabScreen>
   String _selectedPeriod = 'Week';
   Map<String, dynamic> procedureLogData = {};
   Map<String, List<Map<String, dynamic>>> dataMap = {};
-  // Removed invalid context usage at field level. Use inside build method.
+
   final List<String> tabs = ['Procedure Log', 'Research', 'Mini CEX'];
   final List<Color> tabColors = [
     AppColors.mainBlueColor,
@@ -53,9 +53,8 @@ class _TabScreenState extends State<TabScreen>
       initialIndex: widget.selectedTab,
     );
 
-    // JANGAN langsung _fetchTabData di sini.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fetchTabData(_tabController.index); // <-- pertama kali load
+      _fetchTabData(_tabController.index); // first load
     });
 
     _tabController.addListener(() {
@@ -70,35 +69,47 @@ class _TabScreenState extends State<TabScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
   }
 
-  void _fetchTabData(int tabIndex) async {
-    // 1) tentukan showUpChart berdasar tab
-    final String showUpChart = switch (tabIndex) {
+  Future<void> _fetchTabData(int tabIndex) async {
+    // 1) tentukan showUpChart berdasar tab aktif
+    final showUpChart = switch (tabIndex) {
       0 => 'procedureLogChart',
       1 => 'researchChart',
       2 => 'examRequiredChart',
       _ => 'procedureLogChart',
     };
 
-    // 2) period dari UI: 'Week'|'Month'|'Year' -> 'week'|'month'|'year'
-    final String period = _selectedPeriod.toLowerCase();
+    // 2) period dari UI (Week/Month/Year -> week/month/year)
+    final period = _selectedPeriod.toLowerCase();
 
-    // 3) fetch sekali saja
+    // 3) panggil VM
     final vm = context.read<HomeScreenViewModel>();
-    await vm.fetchProcedureLogChartData(
-      period,
-      showUpChart, // <-- tambahkan argumen ini
-    );
+    await vm.fetchProcedureLogChartData(period, showUpChart);
 
     if (!mounted) return;
 
-    // 4) mapping ke data chart
+    // 4) mapping hasil ke data chart + handle empty
+    final resp = vm.procedureLogData; // {'labels': [...], 'data': [...]}
+
+    // gunakan var agar bisa difallback
+    var labels = (resp['labels'] as List?) ?? const [];
+    var values = (resp['data'] as List?) ?? const [];
+
+    // ✅ fallback agar graphic tidak crash saat kosong / mismatch
+    if (labels.isEmpty || values.isEmpty || labels.length != values.length) {
+      labels = const ['-'];
+      values = const [0];
+    }
+
+    final parsed = transformToGraphicData(values, labels);
     setState(() {
-      final resp = vm.procedureLogData; // { 'labels': [...], 'data': [...] }
-      final parsed = transformToGraphicData(resp['data'], resp['labels']);
       dataMap = {
         _selectedPeriod: parsed,
-      }; // ex: { 'Week': [ {'x':..,'y':..}, ... ] }
+      }; // contoh: {'Week': [{'x':..., 'y':...}, ...]}
     });
+
+    log(
+      'Tab $tabIndex | showUpChart=$showUpChart | period=$period | labels=${labels.length} | values=${values.length}',
+    );
   }
 
   @override
@@ -135,7 +146,7 @@ class _TabScreenState extends State<TabScreen>
     super.dispose();
   }
 
-  // Compute left positions for reverse stack, -4 for each deeper tab.
+  // Compute left positions for reverse stack, -7 for each deeper tab.
   List<Widget> _buildTabStack() {
     List<Widget> stackTabs = [];
     final unselected =
@@ -191,12 +202,12 @@ class _TabScreenState extends State<TabScreen>
       );
     }
 
-    // Selected tab always on top, at its natural position
+    // Selected tab always on top
     double selectedLeft = 0.0;
     for (int i = 0; i < _tabController.index; i++) {
       selectedLeft += (tabWidths[i] > 0 ? tabWidths[i] : 100.0);
     }
-    selectedLeft -= 7.0 * _tabController.index; // << necessary
+    selectedLeft -= 7.0 * _tabController.index;
 
     final selectedIndex = _tabController.index;
     stackTabs.add(
@@ -238,7 +249,6 @@ class _TabScreenState extends State<TabScreen>
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<HomeScreenViewModel>();
-    // Outer container
     return Center(
       child: Container(
         decoration: BoxDecoration(
@@ -269,30 +279,34 @@ class _TabScreenState extends State<TabScreen>
                       dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
-                        setState(() async {
+                        setState(() {
                           _selectedPeriod = value;
-                          _fetchTabData(_tabController.index);
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   case 1:
                     return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
+                      dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   case 2:
                     return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
+                      dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   default:
