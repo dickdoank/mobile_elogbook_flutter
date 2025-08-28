@@ -27,11 +27,11 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
     'Repository',
     'MINI CEX',
   ];
-
+  Map<String, dynamic> grafikDataDasboard = {};
   final List<int> numbers = [0, 0];
 
   final List<String> texts = ["EPA Assessed", "Research Assessed"];
-  Map<String, dynamic> grafikDataDasboard = {};
+
 
   final List<String> iconPathsKonsulen = [
     Assets.icons.coloredEpaCardIcon,
@@ -44,32 +44,54 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  Future<void> fetchGrafikashboardKonsulen(String periodicFilter) async {
-    _isLoading = true;
-    notifyListeners();
-    try {
-      // Simulate a network call or data fetching
+  Future<void> fetchGrafikashboardKonsulen(
+      String period,
+      String showUpChart,
+      ) async {
+       try {
+      _isLoading = true;
+      notifyListeners();
+
       final dashboardRx = DashboarGrafikdKonsulenRx(
-        empty: DasboardGrafikKonseulenResponse(),
+        empty: DasboardGrafikKonseulenResponse.empty(),
         dataFetcher: BehaviorSubject<DasboardGrafikKonseulenResponse>(),
       );
-      final dasboardGrafikKonsulen = await dashboardRx.api
-          .getProcedureLogChartKonsulen(periodicFilter);
-      final responseData = dasboardGrafikKonsulen.data;
-      grafikDataDasboard = responseData?.procedureLogChart!.toJson() ?? {};
-      // buat sementara kita kasih paksa dulu tanpa nilai default null
 
-      _isLoading = false;
-      notifyListeners();
-    } catch (e) {
-      _isLoading = false;
-      notifyListeners();
-      rethrow;
-    }
+      final resp = await dashboardRx.api.getProcedureLogChartKonsulen(
+        periodicFilter: period,
+        showUpChart: showUpChart,
+      );
+      // Ambil node sesuai kunci: 'procedureLogChart' | 'researchChart'
+      final dataNode = (resp.data ?? DashboardChartKonsulenData.empty()).chartByKey(
+        showUpChart,
+      );
+
+      List<String> labels = List<String>.from(dataNode.labels);
+      List<int> values = List<int>.from(dataNode.data);
+
+      // ✅ Fallback agar chart tidak crash ketika kosong / mismatch
+      final bool emptyOrMismatch =
+          labels.isEmpty || values.isEmpty || labels.length != values.length;
+      if (emptyOrMismatch) {
+        labels = const ['-'];
+        values = const [0];
+      }
+      grafikDataDasboard = {'labels': labels, 'data': values};
+       } catch (e) {
+         // Fallback aman saat error
+         grafikDataDasboard = {
+           'labels': const ['-'],
+           'data': const [0],
+         };
+         rethrow;
+       } finally {
+         _isLoading = false;
+         notifyListeners();
+       }
   }
-
   void setSelectedTab(int index) {
     _selectedTab = index;
     notifyListeners();
   }
 }
+

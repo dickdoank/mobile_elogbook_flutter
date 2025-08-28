@@ -47,5 +47,5 @@ final class Endpoints {
   //Konsulen
   //======================//
 
-  static String dashboardKonsulen() => "/konsulen-dashboard";
+  static String dashboardKonsulen() => "konsulen-dashboard";
 }
