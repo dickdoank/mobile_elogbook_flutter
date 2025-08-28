@@ -1,5 +1,7 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+
+import 'package:flutter/cupertino.dart';
+import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/sliding_card.dart';
 
@@ -21,7 +23,6 @@ class HorizontalSlidingCardList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Pastikan jumlah item aman (mengambil minimal dari ketiga list)
     final itemCount = min(icons.length, min(numbers.length, texts.length));
 
     if (itemCount == 0) {
@@ -38,7 +39,6 @@ class HorizontalSlidingCardList extends StatelessWidget {
     } else if (itemCount == 4) {
       cardWidth = (screenWidth / 4) - 18;
     } else {
-      // Fallback untuk jumlah lain (3, >4)
       cardWidth = min(140, (screenWidth / 3) - 20);
     }
 
@@ -59,7 +59,7 @@ class HorizontalSlidingCardList extends StatelessWidget {
             width: cardWidth,
             index: index,
             onTap: () {
-              if (onCardTap != null) onCardTap!(index);
+              nav.toDashboardDetailCard();
             },
           );
         },
