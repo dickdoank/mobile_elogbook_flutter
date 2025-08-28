@@ -24,7 +24,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int selectedTab = 0;
-  String currentPeriod = 'week'; // sinkron dengan UI
+  String currentPeriod = 'week';
 
   String getChartKeyFromTab(int tabIndex) {
     switch (tabIndex) {
