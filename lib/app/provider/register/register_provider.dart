@@ -3,6 +3,7 @@ import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/features/auth/presentation/forgot_password/view_model/forgot_pass_view_model.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
+import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view_model/mini_cex_list_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_detail_view_model.dart';
@@ -19,6 +20,12 @@ var providers = [
   ),
   ChangeNotifierProvider<EpaAssesmentViewModel>(
     create: ((context) => EpaAssesmentViewModel()),
+  ),
+  ChangeNotifierProvider<ResearchDetailViewModel>(
+    create: ((context) => ResearchDetailViewModel()),
+  ),
+  ChangeNotifierProvider<DashboardDetailCardViewModel>(
+    create: ((context) => DashboardDetailCardViewModel()),
   ),
   ChangeNotifierProvider<ResearchDetailViewModel>(
     create: ((context) => ResearchDetailViewModel()),

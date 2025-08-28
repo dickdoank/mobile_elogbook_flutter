@@ -98,10 +98,16 @@ class _HomeScreenBody extends StatelessWidget {
                 HorizontalSlidingCardList(
                   icons:
                       vm.iconPaths
-                          .map((path) => CardIcon.asset(path, isSvg: true))
+                          .map((p) => CardIcon.asset(p, isSvg: true))
                           .toList(),
                   numbers: vm.numbers,
                   texts: vm.texts,
+                  setupIds: vm.setupIdsFromGroup, // ← ambil dari VM
+                  onItemTap: (index, setupId) {
+                    // kalau mau debug:
+                    debugPrint('Tap card $index, setupId=$setupId');
+                    nav.toDashboardDetailCard(setupId: setupId);
+                  },
                 ),
                 SpacerCustom(),
                 CardListSectionKonsulen(
