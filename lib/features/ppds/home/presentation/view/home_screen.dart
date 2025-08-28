@@ -48,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final initialChart = getChartKeyFromTab(selectedTab);
           viewModel.fetchProcedureLogChartData(currentPeriod, initialChart);
+          viewModel.fetchDashboardCards();
         });
         return viewModel;
       },

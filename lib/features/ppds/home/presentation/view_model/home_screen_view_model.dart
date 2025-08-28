@@ -7,6 +7,9 @@ import 'package:urolog/features/ppds/home/model/dashboard_chart_ppds_response.da
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../data/repositories/dashboard_card_pprd_rx.dart';
+import '../../model/dashboard_card_ppds_response.dart';
+
 class HomeScreenViewModel extends ChangeNotifier {
   final String name = appData.read(kKeyName);
   final String roleName = appData.read(kKeyRoleName);
@@ -127,43 +130,66 @@ class HomeScreenViewModel extends ChangeNotifier {
     }
   }
 
-  // Future<void> fetchDashboardData() async {
-  //   try {
-  //     _isLoading = true;
-  //     notifyListeners();
-
-  //     final dashboardRx = DashboardPPDSRx(
-  //       empty: DashboardPpdsResponse(),
-  //       dataFetcher: BehaviorSubject<DashboardPpdsResponse>(),
-  //     );
-
-  //     final dashboardData = await dashboardRx.fetchDashboardData();
-  //     final responseData = dashboardData.data;
-
-  //     datas = [
-  //       responseData?.procedureLogChart?.toJson() ?? {},
-  //       responseData?.researchChart?.toJson() ?? {},
-  //       responseData?.examRequiredChart?.toJson() ?? {},
-  //       responseData?.cardCountGroub?.toJson() ?? {},
-  //     ];
-
-  //     numbers = [
-  //       responseData?.cardCountGroub?.epaAssessed.count ?? 0,
-  //       responseData?.cardCountGroub?.proceduresPerformed.count ?? 0,
-  //       responseData?.cardCountGroub?.researchCompleted.count ?? 0,
-  //       responseData?.cardCountGroub?.competencyReached.count ?? 0,
-  //     ];
-  //     _isLoading = false;
-  //     notifyListeners();
-  //   } catch (e) {
-  //     _isLoading = false;
-  //     notifyListeners();
-  //     rethrow;
-  //   }
-  // }
-
   void setSelectedTab(int index) {
     _selectedTab = index;
     notifyListeners();
+  }
+
+  Future<void> fetchDashboardCards() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final rx = DashboardCardPprdRx(
+        empty: DashboardCardPpdsResponse(),
+        dataFetcher: BehaviorSubject<DashboardCardPpdsResponse>(),
+      );
+
+      final resp = await rx.fetchDashboardData();
+
+      int _toInt(dynamic v) {
+        if (v == null) return 0;
+        if (v is int) return v;
+        if (v is double) return v.toInt();
+        if (v is String) return int.tryParse(v) ?? 0;
+        return 0;
+      }
+
+      final group = resp.data?.cardCountGroub;
+
+      final epaAssessedCount = _toInt(group?.epaAssessed?.count);
+      final proceduresPerformedCount = _toInt(
+        group?.proceduresPerformed?.count,
+      );
+      final researchCompletedCount = _toInt(group?.researchCompleted?.count);
+      final competencyReachedCount = _toInt(group?.competencyReached?.count);
+
+      // Update angka kartu sesuai urutan texts/iconPaths
+      numbers = [
+        epaAssessedCount,
+        proceduresPerformedCount,
+        researchCompletedCount,
+        competencyReachedCount,
+      ];
+
+      // Optional: siapkan map per kartu untuk UI
+      datas = [
+        {'title': texts[0], 'icon': iconPaths[0], 'value': numbers[0]},
+        {'title': texts[1], 'icon': iconPaths[1], 'value': numbers[1]},
+        {'title': texts[2], 'icon': iconPaths[2], 'value': numbers[2]},
+        {'title': texts[3], 'icon': iconPaths[3], 'value': numbers[3]},
+      ];
+    } catch (e) {
+      numbers = [0, 0, 0, 0];
+      datas = [
+        {'title': texts[0], 'icon': iconPaths[0], 'value': 0},
+        {'title': texts[1], 'icon': iconPaths[1], 'value': 0},
+        {'title': texts[2], 'icon': iconPaths[2], 'value': 0},
+        {'title': texts[3], 'icon': iconPaths[3], 'value': 0},
+      ];
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }
