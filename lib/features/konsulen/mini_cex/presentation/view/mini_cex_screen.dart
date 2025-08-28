@@ -446,7 +446,9 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                               top: 0,
                               child: SizedBox(
                                 child: Shimmer.fromColors(
-                                  baseColor: Colors.white.withValues(alpha:0.6),
+                                  baseColor: Colors.white.withValues(
+                                    alpha: 0.6,
+                                  ),
                                   highlightColor: Colors.white,
                                   child: Opacity(
                                     opacity: 1,
@@ -537,7 +539,9 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                         boxShadow: [
                                           BoxShadow(
                                             blurRadius: 5,
-                                            color: Colors.grey.withValues(alpha:0.2),
+                                            color: Colors.grey.withValues(
+                                              alpha: 0.2,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -546,7 +550,7 @@ class _ActiveAssessmentSecreenState extends State<MiniCexScreen> {
                                           backgroundImage: NetworkImage(
                                             user.imageUrl,
                                           ),
-                                          onBackgroundImageError: (_, __) {},
+                                          onBackgroundImageError: (_, _) {},
                                         ),
                                         title: Text(user.name),
                                         subtitle: Column(

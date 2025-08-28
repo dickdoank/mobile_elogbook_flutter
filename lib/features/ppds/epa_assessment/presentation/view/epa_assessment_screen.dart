@@ -494,7 +494,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _groups.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 14),
+                separatorBuilder: (_, _) => const SizedBox(width: 14),
                 itemBuilder: (context, idx) {
                   final g = _groups[idx];
                   final isSelected = _selectedGroupIdx == idx;
@@ -611,7 +611,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                       : ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: _complexityItems.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 10),
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
                         itemBuilder: (context, idx) {
                           final item = _complexityItems[idx];
                           return GestureDetector(
@@ -665,7 +665,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: 4,
-                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
                 itemBuilder: (context, idx) {
                   final labels = [
                     'Limited Participation',

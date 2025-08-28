@@ -15,7 +15,7 @@ final class DashboardPpdsApi {
     required String procedurePeriodicFilter,
     required String researchPeriodicFilter,
     required String examPeriodicFilter,
-    int? tindakan_id,
+    int? tindakanId,
     required bool showCardCount,
   }) async {
     try {
@@ -24,7 +24,7 @@ final class DashboardPpdsApi {
         "procedurePeriodicFilter": procedurePeriodicFilter,
         "researchPeriodicFilter": researchPeriodicFilter,
         "examPeriodicFilter": examPeriodicFilter,
-        "tindakan_id": tindakan_id,
+        "tindakan_id": tindakanId,
         "showCardCount": showCardCount,
       };
       Response response = await postHttp(Endpoints.dashboardPpds(), data);

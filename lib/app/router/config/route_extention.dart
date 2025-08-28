@@ -1,7 +1,5 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
-import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/utils/di.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
 /// Global instance of NavigationService
 final nav = locator<NavigationService>();

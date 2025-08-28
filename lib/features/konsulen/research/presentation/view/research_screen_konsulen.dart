@@ -270,7 +270,7 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                                           backgroundImage: NetworkImage(
                                             user.imageUrl,
                                           ),
-                                          onBackgroundImageError: (_, __) {},
+                                          onBackgroundImageError: (_, _) {},
                                         ),
                                         title: Text(user.name),
                                         subtitle: Column(

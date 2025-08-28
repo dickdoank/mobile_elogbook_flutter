@@ -3,10 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:rxdart/subjects.dart';
-import 'package:urolog/features/ppds/research/data/repositories/create_research_rx.dart';
 import 'package:urolog/features/ppds/research/model/create_research_response_model.dart';
 
 import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';

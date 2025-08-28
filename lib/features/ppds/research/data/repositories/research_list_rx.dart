@@ -1,9 +1,6 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
-import 'package:urolog/database/model/konsulen/konsulen_reqyest_model.dart';
 import 'package:urolog/database/model/research/research_reqeust_model.dart';
-import 'package:urolog/features/ppds/epa_assessment/data/services/konsulen_api.dart';
-import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_response_model.dart';
 import 'package:urolog/features/ppds/research/data/services/research_list_api.dart';
 import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';

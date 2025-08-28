@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 
-import 'package:urolog/features/ppds/mini_cex/model/focus_exam_response_model.dart';
 import 'package:urolog/features/ppds/mini_cex/model/location_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';

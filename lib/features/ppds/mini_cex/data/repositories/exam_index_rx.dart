@@ -1,11 +1,9 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
-import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
 import 'package:urolog/database/model/mini_cex/exam_index_request_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 import '../../model/exam_index_response_model.dart';
-import '../services/division_exam_api.dart';
 import '../services/index_exam_api.dart';
 
 final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {

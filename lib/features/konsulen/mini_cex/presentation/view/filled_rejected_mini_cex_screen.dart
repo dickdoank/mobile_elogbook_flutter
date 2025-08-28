@@ -6,7 +6,6 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
-
 class FilledRejectedMiniCexScreen extends StatefulWidget {
   const FilledRejectedMiniCexScreen({super.key});
 
@@ -15,7 +14,7 @@ class FilledRejectedMiniCexScreen extends StatefulWidget {
       _FilledRejectedMiniCexScreenBodyState();
 }
 
-int _expandedIndex = -1;
+// int _expandedIndex = -1;
 final List<Map<String, String>> gradeOptions = [
   {'value': 'A', 'desc': '85-100: Superior'},
   {'value': 'A-', 'desc': '80-84: Superior'},

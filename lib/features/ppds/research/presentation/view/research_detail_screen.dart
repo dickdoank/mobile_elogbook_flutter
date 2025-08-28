@@ -59,11 +59,11 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
         builder: (context, vm, _) {
           // sinkronkan tanggal ke controller bila data siap
           final d = vm.detail;
-          if (!vm.isLoading && d != null) {
+          if (!vm.isLoading) {
             _dateController.text =
                 d.data.inisiateDate == null
                     ? ''
-                    : DateFormat('yyyy-MM-dd').format(d.data.inisiateDate!);
+                    : DateFormat('yyyy-MM-dd').format(d.data.inisiateDate);
           }
           final canSubmit = !vm.isLoading && d.data.history.isNotEmpty;
           final int activeIdx = nextUndoneIndex(d.data.history); // 0-based
@@ -94,9 +94,6 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                   }
                   if (vm.error != null) {
                     return Center(child: Text('Error: ${vm.error}'));
-                  }
-                  if (d == null) {
-                    return const Center(child: Text('No data'));
                   }
 
                   return SingleChildScrollView(

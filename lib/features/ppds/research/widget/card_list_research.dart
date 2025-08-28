@@ -1,10 +1,6 @@
-import 'dart:convert';
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
 class CardListResearch extends StatelessWidget {
   final List<ResearchListData> items;
@@ -88,7 +84,7 @@ class CardListResearch extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 0.h),
+      separatorBuilder: (_, _) => SizedBox(height: 0.h),
       itemBuilder: (context, idx) {
         final item = items[idx];
 
@@ -159,7 +155,7 @@ class CardListResearch extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                             color: stageColor(
                               item.latestHistoryStageStatusName,
-                            ).withOpacity(0.1),
+                            ).withValues(alpha: 0.1),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -185,22 +181,6 @@ class CardListResearch extends StatelessWidget {
                               ),
                             ],
                           ),
-                        ),
-                        Row(
-                          children: [
-                            IconButton(
-                              icon: const Icon(Icons.edit),
-                              onPressed: () {
-                                // TODO: Edit
-                              },
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.delete_outline),
-                              onPressed: () {
-                                // TODO: Delete
-                              },
-                            ),
-                          ],
                         ),
                       ],
                     ),

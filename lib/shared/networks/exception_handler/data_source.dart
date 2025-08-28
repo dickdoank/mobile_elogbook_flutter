@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:urolog/shared/networks/exception_handler/error_response.dart';
 
-
 enum DataSource {
   SUCCESS,
   NO_CONTENT,
@@ -19,7 +18,7 @@ enum DataSource {
   SEND_TIMEOUT,
   CACHE_ERROR,
   NO_INTERNET_CONNECTION,
-  DEFAULT
+  DEFAULT,
 }
 
 extension DataSourceExtension on DataSource {
@@ -38,23 +37,31 @@ extension DataSourceExtension on DataSource {
       case DataSource.NOT_FOUND:
         return Failure(ResponseCode.NOT_FOUND, ResponseMessage.NOT_FOUND);
       case DataSource.INTERNAL_SERVER_ERROR:
-        return Failure(ResponseCode.INTERNAL_SERVER_ERROR,
-            ResponseMessage.INTERNAL_SERVER_ERROR);
+        return Failure(
+          ResponseCode.INTERNAL_SERVER_ERROR,
+          ResponseMessage.INTERNAL_SERVER_ERROR,
+        );
       case DataSource.CONNECT_TIMEOUT:
         return Failure(
-            ResponseCode.CONNECT_TIMEOUT, ResponseMessage.CONNECT_TIMEOUT);
+          ResponseCode.CONNECT_TIMEOUT,
+          ResponseMessage.CONNECT_TIMEOUT,
+        );
       case DataSource.CANCEL:
         return Failure(ResponseCode.CANCEL, ResponseMessage.CANCEL);
       case DataSource.RECIEVE_TIMEOUT:
         return Failure(
-            ResponseCode.RECIEVE_TIMEOUT, ResponseMessage.RECIEVE_TIMEOUT);
+          ResponseCode.RECIEVE_TIMEOUT,
+          ResponseMessage.RECIEVE_TIMEOUT,
+        );
       case DataSource.SEND_TIMEOUT:
         return Failure(ResponseCode.SEND_TIMEOUT, ResponseMessage.SEND_TIMEOUT);
       case DataSource.CACHE_ERROR:
         return Failure(ResponseCode.CACHE_ERROR, ResponseMessage.CACHE_ERROR);
       case DataSource.NO_INTERNET_CONNECTION:
-        return Failure(ResponseCode.NO_INTERNET_CONNECTION,
-            ResponseMessage.NO_INTERNET_CONNECTION);
+        return Failure(
+          ResponseCode.NO_INTERNET_CONNECTION,
+          ResponseMessage.NO_INTERNET_CONNECTION,
+        );
       case DataSource.DEFAULT:
         return Failure(ResponseCode.DEFAULT, ResponseMessage.DEFAULT);
     }
@@ -79,11 +86,9 @@ final class ErrorHandler implements Exception {
 
   ErrorHandler.handle(dynamic error) {
     if (error is DioException) {
-      // dio error so its an error from response of the API or from dio itself
       failure = _handleError(error);
     } else {
       log(error.toString());
-      // default error
       failure = DataSource.DEFAULT.getFailure();
     }
   }
@@ -100,8 +105,10 @@ final class ErrorHandler implements Exception {
         if (error.response != null &&
             error.response?.statusCode != null &&
             error.response?.statusMessage != null) {
-          return Failure(error.response?.statusCode ?? 0,
-              error.response?.statusMessage ?? "");
+          return Failure(
+            error.response?.statusCode ?? 0,
+            error.response?.statusMessage ?? "",
+          );
         } else {
           return DataSource.DEFAULT.getFailure();
         }

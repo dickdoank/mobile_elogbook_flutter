@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:rxdart/streams.dart';
 import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
 
-import 'package:urolog/database/model/procedure/level_of_complexity_request_model.dart';
 
 import 'package:urolog/features/ppds/mini_cex/model/division_exam_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';

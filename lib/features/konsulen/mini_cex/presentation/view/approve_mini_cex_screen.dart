@@ -18,7 +18,7 @@ class ApproveMiniCexScreen extends StatefulWidget {
   State<ApproveMiniCexScreen> createState() => _ApproveMiniCexScreenBodyState();
 }
 
-int _expandedIndex = -1;
+// int _expandedIndex = -1;
 final List<String> overallScoreOptions = [
   'A',
   'A-',

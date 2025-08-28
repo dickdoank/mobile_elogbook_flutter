@@ -377,7 +377,7 @@ class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: 3,
-                            separatorBuilder: (_, __) => SizedBox(width: 10),
+                            separatorBuilder: (_, _) => SizedBox(width: 10),
                             itemBuilder: (context, idx) {
                               final labels = ['Simple', 'Moderate', 'Complex'];
                               final isSelected = _selectedComplexity == idx;

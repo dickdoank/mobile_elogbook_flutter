@@ -44,7 +44,7 @@ class _CardListAccordionSectionState extends State<CardListAccordionSection> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: widget.items.length,
-          separatorBuilder: (_, __) => SizedBox(height: 6.h),
+          separatorBuilder: (_, _) => SizedBox(height: 6.h),
           itemBuilder: (context, idx) {
             final text = widget.items[idx];
             final isExpanded = expandedIndex == idx;

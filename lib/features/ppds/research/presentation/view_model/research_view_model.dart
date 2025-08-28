@@ -1,9 +1,7 @@
 // features/ppds/research/presentation/view_model/research_view_model.dart
 import 'package:flutter/foundation.dart';
-import 'package:rxdart/subjects.dart';
 import 'package:urolog/features/ppds/research/data/services/research_list_api.dart';
 import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
-import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 import '../../../../../database/model/research/research_reqeust_model.dart';
 import '../../../../../app/constants/app_constants.dart';
@@ -28,10 +26,10 @@ class ResearchViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final dynamic _authId = await appData.read(kKeyUserID); // user.id
-      final dynamic _mhsId = await appData.read('kKeyMahasiswaID');
+      final dynamic authId = await appData.read(kKeyUserID); // user.id
+      final dynamic mhsId = await appData.read('kKeyMahasiswaID');
       final int? authUserId =
-          (_authId is int) ? _authId : int.tryParse('$_authId');
+          (authId is int) ? authId : int.tryParse('$authId');
 
       final keyName = 'mahasiswa.user.id';
       final keyValueId = authUserId.toString();

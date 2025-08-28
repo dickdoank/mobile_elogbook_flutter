@@ -18,7 +18,7 @@ class ApproveEpaAssessmentFeedbackScreen extends StatefulWidget {
       _ApproveEpaAssessmentFeedbackScreenBodyState();
 }
 
-int _selectedComplexity = 0;
+// int _selectedComplexity = 0;
 
 final entrustmentLevels = [
   {
@@ -48,7 +48,7 @@ final entrustmentLevels = [
   },
 ];
 
-String? _selectedEntrustmentLevel;
+// String? _selectedEntrustmentLevel;
 
 class _ApproveEpaAssessmentFeedbackScreenBodyState
     extends State<ApproveEpaAssessmentFeedbackScreen> {
@@ -664,79 +664,79 @@ class _ApproveEpaAssessmentFeedbackScreenBodyState
     );
   }
 
-  void _showConfirmationDialog() {
-    showDialog(
-      context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Confirmation', textAlign: TextAlign.center),
-            content: const Text(
-              'Are you sure you want to submit?',
-              textAlign: TextAlign.center,
-            ),
-            actionsAlignment:
-                MainAxisAlignment.center, // Center the buttons too (optional)
-            actions: [
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.all(10),
-                  backgroundColor: const Color(0xFF9E9E9E),
-                  foregroundColor: Colors.black,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                ),
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.all(10),
-                  backgroundColor: const Color(0xFF084287),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _showSuccessDialog();
-                },
-                child: const Text('Completed', style: TextStyle(fontSize: 16)),
-              ),
-            ],
-          ),
-    );
-  }
+  // void _showConfirmationDialog() {
+  //   showDialog(
+  //     context: context,
+  //     builder:
+  //         (context) => AlertDialog(
+  //           title: const Text('Confirmation', textAlign: TextAlign.center),
+  //           content: const Text(
+  //             'Are you sure you want to submit?',
+  //             textAlign: TextAlign.center,
+  //           ),
+  //           actionsAlignment:
+  //               MainAxisAlignment.center, // Center the buttons too (optional)
+  //           actions: [
+  //             ElevatedButton(
+  //               style: ElevatedButton.styleFrom(
+  //                 padding: const EdgeInsets.all(10),
+  //                 backgroundColor: const Color(0xFF9E9E9E),
+  //                 foregroundColor: Colors.black,
+  //                 elevation: 0,
+  //                 shape: RoundedRectangleBorder(
+  //                   borderRadius: BorderRadius.circular(50),
+  //                 ),
+  //               ),
+  //               onPressed: () => Navigator.of(context).pop(),
+  //               child: const Text('Cancel'),
+  //             ),
+  //             ElevatedButton(
+  //               style: ElevatedButton.styleFrom(
+  //                 padding: const EdgeInsets.all(10),
+  //                 backgroundColor: const Color(0xFF084287),
+  //                 foregroundColor: Colors.white,
+  //                 elevation: 0,
+  //                 shape: RoundedRectangleBorder(
+  //                   borderRadius: BorderRadius.circular(50),
+  //                 ),
+  //               ),
+  //               onPressed: () {
+  //                 Navigator.of(context).pop();
+  //                 _showSuccessDialog();
+  //               },
+  //               child: const Text('Completed', style: TextStyle(fontSize: 16)),
+  //             ),
+  //           ],
+  //         ),
+  //   );
+  // }
 
-  void _showSuccessDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (context) => AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Icon(Icons.check_circle, color: Colors.green, size: 64),
-                SizedBox(height: 16),
-                Text(
-                  'Submission Successful!',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 16),
-                Text('Redirecting to home...', style: TextStyle(fontSize: 14)),
-              ],
-            ),
-          ),
-    );
-    Future.delayed(Duration(seconds: 2), () {
-      if (mounted) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
-    });
-  }
+  // void _showSuccessDialog() {
+  //   showDialog(
+  //     context: context,
+  //     barrierDismissible: false,
+  //     builder:
+  //         (context) => AlertDialog(
+  //           content: Column(
+  //             mainAxisSize: MainAxisSize.min,
+  //             crossAxisAlignment: CrossAxisAlignment.center,
+  //             children: [
+  //               Icon(Icons.check_circle, color: Colors.green, size: 64),
+  //               SizedBox(height: 16),
+  //               Text(
+  //                 'Submission Successful!',
+  //                 style: TextStyle(fontWeight: FontWeight.bold),
+  //               ),
+  //               SizedBox(height: 16),
+  //               Text('Redirecting to home...', style: TextStyle(fontSize: 14)),
+  //             ],
+  //           ),
+  //         ),
+  //   );
+  //   Future.delayed(Duration(seconds: 2), () {
+  //     if (mounted) {
+  //       Navigator.of(context).popUntil((route) => route.isFirst);
+  //     }
+  //   });
+  // }
 }

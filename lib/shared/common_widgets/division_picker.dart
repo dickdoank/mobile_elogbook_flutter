@@ -58,7 +58,6 @@ class _DivisionPickerState extends State<DivisionPicker> {
     });
 
     try {
-      // TODO: Replace with your actual API call
       // Simulating a response delay
       await Future.delayed(Duration(seconds: 1));
       // Replace this mock list with real API data

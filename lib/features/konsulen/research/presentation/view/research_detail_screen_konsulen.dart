@@ -451,7 +451,7 @@ class _ResearchDetailScreenKonsulenState
                               onTap: () async {
                                 if (datum.history[i].statusId != '12') {
                                   final descController = TextEditingController(
-                                    text: datum.history[i].status.name ?? '',
+                                    text: datum.history[i].status.name,
                                   );
                                   final freeTextController =
                                       TextEditingController();

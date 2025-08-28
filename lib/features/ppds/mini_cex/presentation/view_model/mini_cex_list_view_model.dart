@@ -331,9 +331,9 @@ class MiniCexListViewModel extends ChangeNotifier {
       _examError = null;
       notifyListeners();
 
-      final dynamic _authId = appData.read(kKeyUserID); // user.id
+      final dynamic authId = appData.read(kKeyUserID); // user.id
       final int? authUserId =
-          (_authId is int) ? _authId : int.tryParse('$_authId');
+          (authId is int) ? authId : int.tryParse('$authId');
 
       final keyName = 'mahasiswa.user.id';
       final keyValueId = (authUserId ?? 0).toString();

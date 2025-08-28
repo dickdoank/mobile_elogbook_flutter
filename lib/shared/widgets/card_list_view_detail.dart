@@ -99,7 +99,7 @@ class CardListViewDetail extends StatelessWidget {
       // Prevent nested scrolling, let parent scroll
       padding: EdgeInsets.only(bottom: bottomPadding),
       itemCount: 3,
-      separatorBuilder: (_, __) => SizedBox(height: 1.h),
+      separatorBuilder: (_, _) => SizedBox(height: 1.h),
       itemBuilder: (context, idx) {
         return InkWell(
           borderRadius: BorderRadius.circular(12),
