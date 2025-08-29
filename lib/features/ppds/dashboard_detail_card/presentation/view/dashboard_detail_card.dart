@@ -108,15 +108,18 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                         child: Text('Tidak ada data untuk ditampilkan'),
                       ),
                     )
-                    : SingleChildScrollView(
+                    : Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 16.w,
                         vertical: 0.h,
                       ),
+                      // =======================
+                      // Tidak ada SingleChildScrollView di sini
+                      // =======================
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          // Kartu chart
+                          // Kartu chart (bagian atas: statis)
                           Card(
                             child: Center(
                               child: Column(
@@ -166,11 +169,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                             );
                                           },
                                         ),
-                                        Expanded(
+                                        const Expanded(
                                           child: Center(
                                             child: Text(
                                               'Grafik Tindakan',
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -298,7 +301,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     ),
                                   ),
 
-                                  // Chart
+                                  // Chart (tetap bisa scroll horizontal)
                                   Container(
                                     margin: const EdgeInsets.only(
                                       top: 10,
@@ -382,8 +385,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                   PointMark(
                                                     color: ColorEncode(
                                                       variable: 'group',
-                                                      values:
-                                                          safeColors, // <--- pakai safeColors juga di sini
+                                                      values: safeColors,
                                                     ),
                                                   ),
                                                 ],
@@ -548,9 +550,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                               ),
                             ),
                           ),
+
                           const SizedBox(height: 12),
 
-                          // List history (dibuat dari labels + datasets)
+                          // Header "All History" (statis)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),
                             child: Row(
@@ -573,50 +576,54 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                               ],
                             ),
                           ),
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: filtered.length,
-                            itemBuilder: (context, idx) {
-                              final item = filtered[idx];
-                              final proc = item['procedure']?.toString() ?? '-';
-                              final grp = item['group']?.toString() ?? '-';
-                              final pts = item['totalPoints'] as num? ?? 0;
 
-                              final isDone = pts > 0;
+                          // ==========================
+                          // HANYA HISTORY YANG SCROLL
+                          // ==========================
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: filtered.length,
+                              itemBuilder: (context, idx) {
+                                final item = filtered[idx];
+                                final proc =
+                                    item['procedure']?.toString() ?? '-';
+                                final grp = item['group']?.toString() ?? '-';
+                                final pts = item['totalPoints'] as num? ?? 0;
 
-                              return Card(
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                  side: BorderSide(color: Colors.grey.shade300),
-                                ),
-                                elevation: 0,
-                                child: Container(
-                                  padding: const EdgeInsets.all(14),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              grp,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 12,
-                                                color: Colors.grey,
+                                final isDone = pts > 0;
+
+                                return Card(
+                                  margin: const EdgeInsets.symmetric(
+                                    vertical: 5,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                    side: BorderSide(
+                                      color: Colors.grey.shade300,
+                                    ),
+                                  ),
+                                  elevation: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(14),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                grp,
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 12,
+                                                  color: Colors.grey,
+                                                ),
                                               ),
-                                            ),
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    vertical: 2.0,
-                                                  ),
-                                              child: Text(
+                                              const SizedBox(height: 2),
+                                              Text(
                                                 proc,
                                                 style: const TextStyle(
                                                   fontSize: 15,
@@ -624,55 +631,55 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                   color: Color(0xFF084287),
                                                 ),
                                               ),
-                                            ),
-                                            Text(
-                                              'Points: $pts',
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.black54,
+                                              Text(
+                                                'Points: $pts',
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  color: Colors.black54,
+                                                ),
                                               ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(width: 14),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            isDone
-                                                ? Icons.check_circle
-                                                : Icons.cancel,
-                                            color:
-                                                isDone
-                                                    ? Colors.green
-                                                    : Colors.red[400],
-                                            size: 26,
+                                            ],
                                           ),
-                                          const SizedBox(height: 8),
-                                          Text(
-                                            isDone
-                                                ? "Already rated"
-                                                : "Not yet rated",
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              isDone
+                                                  ? Icons.check_circle
+                                                  : Icons.cancel,
                                               color:
                                                   isDone
                                                       ? Colors.green
                                                       : Colors.red[400],
-                                              fontSize: 11,
+                                              size: 26,
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                            const SizedBox(height: 8),
+                                            Text(
+                                              isDone
+                                                  ? "Already rated"
+                                                  : "Not yet rated",
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color:
+                                                    isDone
+                                                        ? Colors.green
+                                                        : Colors.red[400],
+                                                fontSize: 11,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
                         ],
                       ),
