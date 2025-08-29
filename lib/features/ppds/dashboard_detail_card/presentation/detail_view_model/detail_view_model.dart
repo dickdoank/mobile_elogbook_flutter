@@ -1,4 +1,4 @@
-// detail_view_model.dart
+// detail_view_model_konsulen.dart
 import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
 

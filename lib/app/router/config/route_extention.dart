@@ -65,5 +65,8 @@ extension NavHelpers on NavigationService {
   void toFilledApprovedMiniCexKonsulen() =>
       pushNamed('filled_mini_cex_list_konsulent');
 
+  void toDashboardDetailCardKonsulen({int? setupId}) =>
+      pushNamedWithExtra('dashboard_detail_card_konsulen', extra: setupId);
+
   void goBack() => pop();
 }
