@@ -51,6 +51,7 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
        try {
       _isLoading = true;
       notifyListeners();
+      debugPrint("➡️ Request Body: {periodicFilter: $period, showUpChart: $showUpChart}");
 
       final dashboardRx = DashboarGrafikdKonsulenRx(
         empty: DasboardGrafikKonseulenResponse.empty(),
@@ -61,6 +62,9 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
         periodicFilter: period,
         showUpChart: showUpChart,
       );
+
+      debugPrint("✅ [Dashboard] Response berhasil diterima");
+      debugPrint("📊 Response Data: ${resp.toJson()}");
       // Ambil node sesuai kunci: 'procedureLogChart' | 'researchChart'
       final dataNode = (resp.data ?? DashboardChartKonsulenData.empty()).chartByKey(
         showUpChart,

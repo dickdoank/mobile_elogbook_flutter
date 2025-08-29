@@ -88,42 +88,42 @@ class DashboardChartKonsulenData {
   );
 
   DashboardChartKonsulenData copyWith({
-    DashboardChartLogResponseKonsulen? procedureLogChartKonsulen,
-    DashboardChartLogResponseKonsulen? researchChartKonsulen,
+    DashboardChartLogResponseKonsulen? procedureLogChart,
+    DashboardChartLogResponseKonsulen? researchChart,
   }) =>
       DashboardChartKonsulenData(
-        procedureLogChart: procedureLogChartKonsulen ?? this.procedureLogChart,
-        researchChart: researchChartKonsulen ?? this.researchChart,
+        procedureLogChart: procedureLogChart ?? this.procedureLogChart,
+        researchChart: researchChart ?? this.researchChart,
       );
 
   factory DashboardChartKonsulenData.fromJson(Map<String, dynamic> json) =>
       DashboardChartKonsulenData(
-        procedureLogChart: json["procedureLogChartKonsulen"] == null
+        procedureLogChart: json["procedureLogChart"] == null
             ? DashboardChartLogResponseKonsulen.empty()
             : DashboardChartLogResponseKonsulen.fromJson(
-          json["procedureLogChartKonsulen"]
+          json["procedureLogChart"]
           as Map<String, dynamic>,
         ),
-        researchChart: json["researchChartKonsulen"] == null
+        researchChart: json["researchChart"] == null
             ? DashboardChartLogResponseKonsulen.empty()
             : DashboardChartLogResponseKonsulen.fromJson(
-          json["researchChartKonsulen"]
+          json["researchChart"]
           as Map<String, dynamic>,
         ),
       );
 
   Map<String, dynamic> toJson() => {
-    "procedureLogChartKonsulen": procedureLogChart.toJson(),
-    "researchChartKonsulen": researchChart.toJson(),
+    "procedureLogChart": procedureLogChart.toJson(),
+    "researchChart": researchChart.toJson(),
   };
 
   /// Helper untuk ambil chart berdasarkan key API
   /// key valid: 'procedureLogChartKonsulen' | 'researchChartKonsulen'
   DashboardChartLogResponseKonsulen chartByKey(String key) {
     switch (key) {
-      case 'procedureLogChartKonsulen':
+      case 'procedureLogChart':
         return procedureLogChart;
-      case 'researchChartKonsulen':
+      case 'researchChart':
         return researchChart;
       default:
         return DashboardChartLogResponseKonsulen.empty();
