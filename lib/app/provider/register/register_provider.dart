@@ -8,6 +8,8 @@ import 'package:urolog/features/ppds/mini_cex/presentation/view_model/mini_cex_l
 import 'package:urolog/features/ppds/research/presentation/view_model/research_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_view_model.dart';
 
+import '../../../features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
+
 var providers = [
   ChangeNotifierProvider<CurrentData>(create: ((context) => CurrentData())),
 
@@ -32,4 +34,8 @@ var providers = [
   ChangeNotifierProvider<ForgotPassViewModel>(
     create: ((context) => ForgotPassViewModel()),
   ),
+  ChangeNotifierProvider<HomeScreenKonsulenViewModel>(
+    create: ((context) => HomeScreenKonsulenViewModel()),
+  ),
+
 ];
