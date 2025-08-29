@@ -44,12 +44,12 @@ class HomeRoute {
 
       GoRoute(
         path: '/dashboard_detail_card',
-        name: 'dashboard_detail_card', // Added name
+        name: 'dashboard_detail_card',
         builder: (context, state) {
-          return DashboardDetailCardScreen();
+          final setupId = state.extra as int;
+          return DashboardDetailCardScreen(setupId: setupId);
         },
       ),
-
       GoRoute(
         path: '/epa_konsulen',
         name: 'epa_konsulen', // Added name

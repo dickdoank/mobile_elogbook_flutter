@@ -26,7 +26,9 @@ final class Endpoints {
   static String researchList() => 'research';
   static String setupIndexResearch() => 'setup/index';
   static String createResearch() => 'research/create';
+  static String dashboardCard() => 'ppds-dashboard/card';
   static String researchDetail() => 'research/show';
+  static String cardPpdsDetail() => 'ppds-dashboard/card-detail';
   static String researchUpdate() => 'research/history/update';
   static String createMiniCex() => 'ujian/create';
   static String focusExam() => 'focus-ujian';

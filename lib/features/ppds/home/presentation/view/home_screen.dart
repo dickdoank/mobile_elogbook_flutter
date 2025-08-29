@@ -24,7 +24,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int selectedTab = 0;
-  String currentPeriod = 'week'; // sinkron dengan UI
+  String currentPeriod = 'week';
 
   String getChartKeyFromTab(int tabIndex) {
     switch (tabIndex) {
@@ -48,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final initialChart = getChartKeyFromTab(selectedTab);
           viewModel.fetchProcedureLogChartData(currentPeriod, initialChart);
+          viewModel.fetchDashboardCards();
         });
         return viewModel;
       },
@@ -97,10 +98,16 @@ class _HomeScreenBody extends StatelessWidget {
                 HorizontalSlidingCardList(
                   icons:
                       vm.iconPaths
-                          .map((path) => CardIcon.asset(path, isSvg: true))
+                          .map((p) => CardIcon.asset(p, isSvg: true))
                           .toList(),
                   numbers: vm.numbers,
                   texts: vm.texts,
+                  setupIds: vm.setupIdsFromGroup, // ← ambil dari VM
+                  onItemTap: (index, setupId) {
+                    // kalau mau debug:
+                    debugPrint('Tap card $index, setupId=$setupId');
+                    nav.toDashboardDetailCard(setupId: setupId);
+                  },
                 ),
                 SpacerCustom(),
                 CardListSectionKonsulen(
