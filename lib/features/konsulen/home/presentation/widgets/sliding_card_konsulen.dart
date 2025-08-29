@@ -41,28 +41,28 @@ class SlidingCardKonsulen extends StatelessWidget {
       iconWidget = SizedBox.shrink();
     }
 
-    final Gradient defaultBgGradient = LinearGradient(
-      colors: [
-        index == 0
-            ? AppColors.mainBlueColor
-            : index == 1
-            ? AppColors.mainYellowColor
-            : index == 2
-            ? AppColors.mainGreenColor
-            : AppColors.mainPurpleColor,
-        index == 0
-            ? AppColors.mainBlueSecondColor.withOpacity(0.7)
-            : index == 1
-            ? AppColors.mainYellowSecondColor.withOpacity(0.7)
-            : index == 2
-            ? AppColors.mainGreenSecondColor.withOpacity(0.7)
-            : AppColors.mainPurpleSecondColor.withOpacity(0.7),
-      ],
-      begin: Alignment.bottomLeft,
-      end: Alignment.topRight,
-    );
+    // final Gradient defaultBgGradient = LinearGradient(
+    //   colors: [
+    //     index == 0
+    //         ? AppColors.mainBlueColor
+    //         : index == 1
+    //         ? AppColors.mainYellowColor
+    //         : index == 2
+    //         ? AppColors.mainGreenColor
+    //         : AppColors.mainPurpleColor,
+    //     index == 0
+    //         ? AppColors.mainBlueSecondColor.withValues(alpha: 0.7)
+    //         : index == 1
+    //         ? AppColors.mainYellowSecondColor.withValues(alpha: 0.7)
+    //         : index == 2
+    //         ? AppColors.mainGreenSecondColor.withValues(alpha: 0.7)
+    //         : AppColors.mainPurpleSecondColor.withValues(alpha: 0.7),
+    //   ],
+    //   begin: Alignment.bottomLeft,
+    //   end: Alignment.topRight,
+    // );
 
-    final Gradient usedBgGradient = backgroundIconGradient ?? defaultBgGradient;
+    // final Gradient usedBgGradient = backgroundIconGradient ?? defaultBgGradient;
 
     return InkWell(
       onTap: onTap,

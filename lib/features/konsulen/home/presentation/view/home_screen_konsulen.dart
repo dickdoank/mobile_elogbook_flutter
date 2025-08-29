@@ -13,25 +13,48 @@ import 'package:urolog/shared/common_widgets/title_text.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 
-class HomeScreenKonsulen extends StatelessWidget {
+class HomeScreenKonsulen extends StatefulWidget {
   const HomeScreenKonsulen({super.key});
+
+  @override
+  State<StatefulWidget> createState() => _HomeScreenKonsulenState();
+}
+
+class _HomeScreenKonsulenState extends State<HomeScreenKonsulen> {
+  int selectedTab = 0;
+  String currentPeriod = 'week'; // sinkron dengan UI
+
+  String getChartKeyFromTab(int tabIndex) {
+    switch (tabIndex) {
+      case 0:
+        return 'procedureLogChart';
+      case 1:
+        return 'researchChart';
+      default:
+        return 'procedureLogChart';
+    }
+    }
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) {
         final viewModel = HomeScreenKonsulenViewModel();
+        // Fetch dashboard data ketika screen dibuat
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchGrafikashboardKonsulen('week');
+          final initialChart = getChartKeyFromTab(selectedTab);
+          viewModel.fetchGrafikashboardKonsulen(currentPeriod,initialChart);
         });
         return viewModel;
       },
       child: const _HomeScreenKonsulenBody(),
     );
+    // TODO: implement build
+    throw UnimplementedError();
   }
 }
 
-class DetailScreen extends StatelessWidget {
+/*class DetailScreen extends StatelessWidget {
   final String itemText;
   const DetailScreen({super.key, required this.itemText});
 
@@ -42,7 +65,7 @@ class DetailScreen extends StatelessWidget {
       body: Center(child: Text('Tapped item: $itemText')),
     );
   }
-}
+}*/
 
 class _HomeScreenKonsulenBody extends StatelessWidget {
   const _HomeScreenKonsulenBody();

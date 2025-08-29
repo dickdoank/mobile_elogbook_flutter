@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:urolog/database/model/research/create_research_request_model.dart';
 import 'package:urolog/database/model/research/research_update_request_model.dart';
 import 'package:urolog/features/ppds/research/model/research_update_response_model.dart'
     hide Response;

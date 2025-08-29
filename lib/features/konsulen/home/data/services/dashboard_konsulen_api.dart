@@ -11,12 +11,13 @@ final class DashboardKonsulenApi {
       DashboardKonsulenApi._internal();
   static DashboardKonsulenApi get instance => _singleton;
 
-  Future<DasboardGrafikKonseulenResponse> getProcedureLogChartKonsulen([
+  Future<DasboardGrafikKonseulenResponse> getProcedureLogChartKonsulen({
     String? periodicFilter,
-  ]) async {
+    String? showUpChart,
+  }) async {
     try {
       dynamic data = {
-        "showUpChart": "procedureLogChart",
+        "showUpChart": showUpChart,
         "periodicFilter": periodicFilter ?? 'week',
       };
 

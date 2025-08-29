@@ -345,7 +345,7 @@ class _FilledEpaScreenState extends State<FilledEpaScreen> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: _groups.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 14),
+                    separatorBuilder: (_, _) => const SizedBox(width: 14),
                     itemBuilder: (context, idx) {
                       final g = _groups[idx];
                       final isSelected = _selectedGroupIdx == idx;
@@ -431,7 +431,7 @@ class _FilledEpaScreenState extends State<FilledEpaScreen> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: 3,
-                      separatorBuilder: (_, __) => SizedBox(width: 10),
+                      separatorBuilder: (_, _) => SizedBox(width: 10),
                       itemBuilder: (context, idx) {
                         final labels = ['Simple', 'Moderate', 'Complex'];
                         return Card(
@@ -483,7 +483,7 @@ class _FilledEpaScreenState extends State<FilledEpaScreen> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: 4,
-                      separatorBuilder: (_, __) => SizedBox(width: 10),
+                      separatorBuilder: (_, _) => SizedBox(width: 10),
                       itemBuilder: (context, idx) {
                         final labels = [
                           'Limited Participation',

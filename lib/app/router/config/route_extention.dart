@@ -1,7 +1,5 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
-import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/utils/di.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 
 /// Global instance of NavigationService
 final nav = locator<NavigationService>();
@@ -17,7 +15,8 @@ extension NavHelpers on NavigationService {
   void toMiniEx() => pushNamed('miniex');
   void toEPA() => pushNamed('epa_assessment');
   void toResearch() => pushNamed('research');
-  void toDashboardDetailCard() => pushNamed('dashboard_detail_card');
+  void toDashboardDetailCard({int? setupId}) =>
+      pushNamedWithExtra('dashboard_detail_card', extra: setupId);
   void toEpaKonsulen() => pushNamed('epa_konsulen');
   void toEpaProcedureLog() => pushNamed('epa_procedure_log');
   void toEpaActiveAssessment() => pushNamed('epa_assessment_active');

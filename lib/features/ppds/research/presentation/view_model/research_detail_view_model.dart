@@ -2,12 +2,9 @@
 
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/database/model/research/research_detail_request_model.dart';
 import 'package:urolog/features/ppds/research/data/services/research_detail_api.dart';
 import 'package:urolog/features/ppds/research/model/research_detail_response_model.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
-import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
 import 'package:urolog/database/model/research/setup_index_request_model.dart';

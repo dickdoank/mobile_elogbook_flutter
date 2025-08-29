@@ -2,16 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/subjects.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
-import 'package:urolog/database/model/mini_cex/exam_index_request_model.dart';
-import 'package:urolog/features/ppds/mini_cex/data/services/division_exam_api.dart';
-import 'package:urolog/features/ppds/mini_cex/data/services/focus_exam_api.dart';
-import 'package:urolog/features/ppds/mini_cex/data/services/index_exam_api.dart';
-import 'package:urolog/features/ppds/mini_cex/data/services/location_api.dart';
-import 'package:urolog/features/ppds/mini_cex/data/services/patient_type_api.dart';
-import 'dart:developer' as developer;
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/custom_picker_api.dart';
@@ -19,19 +11,10 @@ import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
-import '../../../../../app/constants/app_constants.dart';
-import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
 import '../../../../../database/model/mini_cex/create_exam_request_model.dart';
 import '../../../../../database/model/mini_cex/rating_mini_cex_request_model.dart';
-import '../../../../../utils/di.dart';
 import '../../../../auth/model/login_response_model.dart';
-import '../../../epa_assessment/data/repositories/level_of_complexity_rx.dart';
-import '../../../epa_assessment/data/services/konsulen_api.dart';
 import '../../../epa_assessment/model/level_of_complexity_response_model.dart';
-import '../../data/repositories/create_mini_cex_rx.dart';
-import '../../data/services/rating_mini_cex_api.dart';
-import '../../model/create_mini_cex_response_model.dart'
-    show CreateMiniCexResponseModel;
 import '../../model/exam_index_response_model.dart';
 import '../../model/rating_mini_cex_response_model.dart';
 import '../view_model/mini_cex_list_view_model.dart';
@@ -60,7 +43,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       TextEditingController();
   final TextEditingController ageController = TextEditingController();
 
-  int _satisfaction = 0;
+  final int _satisfaction = 0;
   final _formKey = GlobalKey<FormState>();
   final TextEditingController patientNameController = TextEditingController();
   final TextEditingController genderSearchController = TextEditingController();
@@ -79,8 +62,8 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   ExamIndexResponseModel? examResponse;
   DateTime? _selectedDate;
   String? _selectedGenderCode;
-  int _selectedComplexity = 0;
-  int _examTotal = 0;
+  final int _selectedComplexity = 0;
+  final int _examTotal = 0;
   bool? check2 = false;
   bool _isSubmitting = false;
   int? _selectedKonsulenId;
@@ -90,17 +73,17 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   int? _selectedLocationId;
 
   // Date and time pick
-  Future<void> _pickDate() async {
-    DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2022),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) {
-      dateController.text = DateFormat('yyyy-MM-dd').format(picked);
-    }
-  }
+  // Future<void> _pickDate() async {
+  //   DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: DateTime.now(),
+  //     firstDate: DateTime(2022),
+  //     lastDate: DateTime(2100),
+  //   );
+  //   if (picked != null) {
+  //     dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+  //   }
+  // }
 
   Future<void> _pickTime() async {
     TimeOfDay? picked = await showTimePicker(
@@ -112,18 +95,18 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     }
   }
 
-  List<CustomPickerApi> _itemsLocation = [];
-  bool _loadingLocation = true;
+  final List<CustomPickerApi> _itemsLocation = [];
+  final bool _loadingLocation = true;
   String? _errorLocation;
   CustomPickerApi? _selectedLocation;
 
-  List<CustomPickerApi> _itemsFocus = [];
-  bool _loadingFocus = true;
+  final List<CustomPickerApi> _itemsFocus = [];
+  final bool _loadingFocus = true;
   String? _errorFocus;
   CustomPickerApi? _selectedFocus;
 
-  List<CustomPickerApi> _itemsGender = [];
-  bool _loadingGender = true;
+  final List<CustomPickerApi> _itemsGender = [];
+  final bool _loadingGender = true;
   String? _errorGender;
   CustomPickerApi? _selectedGender;
 
@@ -260,13 +243,13 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
     }
   }
 
-  void _safeSnack(String msg) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final messenger = ScaffoldMessenger.maybeOf(context);
-      messenger?.showSnackBar(SnackBar(content: Text(msg)));
-    });
-  }
+  // void _safeSnack(String msg) {
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     if (!mounted) return;
+  //     final messenger = ScaffoldMessenger.maybeOf(context);
+  //     messenger?.showSnackBar(SnackBar(content: Text(msg)));
+  //   });
+  // }
 
   Future<void> _loadExamIndex() async {
     final vm = context.read<MiniCexListViewModel>();

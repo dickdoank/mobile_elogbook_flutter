@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
-import 'package:urolog/features/ppds/research/model/research_response_index.dart';
 import 'package:urolog/features/ppds/research/widget/card_list_research.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_view_model.dart';

@@ -34,7 +34,7 @@ class CardListViewMain extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       // Prevent nested scrolling, let parent scroll
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: 6.h),
+      separatorBuilder: (_, _) => SizedBox(height: 6.h),
       itemBuilder: (context, idx) {
         final text = items[idx];
         return Material(

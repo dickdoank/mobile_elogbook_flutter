@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
@@ -18,7 +17,7 @@ final class DashboardPPDSRx extends RxResponseInt<DashboardPpdsResponse> {
         procedurePeriodicFilter: 'month',
         researchPeriodicFilter: 'month',
         examPeriodicFilter: 'month',
-        tindakan_id: null,
+        tindakanId: null,
         showCardCount: true,
       );
       return await handleSuccessWithReturn(data);

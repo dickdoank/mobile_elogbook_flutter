@@ -1,5 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:urolog/features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/period_tab_bar.dart';
+
+import '../../../../../utils/helper_methods.dart';
+import 'graphic_bar_chart_konsulen.dart';
 
 class TabScreenKonsulen extends StatefulWidget {
   final int selectedTab;
@@ -19,6 +26,8 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   String _selectedPeriod = 'Week';
+  Map<String, dynamic> grafikDataDasboard = {};
+  Map<String, List<Map<String, dynamic>>> dataMap = {};
 
   final List<String> tabs = ['Procedure Log', 'Research'];
   final List<Color> tabColors = [
@@ -59,7 +68,43 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
     // Example: API call (consider using async/await)
     // final result = await YourApi.getTabData(tab: tabs[tabIndex]);
     // setState(() { /* use result */ });
-    print("API call for tab $tabIndex: ${tabs[tabIndex]}");
+    final showUpChart = switch (tabIndex) {
+      0 => 'procedureLogChart',
+      1 => 'researchChart',
+      _ => 'procedureLogChart',
+    };
+
+    // 2) period dari UI (Week/Month/Year -> week/month/year)
+    final period = _selectedPeriod.toLowerCase();
+
+    // 3) panggil VM
+    final vm = context.read<HomeScreenKonsulenViewModel>();
+    await vm.fetchGrafikashboardKonsulen(period, showUpChart);
+
+    if (!mounted) return;
+
+    // 4) mapping hasil ke data chart + handle empty
+    final resp = vm.grafikDataDasboard; // {'labels': [...], 'data': [...]}
+
+    // gunakan var agar bisa difallback
+    var labels = (resp['labels'] as List?) ?? const [];
+    var values = (resp['data'] as List?) ?? const [];
+
+    // ✅ fallback agar graphic tidak crash saat kosong / mismatch
+    if (labels.isEmpty || values.isEmpty || labels.length != values.length) {
+      labels = const ['-'];
+      values = const [0];
+    }
+    final parsed = transformToGraphicData(values, labels);
+    setState(() {
+      dataMap = {
+        _selectedPeriod: parsed,
+      }; // contoh: {'Week': [{'x':..., 'y':...}, ...]}
+    });
+
+    log(
+      'Tab $tabIndex | showUpChart=$showUpChart | period=$period | labels=${labels.length} | values=${values.length}',
+    );
   }
 
   @override
@@ -67,6 +112,7 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
     super.didUpdateWidget(oldWidget);
     if (widget.selectedTab != _tabController.index) {
       _tabController.index = widget.selectedTab;
+      _fetchTabData(_tabController.index);
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
   }
@@ -198,6 +244,7 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
   @override
   Widget build(BuildContext context) {
     // Outer container
+    final vm = context.watch<HomeScreenKonsulenViewModel>();
     return Center(
       child: Container(
         decoration: BoxDecoration(
@@ -223,57 +270,39 @@ class _TabScreenKonsulenState extends State<TabScreenKonsulen>
               builder: (context) {
                 switch (widget.selectedTab) {
                   case 0:
-                    return GraphicBarSectionKonsulen(
+                    return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
-                      dataByPeriod: const {
-                        'Week': [
-                          {'x': 'Mon', 'y': 10},
-                          {'x': 'Tue', 'y': 20},
-                          {'x': 'Wed', 'y': 30},
-                          {'x': 'Thu', 'y': 40},
-                          {'x': 'Fri', 'y': 50},
-                        ],
-                      },
+                      dataByPeriod: dataMap,
+                      isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   case 1:
-                    return GraphicBarSectionKonsulen(
+                    return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
-                      dataByPeriod: const {
-                        'Week': [
-                          {'x': 'Mon', 'y': 10},
-                          {'x': 'Tue', 'y': 20},
-                          {'x': 'Wed', 'y': 30},
-                          {'x': 'Thu', 'y': 40},
-                          {'x': 'Fri', 'y': 50},
-                        ],
-                      },
+                      dataByPeriod: dataMap,
+                      isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   case 2:
-                    return GraphicBarSectionKonsulen(
+                    return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
-                      dataByPeriod: const {
-                        'Week': [
-                          {'x': 'Mon', 'y': 10},
-                          {'x': 'Tue', 'y': 20},
-                          {'x': 'Wed', 'y': 30},
-                          {'x': 'Thu', 'y': 40},
-                          {'x': 'Fri', 'y': 50},
-                        ],
-                      },
+                      dataByPeriod: dataMap,
+                      isLoading: vm.isLoading,
                       onPeriodChanged: (String value) {
                         setState(() {
                           _selectedPeriod = value;
                         });
+                        _fetchTabData(_tabController.index);
                       },
                     );
                   default:

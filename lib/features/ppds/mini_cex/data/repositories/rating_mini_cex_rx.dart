@@ -1,17 +1,13 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
-import 'package:urolog/database/model/mini_cex/division_exam_request_model.dart';
 import 'package:urolog/database/model/mini_cex/rating_mini_cex_request_model.dart';
 
-import 'package:urolog/database/model/procedure/level_of_complexity_request_model.dart';
 import 'package:urolog/features/ppds/mini_cex/data/services/rating_mini_cex_api.dart';
 
-import 'package:urolog/features/ppds/mini_cex/model/division_exam_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
 import '../../model/rating_mini_cex_response_model.dart';
-import '../services/division_exam_api.dart';
 
 final class RatingMiniCexRx extends RxResponseInt<RatingMiniCexResponseModel> {
   final api = RatingMiniCexApi.instance;

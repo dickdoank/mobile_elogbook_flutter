@@ -87,6 +87,7 @@ Color statuscolor(StatusType status, String statusCode) {
 String language(String languageKey) {
   late String language;
 
+  // ignore: prefer_typing_uninitialized_variables
   var kKeyFrench;
   switch (languageKey) {
     case kKeyEnglish:
@@ -101,24 +102,8 @@ String language(String languageKey) {
   return language;
 }
 
-// Future<String?> networkImageToBase64(String imageUrl) async {
-//   http.Response response = await http.get(Uri.parse(imageUrl));
-//   final bytes = response.bodyBytes;
-//   // ignore: unnecessary_null_comparison
-//   return (bytes != null ? base64Encode(bytes) : null);
-// }
-
 Future<void> setInitValue() async {
   await appData.writeIfNull(kKeyIsLoggedIn, false);
-
-  // appData.writeIfNull(kKeyLanguage, kKeyPortuguese);
-  // appData.writeIfNull(kKeyCountryCode, countriesCode[kKeyPortuguese]);
-  // appData.writeIfNull(kKeySelectedLocation, false);
-  //lisbon
-  // appData.writeIfNull(kKeySelectedLat, 38.74631383626653);
-  // appData.writeIfNull(kKeySelectedLng, -9.130169921874991);
-  //codemen
-
   var deviceInfo = DeviceInfoPlugin();
   if (Platform.isIOS) {
     var iosDeviceInfo = await deviceInfo.iosInfo;
@@ -221,20 +206,6 @@ void showMaterialDialog(BuildContext context) {
   );
 }
 
-// void rotation() {
-//   SystemChrome.setSystemUIOverlayStyle(
-//     const SystemUiOverlayStyle(
-//       statusBarColor: Colors.transparent,
-//       statusBarIconBrightness: Brightness.dark,
-//     ),
-//   );
-//
-//   SystemChrome.setPreferredOrientations([
-//     DeviceOrientation.portraitUp,
-//     DeviceOrientation.portraitDown,
-//   ]);
-// }
-//
 
 void rotation() {
   // Hide both system navigation bar and status bar, enable immersive mode

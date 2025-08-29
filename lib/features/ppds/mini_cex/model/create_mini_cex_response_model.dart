@@ -153,7 +153,7 @@ class CreateMiniCexData {
   factory CreateMiniCexData.fromJson(Map<String, dynamic>? json) {
     if (json == null) return CreateMiniCexData.empty();
 
-    List<dynamic> _ls(dynamic v) => (v is List) ? v : const [];
+    List<dynamic> ls(dynamic v) => (v is List) ? v : const [];
 
     return CreateMiniCexData(
       pelatihanMahasiswaId: (json['pelatihan_mahasiswa_id'] ?? 0) as int,
@@ -184,13 +184,13 @@ class CreateMiniCexData {
         json['notificationResult'] as Map<String, dynamic>?,
       ),
       levelOfComplexity:
-          _ls(json['level_of_complexity'])
+          ls(json['level_of_complexity'])
               .map(
                 (e) => LevelOfComplexity.fromJson(e as Map<String, dynamic>?),
               )
               .toList(),
       satisfying:
-          _ls(json['satisfying'])
+          ls(json['satisfying'])
               .map(
                 (e) => LevelOfComplexity.fromJson(e as Map<String, dynamic>?),
               )
@@ -207,7 +207,7 @@ class CreateMiniCexData {
         json['departement'] as Map<String, dynamic>?,
       ),
       focus: Departement.fromJson(json['focus'] as Map<String, dynamic>?),
-      penilaian: List<dynamic>.from(_ls(json['penilaian'])),
+      penilaian: List<dynamic>.from(ls(json['penilaian'])),
     );
   }
 

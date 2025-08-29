@@ -354,13 +354,13 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                 Navigator.of(context).pop();
                                 _showSuccessDialog();
                               },
-                              child: Text("Submit"),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFF003366),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
+                              child: Text("Submit"),
                             ),
                           ),
                         ],
