@@ -44,7 +44,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return ChangeNotifierProvider(
       create: (_) {
         final viewModel = HomeScreenViewModel();
-        // Fetch dashboard data ketika screen dibuat
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final initialChart = getChartKeyFromTab(selectedTab);
           viewModel.fetchProcedureLogChartData(currentPeriod, initialChart);
@@ -69,12 +68,14 @@ class _HomeScreenBody extends StatelessWidget {
       body: SafeArea(
         child: Container(
           color: Colors.white,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // ======= BAGIAN FIXED (TIDAK SCROLL) =======
                 LogoRow(imagePath: Assets.images.urologLogo.path),
-                SpacerCustom(),
+                const SpacerCustom(),
                 CardHeader(
                   profileImage: Icons.home,
                   name: vm.name,
@@ -85,100 +86,110 @@ class _HomeScreenBody extends StatelessWidget {
                     nav.toNotification();
                   },
                 ),
-                TitleText(
-                  text: AppLocalization.of(context)!.translate("dashboard"),
-                  fontWeight: FontWeight.bold,
-                ),
-                SpacerCustom(),
-                TabScreen(
-                  selectedTab: vm.selectedTab,
-                  onTabChanged: vm.setSelectedTab,
-                ),
-                SpacerCustom(),
-                HorizontalSlidingCardList(
-                  icons:
-                      vm.iconPaths
-                          .map((p) => CardIcon.asset(p, isSvg: true))
-                          .toList(),
-                  numbers: vm.numbers,
-                  texts: vm.texts,
-                  setupIds: vm.setupIdsFromGroup, // ← ambil dari VM
-                  onItemTap: (index, setupId) {
-                    // kalau mau debug:
-                    debugPrint('Tap card $index, setupId=$setupId');
-                    nav.toDashboardDetailCard(setupId: setupId);
-                  },
-                ),
-                SpacerCustom(),
-                CardListSectionKonsulen(
-                  items: vm.cardListItems,
-                  iconBuilder: (index) {
-                    switch (index) {
-                      case 0:
-                        return Assets.icons.newEpaIcon;
-                      case 1:
-                        return Assets.icons.newResearchIcon;
-                      case 2:
-                        return Assets.icons.newRepositoryIcon;
-                      case 3:
-                        return Assets.icons.newMinicexIcon;
-                      default:
-                        return Assets.icons.newEpaIcon;
-                    }
-                  },
-                  iconColorBuilder: (index) {
-                    switch (index) {
-                      case 0:
-                        return AppColors.mainBlueSecondColor;
-                      case 1:
-                        return AppColors.mainGreenSecondColor;
-                      case 2:
-                        return AppColors.mainYellowSecondColor;
-                      case 3:
-                        return AppColors.mainPurpleSecondColor;
-                      default:
-                        return AppColors.mainBlueSecondColor;
-                    }
-                  },
-                  iconGradientColorBuilder: (index) {
-                    switch (index) {
-                      case 0:
-                        return AppColors.mainBlueThirdColor;
-                      case 1:
-                        return AppColors.mainGreenThirdColor;
-                      case 2:
-                        return AppColors.mainYellowThirdColor;
-                      case 3:
-                        return AppColors.mainPurpleThirdColor;
-                      default:
-                        return AppColors.mainBlueThirdColor;
-                    }
-                  },
-                  cardColorBuilder: (index) {
-                    switch (index) {
-                      case 0:
-                        return AppColors.mainBlueColor;
-                      case 1:
-                        return AppColors.mainGreenColor;
-                      case 2:
-                        return AppColors.mainYellowColor;
-                      case 3:
-                        return AppColors.mainPurpleColor;
-                      default:
-                        return AppColors.mainBlueColor;
-                    }
-                  },
-                  onItemTap: (index, text) {
-                    if (index == 0) {
-                      nav.toEpaProcedureLog();
-                    } else if (index == 1) {
-                      nav.toResearchList();
-                    } else if (index == 2) {
-                      nav.toRepository();
-                    } else if (index == 3) {
-                      nav.toMiniCexList();
-                    }
-                  },
+
+                // ======= BAGIAN SCROLL (DARI SINI KE BAWAH) =======
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.only(top: 0.h, bottom: 12.h),
+                    children: [
+                      TitleText(
+                        text: AppLocalization.of(
+                          context,
+                        )!.translate("dashboard"),
+                        fontWeight: FontWeight.bold,
+                      ),
+                      const SpacerCustom(),
+                      TabScreen(
+                        selectedTab: vm.selectedTab,
+                        onTabChanged: vm.setSelectedTab,
+                      ),
+                      const SpacerCustom(),
+                      HorizontalSlidingCardList(
+                        icons:
+                            vm.iconPaths
+                                .map((p) => CardIcon.asset(p, isSvg: true))
+                                .toList(),
+                        numbers: vm.numbers,
+                        texts: vm.texts,
+                        setupIds: vm.setupIdsFromGroup,
+                        onItemTap: (index, setupId) {
+                          debugPrint('Tap card $index, setupId=$setupId');
+                          nav.toDashboardDetailCard(setupId: setupId);
+                        },
+                      ),
+                      const SpacerCustom(),
+                      CardListSectionKonsulen(
+                        items: vm.cardListItems,
+                        iconBuilder: (index) {
+                          switch (index) {
+                            case 0:
+                              return Assets.icons.newEpaIcon;
+                            case 1:
+                              return Assets.icons.newResearchIcon;
+                            case 2:
+                              return Assets.icons.newRepositoryIcon;
+                            case 3:
+                              return Assets.icons.newMinicexIcon;
+                            default:
+                              return Assets.icons.newEpaIcon;
+                          }
+                        },
+                        iconColorBuilder: (index) {
+                          switch (index) {
+                            case 0:
+                              return AppColors.mainBlueSecondColor;
+                            case 1:
+                              return AppColors.mainGreenSecondColor;
+                            case 2:
+                              return AppColors.mainYellowSecondColor;
+                            case 3:
+                              return AppColors.mainPurpleSecondColor;
+                            default:
+                              return AppColors.mainBlueSecondColor;
+                          }
+                        },
+                        iconGradientColorBuilder: (index) {
+                          switch (index) {
+                            case 0:
+                              return AppColors.mainBlueThirdColor;
+                            case 1:
+                              return AppColors.mainGreenThirdColor;
+                            case 2:
+                              return AppColors.mainYellowThirdColor;
+                            case 3:
+                              return AppColors.mainPurpleThirdColor;
+                            default:
+                              return AppColors.mainBlueThirdColor;
+                          }
+                        },
+                        cardColorBuilder: (index) {
+                          switch (index) {
+                            case 0:
+                              return AppColors.mainBlueColor;
+                            case 1:
+                              return AppColors.mainGreenColor;
+                            case 2:
+                              return AppColors.mainYellowColor;
+                            case 3:
+                              return AppColors.mainPurpleColor;
+                            default:
+                              return AppColors.mainBlueColor;
+                          }
+                        },
+                        onItemTap: (index, text) {
+                          if (index == 0) {
+                            nav.toEpaProcedureLog();
+                          } else if (index == 1) {
+                            nav.toResearchList();
+                          } else if (index == 2) {
+                            nav.toRepository();
+                          } else if (index == 3) {
+                            nav.toMiniCexList();
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
