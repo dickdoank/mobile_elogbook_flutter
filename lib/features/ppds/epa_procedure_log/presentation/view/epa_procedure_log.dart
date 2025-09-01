@@ -1,12 +1,17 @@
+// lib/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
+
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/shared/widgets/card_list_view_main.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
+
+import 'package:urolog/database/model/epa_assesment/status_log_request_model.dart';
+
+import '../view_model/epa_proccedure_log_view_model.dart';
 
 class EpaProcedureLog extends StatelessWidget {
   const EpaProcedureLog({super.key});
@@ -15,12 +20,22 @@ class EpaProcedureLog extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) {
-        final viewModel = HomeScreenViewModel();
-        // Fetch dashboard data when screen is created
+        final vm = StatusLogViewModel();
+
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('week', '');
+          vm.fetch(
+            StatusLogRequestModel(
+              filterData: true,
+              keyName: "category|type",
+              keyOperator: "=|=",
+              keyValue: "Log Praktik|Praktik",
+              orderBy: "id",
+              orderType: "asc",
+            ),
+          );
         });
-        return viewModel;
+
+        return vm;
       },
       child: const _EpaProcedureLogBody(),
     );
@@ -32,56 +47,82 @@ class _EpaProcedureLogBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<HomeScreenViewModel>();
+    final vm = context.watch<StatusLogViewModel>();
+
+    // Ambil list item dari response -> dijadikan List<String> untuk CardListViewMain
+    final items =
+        vm.response.data?.map((e) {
+          // prioritas nama; kalau null fallback ke "type - category" atau "-"
+          final name = e.name?.trim();
+          if (name != null && name.isNotEmpty) return name;
+          final t = e.type?.trim() ?? '';
+          final c = e.category?.trim() ?? '';
+          final combined = [t, c].where((s) => s.isNotEmpty).join(' - ');
+          return combined.isEmpty ? '-' : combined;
+        }).toList() ??
+        const <String>[];
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'EPA Procedure Log',
-        onBackPressed: () {
-          // Custom back action or fallback to Navigator.pop()
-          Navigator.of(context).pop();
-        },
+        onBackPressed: () => Navigator.of(context).pop(),
       ),
 
       body: Container(
         color: Colors.white,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-          child: Column(
-            children: [
-              CardListViewMain(
-                items: vm.procedureLogListItems,
-                cardColorBuilder: (index) {
-                  // Example: alternate colors by index
-                  if (index == 0) {
-                    return Color(0xFFFFF1C7); // default color
-                  } else if (index == 1) {
-                    return Color(0xFFBCDDFF);
-                  } else if (index == 2) {
-                    return Color(0xFFE3E5E7);
-                  } else {
-                    return Color(0xFFE3E5E7); // fallback color
-                  }
-                },
-                onItemTap: (index, text) {
-                  log('Tapped on $text at index $index');
-                  if (index == 0) {
-                    // Navigate to the Epa Active Assessment screen
-                    nav.toEpaActiveAssessment();
-                  } else if (index == 1) {
-                    // Handle other taps if necessary
-                    nav.toCompletedAssessment();
-                  } else if (index == 2) {
-                    nav.toExpiredAssessment();
-                  }
+        child:
+            vm.isLoading
+                ? const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: CircularProgressIndicator(),
+                  ),
+                )
+                : (items.isEmpty
+                    ? const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Text('Tidak ada data untuk ditampilkan'),
+                      ),
+                    )
+                    : SingleChildScrollView(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 0.h,
+                      ),
+                      child: Column(
+                        children: [
+                          CardListViewMain(
+                            items: items,
+                            cardColorBuilder: (index) {
+                              // tetap mempertahankan logika warna aslinya
+                              if (index == 0) {
+                                return const Color(0xFFFFF1C7);
+                              } else if (index == 1) {
+                                return const Color(0xFFBCDDFF);
+                              } else if (index == 2) {
+                                return const Color(0xFFE3E5E7);
+                              } else {
+                                return const Color(0xFFE3E5E7);
+                              }
+                            },
+                            onItemTap: (index, text) {
+                              log('Tapped on $text at index $index');
 
-                  // Add your dynamic logic here (navigation, state update, etc.)
-                },
-              ),
-            ],
-          ),
-        ),
+                              // pertahankan navigasi lama
+                              if (index == 0) {
+                                nav.toEpaActiveAssessment();
+                              } else if (index == 1) {
+                                nav.toCompletedAssessment();
+                              } else if (index == 2) {
+                                nav.toExpiredAssessment();
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    )),
       ),
     );
   }
