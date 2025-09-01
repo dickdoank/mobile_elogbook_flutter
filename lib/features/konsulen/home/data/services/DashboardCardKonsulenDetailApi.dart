@@ -13,15 +13,18 @@ final class DashboardCardKonsulenDetailApi {
   static final DashboardCardKonsulenDetailApi _singleton = DashboardCardKonsulenDetailApi._internal();
   static DashboardCardKonsulenDetailApi get instance => _singleton;
 
-  Future<DashboardCardKonsulenDetailResponse> call(DashboardCardKonsulenDetailRequestModel request) async {
+  Future<DashboardCardKonsulenDetailResponse> call(
+      DashboardCardPpdsDetailRequestModel requestData)
+  async {
     try {
-      final response = await postHttp(
-        Endpoints.cardKonsulenDetail(),
-        data: request.toJson(),
-      );
+      final data = requestData.toJson();
+      print(">>> [REQ BODY] $data");
+      Response response = await postHttp(Endpoints.cardKonsulenDetail(), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return DashboardCardKonsulenDetailResponse.fromJson(response.data);
+        var data = DashboardCardKonsulenDetailResponse.fromJson(response.data);
+
+        return data;
       } else {
         throw DataSource.DEFAULT.getFailure();
       }

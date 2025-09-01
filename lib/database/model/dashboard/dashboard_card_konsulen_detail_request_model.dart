@@ -1,20 +1,22 @@
-class DashboardCardKonsulenDetailRequestModel {
+class DashboardCardPpdsDetailRequestModel {
   final int setupId;
   final bool showHistory;
   final int historySize;
-  final int filterHistoryId;
+  final int? filterHistoryId; // opsional
 
-  DashboardCardKonsulenDetailRequestModel({
+  DashboardCardPpdsDetailRequestModel({
     required this.setupId,
     this.showHistory = true,
     this.historySize = 10,
-    this.filterHistoryId = 0,
+    this.filterHistoryId,
   });
 
-  Map<String, dynamic> toJson() => {
-    "setup_id": setupId,
-    "showHistory": showHistory,
-    "historySize": historySize,
-    "filterHistoryId": filterHistoryId,
-  };
+  Map<String, dynamic> toJson() {
+    return {
+      "setup_id": setupId,
+      "showHistory": showHistory,
+      "historySize": historySize,
+      if (filterHistoryId != null) "filterHistoryId": filterHistoryId,
+    };
+  }
 }

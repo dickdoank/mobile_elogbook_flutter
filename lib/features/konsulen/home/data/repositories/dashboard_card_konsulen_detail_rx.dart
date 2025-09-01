@@ -21,9 +21,19 @@ final class DashboardCardKonsulenDetailRx
   ValueStream<DashboardCardKonsulenDetailResponse> get getDetailStream =>
       dataFetcher.stream;
 
-  Future<DashboardCardKonsulenDetailResponse> call({required int setupId}) async {
+  Future<DashboardCardKonsulenDetailResponse> call({
+    required int setupId,
+    bool showHistory = false,
+    int historySize = 10,
+    int? filterHistoryId,
+    }) async {
     try {
-      final req = DashboardCardKonsulenDetailRequestModel(setupId: setupId); // 👈 pakai request konsulen
+      final req = DashboardCardPpdsDetailRequestModel(
+        setupId: setupId,
+        showHistory: showHistory,
+        historySize: historySize,
+        filterHistoryId: filterHistoryId,
+      ); // 👈 pakai request konsulen
       final data = await api.call(req);
       return await handleSuccessWithReturn(data);
     } catch (error) {

@@ -146,22 +146,13 @@ class HomeRoute {
         name: 'dashboard_detail_card_konsulen',
         builder: (context, state) {
           final setupId = state.extra as int;
-          return ChangeNotifierProvider(
-            create: (_) => DashboardDetailCardViewModelKonsulen(
-              request: DashboardCardKonsulenDetailRequestModel(
-                setupId: setupId,
-                showHistory: true,
-                historySize: 10,
-                filterHistoryId: 100,
-              ), setupId: setupId,
-            ),
-            child: DashboardDetailCardScreenKonsulen(setupId: setupId),
-          );
+          return DashboardDetailCardScreenKonsulen(setupId: setupId);
         },
       ),
     ];
   }
 }
+
 
 // goNavigation(BuildContext context) => context.go("/navigation");
 // goNotification(BuildContext context) => context.pushNamed("notification");
