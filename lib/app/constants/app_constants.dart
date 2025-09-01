@@ -97,6 +97,7 @@ const String kGoogle = 'google';
 const String kKeyEnglish = 'en';
 const String kKeyBahasa = 'id';
 const String kKeyFirstName = 'first_name';
+const String kKeyStudentId = 'mahasiswa_id';
 const String kKeyLastName = 'lst_name';
 const String kKeyDeviceID = 'device_id';
 const String kKeyUserID = 'user_id';
