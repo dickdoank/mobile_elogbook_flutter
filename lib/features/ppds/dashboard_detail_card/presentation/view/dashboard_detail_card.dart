@@ -5,7 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:graphic/graphic.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/procedure_response_model.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
+
+import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
+import '../../../home/model/dashboard_card_ppds_detail_response.dart';
 
 Map<String, Color> getGroupColorMap(
   List<Map<String, dynamic>> chartData,
@@ -36,40 +40,67 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
   String? selectedProcedure;
   static const double kChartPixelPerProcedure = 60;
 
+  // untuk filterHistoryId
+  int? _selectedProcedureId;
+  String? _selectedProcedureName;
+
   @override
   void initState() {
     super.initState();
-    // Panggil API detail card
+    // load awal + history aktif
     Future.microtask(() {
       final vm = context.read<DashboardDetailCardViewModel>();
-      vm.fetchDashboardCardDetail(widget.setupId);
+      vm.fetchDashboardCardDetail(
+        widget.setupId,
+        showHistory: true,
+        historySize: 6,
+      );
     });
   }
 
-  // Semua procedure unik dari rows
+  // map nama prosedur -> id (dari master)
+  int? _findProcedureIdByName(List<ProcedurLogData> items, String? name) {
+    if (name == null || name.isEmpty) return null;
+    for (final d in items) {
+      if ((d.nama ?? '') == name) return d.id;
+    }
+    return null;
+  }
+
+  // daftar prosedur unik dari rows chart
   List<String> _allProcedures(List<Map<String, dynamic>> rows) {
     final procedures = {for (var item in rows) item['procedure'] as String};
     final procList = procedures.toList()..sort();
     return procList;
   }
 
-  // Filter berdasar selectedProcedure
+  // filter lokal utk chart
   List<Map<String, dynamic>> _filteredRows(List<Map<String, dynamic>> rows) {
     if (selectedProcedure == null) return rows;
     return rows.where((e) => e['procedure'] == selectedProcedure).toList();
   }
 
-  // Width chart dinamis
+  // width chart dinamis
   double _chartWidth(List<Map<String, dynamic>> rows) {
     final procs = {for (var item in rows) item['procedure'] as String};
     return (procs.length * kChartPixelPerProcedure).toDouble().clamp(350, 2000);
   }
 
+  String _fmtDate(DateTime? dt) {
+    if (dt == null) return '-';
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<DashboardDetailCardViewModel>();
+    final epaVm = context.watch<EpaAssesmentViewModel?>();
+    // master prosedur (untuk ambil id)
+    final procedureMaster =
+        epaVm?.procedures?.data ?? const <ProcedurLogData>[];
 
-    // === PENTING: pakai rows dari VM ===
+    // rows untuk chart dari ViewModel
     final rows = vm.chartRows;
     final filtered = _filteredRows(rows);
 
@@ -85,6 +116,9 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
             : (groupColorMap.values.length == 1
                 ? [groupColorMap.values.first, groupColorMap.values.first]
                 : groupColorMap.values.toList());
+
+    // ambil history dari response
+    final histories = vm.resp?.data?.history ?? const <DetailCardHistory>[];
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -108,7 +142,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                         child: Text('Tidak ada data untuk ditampilkan'),
                       ),
                     )
-                    : SingleChildScrollView(
+                    : Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 16.w,
                         vertical: 0.h,
@@ -116,7 +150,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          // Kartu chart
+                          // ===== Kartu Chart =====
                           Card(
                             child: Center(
                               child: Column(
@@ -147,8 +181,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                       'Informasi Grafik',
                                                     ),
                                                     content: const Text(
-                                                      'Grafik menampilkan total poin/angka per prosedur '
-                                                      'berdasarkan kelompok (dataset).',
+                                                      'Grafik menampilkan total poin/angka per prosedur berdasarkan kelompok (dataset).',
                                                     ),
                                                     actions: [
                                                       TextButton(
@@ -166,11 +199,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                             );
                                           },
                                         ),
-                                        Expanded(
+                                        const Expanded(
                                           child: Center(
                                             child: Text(
                                               'Grafik Tindakan',
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -259,7 +292,15 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                               const SizedBox(
                                                                 width: 10,
                                                               ),
-                                                              Text(proc),
+                                                              Expanded(
+                                                                child: Text(
+                                                                  proc,
+                                                                  maxLines: 1,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                ),
+                                                              ),
                                                             ],
                                                           ),
                                                           onPressed:
@@ -272,9 +313,30 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                     ],
                                                   ),
                                             );
+
+                                            // set pilihan & panggil ulang API utk history
                                             setState(() {
                                               selectedProcedure = result;
+                                              _selectedProcedureName = result;
+                                              _selectedProcedureId =
+                                                  _findProcedureIdByName(
+                                                    procedureMaster,
+                                                    result,
+                                                  );
                                             });
+
+                                            final vm =
+                                                context
+                                                    .read<
+                                                      DashboardDetailCardViewModel
+                                                    >();
+                                            await vm.fetchDashboardCardDetail(
+                                              widget.setupId,
+                                              showHistory: true,
+                                              historySize: 6,
+                                              filterHistoryId:
+                                                  _selectedProcedureId,
+                                            );
                                           },
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
@@ -298,7 +360,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     ),
                                   ),
 
-                                  // Chart
+                                  // Chart (scroll horizontal)
                                   Container(
                                     margin: const EdgeInsets.only(
                                       top: 10,
@@ -310,7 +372,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        // Y axis custom (kiri)
+                                        // custom Y axis
                                         Container(
                                           width: 38,
                                           height: 180,
@@ -324,7 +386,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                             ),
                                           ),
                                         ),
-                                        // Chart scroll horizontal
+                                        // chart
                                         Expanded(
                                           child: SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
@@ -382,85 +444,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                   PointMark(
                                                     color: ColorEncode(
                                                       variable: 'group',
-                                                      values:
-                                                          safeColors, // <--- pakai safeColors juga di sini
+                                                      values: safeColors,
                                                     ),
                                                   ),
                                                 ],
                                                 axes: [Defaults.horizontalAxis],
-                                                selections: {
-                                                  'tooltipMouse':
-                                                      PointSelection(
-                                                        on: {GestureType.hover},
-                                                        devices: {
-                                                          PointerDeviceKind
-                                                              .mouse,
-                                                        },
-                                                      ),
-                                                  'groupMouse': PointSelection(
-                                                    on: {GestureType.hover},
-                                                    variable: 'group',
-                                                    devices: {
-                                                      PointerDeviceKind.mouse,
-                                                    },
-                                                  ),
-                                                  'tooltipTouch': PointSelection(
-                                                    on: {
-                                                      GestureType.scaleUpdate,
-                                                      GestureType.tapDown,
-                                                      GestureType
-                                                          .longPressMoveUpdate,
-                                                    },
-                                                    devices: {
-                                                      PointerDeviceKind.touch,
-                                                    },
-                                                  ),
-                                                  'groupTouch': PointSelection(
-                                                    on: {
-                                                      GestureType.scaleUpdate,
-                                                      GestureType.tapDown,
-                                                      GestureType
-                                                          .longPressMoveUpdate,
-                                                    },
-                                                    variable: 'group',
-                                                    devices: {
-                                                      PointerDeviceKind.touch,
-                                                    },
-                                                  ),
-                                                },
-                                                tooltip: TooltipGuide(
-                                                  selections: {
-                                                    'tooltipTouch',
-                                                    'tooltipMouse',
-                                                  },
-                                                  followPointer: [true, true],
-                                                  align: Alignment.topLeft,
-                                                  mark: 0,
-                                                  variables: [
-                                                    'procedure',
-                                                    'group',
-                                                    'totalPoints',
-                                                  ],
-                                                ),
-                                                crosshair: CrosshairGuide(
-                                                  selections: {
-                                                    'tooltipTouch',
-                                                    'tooltipMouse',
-                                                  },
-                                                  styles: [
-                                                    PaintStyle(
-                                                      strokeColor: const Color(
-                                                        0xffbfbfbf,
-                                                      ),
-                                                    ),
-                                                    PaintStyle(
-                                                      strokeColor: const Color(
-                                                        0x00bfbfbf,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                  followPointer: [true, false],
-                                                ),
                                               ),
                                             ),
                                           ),
@@ -548,9 +536,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                               ),
                             ),
                           ),
+
                           const SizedBox(height: 12),
 
-                          // List history (dibuat dari labels + datasets)
+                          // ===== Header "All History" =====
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),
                             child: Row(
@@ -566,113 +555,161 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 _FilterButton(
                                   current: selectedProcedure,
                                   allProcedures: allProcedures,
-                                  onPick: (val) {
-                                    setState(() => selectedProcedure = val);
+                                  onPick: (val) async {
+                                    setState(() {
+                                      selectedProcedure = val;
+                                      _selectedProcedureName = val;
+                                      _selectedProcedureId =
+                                          _findProcedureIdByName(
+                                            procedureMaster,
+                                            val,
+                                          );
+                                    });
+                                    // panggil ulang detail card utk filter history
+                                    final vm =
+                                        context
+                                            .read<
+                                              DashboardDetailCardViewModel
+                                            >();
+                                    await vm.fetchDashboardCardDetail(
+                                      widget.setupId,
+                                      showHistory: true,
+                                      historySize: 6,
+                                      filterHistoryId: _selectedProcedureId,
+                                    );
                                   },
                                 ),
                               ],
                             ),
                           ),
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: filtered.length,
-                            itemBuilder: (context, idx) {
-                              final item = filtered[idx];
-                              final proc = item['procedure']?.toString() ?? '-';
-                              final grp = item['group']?.toString() ?? '-';
-                              final pts = item['totalPoints'] as num? ?? 0;
 
-                              final isDone = pts > 0;
+                          // ===== LIST HISTORY (scroll) =====
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: histories.length,
+                              itemBuilder: (context, idx) {
+                                final h = histories[idx];
 
-                              return Card(
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                  side: BorderSide(color: Colors.grey.shade300),
-                                ),
-                                elevation: 0,
-                                child: Container(
-                                  padding: const EdgeInsets.all(14),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              grp,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 12,
-                                                color: Colors.grey,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    vertical: 2.0,
-                                                  ),
-                                              child: Text(
-                                                proc,
+                                final dateStr = _fmtDate(h.inisiateDate);
+                                final title = h.title ?? '-';
+                                final doctor = h.konsulenNama ?? '-';
+
+                                return Card(
+                                  margin: const EdgeInsets.symmetric(
+                                    vertical: 6,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                    side: BorderSide(
+                                      color: Colors.grey.shade300,
+                                      width: 1,
+                                    ),
+                                  ),
+                                  elevation: 0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        // kiri
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              // tanggal
+                                              Text(
+                                                dateStr,
                                                 style: const TextStyle(
-                                                  fontSize: 15,
+                                                  fontSize: 12,
+                                                  color: Colors.black54,
                                                   fontWeight: FontWeight.w600,
-                                                  color: Color(0xFF084287),
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              const SizedBox(height: 6),
+                                              // judul
+                                              Text(
+                                                title,
+                                                style: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Colors.black87,
+                                                ),
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              const SizedBox(height: 6),
+                                              // dokter
+                                              Text(
+                                                'dr. $doctor',
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                  color: Colors.black87,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 12),
+
+                                        // kanan: pill "Sudah dinilai"
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 10,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              16,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.grey.shade300,
+                                              width: 1,
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black.withOpacity(
+                                                  0.03,
+                                                ),
+                                                blurRadius: 6,
+                                                offset: const Offset(0, 2),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: const [
+                                              Icon(
+                                                Icons.check_circle,
+                                                color: Colors.green,
+                                                size: 20,
+                                              ),
+                                              SizedBox(width: 8),
+                                              Text(
+                                                'Sudah dinilai',
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: Colors.black54,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                            ),
-                                            Text(
-                                              'Points: $pts',
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.black54,
-                                              ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 14),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            isDone
-                                                ? Icons.check_circle
-                                                : Icons.cancel,
-                                            color:
-                                                isDone
-                                                    ? Colors.green
-                                                    : Colors.red[400],
-                                            size: 26,
-                                          ),
-                                          const SizedBox(height: 8),
-                                          Text(
-                                            isDone
-                                                ? "Already rated"
-                                                : "Not yet rated",
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color:
-                                                  isDone
-                                                      ? Colors.green
-                                                      : Colors.red[400],
-                                              fontSize: 11,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
                         ],
                       ),
@@ -740,7 +777,13 @@ class _FilterButton extends StatelessWidget {
                             size: 20,
                           ),
                           const SizedBox(width: 10),
-                          Text(proc),
+                          Expanded(
+                            child: Text(
+                              proc,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ],
                       ),
                       onPressed: () => Navigator.of(context).pop(proc),

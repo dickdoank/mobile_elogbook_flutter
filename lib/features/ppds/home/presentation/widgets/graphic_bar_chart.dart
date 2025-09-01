@@ -3,7 +3,9 @@ import 'package:graphic/graphic.dart' as graphic;
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
-/// Widget for displaying a data-driven graphic bar chart.
+/// Bar chart yang tahan banting:
+/// - Tidak crash saat data kosong / null / type mismatch
+/// - Selalu fallback minimal 1 bar {'x':'-', 'y':0}
 class GraphicBarChart extends StatelessWidget {
   final List<Map<String, dynamic>> data;
   final String xKey;
@@ -24,21 +26,38 @@ class GraphicBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sanitize & fallback supaya encoder position tidak pernah null.
+    final List<Map<String, dynamic>> safeData =
+        data
+            .where((m) => m[xKey] is String && m[yKey] is num)
+            .map(
+              (m) => <String, dynamic>{
+                xKey: m[xKey] as String,
+                yKey: m[yKey] as num,
+              },
+            )
+            .toList();
+
+    if (safeData.isEmpty) {
+      safeData.add({xKey: '-', yKey: 0});
+    }
+
     return graphic.Chart(
-      data: data,
+      data: safeData,
       variables: {
         xKey: graphic.Variable(accessor: (Map map) => map[xKey] as String),
         yKey: graphic.Variable(accessor: (Map map) => map[yKey] as num),
       },
       marks: [
         graphic.IntervalMark(
+          // Wajib ada: kalau null, library akan lempar error PositionEncoder.
           position: graphic.Varset(xKey) * graphic.Varset(yKey),
           color: graphic.ColorEncode(value: barColor),
           size: graphic.SizeEncode(value: barWidth),
           label: graphic.LabelEncode(
             encoder:
                 (tuple) => graphic.Label(
-                  tuple[yKey].toString(),
+                  (tuple[yKey] ?? 0).toString(),
                   graphic.LabelStyle(
                     textStyle: TextStyle(
                       color: Colors.white,
@@ -48,24 +67,26 @@ class GraphicBarChart extends StatelessWidget {
                 ),
           ),
           transition: graphic.Transition(
-            duration: const Duration(seconds: 1),
-            curve: Curves.elasticOut,
+            duration: Duration(milliseconds: 800),
+            curve: Curves.easeOutBack,
           ),
           entrance: {graphic.MarkEntrance.y},
           elevation: graphic.ElevationEncode(value: 5),
         ),
       ],
       transforms: [
-        graphic.Sort(compare: (tuple1, tuple2) => tuple1[yKey] - tuple2[yKey]),
+        graphic.Sort(
+          compare: (a, b) => (a[yKey] as num).compareTo(b[yKey] as num),
+        ),
       ],
-
       axes: [graphic.Defaults.horizontalAxis, graphic.Defaults.verticalAxis],
       coord: graphic.RectCoord(),
     );
   }
 }
 
-/// Section widget that combines period picker and bar chart (uses the above).
+/// Section chart + period picker.
+/// Aman untuk kondisi loading & data kosong.
 class GraphicBarSection extends StatelessWidget {
   final String selectedPeriod;
   final ValueChanged<String> onPeriodChanged;
@@ -86,7 +107,9 @@ class GraphicBarSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = dataByPeriod[selectedPeriod] ?? [];
+    // Ambil data periode aktif (boleh kosong), nanti GraphicBarChart yang fallback.
+    final List<Map<String, dynamic>> raw =
+        dataByPeriod[selectedPeriod] ?? const <Map<String, dynamic>>[];
 
     return Card(
       color: Colors.white,
@@ -137,7 +160,7 @@ class GraphicBarSection extends StatelessWidget {
                           ),
                         )
                         : GraphicBarChart(
-                          data: data,
+                          data: raw, // boleh kosong; akan di-fallback di dalam
                           xKey: 'x',
                           yKey: 'y',
                           barWidth: barWidth,

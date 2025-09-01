@@ -21,10 +21,21 @@ final class DashboardCardPpdsDetailRx
       dataFetcher.stream;
 
   /// Panggil detail card
-  Future<DashboardCardPpdsDetailResponse> call({required int setupId}) async {
+  Future<DashboardCardPpdsDetailResponse> call({
+    required int setupId,
+    bool showHistory = false,
+    int historySize = 10,
+    int? filterHistoryId,
+  }) async {
     try {
-      final req = DashboardCardPpdsDetailRequestModel(setupId: setupId);
+      final req = DashboardCardPpdsDetailRequestModel(
+        setupId: setupId,
+        showHistory: showHistory,
+        historySize: historySize,
+        filterHistoryId: filterHistoryId,
+      );
       final data = await api.call(req);
+
       return await handleSuccessWithReturn(data);
     } catch (error) {
       return await handleErrorWithReturn(error);
