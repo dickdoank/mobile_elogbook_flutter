@@ -21,7 +21,7 @@ final class ResearchListRx extends RxResponseInt<ResearchListResponseModel> {
         getDataLengthPagitor: 10,
         showRelatedData: true,
         filterData: true,
-        keyName: "mahasiswa.universitas.id",
+        keyName: "mahasiswa.id",
         keyOperator: "=",
         keyValue: keyValue,
         keyLogic: "and",
