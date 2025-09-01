@@ -50,8 +50,8 @@ class DashboardCardPpdsDetailResponse {
 class DashboardCardPpdsDetailData {
   List<String>? labels;
   List<Dataset>? datasets;
-
-  DashboardCardPpdsDetailData({this.labels, this.datasets});
+  List<DetailCardHistory>? history;
+  DashboardCardPpdsDetailData({this.labels, this.datasets, this.history});
 
   factory DashboardCardPpdsDetailData.fromJson(Map<String, dynamic> json) =>
       DashboardCardPpdsDetailData(
@@ -65,6 +65,12 @@ class DashboardCardPpdsDetailData {
                 : List<Dataset>.from(
                   json["datasets"]!.map((x) => Dataset.fromJson(x)),
                 ),
+        history:
+            json["history"] == null
+                ? []
+                : List<DetailCardHistory>.from(
+                  json["history"]!.map((x) => DetailCardHistory.fromJson(x)),
+                ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -73,6 +79,10 @@ class DashboardCardPpdsDetailData {
         datasets == null
             ? []
             : List<dynamic>.from(datasets!.map((x) => x.toJson())),
+    "history":
+        history == null
+            ? []
+            : List<dynamic>.from(history!.map((x) => x.toJson())),
   };
 
   factory DashboardCardPpdsDetailData.empty() =>
@@ -81,16 +91,16 @@ class DashboardCardPpdsDetailData {
 
 class Dataset {
   String? label;
-  List<int>? yAxis;
+  List<num>? yAxis; // <-- ubah ke num
 
   Dataset({this.label, this.yAxis});
 
   factory Dataset.fromJson(Map<String, dynamic> json) => Dataset(
     label: json["label"],
     yAxis:
-        json["yAxis"] == null
-            ? []
-            : List<int>.from(json["yAxis"]!.map((x) => x)),
+        (json["yAxis"] as List?)
+            ?.map((e) => e is num ? e : num.tryParse(e.toString()) ?? 0)
+            .toList(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -99,4 +109,44 @@ class Dataset {
   };
 
   factory Dataset.empty() => Dataset(label: "-", yAxis: []);
+}
+
+class DetailCardHistory {
+  int? id;
+  String? mahasiswaNama;
+  String? konsulenNama;
+  DateTime? inisiateDate;
+  String? title;
+  String? latestStep;
+
+  DetailCardHistory({
+    this.id,
+    this.mahasiswaNama,
+    this.konsulenNama,
+    this.inisiateDate,
+    this.title,
+    this.latestStep,
+  });
+
+  factory DetailCardHistory.fromJson(Map<String, dynamic> json) =>
+      DetailCardHistory(
+        id: json["id"],
+        mahasiswaNama: json["mahasiswa_nama"],
+        konsulenNama: json["konsulen_nama"],
+        inisiateDate:
+            json["inisiate_date"] == null
+                ? null
+                : DateTime.parse(json["inisiate_date"]),
+        title: json["title"],
+        latestStep: json["latest_step"],
+      );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "mahasiswa_nama": mahasiswaNama,
+    "konsulen_nama": konsulenNama,
+    "inisiate_date": inisiateDate?.toIso8601String(),
+    "title": title,
+    "latest_step": latestStep,
+  };
 }
