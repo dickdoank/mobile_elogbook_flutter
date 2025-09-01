@@ -35,13 +35,23 @@ class DashboardDetailCardViewModel extends ChangeNotifier {
     });
   }
 
-  Future<void> fetchDashboardCardDetail(int setupId) async {
+  Future<void> fetchDashboardCardDetail(
+    int setupId, {
+    bool showHistory = false,
+    int historySize = 10,
+    int? filterHistoryId,
+  }) async {
     _loading = true;
     _error = null;
     notifyListeners();
+
     try {
-      final r = await _rx.call(setupId: setupId);
-      // meski sudah listen stream, set lokal ini tetap ok
+      final r = await _rx.call(
+        setupId: setupId,
+        showHistory: showHistory,
+        historySize: historySize,
+        filterHistoryId: filterHistoryId,
+      );
       _resp = r;
     } catch (e) {
       _resp = DashboardCardPpdsDetailResponse.empty();

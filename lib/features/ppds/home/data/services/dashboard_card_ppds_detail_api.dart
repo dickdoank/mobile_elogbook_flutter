@@ -19,7 +19,7 @@ final class DashboardCardPpdsDetailApi {
   ) async {
     try {
       final data = requestData.toJson();
-
+      print(">>> [REQ BODY] $data");
       Response response = await postHttp(Endpoints.cardPpdsDetail(), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
