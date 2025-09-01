@@ -1,33 +1,33 @@
-// detail_view_model_konsulen.dart
+// dashboard_detail_view_model_konsulen.dart
 import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:urolog/database/model/dashboard/dashboard_card_konsulen_detail_request_model.dart';
+import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_card_konsulen_detail_respone.dart';
+import 'package:urolog/features/konsulen/home/data/repositories/dashboard_card_konsulen_detail_rx.dart';
 
-import '../../../home/data/repositories/dashboard_card_ppds_detail_rx.dart';
-import '../../../home/model/dashboard_card_ppds_detail_response.dart';
-
-class DashboardDetailCardViewModel extends ChangeNotifier {
+class DashboardDetailCardViewModelKonsulen extends ChangeNotifier {
   // stream controller untuk dataFetcher Rx
-  final _detailSubject = BehaviorSubject<DashboardCardPpdsDetailResponse>();
+  final _detailSubject = BehaviorSubject<DashboardCardKonsulenDetailResponse>();
 
   bool _loading = false;
   String? _error;
-  DashboardCardPpdsDetailResponse? _resp;
+  DashboardCardKonsulenDetailResponse? _resp;
 
   bool get isLoading => _loading;
   String? get error => _error;
 
   /// Getter utama
-  DashboardCardPpdsDetailResponse? get resp => _resp;
+  DashboardCardKonsulenDetailResponse? get resp => _resp;
 
   /// Alias agar UI yang memanggil `vm.detail` tetap jalan
-  DashboardCardPpdsDetailResponse? get detail => _resp;
+  DashboardCardKonsulenDetailResponse? get detail => _resp;
 
-  late final DashboardCardPpdsDetailRx _rx = DashboardCardPpdsDetailRx(
-    empty: DashboardCardPpdsDetailResponse.empty(),
+  late final DashboardCardKonsulenDetailRx _rx = DashboardCardKonsulenDetailRx(
+    empty: DashboardCardKonsulenDetailResponse.empty(),
     dataFetcher: _detailSubject, // inilah dataFetcher-nya
   );
 
-  DashboardDetailCardViewModel() {
+  DashboardDetailCardViewModelKonsulen({required DashboardCardKonsulenDetailRequestModel request, required int setupId}) {
     // optional: sync otomatis dari stream
     _rx.getDetailStream.listen((r) {
       _resp = r;
@@ -44,7 +44,7 @@ class DashboardDetailCardViewModel extends ChangeNotifier {
       // meski sudah listen stream, set lokal ini tetap ok
       _resp = r;
     } catch (e) {
-      _resp = DashboardCardPpdsDetailResponse.empty();
+      _resp = DashboardCardKonsulenDetailResponse.empty();
       _error = e.toString();
     } finally {
       _loading = false;

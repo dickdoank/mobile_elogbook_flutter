@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
@@ -13,6 +14,10 @@ import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_pro
 import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/navigation_screen.dart';
+
+import '../../../database/model/dashboard/dashboard_card_konsulen_detail_request_model.dart';
+import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
+import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -44,7 +49,7 @@ class HomeRoute {
 
       GoRoute(
         path: '/dashboard_detail_card',
-        name: 'dashboard_detail_card',
+        name: 'rdashboard_detail_card',
         builder: (context, state) {
           final setupId = state.extra as int;
           return DashboardDetailCardScreen(setupId: setupId);
@@ -134,6 +139,24 @@ class HomeRoute {
         name: 'epa_repository_konsulen', // Added name
         builder: (context, state) {
           return EpaRepositoriK();
+        },
+      ),
+      GoRoute(
+        path: '/dashboard_detail_card_konsulen',
+        name: 'dashboard_detail_card_konsulen',
+        builder: (context, state) {
+          final setupId = state.extra as int;
+          return ChangeNotifierProvider(
+            create: (_) => DashboardDetailCardViewModelKonsulen(
+              request: DashboardCardKonsulenDetailRequestModel(
+                setupId: setupId,
+                showHistory: true,
+                historySize: 10,
+                filterHistoryId: 100,
+              ), setupId: setupId,
+            ),
+            child: DashboardDetailCardScreenKonsulen(setupId: setupId),
+          );
         },
       ),
     ];

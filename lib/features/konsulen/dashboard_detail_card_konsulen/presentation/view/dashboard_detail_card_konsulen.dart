@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:graphic/graphic.dart';
 import 'package:provider/provider.dart';
+import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
@@ -23,16 +24,16 @@ Map<String, Color> getGroupColorMap(
   return groupColorMap;
 }
 
-class DashboardDetailCardScreen extends StatefulWidget {
+class DashboardDetailCardScreenKonsulen extends StatefulWidget {
   final int setupId;
-  const DashboardDetailCardScreen({super.key, required this.setupId});
+  const DashboardDetailCardScreenKonsulen({super.key, required this.setupId});
 
   @override
-  State<DashboardDetailCardScreen> createState() =>
+  State<DashboardDetailCardScreenKonsulen> createState() =>
       _DashboardDetailCardScreenState();
 }
 
-class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
+class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreenKonsulen> {
   String? selectedProcedure;
   static const double kChartPixelPerProcedure = 60;
 
@@ -41,7 +42,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
     super.initState();
     // Panggil API detail card
     Future.microtask(() {
-      final vm = context.read<DashboardDetailCardViewModel>();
+      final vm = context.read<DashboardDetailCardViewModelKonsulen>();
       vm.fetchDashboardCardDetail(widget.setupId);
     });
   }
@@ -67,7 +68,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<DashboardDetailCardViewModel>();
+    final vm = context.watch<DashboardDetailCardViewModelKonsulen>();
 
     // === PENTING: pakai rows dari VM ===
     final rows = vm.chartRows;
