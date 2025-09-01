@@ -26,53 +26,49 @@ class ResearchViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final dynamic authId = await appData.read(kKeyUserID); // user.id
-      final dynamic mhsId = await appData.read('kKeyMahasiswaID');
+      // ⬇ Ambil mahasiswaId yang sudah kamu simpan saat login
+      final dynamic mhsIdRaw = await appData.read('kKeyMahasiswaID');
+      final int? mhsId =
+          (mhsIdRaw is int) ? mhsIdRaw : int.tryParse('$mhsIdRaw');
+
+      if (mhsId == null) {
+        throw Exception('Mahasiswa ID belum tersimpan.');
+      }
+
+      // (opsional) kalau masih butuh auth user id:
+      final dynamic authIdRaw = await appData.read(kKeyStudentId);
       final int? authUserId =
-          (authId is int) ? authId : int.tryParse('$authId');
+          (authIdRaw is int) ? authIdRaw : int.tryParse('$authIdRaw');
 
-      final keyName = 'mahasiswa.user.id';
-      final keyValueId = authUserId.toString();
-
+      // BE minta pakai filter mahasiswa.id = <id>
       final req = ResearchListRequestModel(
         usePaginator: true,
         getDataLengthPagitor: 10,
         showRelatedData: true,
         filterData: true,
 
-        // ⬇⬇ sesuai request baru
         keyName: "mahasiswa.id",
         keyOperator: "=",
-        keyValue: keyValueId,
+        keyValue: mhsId.toString(), // ⬅ pakai mhsId disini
         keyLogic: "and",
         orderBy: "inisiate_date",
         orderType: "desc",
 
-        // sembunyikan kolom
         excludeColumn: const ["mahasiswa_id", "konsulen_id"],
-
-        // sembunyikan relasi (karena nanti di-flatten)
         excludedRelations: const ["mahasiswa", "konsulen"],
-
-        // flatten key relasi → rename jika perlu
         flattenKeys: const [
           "mahasiswa.nama:agent_of_change_name",
           "konsulen.nama",
         ],
-
-        // HARUS ADA untuk ambil latest history; tapi nanti disembunyikan
         additionalRelations: const [
           "history.status",
           "history.stateStatus",
           "history",
         ],
-
-        // BE akan hanya kirim latest history, object history akan di-hide
         showLatestHistoryData: true,
       );
 
       final resp = await _api.call(req);
-
       _items = resp.data;
       _meta = resp.meta;
     } catch (e) {
