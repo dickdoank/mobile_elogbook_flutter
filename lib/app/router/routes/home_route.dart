@@ -49,7 +49,7 @@ class HomeRoute {
 
       GoRoute(
         path: '/dashboard_detail_card',
-        name: 'rdashboard_detail_card',
+        name: 'dashboard_detail_card',
         builder: (context, state) {
           final setupId = state.extra as int;
           return DashboardDetailCardScreen(setupId: setupId);
