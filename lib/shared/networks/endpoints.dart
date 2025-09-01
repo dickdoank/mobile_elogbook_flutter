@@ -37,6 +37,7 @@ final class Endpoints {
   static String divisionExam() => 'divisi-ujian';
   static String ratingMiniCex() => 'rating';
   static String examIndex() => 'ujian';
+  static String statusLog() => 'status';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
   static String levelOfComplexity() => '/rating';
