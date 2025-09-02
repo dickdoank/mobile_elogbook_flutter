@@ -50,7 +50,8 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('filled_mini_cex_screen', extra: status);
 
   //tambahan shidik Teaching Staff
-  void toRepositoryKonsulen() => pushNamed('repository_konsulen');
+  // void toRepository() => pushNamed('repository_konsulen_dashboard');
+  void toRepositoryKonsulen() => pushNamed('repository_konsulen_dashboard');//repository_konsulen
   void toTeachingStaff() => pushNamed('teaching_staff');
   void toResident() => pushNamed('research_list');
   void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');

@@ -18,6 +18,7 @@ import 'package:urolog/navigation_screen.dart';
 import '../../../database/model/dashboard/dashboard_card_konsulen_detail_request_model.dart';
 import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
 import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
+import '../../../features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -59,9 +60,19 @@ class HomeRoute {
         path: '/epa_konsulen',
         name: 'epa_konsulen', // Added name
         builder: (context, state) {
-          return ActiveAssessmentSecreen();
+          return EpaProcedureLogKonsulen(); //  return ActiveAssessmentSecreen();
+
         },
       ),
+      GoRoute(
+        path: '/repository_konsulen_dashboard',
+        name: 'repository_konsulen_dashboard', // Added name
+        builder: (context, state) {
+          return ActiveAssessmentSecreen();
+
+        },
+      ),
+
 
       GoRoute(
         path: '/epa_procedure_log',
