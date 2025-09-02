@@ -28,6 +28,10 @@ final class LogPracticalDetailRx
           "rating.rate",
           "mahasiswaPraktik.mahasiswa",
           "tindakan.group",
+          "tindakan",
+          "tindakan.group",
+          "rating",
+          "konsulen",
         ],
         showFullPathUrl: true,
       );

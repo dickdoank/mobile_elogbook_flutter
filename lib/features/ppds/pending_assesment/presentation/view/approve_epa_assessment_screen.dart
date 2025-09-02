@@ -133,7 +133,9 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                                   ),
                                   OutlinedButton.icon(
                                     onPressed: () {
-                                      nav.toFilledEpaAssessment();
+                                      nav.toDetailLogProcedureAssesment(
+                                        vm.data.data?.id,
+                                      );
                                     },
                                     icon: const Text(
                                       'Detail',

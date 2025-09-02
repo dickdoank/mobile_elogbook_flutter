@@ -33,7 +33,9 @@ extension NavHelpers on NavigationService {
   void toResearchDetailKonsulen(int status) =>
       pushNamedWithExtra('research_detail_konsulen', extra: status);
   void toApproveAssessment() => pushNamed('approve_assessment');
-  void toFilledEpaAssessment() => pushNamed('filled_epa_assessment');
+  void toFilledEpaAssessment() => pushNamedWithExtra('filled_epa_assessment');
+  void toDetailLogProcedureAssesment(int? logId) =>
+      pushNamedWithExtra('detail_procedure_log_assesment', extra: logId);
   void toFilledApproveAssessment(int status) =>
       pushNamedWithExtra('filled_approve_assessment', extra: status);
   void toMiniCexKonsulen() => pushNamed('mini_cex_list_konsulent');
