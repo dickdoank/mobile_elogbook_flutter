@@ -19,9 +19,12 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('dashboard_detail_card', extra: setupId);
   void toEpaKonsulen() => pushNamed('epa_konsulen');
   void toEpaProcedureLog() => pushNamed('epa_procedure_log');
-  void toEpaActiveAssessment() => pushNamed('epa_assessment_active');
-  void toCompletedAssessment() => pushNamed('completed_assessment');
-  void toExpiredAssessment() => pushNamed('expired_assessment');
+  void toEpaActiveAssessment(String? statusId) =>
+      pushNamedWithExtra('epa_assessment_active', extra: statusId);
+  void toCompletedAssessment(String? statusId) =>
+      pushNamedWithExtra('completed_assessment', extra: statusId);
+  void toExpiredAssessment(String? statusId) =>
+      pushNamedWithExtra('expired_assessment', extra: statusId);
   void toRepository() => pushNamed('repository');
   void toResearchList() => pushNamed('research_list');
   void toResearchDetail(String slug) =>

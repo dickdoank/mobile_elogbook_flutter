@@ -818,7 +818,6 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                             ],
                                                           );
                                                         }
-                                                        return const SizedBox.shrink();
                                                       },
                                                     ),
                                                   ],

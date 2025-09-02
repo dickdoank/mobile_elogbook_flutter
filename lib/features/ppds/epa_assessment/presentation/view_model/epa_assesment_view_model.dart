@@ -79,37 +79,103 @@ class EpaAssesmentViewModel extends ChangeNotifier {
   final _activitiesApi = PracticalActivitiesLogApi.instance;
 
   /* -------------------------------------------------------------------------- */
-  /*                          INIT MASTER + LOG (SEKALI)                        */
+  /*                         INIT (SATU PINTU SAJA)                              */
   /* -------------------------------------------------------------------------- */
 
-  Future<void> initAll({
-    String? rumahSakitIdForKonsulen,
+  /// Satu-satunya entry point untuk inisialisasi.
+  ///
+  /// [loadMasters] jika true akan memuat seluruh master (procedures, groups, levels, dsb)
+  /// sebelum mengambil list log praktik pertama kali.
+  Future<void> init({
     required int mahasiswaId,
     required int statusId,
+    String? rumahSakitIdForKonsulen,
     int perPage = 10,
+    bool loadMasters = true,
   }) async {
     _loading = true;
     _error = null;
     notifyListeners();
 
     try {
-      await Future.wait([
-        _loadProcedures(),
-        _loadProcedureGroups(),
-        _loadLevelsDifficulty(),
-        _loadLevelsEntrustment(),
-        _loadSupervisors(),
-        if (rumahSakitIdForKonsulen != null &&
-            rumahSakitIdForKonsulen.isNotEmpty)
-          _loadKonsulenByRumahSakit(rumahSakitIdForKonsulen),
-      ]);
+      // 1) Optional: load semua master dulu
+      if (loadMasters) {
+        await Future.wait([
+          _loadProcedures(),
+          _loadProcedureGroups(),
+          _loadLevelsDifficulty(),
+          _loadLevelsEntrustment(),
+          _loadSupervisors(),
+          if (rumahSakitIdForKonsulen != null &&
+              rumahSakitIdForKonsulen.isNotEmpty)
+            _loadKonsulenByRumahSakit(rumahSakitIdForKonsulen),
+        ]);
+      }
 
-      await init(
-        mahasiswaId: mahasiswaId,
-        statusId: statusId,
-        perPage: perPage,
+      // 2) Build base request untuk list
+      _page = 1;
+      _hasMore = true;
+      _items = [];
+      _error = null;
+
+      _baseReq = PracticalActivitiesLogRequestModel(
+        usePaginator: true,
+        getDataLengthPagitor: perPage,
+        page: _page,
+        filterData: true,
+        keyName: "mahasiswaPraktik.mahasiswa.id|status.id",
+        keyOperator: "=|=",
+        keyValue: "$mahasiswaId|$statusId",
+        orderBy: "tanggal_waktu_log",
+        orderType: "desc",
+        showRelatedData: true,
+        showTimeStamp: true,
+        makeVisibleTimeStamp: "created_at",
+        additionalRelations: const [
+          "mahasiswaPraktik.rumahSakit",
+          "mahasiswaPraktik.mahasiswa",
+          "mahasiswaPraktik.mahasiswa.user",
+          "rating.rater",
+          "rating.rate",
+        ],
+        excludedRelations: const [
+          "mahasiswaPraktik.rumahSakit",
+          "mahasiswaPraktik",
+          "status",
+          "tindakan",
+          "konsulen",
+          "rating.rater",
+          "rating.rate",
+        ],
+        flattenKeys: const [
+          "mahasiswaPraktik.rumahSakit.nama:lokasi_ptaktik_mhs",
+          "konsulen.nama",
+          "status.name",
+          "tindakan.nama",
+          "rating.rater.name:rater_name",
+          "rating.rate.name:rate_name",
+          "rating.rate.type:rate_type",
+        ],
+        excludeColumn: const [
+          "mahasiswa_praktik_id",
+          "status_id",
+          "tindakan_id",
+          "konsulen_id",
+          "rating.rating_id",
+          "rating.rater_type",
+          "rating.rater_id",
+          "rating.log_kegiatan_praktik_id",
+        ],
       );
-      ToastUtil.showShortToast('Master + list praktik siap ✔');
+
+      // 3) Fetch halaman pertama
+      await _loadPracticalActivitiesLog(reset: true);
+
+      if (loadMasters) {
+        ToastUtil.showShortToast('Master + list praktik siap ✔');
+      } else {
+        ToastUtil.showShortToast('List praktik siap ✔');
+      }
     } catch (e) {
       _error = e.toString();
       ToastUtil.showShortToast('Gagal memuat data awal ❌');
@@ -120,72 +186,8 @@ class EpaAssesmentViewModel extends ChangeNotifier {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                        LIST PRAKTIK (paging: init/etc)                     */
+  /*                                LIST (PAGING)                               */
   /* -------------------------------------------------------------------------- */
-
-  /// Init daftar log praktikum pertama kali
-  Future<void> init({
-    required int mahasiswaId,
-    required int statusId,
-    int perPage = 10,
-  }) async {
-    _page = 1;
-    _hasMore = true;
-    _items = [];
-    _error = null;
-
-    _baseReq = PracticalActivitiesLogRequestModel(
-      usePaginator: true,
-      getDataLengthPagitor: perPage,
-      page: _page,
-      filterData: true,
-      keyName: "mahasiswaPraktik.mahasiswa.id|status.id",
-      keyOperator: "=|=",
-      keyValue: "$mahasiswaId|$statusId",
-      orderBy: "tanggal_waktu_log",
-      orderType: "desc",
-      showRelatedData: true,
-      showTimeStamp: true,
-      makeVisibleTimeStamp: "created_at",
-      additionalRelations: const [
-        "mahasiswaPraktik.rumahSakit",
-        "mahasiswaPraktik.mahasiswa",
-        "mahasiswaPraktik.mahasiswa.user",
-        "rating.rater",
-        "rating.rate",
-      ],
-      excludedRelations: const [
-        "mahasiswaPraktik.rumahSakit",
-        "mahasiswaPraktik",
-        "status",
-        "tindakan",
-        "konsulen",
-        "rating.rater",
-        "rating.rate",
-      ],
-      flattenKeys: const [
-        "mahasiswaPraktik.rumahSakit.nama:lokasi_ptaktik_mhs",
-        "konsulen.nama",
-        "status.name",
-        "tindakan.nama",
-        "rating.rater.name:rater_name",
-        "rating.rate.name:rate_name",
-        "rating.rate.type:rate_type",
-      ],
-      excludeColumn: const [
-        "mahasiswa_praktik_id",
-        "status_id",
-        "tindakan_id",
-        "konsulen_id",
-        "rating.rating_id",
-        "rating.rater_type",
-        "rating.rater_id",
-        "rating.log_kegiatan_praktik_id",
-      ],
-    );
-
-    await _loadPracticalActivitiesLog(reset: true);
-  }
 
   /// Refresh (pull-to-refresh)
   Future<void> refresh() async {
@@ -240,7 +242,9 @@ class EpaAssesmentViewModel extends ChangeNotifier {
       final totalPages = resp.meta.totalPages;
       _hasMore = totalPages <= 0 ? false : _page < totalPages;
 
-      ToastUtil.showShortToast('Load log praktik sukses ✔');
+      if (reset) {
+        ToastUtil.showShortToast('Load log praktik sukses ✔');
+      }
     } catch (e) {
       _error = e.toString();
       if (reset) _items = [];
@@ -301,9 +305,8 @@ class EpaAssesmentViewModel extends ChangeNotifier {
 
   Future<void> _loadSupervisors() async {
     final req = SupervisorRequestModel();
-    final resp = await _supervisorApi.call(req); // <- final, non-nullable
-    _supervisors =
-        resp as SupervisorResponseModel?; // <- _supervisors itu nullable, aman
+    final resp = await _supervisorApi.call(req);
+    _supervisors = resp as SupervisorResponseModel?;
   }
 
   Future<void> _loadKonsulenByRumahSakit(String rumahSakitId) async {

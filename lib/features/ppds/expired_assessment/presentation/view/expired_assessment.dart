@@ -1,25 +1,59 @@
+// lib/features/ppds/epa_procedure_log/presentation/view/expired_assessment.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
 import 'package:urolog/shared/widgets/card_list_view_detail.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
+import 'package:urolog/utils/di.dart';
 
-class ExpiredAssessment extends StatelessWidget {
-  const ExpiredAssessment({super.key});
+import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
+
+// helper format tanggal (dipakai di leftTextsBuilder)
+String _fmtDate(DateTime dt) {
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
+}
+
+class ExpiredAssessment extends StatefulWidget {
+  final String statusId; // kirim "8" dari router
+  const ExpiredAssessment({super.key, required this.statusId});
+
+  @override
+  State<ExpiredAssessment> createState() => _ExpiredAssessmentState();
+}
+
+class _ExpiredAssessmentState extends State<ExpiredAssessment> {
+  late final EpaAssesmentViewModel _vm;
+  late final int _statusId;
+
+  @override
+  void initState() {
+    super.initState();
+    _vm = EpaAssesmentViewModel();
+    _statusId = int.tryParse(widget.statusId) ?? 8; // default expired=8
+
+    // load data setelah frame pertama
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final dynamic stored = await appData.read('kKeyMahasiswaID');
+      final int? mahasiswaId =
+          (stored is int) ? stored : int.tryParse('$stored');
+
+      if (mahasiswaId == null) return;
+
+      await _vm.init(
+        mahasiswaId: mahasiswaId,
+        statusId: _statusId,
+        perPage: 20,
+        loadMasters: false,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) {
-        final viewModel = HomeScreenViewModel();
-        // Fetch dashboard data when screen is created
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('week', '');
-        });
-        return viewModel;
-      },
+    return ChangeNotifierProvider.value(
+      value: _vm,
       child: const _ExpiredAssessmentBody(),
     );
   }
@@ -30,12 +64,12 @@ class _ExpiredAssessmentBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<HomeScreenViewModel>();
+    final vm = context.watch<EpaAssesmentViewModel>();
 
     return SafeArea(
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'Expired Assessment',
+          title: 'Reject Assessment',
           onBackPressed: () {
             // Custom back action or fallback to Navigator.pop()
             Navigator.of(context).pop();
@@ -44,20 +78,40 @@ class _ExpiredAssessmentBody extends StatelessWidget {
         backgroundColor: Colors.white,
         body: Padding(
           padding: EdgeInsets.only(top: 4.h, bottom: 8.h),
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height,
-            child: CardListViewDetail(
-              leftTexts: [
-                '01 -01-2025 09:30',
-                'Operasi TURP',
-                'dr.Sanjaya Sp.U. (K)',
-              ],
-              status: 'expired',
-              onItemTap: (index, text) {
-                nav.toApproveEpaAssessment();
-              },
-            ),
-          ),
+          child:
+              vm.isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : SizedBox(
+                    height: MediaQuery.of(context).size.height,
+                    child:
+                        vm.items.isEmpty
+                            ? const Center(
+                              child: Text('Tidak ada data untuk ditampilkan'),
+                            )
+                            : CardListViewDetail(
+                              status: 'expired',
+                              // jumlah item = jumlah data dari BE
+                              itemCount: vm.items.length,
+                              // leftTexts lama tetap dipassing tapi diabaikan oleh builder
+                              leftTexts: const ['', '', ''],
+                              // builder untuk setiap kartu
+                              leftTextsBuilder: (index) {
+                                final row = vm.items[index];
+                                return [
+                                  _fmtDate(row.tanggalWaktuLog),
+                                  row.tindakanNama.isEmpty
+                                      ? row.namaKegiatan
+                                      : row.tindakanNama,
+                                  row.konsulenNama.isEmpty
+                                      ? '-'
+                                      : 'dr. ${row.konsulenNama}',
+                                ];
+                              },
+                              onItemTap: (index, text) {
+                                nav.toApproveEpaAssessment();
+                              },
+                            ),
+                  ),
         ),
       ),
     );

@@ -70,7 +70,8 @@ class HomeRoute {
         path: '/epa_assessment_active',
         name: 'epa_assessment_active', // Added name
         builder: (context, state) {
-          return EpaActiveAssessment();
+          final statusId = state.extra as String;
+          return EpaActiveAssessment(statusId: statusId);
         },
       ),
 
@@ -78,7 +79,8 @@ class HomeRoute {
         path: '/completed_assessment',
         name: 'completed_assessment', // Added name
         builder: (context, state) {
-          return CompletedAssessment();
+          final statusId = state.extra as String;
+          return CompletedAssessment(statusId: statusId);
         },
       ),
 
@@ -86,7 +88,8 @@ class HomeRoute {
         path: '/expired_assessment',
         name: 'expired_assessment', // Added name
         builder: (context, state) {
-          return ExpiredAssessment();
+          final statusId = state.extra as String;
+          return ExpiredAssessment(statusId: statusId);
         },
       ),
 
