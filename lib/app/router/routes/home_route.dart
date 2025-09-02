@@ -5,12 +5,12 @@ import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dar
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
-import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
-import 'package:urolog/features/ppds/completed_assessment/presentation/view/completed_assessment.dart';
+import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
+import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
-import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
+import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/navigation_screen.dart';
 
@@ -54,6 +54,7 @@ class HomeRoute {
         path: '/epa_konsulen',
         name: 'epa_konsulen', // Added name
         builder: (context, state) {
+          final setupId = state.extra as int;
           return ActiveAssessmentSecreen();
         },
       ),
@@ -67,29 +68,29 @@ class HomeRoute {
       ),
 
       GoRoute(
-        path: '/epa_assessment_active',
-        name: 'epa_assessment_active', // Added name
+        path: '/pending_assesment',
+        name: 'pending_assesment', // Added name
         builder: (context, state) {
           final statusId = state.extra as String;
-          return EpaActiveAssessment(statusId: statusId);
+          return PendingAssesment(statusId: statusId);
         },
       ),
 
       GoRoute(
-        path: '/completed_assessment',
-        name: 'completed_assessment', // Added name
+        path: '/accept_assesment',
+        name: 'accept_assesment', // Added name
         builder: (context, state) {
           final statusId = state.extra as String;
-          return CompletedAssessment(statusId: statusId);
+          return AcceptAssesment(statusId: statusId);
         },
       ),
 
       GoRoute(
-        path: '/expired_assessment',
-        name: 'expired_assessment', // Added name
+        path: '/reject_assesment',
+        name: 'reject_assesment', // Added name
         builder: (context, state) {
           final statusId = state.extra as String;
-          return ExpiredAssessment(statusId: statusId);
+          return RejectAssessment(statusId: statusId);
         },
       ),
 

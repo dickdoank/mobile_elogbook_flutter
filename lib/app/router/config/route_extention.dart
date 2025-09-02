@@ -19,12 +19,12 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('dashboard_detail_card', extra: setupId);
   void toEpaKonsulen() => pushNamed('epa_konsulen');
   void toEpaProcedureLog() => pushNamed('epa_procedure_log');
-  void toEpaActiveAssessment(String? statusId) =>
-      pushNamedWithExtra('epa_assessment_active', extra: statusId);
-  void toCompletedAssessment(String? statusId) =>
-      pushNamedWithExtra('completed_assessment', extra: statusId);
-  void toExpiredAssessment(String? statusId) =>
-      pushNamedWithExtra('expired_assessment', extra: statusId);
+  void toPendingProcedureLog(String? statusId) =>
+      pushNamedWithExtra('pending_assesment', extra: statusId);
+  void toAcceptProcedurLog(String? statusId) =>
+      pushNamedWithExtra('accept_assesment', extra: statusId);
+  void toRejectProcedureLog(String? statusId) =>
+      pushNamedWithExtra('reject_assesment', extra: statusId);
   void toRepository() => pushNamed('repository');
   void toResearchList() => pushNamed('research_list');
   void toResearchDetail(String slug) =>
@@ -41,8 +41,9 @@ extension NavHelpers on NavigationService {
       pushNamed('approve_mini_cex_list_konsulent');
   void toNotificationKonsulen() => pushNamed('notification_konsulen');
   void toNotification() => pushNamed('notification');
-  void toApproveEpaAssessment() => pushNamed('epa_assessment_active_detail');
-  void toApproveEpaAssessmentFeedback(String status) => pushNamedWithExtra(
+  void toApproveEpaAssessment(int? logId) =>
+      pushNamedWithExtra('epa_assessment_active_detail', extra: logId);
+  void toApproveEpaAssessmentFeedback(int status) => pushNamedWithExtra(
     'epa_assessment_active_feedback_detail',
     extra: status,
   );

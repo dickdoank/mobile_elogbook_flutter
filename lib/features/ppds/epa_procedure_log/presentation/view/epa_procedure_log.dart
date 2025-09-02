@@ -114,13 +114,13 @@ class _EpaProcedureLogBody extends StatelessWidget {
                               String statusId;
                               if (index == 0) {
                                 statusId = "3"; // Active
-                                nav.toEpaActiveAssessment(statusId);
+                                nav.toPendingProcedureLog(statusId);
                               } else if (index == 1) {
                                 statusId = "7"; // Completed
-                                nav.toCompletedAssessment(statusId);
+                                nav.toAcceptProcedurLog(statusId);
                               } else if (index == 2) {
                                 statusId = "8"; // Expired
-                                nav.toExpiredAssessment(statusId);
+                                nav.toRejectProcedureLog(statusId);
                               }
                             },
                           ),

@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/filled_rejected_assessment_screen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_detail_screen_konsulen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_screen_konsulen.dart';
-import 'package:urolog/features/ppds/active_assessment/presentation/view/approve_epa_rejected_assessment_feedback_screen.dart';
+import 'package:urolog/features/ppds/pending_assesment/presentation/view/approve_epa_rejected_assessment_feedback_screen.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_detail_screen.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';

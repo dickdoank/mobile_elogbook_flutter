@@ -13,15 +13,15 @@ String _fmtDate(DateTime dt) {
   return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
 }
 
-class EpaActiveAssessment extends StatefulWidget {
+class PendingAssesment extends StatefulWidget {
   final String statusId;
-  const EpaActiveAssessment({super.key, required this.statusId});
+  const PendingAssesment({super.key, required this.statusId});
 
   @override
-  State<EpaActiveAssessment> createState() => _EpaActiveAssessmentState();
+  State<PendingAssesment> createState() => _PendingAssessmentState();
 }
 
-class _EpaActiveAssessmentState extends State<EpaActiveAssessment> {
+class _PendingAssessmentState extends State<PendingAssesment> {
   late final int _statusId;
   late final EpaAssesmentViewModel _vm;
 
@@ -51,13 +51,13 @@ class _EpaActiveAssessmentState extends State<EpaActiveAssessment> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: const _EpaActiveAssessmentBody(),
+      child: const _PendingAssessmentBody(),
     );
   }
 }
 
-class _EpaActiveAssessmentBody extends StatelessWidget {
-  const _EpaActiveAssessmentBody();
+class _PendingAssessmentBody extends StatelessWidget {
+  const _PendingAssessmentBody();
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +88,7 @@ class _EpaActiveAssessmentBody extends StatelessWidget {
             itemCount: vm.items.length,
             leftTexts: leftTexts,
             onItemTap: (index, text) {
-              nav.toApproveEpaAssessment();
+              nav.toApproveEpaAssessment(vm.items.first.id);
             },
           ),
         ),

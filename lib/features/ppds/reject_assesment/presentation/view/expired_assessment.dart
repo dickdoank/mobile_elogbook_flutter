@@ -1,4 +1,4 @@
-// lib/features/ppds/epa_procedure_log/presentation/view/expired_assessment.dart
+// lib/features/ppds/epa_procedure_log/presentation/view/Reject_assessment.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -15,15 +15,15 @@ String _fmtDate(DateTime dt) {
   return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
 }
 
-class ExpiredAssessment extends StatefulWidget {
+class RejectAssessment extends StatefulWidget {
   final String statusId; // kirim "8" dari router
-  const ExpiredAssessment({super.key, required this.statusId});
+  const RejectAssessment({super.key, required this.statusId});
 
   @override
-  State<ExpiredAssessment> createState() => _ExpiredAssessmentState();
+  State<RejectAssessment> createState() => _RejectAssessmentState();
 }
 
-class _ExpiredAssessmentState extends State<ExpiredAssessment> {
+class _RejectAssessmentState extends State<RejectAssessment> {
   late final EpaAssesmentViewModel _vm;
   late final int _statusId;
 
@@ -31,7 +31,7 @@ class _ExpiredAssessmentState extends State<ExpiredAssessment> {
   void initState() {
     super.initState();
     _vm = EpaAssesmentViewModel();
-    _statusId = int.tryParse(widget.statusId) ?? 8; // default expired=8
+    _statusId = int.tryParse(widget.statusId) ?? 8; // default Reject=8
 
     // load data setelah frame pertama
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -54,13 +54,13 @@ class _ExpiredAssessmentState extends State<ExpiredAssessment> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: const _ExpiredAssessmentBody(),
+      child: const _RejectAssessmentBody(),
     );
   }
 }
 
-class _ExpiredAssessmentBody extends StatelessWidget {
-  const _ExpiredAssessmentBody();
+class _RejectAssessmentBody extends StatelessWidget {
+  const _RejectAssessmentBody();
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +89,7 @@ class _ExpiredAssessmentBody extends StatelessWidget {
                               child: Text('Tidak ada data untuk ditampilkan'),
                             )
                             : CardListViewDetail(
-                              status: 'expired',
+                              status: 'Reject',
                               // jumlah item = jumlah data dari BE
                               itemCount: vm.items.length,
                               // leftTexts lama tetap dipassing tapi diabaikan oleh builder
@@ -108,7 +108,7 @@ class _ExpiredAssessmentBody extends StatelessWidget {
                                 ];
                               },
                               onItemTap: (index, text) {
-                                nav.toApproveEpaAssessment();
+                                nav.toApproveEpaAssessment(vm.items.first.id);
                               },
                             ),
                   ),

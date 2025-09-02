@@ -19,15 +19,15 @@ String _fmtDate(DateTime dt) {
   return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
 }
 
-class CompletedAssessment extends StatefulWidget {
+class AcceptAssesment extends StatefulWidget {
   final String statusId; // biasanya 7 (Completed)
-  const CompletedAssessment({super.key, required this.statusId});
+  const AcceptAssesment({super.key, required this.statusId});
 
   @override
-  State<CompletedAssessment> createState() => _CompletedAssessmentState();
+  State<AcceptAssesment> createState() => _AcceptAssesmentState();
 }
 
-class _CompletedAssessmentState extends State<CompletedAssessment> {
+class _AcceptAssesmentState extends State<AcceptAssesment> {
   late final EpaAssesmentViewModel _vm;
   int _selectedTab = 0; // 0=Completed, 1=Rejected
 
@@ -74,7 +74,7 @@ class _CompletedAssessmentState extends State<CompletedAssessment> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: _CompletedAssessmentBody(
+      child: _AcceptAssesmentBody(
         selectedTab: _selectedTab,
         onTabChanged: (idx) async {
           setState(() => _selectedTab = idx);
@@ -85,21 +85,20 @@ class _CompletedAssessmentState extends State<CompletedAssessment> {
   }
 }
 
-class _CompletedAssessmentBody extends StatefulWidget {
+class _AcceptAssesmentBody extends StatefulWidget {
   final int selectedTab;
   final ValueChanged<int> onTabChanged;
-  const _CompletedAssessmentBody({
+  const _AcceptAssesmentBody({
     super.key,
     required this.selectedTab,
     required this.onTabChanged,
   });
 
   @override
-  State<_CompletedAssessmentBody> createState() =>
-      _CompletedAssessmentBodyState();
+  State<_AcceptAssesmentBody> createState() => _AcceptAssesmentBodyState();
 }
 
-class _CompletedAssessmentBodyState extends State<_CompletedAssessmentBody> {
+class _AcceptAssesmentBodyState extends State<_AcceptAssesmentBody> {
   final List<String> _tabs = ['Completed', 'Rejected'];
 
   @override
@@ -200,7 +199,9 @@ class _CompletedAssessmentBodyState extends State<_CompletedAssessmentBody> {
                                   widget.selectedTab == 0
                                       ? 'approved'
                                       : 'rejected';
-                              nav.toApproveEpaAssessmentFeedback(feedback);
+                              nav.toApproveEpaAssessmentFeedback(
+                                vm.items.first.id,
+                              );
                             },
                           ),
                 ),
