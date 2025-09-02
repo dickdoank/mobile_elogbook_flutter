@@ -18,8 +18,8 @@ class AssessmentRoute {
         path: '/epa_assessment_active_feedback_detail',
         name: 'epa_assessment_active_feedback_detail', // Added name
         builder: (context, state) {
-          final status = state.extra as String;
-          return ApproveEpaAssessmentFeedbackScreen(status: status);
+          final logId = state.extra as int;
+          return ApproveEpaAssessmentFeedbackScreen(logId: logId);
         },
       ),
     ];

@@ -1,742 +1,379 @@
+// lib/features/ppds/pending_assesment/presentation/view/approve_epa_assessment_feedback_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
-import 'package:record/record.dart';
-import 'package:just_audio/just_audio.dart';
-import 'package:path_provider/path_provider.dart';
-import 'dart:io';
-
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
+// VM
+import '../view_model/log_practice_detail_view_model.dart';
+import '../../model/log_practice_detail_response_model.dart';
+
 class ApproveEpaAssessmentFeedbackScreen extends StatefulWidget {
-  final String status;
-  const ApproveEpaAssessmentFeedbackScreen({super.key, required this.status});
+  final int logId;
+
+  const ApproveEpaAssessmentFeedbackScreen({super.key, required this.logId});
 
   @override
   State<ApproveEpaAssessmentFeedbackScreen> createState() =>
-      _ApproveEpaAssessmentFeedbackScreenBodyState();
+      _ApproveEpaAssessmentFeedbackScreenState();
 }
 
-// int _selectedComplexity = 0;
-
-final entrustmentLevels = [
-  {
-    'label': 'Limited Participation',
-    'value':
-        'Resident has basic knowledge of the clinical knowledge and the procedure, but need full supervision or only allowed to observe.',
-  },
-  {
-    'label': 'Direct Supervision',
-    'value':
-        'Resident requires full supervision and guidance from the instructor to perform the procedure.',
-  },
-  {
-    'label': 'Indirect Supervision',
-    'value':
-        'Resident has gained proficiency but still requires supervision and guidance when needed from the instructor to perform the procedure.',
-  },
-  {
-    'label': 'Practice Ready',
-    'value':
-        'Resident can confidently perform the procedure and has gained proficiency, without needing additional supervision or guidance.',
-  },
-  {
-    'label': 'Can Teach',
-    'value':
-        'Resident can teach and guide their peers on how to perform the procedure.',
-  },
-];
-
-// String? _selectedEntrustmentLevel;
-
-class _ApproveEpaAssessmentFeedbackScreenBodyState
+class _ApproveEpaAssessmentFeedbackScreenState
     extends State<ApproveEpaAssessmentFeedbackScreen> {
-  String? _selectedEntrustmentLevel;
-  final AudioRecorder _recorder = AudioRecorder();
-  final AudioPlayer _audioPlayer = AudioPlayer();
-  bool _isRecording = false;
-  String? _audioPath;
-
-  @override
-  void dispose() {
-    _audioPlayer.dispose();
-    _recorder.dispose();
-    super.dispose();
+  // ===== Helpers =====
+  String _fmtDate(DateTime? dt) {
+    if (dt == null) return '-';
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(dt.day)}-${two(dt.month)}-${dt.year}';
   }
 
-  Future<void> _startRecording() async {
-    try {
-      final hasPermission = await _recorder.hasPermission();
-      if (hasPermission) {
-        final dir = await getTemporaryDirectory();
-        final path =
-            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
-        await _recorder.start(
-          const RecordConfig(
-            encoder: AudioEncoder.aacLc,
-            bitRate: 128000,
-            sampleRate: 44100,
-          ),
-          path: path,
-        );
-        setState(() {
-          _isRecording = true;
-          _audioPath = path;
-        });
-      }
-    } catch (e) {
-      debugPrint('Error starting recording: $e');
-    }
+  String _fmtTime(DateTime? dt) {
+    if (dt == null) return '-';
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(dt.hour)}.${two(dt.minute)}';
   }
 
-  Future<void> _stopRecording() async {
-    try {
-      final path = await _recorder.stop();
-      setState(() {
-        _isRecording = false;
-        if (path != null) _audioPath = path;
-      });
-    } catch (e) {
-      debugPrint('Error stopping recording: $e');
-    }
-  }
-
-  Future<void> _playAudio() async {
-    if (_audioPath != null && File(_audioPath!).existsSync()) {
-      try {
-        await _audioPlayer.setFilePath(_audioPath!);
-        await _audioPlayer.play();
-      } catch (e) {
-        print('Error playing audio: $e');
-      }
-    }
+  String _firstRatingNameByType(List<Rating>? ratings, String type) {
+    if (ratings == null) return '-';
+    final found = ratings.firstWhere(
+      (r) => (r.rate?.type ?? '').toLowerCase() == type.toLowerCase(),
+      orElse: () => Rating.empty(),
+    );
+    return (found.rate?.name ?? '').isEmpty ? '-' : (found.rate!.name!);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Assessment',
-        onBackPressed: () {
-          // Custom back action or fallback to Navigator.pop()
-          Navigator.of(context).pop();
-        },
-      ),
+    return ChangeNotifierProvider(
+      // fetch detail tepat saat VM dibuat
+      create: (_) => LogPracticalDetailViewModel()..fetchDetail(widget.logId),
+      child: Builder(
+        builder: (context) {
+          final vm = context.watch<LogPracticalDetailViewModel>();
 
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Container(
-            color: Colors.white,
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-              child: Column(
-                children: [
-                  SizedBox(height: 5.h),
-                  CardHeader(
-                    profileImage: Icons.home,
-                    name: 'Reno Pino Putra',
-                    position: 'PPDS Urologi',
-                    semester: 'Semester 4',
-                    university: 'Universitas Indonesia',
-                    notificationIcon: false,
-                    notificationIconData: Icons.notifications_none,
+          // ---- Loading / Error ----
+          if (vm.isLoading) {
+            return Scaffold(
+              appBar: CustomAppBar(
+                title: 'Assessment',
+                onBackPressed: () => Navigator.of(context).pop(),
+              ),
+              body: const Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          if (vm.error != null) {
+            return Scaffold(
+              appBar: CustomAppBar(
+                title: 'Assessment',
+                onBackPressed: () => Navigator.of(context).pop(),
+              ),
+              body: Center(
+                child: Padding(
+                  padding: EdgeInsets.all(16.w),
+                  child: Text(
+                    vm.error!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.red),
                   ),
-                  Card(
-                    color: Color(0xFFFFF6DA),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'Procedure Log',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(1, 0),
-                                  child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      nav.toFilledEpaAssessment();
-                                    },
-                                    icon: const Text(
-                                      'Detail',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                    label: const Icon(
-                                      Icons.arrow_forward_ios,
-                                      size: 12,
-                                    ),
-                                    style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(
-                                        color: Colors.black,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(24),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                        vertical: 0,
-                                      ),
-                                      backgroundColor: Colors.transparent,
-                                      elevation: 0,
-                                      foregroundColor: Colors.black,
-                                      minimumSize: const Size(0, 30),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      107,
-                                      0,
-                                    ),
-                                    child: Text('Date'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    '20-04-2025',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      104,
-                                      0,
-                                    ),
-                                    child: Text('Time'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    '12.02',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      73,
-                                      0,
-                                    ),
-                                    child: Text('Procedure'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'TURP',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      30,
-                                      0,
-                                    ),
-                                    child: Text('Entrusment Level'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'Indirect Supervision',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      40,
-                                      0,
-                                    ),
-                                    child: Text('Notes'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Container(
-                              width: 100,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Padding(
-                                padding: EdgeInsets.all(10),
-                                child: Text(
-                                  'During procedure I still have difficulty with hemostasis.',
-                                  textAlign: TextAlign.left,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                          ],
+                ),
+              ),
+            );
+          }
+
+          final d = vm.data.data; // safe-empty
+
+          // ---- Mapping field dari BE ----
+          final tanggal = _fmtDate(d?.tanggalWaktuLog);
+          final jam = _fmtTime(d?.tanggalWaktuLog);
+
+          final prosedur =
+              (d?.tindakan?.nama ?? '').isNotEmpty
+                  ? d!.tindakan!.nama!
+                  : (d?.namaKegiatan ?? '-');
+
+          final residentName = d?.mahasiswaPraktik?.mahasiswa?.nama ?? '-';
+          final university =
+              d?.mahasiswaPraktik?.mahasiswa?.universitasId ?? 'Universitas';
+          final konsulen = d?.konsulen?.nama ?? '-';
+
+          // rating: difficulty/complexity + entrustment
+          final complexity =
+              (() {
+                final d1 = _firstRatingNameByType(d?.rating, 'difficulty');
+                if (d1 != '-') return d1;
+                return _firstRatingNameByType(d?.rating, 'complexity');
+              })();
+          final entrustment = _firstRatingNameByType(d?.rating, 'entrustment');
+
+          // notes: pakai self_reflection (kalau kosong -> '-')
+          final notes =
+              (d?.selfReflection ?? '').trim().isEmpty
+                  ? '-'
+                  : d!.selfReflection!;
+
+          return Scaffold(
+            appBar: CustomAppBar(
+              title: 'Assessment',
+              onBackPressed: () => Navigator.of(context).pop(),
+            ),
+            body: SingleChildScrollView(
+              child: SafeArea(
+                child: Container(
+                  color: Colors.white,
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 5.h),
+
+                        // -------- Header (Resident) --------
+                        CardHeader(
+                          profileImage: Icons.home,
+                          name: residentName, // dari BE
+                          position:
+                              'PPDS Urologi', // TODO: ganti bila ada field dari BE
+                          semester:
+                              'Semester 4', // TODO: ganti bila ada field dari BE
+                          university: university, // dari BE
+                          notificationIcon: false,
+                          notificationIconData: Icons.notifications_none,
                         ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 5.h),
-                  Card(
-                    color: Color(0xFFFFF6DA),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'Feedback',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      107,
-                                      0,
-                                    ),
-                                    child: Text('Date'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    '20-04-2025',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      104,
-                                      0,
-                                    ),
-                                    child: Text('Time'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    '12.02',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      73,
-                                      0,
-                                    ),
-                                    child: Text('Assessed By'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'dr. Sanjaya',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      73,
-                                      0,
-                                    ),
-                                    child: Text('Procedure'),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Text(
-                                    'TURP',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            if (widget.status == 'approved') ...[
-                              SizedBox(height: 4),
-                              Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Align(
-                                    alignment: AlignmentDirectional(-1, 0),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                        0,
-                                        0,
-                                        40,
-                                        0,
-                                      ),
-                                      child: Text('Level of complexity'),
-                                    ),
-                                  ),
-                                  Align(
-                                    alignment: AlignmentDirectional(-1, 0),
-                                    child: Text(
-                                      'Moderate',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 4),
-                              Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Align(
-                                    alignment: AlignmentDirectional(-1, 0),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                        0,
-                                        0,
-                                        40,
-                                        0,
-                                      ),
-                                      child: Text('Entrustment Level'),
-                                    ),
-                                  ),
-                                  Align(
-                                    alignment: AlignmentDirectional(-1, 0),
-                                    child: Text(
-                                      'Can Teach',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                            SizedBox(height: 4),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1, 0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      0,
-                                      0,
-                                      40,
-                                      0,
-                                    ),
-                                    child: Text('Notes'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 4),
-                            Container(
-                              width: 100,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Padding(
-                                padding: EdgeInsets.all(10),
-                                child: Text(
-                                  widget.status == 'approved'
-                                      ? 'You have done well.'
-                                      : widget.status == 'rejected'
-                                      ? 'Rejected.'
-                                      : 'During procedure I still have difficulty with hemostasis.',
 
-                                  textAlign: TextAlign.left,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Card(
-                              elevation: 0,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  // Play/Pause button
-                                  IconButton(
-                                    icon: Icon(
-                                      false
-                                          ? Icons.pause_circle_filled
-                                          : Icons.play_circle_fill,
-                                      color: Colors.blueAccent,
-                                      size: 36,
+                        // -------- Procedure Log --------
+                        Card(
+                          color: const Color(0xFFFFF6DA),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text(
+                                      'Procedure Log',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                    onPressed: () {
-                                      // Toggle play/pause state
-                                    },
-                                  ),
-                                  SizedBox(width: 16),
-                                  // (Optional) Title or description
-                                  // Media length and progress bar
-                                  Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "01:23", // Replace with actual media length
+                                    OutlinedButton.icon(
+                                      onPressed: () {
+                                        nav.toFilledEpaAssessment();
+                                      },
+                                      icon: const Text(
+                                        'Detail',
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Colors.black87,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.black,
                                         ),
                                       ),
-                                      SizedBox(
-                                        width: 200,
-                                        child: LinearProgressIndicator(
-                                          value:
-                                              0.4, // Replace with actual progress
-                                          backgroundColor: Colors.grey.shade200,
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                Colors.blueAccent,
-                                              ),
-                                        ),
+                                      label: const Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 12,
                                       ),
-                                    ],
+                                      style: OutlinedButton.styleFrom(
+                                        side: const BorderSide(
+                                          color: Colors.black,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 0,
+                                        ),
+                                        backgroundColor: Colors.transparent,
+                                        elevation: 0,
+                                        foregroundColor: Colors.black,
+                                        minimumSize: const Size(0, 30),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 6.h),
+
+                                // Baris-baris rapi sejajar
+                                _AlignedRow(label: 'Date', value: tanggal),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(label: 'Time', value: jam),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Procedure',
+                                  value: prosedur,
+                                ),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Entrustment Level',
+                                  value: entrustment,
+                                ),
+                                SizedBox(height: 4.h),
+
+                                const _AlignedLabel(label: 'Notes'),
+                                SizedBox(height: 4.h),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
                                   ),
-                                ],
-                              ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Text(
+                                      notes,
+                                      textAlign: TextAlign.left,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(height: 4),
-                          ],
+                          ),
                         ),
-                      ),
+
+                        SizedBox(height: 5.h),
+
+                        // -------- Feedback --------
+                        Card(
+                          color: const Color(0xFFFFF6DA),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const Text(
+                                  'Feedback',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                SizedBox(height: 6.h),
+
+                                _AlignedRow(label: 'Date', value: tanggal),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(label: 'Time', value: jam),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Assessed By',
+                                  value: 'dr. $konsulen',
+                                ),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Procedure',
+                                  value: prosedur,
+                                ),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Level of complexity',
+                                  value: complexity,
+                                ),
+                                SizedBox(height: 4.h),
+                                _AlignedRow(
+                                  label: 'Entrustment Level',
+                                  value: entrustment,
+                                ),
+                                SizedBox(height: 4.h),
+
+                                const _AlignedLabel(label: 'Notes'),
+                                SizedBox(height: 4.h),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Text(
+                                      notes,
+                                      textAlign: TextAlign.left,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 5.h),
+                      ],
                     ),
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
+}
 
-  // void _showConfirmationDialog() {
-  //   showDialog(
-  //     context: context,
-  //     builder:
-  //         (context) => AlertDialog(
-  //           title: const Text('Confirmation', textAlign: TextAlign.center),
-  //           content: const Text(
-  //             'Are you sure you want to submit?',
-  //             textAlign: TextAlign.center,
-  //           ),
-  //           actionsAlignment:
-  //               MainAxisAlignment.center, // Center the buttons too (optional)
-  //           actions: [
-  //             ElevatedButton(
-  //               style: ElevatedButton.styleFrom(
-  //                 padding: const EdgeInsets.all(10),
-  //                 backgroundColor: const Color(0xFF9E9E9E),
-  //                 foregroundColor: Colors.black,
-  //                 elevation: 0,
-  //                 shape: RoundedRectangleBorder(
-  //                   borderRadius: BorderRadius.circular(50),
-  //                 ),
-  //               ),
-  //               onPressed: () => Navigator.of(context).pop(),
-  //               child: const Text('Cancel'),
-  //             ),
-  //             ElevatedButton(
-  //               style: ElevatedButton.styleFrom(
-  //                 padding: const EdgeInsets.all(10),
-  //                 backgroundColor: const Color(0xFF084287),
-  //                 foregroundColor: Colors.white,
-  //                 elevation: 0,
-  //                 shape: RoundedRectangleBorder(
-  //                   borderRadius: BorderRadius.circular(50),
-  //                 ),
-  //               ),
-  //               onPressed: () {
-  //                 Navigator.of(context).pop();
-  //                 _showSuccessDialog();
-  //               },
-  //               child: const Text('Completed', style: TextStyle(fontSize: 16)),
-  //             ),
-  //           ],
-  //         ),
-  //   );
-  // }
+/// Baris label: value dengan layout sejajar rapi:
+/// - Kolom label lebar tetap [labelWidth] (default 160)
+/// - Teks ":" statis
+/// - Kolom value Expanded (bold)
+class _AlignedRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final double labelWidth;
 
-  // void _showSuccessDialog() {
-  //   showDialog(
-  //     context: context,
-  //     barrierDismissible: false,
-  //     builder:
-  //         (context) => AlertDialog(
-  //           content: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             crossAxisAlignment: CrossAxisAlignment.center,
-  //             children: [
-  //               Icon(Icons.check_circle, color: Colors.green, size: 64),
-  //               SizedBox(height: 16),
-  //               Text(
-  //                 'Submission Successful!',
-  //                 style: TextStyle(fontWeight: FontWeight.bold),
-  //               ),
-  //               SizedBox(height: 16),
-  //               Text('Redirecting to home...', style: TextStyle(fontSize: 14)),
-  //             ],
-  //           ),
-  //         ),
-  //   );
-  //   Future.delayed(Duration(seconds: 2), () {
-  //     if (mounted) {
-  //       Navigator.of(context).popUntil((route) => route.isFirst);
-  //     }
-  //   });
-  // }
+  const _AlignedRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.labelWidth = 160,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: labelWidth.w,
+          child: Text(label, style: const TextStyle(color: Colors.black87)),
+        ),
+        const Text(':  '),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+            textAlign: TextAlign.left,
+            softWrap: true,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Label section (tanpa value) yang ikut grid label agar sejajar
+class _AlignedLabel extends StatelessWidget {
+  final String label;
+  final double labelWidth;
+
+  const _AlignedLabel({super.key, required this.label, this.labelWidth = 160});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SizedBox(
+          width: labelWidth.w,
+          child: Text(label, style: const TextStyle(color: Colors.black87)),
+        ),
+        const Text(':  '),
+      ],
+    );
+  }
 }

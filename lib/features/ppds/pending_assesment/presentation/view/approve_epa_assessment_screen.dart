@@ -29,7 +29,7 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      // ✅ fetchDetail dipanggil saat instance VM dibuat, sehingga pasti nembak instance yang benar
+      // fetch saat VM dibuat
       create: (_) => LogPracticalDetailViewModel()..fetchDetail(logId),
       child: Builder(
         builder: (context) {
@@ -75,7 +75,9 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                   : (d?.namaKegiatan ?? '-');
 
           final notes =
-              (d?.selfReflection ?? '-').isEmpty ? '-' : d!.selfReflection!;
+              (d?.selfReflection ?? '').trim().isEmpty
+                  ? '-'
+                  : d!.selfReflection!;
 
           final residentName = d?.mahasiswaPraktik?.mahasiswa?.nama ?? '-';
           final university =
@@ -94,17 +96,20 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       SizedBox(height: 5.h),
+
+                      // Header profile
                       CardHeader(
                         profileImage: Icons.home,
-                        name: residentName, // dari BE
-                        position:
-                            'PPDS Urologi', // kalau ada field di BE, ganti di sini
-                        semester:
-                            'Semester 4', // kalau ada field di BE, ganti di sini
-                        university: university, // dari BE (id/nama universitas)
+                        name: residentName,
+                        // TODO: ganti bila ada field dari BE
+                        position: 'PPDS Urologi',
+                        semester: 'Semester 4',
+                        university: university,
                         notificationIcon: false,
                         notificationIconData: Icons.notifications_none,
                       ),
+
+                      // Card detail
                       Card(
                         color: const Color(0xFFFFF6DA),
                         elevation: 0,
@@ -161,83 +166,21 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              Row(
-                                children: [
-                                  const Padding(
-                                    padding: EdgeInsetsDirectional.only(
-                                      end: 107,
-                                    ),
-                                    child: Text('Date'),
-                                  ),
-                                  Text(
-                                    tanggal, // dari BE
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: [
-                                  const Padding(
-                                    padding: EdgeInsetsDirectional.only(
-                                      end: 104,
-                                    ),
-                                    child: Text('Time'),
-                                  ),
-                                  Text(
-                                    jam, // dari BE
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: [
-                                  const Padding(
-                                    padding: EdgeInsetsDirectional.only(
-                                      end: 73,
-                                    ),
-                                    child: Text('Procedure'),
-                                  ),
-                                  Text(
-                                    prosedur, // dari BE
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              const Row(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.only(
-                                      end: 30,
-                                    ),
-                                    child: Text('Entrusment Level'),
-                                  ),
-                                  // NOTE:
-                                  // Halaman ini tidak menampilkan nilai entrustment (labelnya saja).
-                                  // Kalau mau, ambil dari rating BE (type == 'entrustment') seperti
-                                  // implementasi di feedback screen.
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              const Row(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.only(
-                                      end: 40,
-                                    ),
-                                    child: Text('Notes'),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
+                              SizedBox(height: 6.h),
+
+                              // Baris-baris rapi sejajar
+                              _AlignedRow(label: 'Date', value: tanggal),
+                              SizedBox(height: 4.h),
+                              _AlignedRow(label: 'Time', value: jam),
+                              SizedBox(height: 4.h),
+                              _AlignedRow(label: 'Procedure', value: prosedur),
+                              SizedBox(height: 4.h),
+                              // Label saja (kalau nanti mau tampilkan entrustment dari rating, isi 'value'-nya)
+                              const _AlignedLabel(label: 'Entrustment Level'),
+                              SizedBox(height: 8.h),
+
+                              const _AlignedLabel(label: 'Notes'),
+                              SizedBox(height: 4.h),
                               Container(
                                 decoration: BoxDecoration(
                                   color: Colors.white,
@@ -245,13 +188,9 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(10),
-                                  child: Text(
-                                    notes, // dari BE
-                                    textAlign: TextAlign.left,
-                                  ),
+                                  child: Text(notes, textAlign: TextAlign.left),
                                 ),
                               ),
-                              const SizedBox(height: 4),
                             ],
                           ),
                         ),
@@ -265,6 +204,66 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// Baris label: value dengan layout sejajar rapi:
+/// - Kolom label lebar tetap [labelWidth]
+/// - Teks ":" statis
+/// - Kolom value Expanded (bold)
+class _AlignedRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final double labelWidth;
+
+  const _AlignedRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.labelWidth = 160,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: labelWidth.w,
+          child: Text(label, style: const TextStyle(color: Colors.black87)),
+        ),
+        const Text(':  '),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+            textAlign: TextAlign.left,
+            softWrap: true,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Label section (tanpa value) yang ikut grid label agar sejajar
+class _AlignedLabel extends StatelessWidget {
+  final String label;
+  final double labelWidth;
+
+  const _AlignedLabel({super.key, required this.label, this.labelWidth = 160});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SizedBox(
+          width: labelWidth.w,
+          child: Text(label, style: const TextStyle(color: Colors.black87)),
+        ),
+        const Text(':  '),
+      ],
     );
   }
 }

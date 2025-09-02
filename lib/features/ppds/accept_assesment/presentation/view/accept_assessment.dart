@@ -10,17 +10,17 @@ import 'package:urolog/utils/di.dart';
 
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 
-/// ganti sesuai BE kalau berbeda
-const int REJECTED_STATUS_ID = 9; // <- EDIT kalau ID "rejected" bukan 9
-
 // helper format tanggal
-String _fmtDate(DateTime dt) {
+String _fmtDate(DateTime? dt) {
+  if (dt == null) return '-';
   String two(int v) => v.toString().padLeft(2, '0');
   return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
 }
 
 class AcceptAssesment extends StatefulWidget {
-  final String statusId; // biasanya 7 (Completed)
+  /// statusId yang ingin ditampilkan (mis. 7 untuk Completed)
+  final String statusId;
+
   const AcceptAssesment({super.key, required this.statusId});
 
   @override
@@ -29,14 +29,13 @@ class AcceptAssesment extends StatefulWidget {
 
 class _AcceptAssesmentState extends State<AcceptAssesment> {
   late final EpaAssesmentViewModel _vm;
-  int _selectedTab = 0; // 0=Completed, 1=Rejected
 
   @override
   void initState() {
     super.initState();
     _vm = EpaAssesmentViewModel();
 
-    // load pertama: Completed
+    // load data pertama kali sesuai statusId yang dikirim
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final dynamic stored = await appData.read('kKeyMahasiswaID');
       final int? mahasiswaId =
@@ -44,172 +43,79 @@ class _AcceptAssesmentState extends State<AcceptAssesment> {
 
       if (mahasiswaId == null) return;
 
-      final completedStatusId = int.tryParse(widget.statusId) ?? 7;
+      final statusId = int.tryParse(widget.statusId) ?? 7;
       await _vm.init(
         mahasiswaId: mahasiswaId,
-        statusId: completedStatusId,
+        statusId: statusId,
         perPage: 20,
         loadMasters: false,
       );
     });
   }
 
-  Future<void> _loadByTab() async {
-    final dynamic stored = await appData.read('kKeyMahasiswaID');
-    final int? mahasiswaId = (stored is int) ? stored : int.tryParse('$stored');
-    if (mahasiswaId == null) return;
-
-    final completedStatusId = int.tryParse(widget.statusId) ?? 7;
-    final statusId = _selectedTab == 0 ? completedStatusId : REJECTED_STATUS_ID;
-
-    await _vm.init(
-      mahasiswaId: mahasiswaId,
-      statusId: statusId,
-      perPage: 20,
-      loadMasters: false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: _AcceptAssesmentBody(
-        selectedTab: _selectedTab,
-        onTabChanged: (idx) async {
-          setState(() => _selectedTab = idx);
-          await _loadByTab();
-        },
-      ),
-    );
-  }
-}
+      child: Scaffold(
+        appBar: CustomAppBar(
+          title: 'Accepted Assessment',
+          onBackPressed: () => Navigator.of(context).pop(),
+        ),
+        backgroundColor: Colors.white,
+        body: Container(
+          color: Colors.white,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+            child: Consumer<EpaAssesmentViewModel>(
+              builder: (context, vm, _) {
+                if (vm.isLoading) {
+                  return SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.6,
+                    child: const Center(child: CircularProgressIndicator()),
+                  );
+                }
 
-class _AcceptAssesmentBody extends StatefulWidget {
-  final int selectedTab;
-  final ValueChanged<int> onTabChanged;
-  const _AcceptAssesmentBody({
-    super.key,
-    required this.selectedTab,
-    required this.onTabChanged,
-  });
-
-  @override
-  State<_AcceptAssesmentBody> createState() => _AcceptAssesmentBodyState();
-}
-
-class _AcceptAssesmentBodyState extends State<_AcceptAssesmentBody> {
-  final List<String> _tabs = ['Completed', 'Rejected'];
-
-  @override
-  Widget build(BuildContext context) {
-    final vm = context.watch<EpaAssesmentViewModel>();
-
-    return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Accepted Assessment',
-        onBackPressed: () => Navigator.of(context).pop(),
-      ),
-      backgroundColor: Colors.white,
-      body: Container(
-        color: Colors.white,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-          child: Column(
-            children: [
-              SizedBox(height: 16.h),
-              // Segmented chip tabs (UI tetap)
-              Container(
-                width: double.infinity,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
-                child: Row(
-                  children:
-                      _tabs.map((tab) {
-                        final isSelected = _tabs[widget.selectedTab] == tab;
-                        return Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 1.0,
-                            ),
-                            child: ChoiceChip(
-                              label: Text(tab),
-                              selected: isSelected,
-                              onSelected:
-                                  (_) =>
-                                      widget.onTabChanged(_tabs.indexOf(tab)),
-                              selectedColor: Colors.white,
-                              backgroundColor: Colors.grey[200],
-                              labelStyle: const TextStyle(
-                                color: Colors.black87,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                ),
-              ),
-              SizedBox(height: 16.h),
-
-              // === LIST ===
-              // UI kamu tetap — kita cuma isi via itemCount + builder
-              Padding(
-                padding: EdgeInsets.only(bottom: 8.h),
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height,
-                  child:
-                      vm.isLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : CardListViewDetail(
-                            status:
-                                widget.selectedTab == 0
-                                    ? "completed"
-                                    : "rejected",
-                            bottomPadding:
-                                MediaQuery.of(context).size.height / 4,
-                            // penting: jumlah item mengikuti data BE
-                            itemCount: vm.items.length,
-                            // biar kompatibel dengan konstruktor lama
-                            leftTexts: const ['', '', ''],
-                            // builder untuk setiap row
-                            leftTextsBuilder: (i) {
-                              final row = vm.items[i];
-                              return [
-                                _fmtDate(row.tanggalWaktuLog),
-                                row.tindakanNama.isEmpty
-                                    ? row.namaKegiatan
-                                    : row.tindakanNama,
-                                row.konsulenNama.isEmpty
-                                    ? '-'
-                                    : 'dr. ${row.konsulenNama}',
-                              ];
-                            },
-                            onItemTap: (index, text) {
-                              // completed → approved, rejected → rejected
-                              final feedback =
-                                  widget.selectedTab == 0
-                                      ? 'approved'
-                                      : 'rejected';
-                              nav.toApproveEpaAssessmentFeedback(
-                                vm.items.first.id,
-                              );
-                            },
-                          ),
-                ),
-              ),
-            ],
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 8.h),
+                  child: SizedBox(
+                    // biar scroll tetap enak (CardListViewDetail biasanya internal scroll)
+                    height: MediaThread(context).size.height,
+                    child: CardListViewDetail(
+                      status: "completed", // label UI saja
+                      bottomPadding: MediaQuery.of(context).size.height / 4,
+                      itemCount: vm.items.length,
+                      // tetap isi param ini biar kompatibel dengan widget lama
+                      leftTexts: const ['', '', ''],
+                      leftTextsBuilder: (i) {
+                        final row = vm.items[i];
+                        return [
+                          _fmtDate(row.tanggalWaktuLog),
+                          row.tindakanNama.isEmpty
+                              ? row.namaKegiatan
+                              : row.tindakanNama,
+                          row.konsulenNama.isEmpty
+                              ? '-'
+                              : 'dr. ${row.konsulenNama}',
+                        ];
+                      },
+                      onItemTap: (index, text) {
+                        // buka feedback/approve detail
+                        nav.toApproveEpaAssessmentFeedback(vm.items[index].id);
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+// Helper kecil buat akses MediaQuery size lebih clean
+extension MediaThread on BuildContext {
+  Size get size => MediaQuery.of(this).size;
 }
