@@ -30,7 +30,7 @@ class MiniCexList extends StatelessWidget {
               filterData: true,
               keyName: "category|type",
               keyOperator: "=|=",
-              keyValue: "Log Praktik|Praktik",
+              keyValue: "mini-cek-status|mini-cek",
               orderBy: "id",
               orderType: "asc",
             ),
@@ -132,11 +132,11 @@ class _MiniCexListBody extends StatelessWidget {
                             onItemTap: (index, text) {
                               log('Tapped on $text at index $index');
                               if (index == 0) {
-                                nav.toActiveMiniCex(0);
+                                nav.toActiveMiniCex("19");
                               } else if (index == 1) {
-                                nav.toActiveMiniCex(1);
+                                nav.toActiveMiniCex("20");
                               } else if (index == 2) {
-                                nav.toActiveMiniCex(2);
+                                nav.toActiveMiniCex('21');
                               }
                             },
                           ),

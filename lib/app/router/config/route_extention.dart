@@ -48,10 +48,13 @@ extension NavHelpers on NavigationService {
   void toApproveEpaAssessmentFeedback(int logId) =>
       pushNamedWithExtra('epa_assessment_active_feedback_detail', extra: logId);
   void toMiniCexList() => pushNamed('mini_cex_list');
-  void toActiveMiniCex(int status) =>
-      pushNamedWithExtra('active_mini_cex_list', extra: status);
-  void toFiledMiniCex(int status) =>
-      pushNamedWithExtra('filled_mini_cex_screen', extra: status);
+  void toCompleteMiniCex(String statusId) =>
+      pushNamedWithExtra('complete_mini_cex_list', extra: statusId);
+  void toActiveMiniCex(String statusId) =>
+      pushNamedWithExtra('active_mini_cex_list', extra: statusId);
+      void toRejectMiniCex(String statusId)=> pushNamedWithExtra('reject_mini_cex_list',extra: statusId);
+  void toFiledMiniCex(int statuId) =>
+      pushNamedWithExtra('filled_mini_cex_screen', extra: statuId);
 
   //tambahan shidik Teaching Staff
   void toRepositoryKonsulen() => pushNamed('repository_konsulen');

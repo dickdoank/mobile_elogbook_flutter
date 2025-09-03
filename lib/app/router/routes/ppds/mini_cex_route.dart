@@ -17,10 +17,26 @@ class MiniCexRoute {
         path: '/active_mini_cex_list',
         name: 'active_mini_cex_list', // Added name
         builder: (context, state) {
-          final status = state.extra as int;
-          return ActiveMinicexList(status: status);
+          final statusId = state.extra as String;
+          return ActiveMinicexList(statusId: statusId);
         },
       ),
+      // GoRoute(
+      //   path: '/complete_mini_cex_list',
+      //   name: 'complete_mini_cex_list', // Added name
+      //   builder: (context, state) {
+      //     final status = state.extra as int;
+      //     return ActiveMinicexList(status: status);
+      //   },
+      // ),
+      // GoRoute(
+      //   path: '/reject_mini_cex_list',
+      //   name: 'reject_mini_cex_list', // Added name
+      //   builder: (context, state) {
+      //     final status = state.extra as int;
+      //     return ActiveMinicexList(status: status);
+      //   },
+      // ),
 
       GoRoute(
         path: '/filled_mini_cex_screen',
