@@ -44,10 +44,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return ChangeNotifierProvider(
       create: (_) {
         final viewModel = HomeScreenViewModel();
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
           final initialChart = getChartKeyFromTab(selectedTab);
-          viewModel.fetchProcedureLogChartData(currentPeriod, initialChart);
-          viewModel.fetchDashboardCards();
+          await viewModel.fetchProcedureLogChartData(
+            currentPeriod,
+            initialChart,
+          );
+          await viewModel.fetchDashboardCards();
         });
         return viewModel;
       },

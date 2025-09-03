@@ -3,28 +3,48 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:urolog/gen/colors.gen.dart';
 
 class CardListViewDetail extends StatelessWidget {
+  /// Untuk satu kartu (legacy). Jika kamu pakai banyak kartu, gunakan [itemCount] + [leftTextsBuilder].
   final List<String> leftTexts;
+
+  /// Dipanggil saat tile ditekan.
   final void Function(int index, String text)? onItemTap;
+
+  /// Opsional pewarnaan kartu per index (kalau perlu).
   final Color Function(int index)? cardColorBuilder;
+
+  /// Status badge di kiri (active/completed/rejected/expired)
   final String status;
+
+  /// Padding bawah list.
   final double bottomPadding;
 
+  /// JUMLAH item dari BE. Default 1 (agar compatible pemakaian lama).
+  final int itemCount;
+
+  /// Builder untuk mengisi teks kiri per index.
+  /// Kalau null, semua item pakai [leftTexts] yang sama.
+  final List<String> Function(int index)? leftTextsBuilder;
+
   const CardListViewDetail({
+    super.key,
     required this.leftTexts,
     this.onItemTap,
     this.cardColorBuilder,
     this.status = "active",
     this.bottomPadding = 10,
-
-    super.key,
+    this.itemCount = 1,
+    this.leftTextsBuilder,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (leftTexts.isEmpty) {
+    // Kalau tidak ada data sama sekali, tampilkan placeholder
+    final effectiveCount = itemCount <= 0 ? 0 : itemCount;
+    if (effectiveCount == 0 &&
+        (leftTextsBuilder == null && leftTexts.isEmpty)) {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 16.h),
-        child: Center(
+        child: const Center(
           child: Text(
             "No items available",
             style: TextStyle(fontSize: 10, color: Colors.grey),
@@ -94,18 +114,19 @@ class CardListViewDetail extends StatelessWidget {
     }
 
     return ListView.separated(
-      // shrinkWrap: true,
-      // physics: const NeverScrollableScrollPhysics(),
-      // Prevent nested scrolling, let parent scroll
+      // shrinkWrap / physics bisa disesuaikan dari parent
       padding: EdgeInsets.only(bottom: bottomPadding),
-      itemCount: 3,
-      separatorBuilder: (_, _) => SizedBox(height: 1.h),
+      itemCount: effectiveCount == 0 ? 1 : effectiveCount,
+      separatorBuilder: (_, __) => SizedBox(height: 1.h),
       itemBuilder: (context, idx) {
+        final rowTexts =
+            (leftTextsBuilder != null) ? leftTextsBuilder!(idx) : leftTexts;
+
         return InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap:
-              onItemTap != null && idx < leftTexts.length
-                  ? () => onItemTap!(idx, leftTexts[idx])
+              onItemTap != null && rowTexts.isNotEmpty
+                  ? () => onItemTap!(idx, rowTexts.last)
                   : null,
           child: Card(
             shape: RoundedRectangleBorder(
@@ -115,7 +136,6 @@ class CardListViewDetail extends StatelessWidget {
             elevation: 0,
             child: Stack(
               children: [
-                // Gradient overlay bottom right
                 Positioned.fill(
                   child: Align(
                     alignment: Alignment.bottomRight,
@@ -130,7 +150,7 @@ class CardListViewDetail extends StatelessWidget {
                           begin: Alignment.bottomRight,
                           end: Alignment.topLeft,
                         ),
-                        borderRadius: BorderRadius.only(
+                        borderRadius: const BorderRadius.only(
                           bottomRight: Radius.circular(12),
                           topLeft: Radius.circular(0),
                           topRight: Radius.circular(12),
@@ -156,10 +176,9 @@ class CardListViewDetail extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10.r),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.all(2),
+                          padding: const EdgeInsets.all(2),
                           child: Center(
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
@@ -179,22 +198,21 @@ class CardListViewDetail extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // Left: 3 texts in descending order
+                      // Left texts
                       Expanded(
                         flex: 3,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(
-                            leftTexts.length,
+                            rowTexts.length,
                             (i) => Padding(
                               padding: EdgeInsets.only(
-                                bottom: i < leftTexts.length - 1 ? 4 : 0,
+                                bottom: i < rowTexts.length - 1 ? 4 : 0,
                                 left: 10,
                               ),
                               child: Text(
-                                leftTexts[i],
-                                style: TextStyle(
+                                rowTexts[i],
+                                style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -204,9 +222,7 @@ class CardListViewDetail extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: 16.w),
-                      Icon(Icons.keyboard_arrow_right_outlined, size: 28),
-
-                      // Action buttons
+                      const Icon(Icons.keyboard_arrow_right_outlined, size: 28),
                     ],
                   ),
                 ),

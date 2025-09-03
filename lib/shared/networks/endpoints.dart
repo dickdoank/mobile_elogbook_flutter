@@ -28,6 +28,7 @@ final class Endpoints {
   static String createResearch() => 'research/create';
   static String dashboardCard() => 'ppds-dashboard/card';
   static String researchDetail() => 'research/show';
+  static String logPracticeDetail() => 'log-kegiatan-praktik/show';
   static String cardPpdsDetail() => 'ppds-dashboard/card-detail';
   static String researchUpdate() => 'research/history/update';
   static String createMiniCex() => 'ujian/create';
@@ -37,6 +38,7 @@ final class Endpoints {
   static String divisionExam() => 'divisi-ujian';
   static String ratingMiniCex() => 'rating';
   static String examIndex() => 'ujian';
+  static String minicexLogDetail() => 'ujian/show';
   static String statusLog() => 'status';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
