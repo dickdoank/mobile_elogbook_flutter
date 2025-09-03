@@ -52,9 +52,14 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('complete_mini_cex_list', extra: statusId);
   void toActiveMiniCex(String statusId) =>
       pushNamedWithExtra('active_mini_cex_list', extra: statusId);
-      void toRejectMiniCex(String statusId)=> pushNamedWithExtra('reject_mini_cex_list',extra: statusId);
-  void toFiledMiniCex(int statuId) =>
-      pushNamedWithExtra('filled_mini_cex_screen', extra: statuId);
+  void toRejectMiniCex(String statusId) =>
+      pushNamedWithExtra('reject_mini_cex_list', extra: statusId);
+  void toFiledMiniCex({String? statusId, required String slug}) {
+    pushNamedWithExtra(
+      'filled_mini_cex_screen',
+      extra: {'statusId': statusId, 'slug': slug},
+    );
+  }
 
   //tambahan shidik Teaching Staff
   void toRepositoryKonsulen() => pushNamed('repository_konsulen');

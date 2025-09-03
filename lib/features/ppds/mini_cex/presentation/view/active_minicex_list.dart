@@ -52,19 +52,6 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
     return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
   }
 
-  void _openDetailByStatus(String s) {
-    switch (s) {
-      case '21':
-        nav.toFiledMiniCex(1); // completed detail
-        break;
-      case '22':
-        nav.toFiledMiniCex(2); // rejected detail
-        break;
-      default:
-        nav.toFiledMiniCex(0); // active detail
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     // Tambahkan helper ini di dalam _ActiveMinicexListState
@@ -86,6 +73,24 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
       child: Builder(
         builder: (context) {
           final vm = context.watch<MiniCexListViewModel>();
+          void _openDetailByStatus(String slug) {
+            switch (slug) {
+              case '21':
+                nav.toFiledMiniCex(
+                  slug: vm.examIndex?.data.first.slug ?? '',
+                ); // completed detail
+                break;
+              case '22':
+                nav.toFiledMiniCex(
+                  slug: vm.examIndex?.data.first.slug ?? '',
+                ); // rejected detail
+                break;
+              default:
+                nav.toFiledMiniCex(
+                  slug: vm.examIndex?.data.first.slug ?? '',
+                ); // active detail
+            }
+          }
 
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             if (vm.examIndex != null || vm.isLoading) return;

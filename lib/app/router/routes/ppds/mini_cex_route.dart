@@ -21,6 +21,7 @@ class MiniCexRoute {
           return ActiveMinicexList(statusId: statusId);
         },
       ),
+
       // GoRoute(
       //   path: '/complete_mini_cex_list',
       //   name: 'complete_mini_cex_list', // Added name
@@ -37,13 +38,23 @@ class MiniCexRoute {
       //     return ActiveMinicexList(status: status);
       //   },
       // ),
-
       GoRoute(
         path: '/filled_mini_cex_screen',
-        name: 'filled_mini_cex_screen', // Added name
+        name: 'filled_mini_cex_screen',
         builder: (context, state) {
-          final status = state.extra as int;
-          return FilledMiniCexScreen(status: status);
+          final extra = state.extra;
+
+          if (extra is Map) {
+            final slug = (extra['slug'] as String?) ?? '';
+            final statusId = (extra['statusId'] as String?) ?? '';
+            return FilledMiniCexScreen(slug: slug, statusId: statusId);
+          }
+
+          if (extra is String) {
+            return FilledMiniCexScreen(slug: extra, statusId: '');
+          }
+
+          return const FilledMiniCexScreen(slug: '', statusId: '');
         },
       ),
     ];

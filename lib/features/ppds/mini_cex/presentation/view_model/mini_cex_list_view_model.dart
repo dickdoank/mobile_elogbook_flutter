@@ -31,6 +31,7 @@ import '../../../epa_assessment/model/konsulen_response_response_model.dart';
 import '../../../epa_assessment/model/level_of_complexity_response_model.dart';
 
 // ===== APIs (yang belum ada Rx general)
+import '../../data/repositories/mini_cex_log_detail_rx.dart';
 import '../../data/services/division_exam_api.dart';
 import '../../../epa_assessment/data/services/konsulen_api.dart';
 import '../../../epa_assessment/data/services/level_of_complexity_api.dart';
@@ -42,6 +43,8 @@ import 'package:urolog/features/ppds/mini_cex/data/repositories/patient_type_rx.
 import 'package:urolog/features/ppds/mini_cex/data/repositories/focus_exam_rx.dart';
 import 'package:urolog/features/ppds/mini_cex/data/repositories/location_rx.dart';
 import 'package:urolog/features/ppds/mini_cex/data/repositories/create_mini_cex_rx.dart';
+
+import '../../model/mini_cex_detail_log_response_model.dart';
 
 /// ViewModel gabungan:
 /// - Dashboard cards
@@ -104,7 +107,17 @@ class MiniCexListViewModel extends ChangeNotifier {
     'assets/icons/research_icon.svg',
     'assets/icons/completed_icon.svg',
   ];
+  // ===== Mini-CEX Log Detail state
+  MiniCexLogDetailResponseModel? _miniCexDetailResp;
+  bool _loadingMiniCexDetail = false;
+  String? _miniCexDetailError;
 
+  MiniCexLogDetailResponseModel? get miniCexDetailResp => _miniCexDetailResp;
+  bool get loadingMiniCexDetail => _loadingMiniCexDetail;
+  String? get miniCexDetailError => _miniCexDetailError;
+
+  // convenience getter kalau sering butuh langsung datanya
+  MiniCexLogResponseData? get miniCexDetailData => _miniCexDetailResp?.data;
   int _selectedTab = 0;
   int get selectedTab => _selectedTab;
 
@@ -210,7 +223,14 @@ class MiniCexListViewModel extends ChangeNotifier {
     empty: cmc.CreateMiniCexResponseModel.empty(),
     dataFetcher: BehaviorSubject<cmc.CreateMiniCexResponseModel>(),
   );
-
+  late final MiniCexLogDetailRx _miniCexLogDetailRx = MiniCexLogDetailRx(
+    empty: MiniCexLogDetailResponseModel(
+      status: 0,
+      statusMessage: '',
+      data: MiniCexLogResponseData.empty(),
+    ),
+    dataFetcher: BehaviorSubject<MiniCexLogDetailResponseModel>(),
+  );
   // ===== APIs (sementara, belum ada Rx general padanannya)
   final _divisionExamApi = DivisionExamApi.instance;
   final _konsulenApi = KonsulenApi.instance;
@@ -359,6 +379,27 @@ class MiniCexListViewModel extends ChangeNotifier {
       ),
     );
     _complexity = resp;
+  }
+
+  Future<void> loadMiniCexLogDetailBySlug(String slug) async {
+    try {
+      _loadingMiniCexDetail = true;
+      _miniCexDetailError = null;
+      notifyListeners();
+
+      final resp = await _miniCexLogDetailRx.call(slug: slug);
+      _miniCexDetailResp = resp;
+    } catch (e) {
+      _miniCexDetailError = e.toString();
+      _miniCexDetailResp = MiniCexLogDetailResponseModel(
+        status: 0,
+        statusMessage: _miniCexDetailError,
+        data: MiniCexLogResponseData.empty(),
+      );
+    } finally {
+      _loadingMiniCexDetail = false;
+      notifyListeners();
+    }
   }
 
   // ===== Submit/Create Mini-CEX (via Rx)
