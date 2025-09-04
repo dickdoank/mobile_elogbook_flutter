@@ -36,11 +36,8 @@ final class StatusLogRx extends RxResponseInt<StatusLogResponseModel> {
 
   @override
   Future<StatusLogResponseModel> handleErrorWithReturn(error) async {
-    // Beri toast/log lalu kembalikan model kosong agar memenuhi return type
     ToastUtil.showShortToast('Load StatusLog failed ❌');
 
-    // Kamu juga bisa menambahkan: dataFetcher.sink.addError(error);
-    // lalu pilih rethrow. Tapi karena call() butuh return, kita kembalikan empty.
     return StatusLogResponseModel(
       status: 0,
       statusMessage: error.toString(),

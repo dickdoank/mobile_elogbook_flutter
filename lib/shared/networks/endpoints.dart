@@ -32,6 +32,7 @@ final class Endpoints {
   static String cardPpdsDetail() => 'ppds-dashboard/card-detail';
   static String researchUpdate() => 'research/history/update';
   static String createMiniCex() => 'ujian/create';
+  static String residentPpds() => 'mahasiswa';
   static String focusExam() => 'focus-ujian';
   static String location() => 'departement-ujian';
   static String patientType() => 'type-pasien';

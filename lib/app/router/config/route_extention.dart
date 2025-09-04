@@ -11,6 +11,7 @@ extension NavHelpers on NavigationService {
   void toForgotPassEmailOtp() => pushNamed('forgotPassEmailOtp');
   void toNavigation({int? index}) => gowithExtra('/navigation', extra: index);
   void toCreateNewPass() => pushNamed('createNewPass');
+
   void toSignup() => pushNamed('signup');
   void toMiniEx() => pushNamed('miniex');
   void toEPA() => pushNamed('epa_assessment');
@@ -60,6 +61,9 @@ extension NavHelpers on NavigationService {
       extra: {'statusId': statusId, 'slug': slug},
     );
   }
+
+  void toResidentPpdsRepository() =>
+      pushNamedWithExtra('residen_ppds_repository');
 
   //tambahan shidik Teaching Staff
   void toRepositoryKonsulen() => pushNamed('repository_konsulen');
