@@ -62,6 +62,13 @@ extension NavHelpers on NavigationService {
     );
   }
 
+  void toTeachingStaffpPpdsDetail(int? konsulenId) =>
+      pushNamedWithExtra('teaching_staff_detail_ppds', extra: konsulenId);
+  void toResidentPpdsDetail(int? studentId) =>
+      pushNamedWithExtra('resident_ppds_detail', extra: studentId);
+
+  void toTeachingStaffPpds() => pushNamed('teaching_staff_ppds');
+
   void toResidentPpdsRepository() =>
       pushNamedWithExtra('residen_ppds_repository');
 

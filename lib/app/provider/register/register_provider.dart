@@ -8,6 +8,7 @@ import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_
 import 'package:urolog/features/ppds/mini_cex/presentation/view_model/mini_cex_list_view_model.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view_model/log_practice_detail_view_model.dart';
 import 'package:urolog/features/ppds/repository/presentation/view_model/repsitory_view_model.dart';
+import 'package:urolog/features/ppds/repository/presentation/view_model/repository_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_view_model.dart';
 
@@ -31,6 +32,9 @@ var providers = [
   ),
   ChangeNotifierProvider<LogPracticalDetailViewModel>(
     create: ((context) => LogPracticalDetailViewModel()),
+  ),
+  ChangeNotifierProvider<RepositoryDetailViewModel>(
+    create: ((context) => RepositoryDetailViewModel()),
   ),
   ChangeNotifierProvider<DashboardDetailCardViewModel>(
     create: ((context) => DashboardDetailCardViewModel()),
