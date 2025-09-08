@@ -72,9 +72,13 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
           ); // <-- ini user.id (auth user)
 
           final int? mahasiswaId = user.mahasiswa.id;
+          final String? hospitalId =
+              user.mahasiswa.pelatihans?.first.pelatihanMahasiswa?.rumahSakitId;
           await appData.write('kKeyMahasiswaID', mahasiswaId);
+          await appData.write('kKeyRumahSakitID', hospitalId);
 
           await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
+          await hiveBox.put('kKeyRumahSakitID', hospitalId);
         }
         if (value != null) {
           try {

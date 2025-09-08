@@ -1,24 +1,23 @@
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
-import 'package:urolog/features/ppds/active_assessment/presentation/view/epa_active_assessment.dart';
-import 'package:urolog/features/ppds/completed_assessment/presentation/view/completed_assessment.dart';
+import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
+import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
-import 'package:urolog/features/ppds/expired_assessment/presentation/view/expired_assessment.dart';
+import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
 import 'package:urolog/navigation_screen.dart';
-
-import '../../../database/model/dashboard/dashboard_card_konsulen_detail_request_model.dart';
-import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
-import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
-import '../../../features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -61,18 +60,16 @@ class HomeRoute {
         name: 'epa_konsulen', // Added name
         builder: (context, state) {
           return EpaProcedureLogKonsulen(); //  return ActiveAssessmentSecreen();
-
         },
       ),
       GoRoute(
         path: '/repository_konsulen_dashboard',
         name: 'repository_konsulen_dashboard', // Added name
         builder: (context, state) {
+          final setupId = state.extra as int;
           return ActiveAssessmentSecreen();
-
         },
       ),
-
 
       GoRoute(
         path: '/epa_procedure_log',
@@ -83,36 +80,39 @@ class HomeRoute {
       ),
 
       GoRoute(
-        path: '/epa_assessment_active',
-        name: 'epa_assessment_active', // Added name
+        path: '/pending_assesment',
+        name: 'pending_assesment', // Added name
         builder: (context, state) {
-          return EpaActiveAssessment();
+          final statusId = state.extra as String;
+          return PendingAssesment(statusId: statusId);
         },
       ),
 
       GoRoute(
-        path: '/completed_assessment',
-        name: 'completed_assessment', // Added name
+        path: '/accept_assesment',
+        name: 'accept_assesment', // Added name
         builder: (context, state) {
-          return CompletedAssessment();
+          final statusId = state.extra as String;
+          return AcceptAssesment(statusId: statusId);
         },
       ),
 
       GoRoute(
-        path: '/expired_assessment',
-        name: 'expired_assessment', // Added name
+        path: '/reject_assesment',
+        name: 'reject_assesment', // Added name
         builder: (context, state) {
-          return ExpiredAssessment();
+          final statusId = state.extra as String;
+          return RejectAssessment(statusId: statusId);
         },
       ),
 
-      // GoRoute(
-      //   path: '/repository',
-      //   name: 'repository', // Added name
-      //   builder: (context, state) {
-      //     return Repository();
-      //   },
-      // ),
+      GoRoute(
+        path: '/repository',
+        name: 'repository', // Added name
+        builder: (context, state) {
+          return Repository();
+        },
+      ),
 
       //shidik tambahan
       GoRoute(
@@ -146,6 +146,13 @@ class HomeRoute {
         },
       ),
       GoRoute(
+        path: '/resident_ppds_repository',
+        name: 'residen_ppds_repository', // Added name
+        builder: (context, state) {
+          return ResidentRepositoryPpdsScreen();
+        },
+      ),
+      GoRoute(
         path: '/epa_repository_konsulen',
         name: 'epa_repository_konsulen', // Added name
         builder: (context, state) {
@@ -163,7 +170,6 @@ class HomeRoute {
     ];
   }
 }
-
 
 // goNavigation(BuildContext context) => context.go("/navigation");
 // goNotification(BuildContext context) => context.pushNamed("notification");

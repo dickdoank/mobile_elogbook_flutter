@@ -60,7 +60,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final vm = context.read<EpaAssesmentViewModel>();
-      await vm.initAll(
+      await vm.init(
         rumahSakitIdForKonsulen: '2',
         mahasiswaId: 5,
         statusId: 7,

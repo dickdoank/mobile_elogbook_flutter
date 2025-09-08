@@ -709,7 +709,7 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                               IconButton(
                                                                 onPressed: () {
                                                                   nav.toApproveEpaAssessmentFeedback(
-                                                                    'approved',
+                                                                    0,
                                                                   );
                                                                 },
                                                                 icon: const Icon(
@@ -818,7 +818,6 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                             ],
                                                           );
                                                         }
-                                                        return const SizedBox.shrink();
                                                       },
                                                     ),
                                                   ],

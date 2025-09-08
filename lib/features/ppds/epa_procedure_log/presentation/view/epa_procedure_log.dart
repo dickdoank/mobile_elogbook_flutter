@@ -110,13 +110,17 @@ class _EpaProcedureLogBody extends StatelessWidget {
                             onItemTap: (index, text) {
                               log('Tapped on $text at index $index');
 
-                              // pertahankan navigasi lama
+                              // map index -> statusId
+                              String statusId;
                               if (index == 0) {
-                                nav.toEpaActiveAssessment();
+                                statusId = "3"; // Active
+                                nav.toPendingProcedureLog(statusId);
                               } else if (index == 1) {
-                                nav.toCompletedAssessment();
+                                statusId = "7"; // Completed
+                                nav.toAcceptProcedurLog(statusId);
                               } else if (index == 2) {
-                                nav.toExpiredAssessment();
+                                statusId = "8"; // Expired
+                                nav.toRejectProcedureLog(statusId);
                               }
                             },
                           ),
