@@ -121,6 +121,10 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
+      await appData.write(kKeyKonsulenId, user.konsulen.id);
+
+      print("ID Konsulen: ${user.konsulen.id}");
+
       // await appData.write(kKeyMajorName, 'RS Bunda Margonda');
       // await appData.write(kKeyUniversityName, 'Universitas Indonesia');
       await getProfile(role: "Konsulen").then((value) async {

@@ -11,6 +11,8 @@ import 'package:urolog/features/ppds/repository/presentation/view_model/repsitor
 import 'package:urolog/features/ppds/research/presentation/view_model/research_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_view_model.dart';
 
+import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
+import '../../../features/konsulen/epa_assessment/presentation/view_model/status_log_view_model_konsulen.dart';
 import '../../../features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
 
 var providers = [
@@ -52,5 +54,10 @@ var providers = [
   ChangeNotifierProvider<HomeScreenKonsulenViewModel>(
     create: ((context) => HomeScreenKonsulenViewModel()),
   ),
+  ChangeNotifierProvider<DashboardDetailCardViewModelKonsulen>(
+    create: ((context) => DashboardDetailCardViewModelKonsulen()),
+  ),
+
+
 
 ];

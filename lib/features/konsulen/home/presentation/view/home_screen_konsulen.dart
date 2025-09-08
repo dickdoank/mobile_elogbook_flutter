@@ -44,6 +44,7 @@ class _HomeScreenKonsulenState extends State<HomeScreenKonsulen> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final initialChart = getChartKeyFromTab(selectedTab);
           viewModel.fetchGrafikashboardKonsulen(currentPeriod,initialChart);
+          viewModel.fetchDashboardCardsKonsulen();
         });
         return viewModel;
       },
@@ -126,6 +127,11 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                         .toList(),
                 numbers: vm.numbers,
                 texts: vm.texts,
+                setupIds: vm.setupIdsFromGroupKonsulen,
+                onItemTap: (index, setupId) {
+                  debugPrint('Tap card $index, setupId=$setupId');
+                  nav.toDashboardDetailCardKonsulen(setupId: setupId);
+                },
               ),
               SizedBox(height: 16.h),
               CardListSectionKonsulen(
@@ -192,7 +198,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                   } else if (index == 1) {
                     nav.toResearchListKonsulen();
                   } else if (index == 2) {
-                    nav.toRepository();
+                    nav.toRepositoryKonsulen();
                   } else if (index == 3) {
                     nav.toMiniCexKonsulen();
                   }

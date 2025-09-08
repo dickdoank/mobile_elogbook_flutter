@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:urolog/app/constants/app_constants.dart';
+import 'package:urolog/features/konsulen/home/data/repositories/dashboard_card_konsulen_rx.dart';
 import 'package:urolog/features/konsulen/home/data/repositories/dashboard_grafik_konsulen_rx.dart';
+import 'package:urolog/features/konsulen/home/model/DashboardCardKonsulenResponse.dart';
 import 'package:urolog/features/konsulen/home/model/dasboard_grafik_konsulen_response.dart';
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
@@ -27,10 +29,22 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
     'Repository',
     'MINI CEX',
   ];
+
+  // ======= Dashboard cards (summary) =======
+  List<Map<String, dynamic>> datas = [
+    <String, dynamic>{},
+    <String, dynamic>{},
+  ];
+
   Map<String, dynamic> grafikDataDasboard = {};
-  final List<int> numbers = [0, 0];
+  List<int> numbers = [0, 0];
 
   final List<String> texts = ["EPA Assessed", "Research Assessed"];
+
+  List<int?> get setupIdsFromGroupKonsulen => [
+    _lastCardGroup?.epaAssessed?.setupId,
+    _lastCardGroup?.researchCompleted?.setupId,
+  ];
 
 
   final List<String> iconPathsKonsulen = [
@@ -44,10 +58,17 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+
+  // Simpan group terakhir buat ambil setupId per kartu
+  CardCountGroub? _lastCardGroup;
+  CardCountGroub? get group => _lastCardGroup;
+
+  // ======= Dashboard Cart (summary) Konsulen =======
   Future<void> fetchGrafikashboardKonsulen(
       String period,
       String showUpChart,
-      ) async {
+      )
+  async {
        try {
       _isLoading = true;
       notifyListeners();
@@ -97,5 +118,56 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
     _selectedTab = index;
     notifyListeners();
   }
+
+
+  // ======= SUMMARY CARDS =======
+  Future<void> fetchDashboardCardsKonsulen() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final rx = DashboardCardKonsulenRx(
+        empty: DashboardCardKonsulenResponse(),
+        dataFetcher: BehaviorSubject<DashboardCardKonsulenResponse>(),
+      );
+
+      final resp = await rx.fetchDashboardData();
+
+      int _toInt(dynamic v) {
+        if (v == null) return 0;
+        if (v is int) return v;
+        if (v is double) return v.toInt();
+        if (v is String) return int.tryParse(v) ?? 0;
+        return 0;
+      }
+
+      final group = resp.data?.cardCountGroub;
+      _lastCardGroup = group;
+
+      final epaAssessedCount = _toInt(group?.epaAssessed?.count);
+      final researchCompletedCount = _toInt(
+        group?.researchCompleted?.count,
+      );
+      numbers = [
+        epaAssessedCount,
+        researchCompletedCount,
+      ];
+
+      datas = [
+        {'title': texts[0], 'icon': iconPathsKonsulen[0], 'value': numbers[0]},
+        {'title': texts[1], 'icon': iconPathsKonsulen[1], 'value': numbers[1]},
+      ];
+    } catch (e) {
+      numbers = [0, 0];
+      datas = [
+        {'title': texts[0], 'icon': iconPathsKonsulen[0], 'value': 0},
+        {'title': texts[1], 'icon': iconPathsKonsulen[1], 'value': 0},
+      ];
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
 }
 

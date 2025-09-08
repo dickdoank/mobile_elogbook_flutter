@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/sliding_card_konsulen.dart';
 
@@ -6,14 +7,18 @@ class HorizontalSlidingCardListKonsulen extends StatelessWidget {
   final List<CardIconKonsulen> icons;
   final List<int> numbers;
   final List<String> texts;
-  final void Function(int index)? onCardTap;
+  final List<int?> setupIds;
+  final void Function(int index, int setupId)? onItemTap;
+  final EdgeInsetsGeometry? padding;
 
   const HorizontalSlidingCardListKonsulen({
     super.key,
     required this.icons,
     required this.numbers,
     required this.texts,
-    this.onCardTap,
+    required this.setupIds,
+    this.onItemTap,
+    this.padding,
   });
 
   @override
@@ -48,6 +53,22 @@ class HorizontalSlidingCardListKonsulen extends StatelessWidget {
             width: cardWidth,
             index: index,
             onTap: () {
+              // Ambil setupId aman dari VM list
+              final int? rawId =
+              (index < setupIds.length) ? setupIds[index] : null;
+
+              if (rawId == null || rawId == 0) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('SetupId belum tersedia')),
+                );
+                return;
+              }
+
+              // Debug optional
+              debugPrint('Tap card $index -> setupId=$rawId');
+
+              // Lempar ke callback parent (contoh: navigate)
+              onItemTap?.call(index, rawId);
               // nav.toDashboardDetailCard();
             },
           );

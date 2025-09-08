@@ -66,7 +66,8 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('residen_ppds_repository');
 
   //tambahan shidik Teaching Staff
-  void toRepositoryKonsulen() => pushNamed('repository_konsulen');
+  // void toRepository() => pushNamed('repository_konsulen_dashboard');
+  void toRepositoryKonsulen() => pushNamed('repository_konsulen_dashboard');//repository_konsulen
   void toTeachingStaff() => pushNamed('teaching_staff');
   void toResident() => pushNamed('research_list');
   void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');
@@ -80,6 +81,9 @@ extension NavHelpers on NavigationService {
       pushNamed('filled_rejected_mini_cex_list_konsulent');
   void toFilledApprovedMiniCexKonsulen() =>
       pushNamed('filled_mini_cex_list_konsulent');
+
+  void toDashboardDetailCardKonsulen({int? setupId}) =>
+      pushNamedWithExtra('dashboard_detail_card_konsulen', extra: setupId);
 
   void goBack() => pop();
 }

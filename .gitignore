@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+#Shidik
+echo ".vscode/" >> .gitignore
+git add .gitignore
+git commit -m "chore: ignore vscode settings"

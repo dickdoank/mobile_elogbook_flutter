@@ -54,4 +54,8 @@ final class Endpoints {
   //======================//
 
   static String dashboardKonsulen() => "konsulen-dashboard";
+  static String dashboardCardKonsulen() => "konsulen-dashboard/card";
+  static String cardKonsulenDetail() => 'konsulen-dashboard/card-detail';
+  static String detailEpaProcedureLogKonsulen() =>
+      'list-mahasiswa-praktik-for-konsulen';
 }

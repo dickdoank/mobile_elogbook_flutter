@@ -1,5 +1,8 @@
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
+import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
@@ -12,10 +15,9 @@ import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assess
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
 import 'package:urolog/navigation_screen.dart';
-
-import '../../../features/ppds/repository/presentation/view/repository.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -56,6 +58,13 @@ class HomeRoute {
       GoRoute(
         path: '/epa_konsulen',
         name: 'epa_konsulen', // Added name
+        builder: (context, state) {
+          return EpaProcedureLogKonsulen(); //  return ActiveAssessmentSecreen();
+        },
+      ),
+      GoRoute(
+        path: '/repository_konsulen_dashboard',
+        name: 'repository_konsulen_dashboard', // Added name
         builder: (context, state) {
           final setupId = state.extra as int;
           return ActiveAssessmentSecreen();
@@ -148,6 +157,14 @@ class HomeRoute {
         name: 'epa_repository_konsulen', // Added name
         builder: (context, state) {
           return EpaRepositoriK();
+        },
+      ),
+      GoRoute(
+        path: '/dashboard_detail_card_konsulen',
+        name: 'dashboard_detail_card_konsulen',
+        builder: (context, state) {
+          final setupId = state.extra as int;
+          return DashboardDetailCardScreenKonsulen(setupId: setupId);
         },
       ),
     ];
