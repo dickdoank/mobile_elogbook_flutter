@@ -12,7 +12,10 @@ import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assess
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
 import 'package:urolog/navigation_screen.dart';
+
+import '../../../features/ppds/repository/presentation/view/repository.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -94,13 +97,13 @@ class HomeRoute {
         },
       ),
 
-      // GoRoute(
-      //   path: '/repository',
-      //   name: 'repository', // Added name
-      //   builder: (context, state) {
-      //     return Repository();
-      //   },
-      // ),
+      GoRoute(
+        path: '/repository',
+        name: 'repository', // Added name
+        builder: (context, state) {
+          return Repository();
+        },
+      ),
 
       //shidik tambahan
       GoRoute(
@@ -131,6 +134,13 @@ class HomeRoute {
         name: 'resident_repository', // Added name
         builder: (context, state) {
           return ResidentRepository();
+        },
+      ),
+      GoRoute(
+        path: '/resident_ppds_repository',
+        name: 'residen_ppds_repository', // Added name
+        builder: (context, state) {
+          return ResidentRepositoryPpdsScreen();
         },
       ),
       GoRoute(
