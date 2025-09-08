@@ -11,9 +11,15 @@ final class DashboardGraphicRx
 
   ValueStream get getFileData => dataFetcher.stream;
 
-  Future<DashboardChartPPPDSResponseModel> fetchDashboardData() async {
+  Future<DashboardChartPPPDSResponseModel> fetchDashboardData({
+    required String periodicFilter,
+    required String showUpChart,
+  }) async {
     try {
-      DashboardChartPPPDSResponseModel data = await api.getProcedureLogChart();
+      DashboardChartPPPDSResponseModel data = await api.getProcedureLogChart(
+        periodicFilter: periodicFilter,
+        showUpChart: showUpChart,
+      );
       return await handleSuccessWithReturn(data);
     } catch (error) {
       return await handleErrorWithReturn(error);

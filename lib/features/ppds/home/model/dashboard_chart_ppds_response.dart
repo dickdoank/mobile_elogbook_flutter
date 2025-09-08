@@ -129,15 +129,16 @@ class DashboardChartPPDSData {
     "examRequiredChart": examRequiredChart.toJson(),
   };
 
-  /// Helper untuk ambil chart berdasarkan key API
-  /// key valid: 'procedureLogChart' | 'researchChart' | 'examRequiredChart'
   DashboardChartLogResponse chartByKey(String key) {
     switch (key) {
       case 'procedureLogChart':
+      case 'procedure_log_chart':
         return procedureLogChart;
       case 'researchChart':
+      case 'research_chart':
         return researchChart;
       case 'examRequiredChart':
+      case 'exam_required_chart':
         return examRequiredChart;
       default:
         return DashboardChartLogResponse.empty();
