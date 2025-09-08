@@ -114,6 +114,7 @@ const String kKeyProfileImage = 'profile_image';
 const String kKeyProfileImageUrl = 'profile_image_url';
 const String kKeyProfileImagePath = 'profile_image_path';
 const String kKeyGender = 'gender';
+const String kKeyKonsulenId = 'konsulen_id';
 //order statuses
 
 const List<String> kLanguagesKey = [kKeyEnglish, kKeyBahasa];
