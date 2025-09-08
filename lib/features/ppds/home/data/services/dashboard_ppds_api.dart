@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_chart_ppds_response.dart';
@@ -11,54 +13,29 @@ final class DashboardPpdsApi {
   static final DashboardPpdsApi _singleton = DashboardPpdsApi._internal();
   static DashboardPpdsApi get instance => _singleton;
 
-  Future<DashboardPpdsResponse> getDashboardData({
-    required String procedurePeriodicFilter,
-    required String researchPeriodicFilter,
-    required String examPeriodicFilter,
-    int? tindakanId,
-    required bool showCardCount,
-  }) async {
-    try {
-      // Simulate API call
-      dynamic data = {
-        "procedurePeriodicFilter": procedurePeriodicFilter,
-        "researchPeriodicFilter": researchPeriodicFilter,
-        "examPeriodicFilter": examPeriodicFilter,
-        "tindakan_id": tindakanId,
-        "showCardCount": showCardCount,
-      };
-      Response response = await postHttp(Endpoints.dashboardPpds(), data);
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        var data = DashboardPpdsResponse.fromJson(response.data);
-
-        return data;
-      } else {
-        throw DataSource.DEFAULT.getFailure();
-      }
-    } catch (error) {
-      throw Exception('Failed to fetch dashboard data');
-    }
-  }
-
   Future<DashboardChartPPPDSResponseModel> getProcedureLogChart({
-    String? periodicFilter,
-    String? showUpChart,
+    required String periodicFilter, // 'week' | 'month' | 'year'
+    required String
+    showUpChart, // 'procedureLogChart' | 'researchChart' | 'examRequiredChart'
   }) async {
     try {
-      // Simulate API call
-      dynamic data = {
+      final payload = {
         "showUpChart": showUpChart,
-        "periodicFilter": periodicFilter ?? 'week',
+        "periodicFilter": periodicFilter,
       };
-      Response response = await postHttp(Endpoints.ppdsDashboard(), data);
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        var data = DashboardChartPPPDSResponseModel.fromJson(response.data);
 
-        return data;
-      } else {
-        throw DataSource.DEFAULT.getFailure();
+      log('POST ${Endpoints.ppdsDashboard()}');
+      log('payload: $payload');
+
+      final Response response = await postHttp(
+        Endpoints.ppdsDashboard(),
+        payload,
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return DashboardChartPPPDSResponseModel.fromJson(response.data);
       }
-    } catch (error) {
+      throw DataSource.DEFAULT.getFailure();
+    } catch (e) {
       throw Exception('Failed to fetch Procedure Log Chart data');
     }
   }

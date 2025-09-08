@@ -63,11 +63,11 @@ class _RepositoryBody extends StatelessWidget {
                 },
                 onItemTap: (index, text) {
                   if (index == 0) {
-                    nav.toTeachingStaff();
+                    nav.toTeachingStaffPpds();
                   } else if (index == 1) {
                     nav.toResidentPpdsRepository();
                   } else if (index == 2) {
-                    nav.toEpaRepositoriKonsulen();
+                    nav.toEpaAssesmentRepository();
                   }
                   // nav.toEpaActiveAssessment();
                   // Add your dynamic logic here (navigation, state update, etc.)

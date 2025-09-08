@@ -20,14 +20,14 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
 
   LoginRx({required super.empty, required super.dataFetcher});
 
-  ValueStream get getFileData => dataFetcher.stream;
+  ValueStream<LoginResponseModel> get getFileData => dataFetcher.stream;
 
   Future<LoginResponseModel> login({
     required String studentID,
     required String password,
   }) async {
     try {
-      LoginResponseModel data = await api.login(
+      final LoginResponseModel data = await api.login(
         studentID: studentID,
         password: password,
       );
@@ -39,86 +39,107 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
 
   Future<Response?> getProfile({required String role}) async {
     try {
-      dynamic data = await profileApi.profile(role: role);
+      final dynamic data = await profileApi.profile(role: role);
       return data;
-    } catch (error) {
+    } catch (_) {
       return null;
     }
   }
 
   @override
-  Future<LoginResponseModel> handleSuccessWithReturn(data) async {
-    log('message');
-    LoginResponseModel response = data;
-    String? accessToken = data.accessToken;
+  Future<LoginResponseModel> handleSuccessWithReturn(dynamic data) async {
+    final LoginResponseModel response = data as LoginResponseModel;
+
+    // simpan token
+    final String? accessToken = response.accessToken;
     await appData.write(kKeyAccessToken, accessToken);
-    DioSingleton.instance.update(accessToken!);
-    if (data.user is MahasiswaUser) {
-      final user = data.user as MahasiswaUser;
+    if (accessToken != null && accessToken.isNotEmpty) {
+      DioSingleton.instance.update(accessToken);
+    }
+
+    if (response.user is MahasiswaUser) {
+      // =======================
+      // USER: PPDS (Mahasiswa)
+      // =======================
+      final user = response.user as MahasiswaUser;
+
+      await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyUserID, user.id);
       await hiveBox.put(kKeyUserID, user.id);
-      await appData.write(kKeyIsLoggedIn, true);
+
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "PPDS");
       await appData.write(kKeyMajorName, "Urologi");
-      await getProfile(role: "PPDS").then((value) async {
-        if (data.user is MahasiswaUser) {
-          final user = data.user as MahasiswaUser;
 
-          // Sudah ada
+      // --- Ambil MahasiswaID & HospitalID dari payload login (bukan dari profile)
+      final int? mahasiswaId = user.mahasiswa.id;
+
+      final String? hospitalId =
+          (user.mahasiswa.pelatihans?.isNotEmpty ?? false)
+              ? user
+                  .mahasiswa
+                  .pelatihans!
+                  .first
+                  .pelatihanMahasiswa
+                  ?.rumahSakitId
+                  ?.toString()
+              : null;
+
+      await appData.write('kKeyMahasiswaID', mahasiswaId);
+      await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
+
+      await appData.write(kKeyRumahSakitID, hospitalId); // 'rumah_sakit_id'
+      await appData.write('kKeyRumahSakitID', hospitalId); // legacy literal
+      await hiveBox.put(kKeyRumahSakitID, hospitalId);
+      await hiveBox.put('kKeyRumahSakitID', hospitalId);
+
+      log(
+        '[LoginRx] Saved hospitalId=$hospitalId '
+        '(const:$kKeyRumahSakitID & literal:kKeyRumahSakitID)',
+      );
+
+      // --- (Opsional) Ambil profil tambahan
+      final profileResp = await getProfile(role: "PPDS");
+      if (profileResp != null) {
+        try {
+          final prof = MahasiswaProfileResponseModel.fromJson(profileResp.data);
           await appData.write(
-            kKeyUserID,
-            user.id,
-          ); // <-- ini user.id (auth user)
-
-          final int? mahasiswaId = user.mahasiswa.id;
-          final String? hospitalId =
-              user.mahasiswa.pelatihans?.first.pelatihanMahasiswa?.rumahSakitId;
-          await appData.write('kKeyMahasiswaID', mahasiswaId);
-          await appData.write('kKeyRumahSakitID', hospitalId);
-
-          await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
-          await hiveBox.put('kKeyRumahSakitID', hospitalId);
+            kKeySemesterName,
+            prof.data.mahasiswa.tahunAngkatan,
+          );
+          await appData.write(
+            kKeyUniversityName,
+            prof.data.mahasiswa.universitas?.nama,
+          );
+        } catch (e) {
+          await appData.write(kKeyIsLoggedIn, false);
+          DioSingleton.instance.update("");
+          log('Error parsing/saving profile: $e');
         }
-        if (value != null) {
-          try {
-            var resp = MahasiswaProfileResponseModel.fromJson(value.data);
+      } else {
+        log('Failed to fetch profile (PPDS)');
+      }
 
-            await appData.write(
-              kKeySemesterName,
-              resp.data.mahasiswa.tahunAngkatan,
-            );
-            await appData.write(
-              kKeyUniversityName,
-              resp.data.mahasiswa.universitas?.nama,
-            );
-          } catch (e) {
-            await appData.write(kKeyIsLoggedIn, false);
-            DioSingleton.instance.update("");
-            log('Error saving profile image or phone: $e');
-          }
-        } else {
-          log('Failed to fetch profile');
-        }
-      });
-
-      // await appData.write(kKeySemesterName, user.mahasiswa.tahunAngkatan);
-
+      // --- Simpan untuk LoginLocalService
       final item = LoginLocalModel(
-        id: user.id.toString(),
+        id: user.id?.toString() ?? '',
         image: "",
-        userEmail: user.email.toString(),
-        userName: user.username.toString(),
+        userEmail: user.email?.toString() ?? "",
+        userName: user.username?.toString() ?? "",
         userPhone: "",
         semesterName: user.mahasiswa.tahunAngkatan,
         majorName: user.mahasiswa.jurusan,
         universityName: user.mahasiswa.universitas?.nama,
       );
       await LoginLocalService.addToLogin(item: item);
-    } else if (data.user is KonsulenUser) {
-      final user = data.user as KonsulenUser;
-      await appData.write(kKeyUserID, user.id);
+    } else if (response.user is KonsulenUser) {
+      // ===================
+      // USER: Konsulen
+      // ===================
+      final user = response.user as KonsulenUser;
+
       await appData.write(kKeyIsLoggedIn, true);
+      await appData.write(kKeyUserID, user.id);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
       await appData.write(kKeyKonsulenId, user.konsulen.id);
@@ -152,42 +173,28 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       ToastUtil.showShortToast(
         '❌ You Don\'t Have Any Permission To Access Mobile Application',
       );
-      LoginResponseModel errorResponse = LoginResponseModel();
-      return errorResponse;
+      return LoginResponseModel();
     }
 
-    DioSingleton.instance.update(accessToken);
+    if (accessToken != null && accessToken.isNotEmpty) {
+      DioSingleton.instance.update(accessToken);
+    }
     ToastUtil.showShortToast('✔ Login Success');
     return response;
   }
 
   @override
-  LoginResponseModel handleErrorWithReturn(error) {
-    ToastUtil.showShortToast('Login Failuar ❌');
+  LoginResponseModel handleErrorWithReturn(dynamic error) {
+    ToastUtil.showShortToast('Login Failure ❌');
 
-    LoginResponseModel errorResponse = LoginResponseModel();
+    // Kamu bisa buka blok di bawah kalau mau parsing error Dio.
     // if (error is DioException) {
-    //   if (error.response != null && error.response!.statusCode == 422) {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-    //     ToastUtil.showLongToast(errorMessage);
-    //   } else if (error.response!.statusCode == 404) {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-
-    //     ToastUtil.showLongToast(errorMessage);
-    //   } else {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-    //     ToastUtil.showLongToast(errorMessage);
-    //   }
-    // } else {
-    //   // log("Error ====> $error");
+    //   final code = error.response?.statusCode;
+    //   final msg = error.response?.data?['message'] ?? 'Unknown error';
+    //   log('Login error: $code $msg');
     // }
 
+    final LoginResponseModel errorResponse = LoginResponseModel();
     dataFetcher.sink.addError(error);
     return errorResponse;
   }

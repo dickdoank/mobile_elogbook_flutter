@@ -9,6 +9,8 @@ import 'package:urolog/features/ppds/epa_assessment/data/services/level_of_compl
 import 'package:urolog/features/ppds/epa_assessment/data/services/supervisor_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/konsulen_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/data/services/create_procedure_log_api.dart';
+import '../../../../../app/constants/app_constants.dart';
+import '../../../../../utils/di.dart';
 import '../../data/services/practical_activities_log_api.dart';
 
 // ===== Requests =====
@@ -50,7 +52,8 @@ class EpaAssesmentViewModel extends ChangeNotifier {
   int get currentPage => _page;
   bool get hasMore => _hasMore;
   PracticalActivitiesLogResponseModel get response => _resp;
-
+  List<DataKonsulenResponse> get konsulenList =>
+      _konsulens?.data ?? <DataKonsulenResponse>[];
   // cache request (untuk refresh / loadMore)
   late PracticalActivitiesLogRequestModel _baseReq;
 
@@ -185,7 +188,56 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     }
   }
 
-  /* -------------------------------------------------------------------------- */
+  Future<String?> _readHospitalId() async {
+    // 1) coba pakai constant (='rumah_sakit_id')
+    final v1 = await appData.read(kKeyRumahSakitID);
+    if (v1 != null && v1.toString().trim().isNotEmpty) {
+      return v1.toString().trim();
+    }
+    // 2) coba key literal yang sekarang dipakai saat login
+    final v2 = await appData.read('kKeyRumahSakitID');
+    if (v2 != null && v2.toString().trim().isNotEmpty) {
+      return v2.toString().trim();
+    }
+    // 3) coba di Hive
+    try {
+      final hv1 = await hiveBox.get(kKeyRumahSakitID);
+      if (hv1 != null && hv1.toString().trim().isNotEmpty) {
+        return hv1.toString().trim();
+      }
+      final hv2 = await hiveBox.get('kKeyRumahSakitID');
+      if (hv2 != null && hv2.toString().trim().isNotEmpty) {
+        return hv2.toString().trim();
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // ganti method ini supaya seragam dengan pattern _loadResidentPpds()
+  Future<void> loadKonsulenOnlyByStoredHospital() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final rsIdStr = await _readHospitalId();
+      // fallback aman kalau belum ada -> pakai "2" (atau ganti sesuai kebutuhanmu)
+      final rsId = (rsIdStr == null || rsIdStr.isEmpty) ? '' : rsIdStr;
+
+      // debug
+      debugPrint('[EpaVM] rsId="$rsId" (loadKonsulenOnlyByStoredHospital)');
+
+      await _loadKonsulenByRumahSakit(rsId);
+
+      ToastUtil.showShortToast('Load konsulen sukses ✔');
+    } catch (e) {
+      _error = e.toString();
+      ToastUtil.showShortToast('Load konsulen gagal ❌');
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
   /*                                LIST (PAGING)                               */
   /* -------------------------------------------------------------------------- */
 
@@ -215,6 +267,31 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     _page = 1;
     _hasMore = true;
     await _loadPracticalActivitiesLog(reset: true);
+  }
+
+  Future<void> loadProcedureGroupsOnly() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final req = ProcedureGroupActionRequestModel(
+        showRelatedData: true,
+        excludeColumn: const ['desc', 'tindakan.group_id'],
+      );
+
+      final resp = await _groupApi.call(req);
+      _groups = resp;
+
+      ToastUtil.showShortToast('Load Procedure Groups sukses ✔');
+    } catch (e) {
+      _error = e.toString();
+      _groups = null;
+      ToastUtil.showShortToast('Load Procedure Groups gagal ❌');
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
   }
 
   /// Core fetch

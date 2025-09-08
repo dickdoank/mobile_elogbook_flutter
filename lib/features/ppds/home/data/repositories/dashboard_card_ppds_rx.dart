@@ -12,7 +12,7 @@ final class DashboardCardPprdRx
 
   ValueStream get getFileData => dataFetcher.stream;
 
-  Future<DashboardCardPpdsResponse> fetchDashboardData() async {
+  Future<DashboardCardPpdsResponse> fetchCardDashboardData() async {
     try {
       DashboardCardPpdsResponse data = await api.call();
       return await handleSuccessWithReturn(data);

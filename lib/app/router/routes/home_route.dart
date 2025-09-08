@@ -8,6 +8,7 @@ import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dar
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
+import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail_screen.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
 import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
@@ -15,9 +16,16 @@ import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assess
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
-import 'package:urolog/features/ppds/repository/presentation/view/repository.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository_detail.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_detail_view.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/detail_teaching_staff_ppds.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/teaching_staff_ppds.dart';
 import 'package:urolog/navigation_screen.dart';
+
+import '../../../features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
+import '../../../features/ppds/repository/presentation/view/repository.dart';
 
 class HomeRoute {
   static List<GoRoute> get routes {
@@ -131,10 +139,33 @@ class HomeRoute {
         },
       ),
       GoRoute(
+        path: '/teaching_staff_ppds',
+        name: 'teaching_staff_ppds', // Added name
+        builder: (context, state) {
+          return TeachingStaffPpdsScreen();
+        },
+      ),
+      GoRoute(
         path: '/teaching_staff_detail',
         name: 'teaching_staff_detail', // Added name
         builder: (context, state) {
           return TeachingStaffDetail();
+        },
+      ),
+      GoRoute(
+        path: '/teaching_staff_detail_ppds',
+        name: 'teaching_staff_detail_ppds', // Added name
+        builder: (context, state) {
+          final konsulenId = state.extra as int;
+          return TeachingStaffDetailScreenPpds(konsulenId: konsulenId);
+        },
+      ),
+      GoRoute(
+        path: '/resident_ppds_detail',
+        name: 'resident_ppds_detail', // Added name
+        builder: (context, state) {
+          final studentId = state.extra as int;
+          return ResidentDetailScreenPpds(studentId: studentId);
         },
       ),
 

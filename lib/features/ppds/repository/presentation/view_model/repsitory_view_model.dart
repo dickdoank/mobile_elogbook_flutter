@@ -1,51 +1,64 @@
-import 'dart:developer';
+// lib/features/ppds/repository/presentation/view_model/resident_list_view_model.dart
 import 'package:flutter/foundation.dart';
+import 'package:rxdart/rxdart.dart';
+
 import 'package:urolog/app/constants/app_constants.dart';
-import 'package:urolog/database/model/repository_ppds/resident_ppds_request_model.dart';
-import 'package:urolog/features/ppds/repository/data/services/resident_ppds_api.dart';
-import 'package:urolog/features/ppds/repository/model/resident_model_response.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
-class RepositoryViewModel extends ChangeNotifier {
-  final _api = ResidentPpdsApi.instance;
+// Request & Model
+import 'package:urolog/database/model/repository_ppds/resident_ppds_request_model.dart';
+import 'package:urolog/features/ppds/repository/model/resident_model_response.dart';
 
+// Rx wrapper (pola yang kamu kasih)
+import '../../data/repositories/resident_ppds_rx.dart';
+
+class RepositoryViewModel extends ChangeNotifier {
+  // ==== Rx instance
+  final ResidentPpdsRx _rx = ResidentPpdsRx(
+    empty: ResidentPpdsResponseModel(),
+    dataFetcher: BehaviorSubject<ResidentPpdsResponseModel>(),
+  );
+
+  // ==== state
   bool _loading = false;
   String? _error;
+  String _keyword = '';
   List<ResidentPpdsModelResponseData> _items = [];
 
-  String _keyword = '';
-
+  // ==== getters
   bool get isLoading => _loading;
   String? get error => _error;
   List<ResidentPpdsModelResponseData> get residents => _items;
 
+  // ==== public API
   Future<void> loadInitial() async {
     _keyword = '';
-    await _loadResidentPpds();
+    await _load();
   }
 
   void onSearchChanged(String keyword) {
     _keyword = keyword;
-    _loadResidentPpds();
+    _load();
   }
 
-  Future<void> refresh() => _loadResidentPpds();
+  Future<void> refresh() => _load();
 
+  // ==== helpers
   String _sanitizeKeyword(String s) => s.replaceAll('|', ' ').trim();
 
   Future<String?> _readHospitalId() async {
-    // 1) coba pakai constant (='rumah_sakit_id')
+    // 1) kunci utama dari constants
     final v1 = await appData.read(kKeyRumahSakitID);
     if (v1 != null && v1.toString().trim().isNotEmpty) {
       return v1.toString().trim();
     }
-    // 2) coba key literal yang sekarang dipakai saat login
+    // 2) fallback kunci lama
     final v2 = await appData.read('kKeyRumahSakitID');
     if (v2 != null && v2.toString().trim().isNotEmpty) {
       return v2.toString().trim();
     }
-    // 3) coba di Hive
+    // 3) coba hive
     try {
       final hv1 = await hiveBox.get(kKeyRumahSakitID);
       if (hv1 != null && hv1.toString().trim().isNotEmpty) {
@@ -59,18 +72,18 @@ class RepositoryViewModel extends ChangeNotifier {
     return null;
   }
 
-  Future<void> _loadResidentPpds() async {
+  // ==== core loader (pakai Rx)
+  Future<void> _load() async {
     _loading = true;
     _error = null;
     notifyListeners();
 
     try {
       final rsIdStr = await _readHospitalId();
-      // fallback aman (biar sama seperti Postman) jika belum ada
-      final rsId = (rsIdStr == null || rsIdStr.isEmpty) ? '2' : rsIdStr;
+      // jika belum tersimpan, kosongkan agar BE handle sesuai kebutuhanmu
+      final rsId = (rsIdStr == null || rsIdStr.isEmpty) ? '' : rsIdStr;
 
       final kw = _sanitizeKeyword(_keyword);
-      // kalau LIKE di BE butuh wildcard, pakai %$kw%
       final keyValue = kw.isEmpty ? '$rsId|' : '$rsId|$kw';
 
       final req = ResidentPpdsRequestModel(
@@ -103,13 +116,13 @@ class RepositoryViewModel extends ChangeNotifier {
         orderType: "desc",
       );
 
-      // debug log
+      // debug (optional)
       debugPrint(
-        '[ResidentRepo] rsId="$rsId", keyword="$_keyword", keyValue="$keyValue"',
+        '[ResidentListVM] rsId="$rsId", keyword="$_keyword", keyValue="$keyValue"',
       );
-      debugPrint('[ResidentRepo] payload: ${req.toJson()}');
+      debugPrint('[ResidentListVM] payload: ${req.toJson()}');
 
-      final resp = await _api.call(req);
+      final resp = await _rx.call(request: req);
       _items = resp.data ?? <ResidentPpdsModelResponseData>[];
     } catch (e) {
       _error = e.toString();

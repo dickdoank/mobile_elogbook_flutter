@@ -106,7 +106,15 @@ class _ResidentRepositoryPpdsScreenState
                           color: const Color(0xFFBCDDFF),
                           child: ListTile(
                             onTap: () {
-                              // nav.toResidentDetail(r.id?.toString() ?? '');
+                              if (r.id != null) {
+                                nav.toResidentPpdsDetail(r.id!);
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('ID resident tidak tersedia'),
+                                  ),
+                                );
+                              }
                             },
                             contentPadding: const EdgeInsets.all(16),
                             leading: CircleAvatar(

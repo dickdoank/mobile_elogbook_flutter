@@ -40,7 +40,7 @@ class _PendingAssessmentState extends State<PendingAssesment> {
         await _vm.init(
           mahasiswaId: mahasiswaId,
           statusId: _statusId,
-          perPage: 1, // cukup ambil 1 kalau mau tampil 1 row
+          perPage: 1,
           loadMasters: false,
         );
       }

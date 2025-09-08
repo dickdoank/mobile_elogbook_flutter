@@ -6,8 +6,6 @@ import 'package:urolog/features/ppds/home/model/dashboard_chart_ppds_response.da
 import 'package:urolog/gen/assets.gen.dart';
 import 'package:urolog/utils/di.dart';
 
-import '../../../../../database/model/dashboard/dashboard_card_ppds_detail_request_model.dart';
-import '../../data/repositories/dashboard_card_ppds_detail_rx.dart';
 import '../../data/repositories/dashboard_card_ppds_rx.dart';
 import '../../model/dashboard_card_ppds_detail_response.dart';
 import '../../model/dashboard_card_ppds_response.dart';
@@ -110,14 +108,15 @@ class HomeScreenViewModel extends ChangeNotifier {
       _isLoading = true;
       notifyListeners();
 
-      final dashboarGraphicdRx = DashboardGraphicRx(
+      final dashGraphicRx = DashboardGraphicRx(
         empty: DashboardChartPPPDSResponseModel.empty(),
         dataFetcher: BehaviorSubject<DashboardChartPPPDSResponseModel>(),
       );
 
-      final resp = await dashboarGraphicdRx.api.getProcedureLogChart(
-        periodicFilter: period,
-        showUpChart: showUpChart,
+      // ✅ panggil pakai method fetch() di Rx, bukan langsung api
+      final resp = await dashGraphicRx.fetchDashboardData(
+        periodicFilter: period, // misal: "week"
+        showUpChart: showUpChart, // misal: "procedureLogChart"
       );
 
       final dataNode = (resp.data ?? DashboardChartPPDSData.empty()).chartByKey(
@@ -140,7 +139,6 @@ class HomeScreenViewModel extends ChangeNotifier {
         'labels': const ['-'],
         'data': const [0],
       };
-      rethrow;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -163,7 +161,7 @@ class HomeScreenViewModel extends ChangeNotifier {
         dataFetcher: BehaviorSubject<DashboardCardPpdsResponse>(),
       );
 
-      final resp = await rx.fetchDashboardData();
+      final resp = await rx.fetchCardDashboardData();
 
       int _toInt(dynamic v) {
         if (v == null) return 0;
