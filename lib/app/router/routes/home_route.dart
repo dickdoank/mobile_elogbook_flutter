@@ -13,12 +13,15 @@ import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assess
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository.dart';
+import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository_detail.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_detail_view.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/detail_teaching_staff_ppds.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/teaching_staff_ppds.dart';
 import 'package:urolog/navigation_screen.dart';
 
+import '../../../features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import '../../../features/ppds/repository/presentation/view/repository.dart';
 
 class HomeRoute {
@@ -175,6 +178,27 @@ class HomeRoute {
         name: 'epa_repository_konsulen', // Added name
         builder: (context, state) {
           return EpaRepositoriK();
+        },
+      ),
+      GoRoute(
+        path: '/epa_assesment_repository',
+        name: 'epa_assesment_repository',
+        builder: (context, state) {
+          return EpaAssesmentPpdsRepository();
+        },
+      ),
+      GoRoute(
+        path: '/epa_assesment_repository_detail',
+        name: 'epa_assesment_repository_detail',
+        builder: (context, state) {
+          final extras = state.extra as Map<String, dynamic>;
+          final epaAssesmentId = extras['id'] as int;
+          final group = extras['group'] as DataProcedureGroup;
+
+          return EpaAssesmentRepositoryDetail(
+            epaAssesmentId: epaAssesmentId,
+            group: group,
+          );
         },
       ),
     ];

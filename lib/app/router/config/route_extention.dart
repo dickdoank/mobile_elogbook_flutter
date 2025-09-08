@@ -1,6 +1,8 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../../features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
+
 /// Global instance of NavigationService
 final nav = locator<NavigationService>();
 
@@ -71,7 +73,14 @@ extension NavHelpers on NavigationService {
 
   void toResidentPpdsRepository() =>
       pushNamedWithExtra('residen_ppds_repository');
-
+  void toEpaAssesmentRepository() => pushNamed('epa_assesment_repository');
+  void toEpaAssesmentRepositoryDetail(
+    int epaAssesmentId,
+    DataProcedureGroup group,
+  ) => pushNamedWithExtra(
+    'epa_assesment_repository_detail',
+    extra: {'id': epaAssesmentId, 'group': group},
+  );
   //tambahan shidik Teaching Staff
   void toRepositoryKonsulen() => pushNamed('repository_konsulen');
   void toTeachingStaff() => pushNamed('teaching_staff');

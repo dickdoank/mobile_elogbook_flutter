@@ -269,6 +269,31 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     await _loadPracticalActivitiesLog(reset: true);
   }
 
+  Future<void> loadProcedureGroupsOnly() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final req = ProcedureGroupActionRequestModel(
+        showRelatedData: true,
+        excludeColumn: const ['desc', 'tindakan.group_id'],
+      );
+
+      final resp = await _groupApi.call(req);
+      _groups = resp;
+
+      ToastUtil.showShortToast('Load Procedure Groups sukses ✔');
+    } catch (e) {
+      _error = e.toString();
+      _groups = null;
+      ToastUtil.showShortToast('Load Procedure Groups gagal ❌');
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
+
   /// Core fetch
   Future<void> _loadPracticalActivitiesLog({required bool reset}) async {
     if (reset) {
