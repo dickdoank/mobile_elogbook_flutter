@@ -1,9 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:urolog/database/model/dashboard/dashboard_card_ppds_detail_request_model.dart';
-import 'package:urolog/database/model/research/research_detail_request_model.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_card_ppds_detail_response.dart';
-import 'package:urolog/features/ppds/home/model/dashboard_card_ppds_response.dart';
-import 'package:urolog/features/ppds/research/model/research_detail_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';

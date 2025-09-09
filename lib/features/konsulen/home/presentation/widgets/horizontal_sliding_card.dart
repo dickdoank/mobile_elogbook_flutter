@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_icon.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/sliding_card_konsulen.dart';

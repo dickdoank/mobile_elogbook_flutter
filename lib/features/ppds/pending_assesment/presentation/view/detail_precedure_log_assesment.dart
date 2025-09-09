@@ -318,7 +318,7 @@ class _DetailPrecedureLogAssesmentState
                             scrollDirection: Axis.horizontal,
                             itemCount: 3,
                             separatorBuilder:
-                                (_, __) => const SizedBox(width: 10),
+                                (_, _) => const SizedBox(width: 10),
                             itemBuilder: (context, idx) {
                               const labels = ['Simple', 'Moderate', 'Complex'];
                               return Card(
@@ -364,7 +364,7 @@ class _DetailPrecedureLogAssesmentState
                             scrollDirection: Axis.horizontal,
                             itemCount: 5,
                             separatorBuilder:
-                                (_, __) => const SizedBox(width: 10),
+                                (_, _) => const SizedBox(width: 10),
                             itemBuilder: (context, idx) {
                               const labels = [
                                 'Limited Participation',

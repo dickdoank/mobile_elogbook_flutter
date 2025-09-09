@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:urolog/features/konsulen/home/data/services/dashboard_card_konsulen_api.dart';
 import 'package:urolog/features/konsulen/home/model/DashboardCardKonsulenResponse.dart';
-import 'package:urolog/features/ppds/home/data/services/dashboard_card_ppds_api.dart';
-import 'package:urolog/features/ppds/home/model/dashboard_card_ppds_response.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 

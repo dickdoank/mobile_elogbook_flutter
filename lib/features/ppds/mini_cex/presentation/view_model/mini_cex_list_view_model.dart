@@ -7,8 +7,6 @@ import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
 // Dashboard
-import 'package:urolog/features/ppds/home/data/repositories/dashboard_ppds_rx.dart';
-import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
 
 // ===== Requests
 import 'package:urolog/database/model/mini_cex/exam_index_request_model.dart';

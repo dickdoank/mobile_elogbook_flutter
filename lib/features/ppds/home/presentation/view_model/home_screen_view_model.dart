@@ -93,7 +93,7 @@ class HomeScreenViewModel extends ChangeNotifier {
   CardCountGroub? _lastCardGroup;
   CardCountGroub? get group => _lastCardGroup;
   // ======= Detail card state =======
-  bool _isLoadingDetail = false;
+  final bool _isLoadingDetail = false;
   bool get isLoadingDetail => _isLoadingDetail;
 
   DashboardCardPpdsDetailResponse? _detailData;
@@ -163,7 +163,7 @@ class HomeScreenViewModel extends ChangeNotifier {
 
       final resp = await rx.fetchCardDashboardData();
 
-      int _toInt(dynamic v) {
+      int toInt(dynamic v) {
         if (v == null) return 0;
         if (v is int) return v;
         if (v is double) return v.toInt();
@@ -174,12 +174,12 @@ class HomeScreenViewModel extends ChangeNotifier {
       final group = resp.data?.cardCountGroub;
       _lastCardGroup = group;
 
-      final epaAssessedCount = _toInt(group?.epaAssessed?.count);
-      final proceduresPerformedCount = _toInt(
+      final epaAssessedCount = toInt(group?.epaAssessed?.count);
+      final proceduresPerformedCount = toInt(
         group?.proceduresPerformed?.count,
       );
-      final researchCompletedCount = _toInt(group?.researchCompleted?.count);
-      final competencyReachedCount = _toInt(group?.competencyReached?.count);
+      final researchCompletedCount = toInt(group?.researchCompleted?.count);
+      final competencyReachedCount = toInt(group?.competencyReached?.count);
 
       numbers = [
         epaAssessedCount,

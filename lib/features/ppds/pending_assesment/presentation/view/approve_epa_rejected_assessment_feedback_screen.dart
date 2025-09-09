@@ -17,7 +17,7 @@ class ApproveEpaRejectedAssessmentFeedbackScreen extends StatefulWidget {
       _ApproveEpaRejectedAssessmentFeedbackScreenBodyState();
 }
 
-int _selectedComplexity = 0;
+// int _selectedComplexity = 0;
 
 final entrustmentLevels = [
   {
@@ -47,7 +47,7 @@ final entrustmentLevels = [
   },
 ];
 
-String? _selectedEntrustmentLevel;
+// String? _selectedEntrustmentLevel;
 
 class _ApproveEpaRejectedAssessmentFeedbackScreenBodyState
     extends State<ApproveEpaRejectedAssessmentFeedbackScreen> {
@@ -64,53 +64,53 @@ class _ApproveEpaRejectedAssessmentFeedbackScreenBodyState
     super.dispose();
   }
 
-  Future<void> _startRecording() async {
-    try {
-      final hasPermission = await _recorder.hasPermission();
-      if (hasPermission) {
-        final dir = await getTemporaryDirectory();
-        final path =
-            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
-        await _recorder.start(
-          const RecordConfig(
-            encoder: AudioEncoder.aacLc,
-            bitRate: 128000,
-            sampleRate: 44100,
-          ),
-          path: path,
-        );
-        setState(() {
-          _isRecording = true;
-          _audioPath = path;
-        });
-      }
-    } catch (e) {
-      debugPrint('Error starting recording: $e');
-    }
-  }
+  // // Future<void> _startRecording() async {
+  // //   try {
+  // //     final hasPermission = await _recorder.hasPermission();
+  // //     if (hasPermission) {
+  // //       final dir = await getTemporaryDirectory();
+  // //       final path =
+  // //           '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
+  // //       await _recorder.start(
+  // //         const RecordConfig(
+  // //           encoder: AudioEncoder.aacLc,
+  // //           bitRate: 128000,
+  // //           sampleRate: 44100,
+  // //         ),
+  // //         path: path,
+  // //       );
+  // //       setState(() {
+  // //         _isRecording = true;
+  // //         _audioPath = path;
+  // //       });
+  // //     }
+  // //   } catch (e) {
+  // //     debugPrint('Error starting recording: $e');
+  // //   }
+  // // }
 
-  Future<void> _stopRecording() async {
-    try {
-      final path = await _recorder.stop();
-      setState(() {
-        _isRecording = false;
-        if (path != null) _audioPath = path;
-      });
-    } catch (e) {
-      debugPrint('Error stopping recording: $e');
-    }
-  }
+  // Future<void> _stopRecording() async {
+  //   try {
+  //     final path = await _recorder.stop();
+  //     setState(() {
+  //       _isRecording = false;
+  //       if (path != null) _audioPath = path;
+  //     });
+  //   } catch (e) {
+  //     debugPrint('Error stopping recording: $e');
+  //   }
+  // }
 
-  Future<void> _playAudio() async {
-    if (_audioPath != null && File(_audioPath!).existsSync()) {
-      try {
-        await _audioPlayer.setFilePath(_audioPath!);
-        await _audioPlayer.play();
-      } catch (e) {
-        print('Error playing audio: $e');
-      }
-    }
-  }
+  // Future<void> _playAudio() async {
+  //   if (_audioPath != null && File(_audioPath!).existsSync()) {
+  //     try {
+  //       await _audioPlayer.setFilePath(_audioPath!);
+  //       await _audioPlayer.play();
+  //     } catch (e) {
+  //       print('Error playing audio: $e');
+  //     }
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {

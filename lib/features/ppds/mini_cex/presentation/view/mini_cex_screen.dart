@@ -900,7 +900,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                             scrollDirection: Axis.horizontal,
                             itemCount: _complexityItems.length,
                             separatorBuilder:
-                                (_, __) => const SizedBox(width: 10),
+                                (_, _) => const SizedBox(width: 10),
                             itemBuilder: (context, idx) {
                               final item = _complexityItems[idx];
                               final isSelected =

@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
@@ -8,7 +7,6 @@ import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dar
 import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
-import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail_screen.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
 import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
@@ -17,14 +15,12 @@ import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_pro
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository.dart';
-import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository_detail.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_detail_view.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/resident/resident_ppds_view.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/detail_teaching_staff_ppds.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/teaching_staff/teaching_staff_ppds.dart';
 import 'package:urolog/navigation_screen.dart';
 
-import '../../../features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
 import '../../../features/ppds/repository/presentation/view/repository.dart';
 
 class HomeRoute {
@@ -52,6 +48,13 @@ class HomeRoute {
         name: 'epa_assessment', // Added name
         builder: (context, state) {
           return EpaAssessmentScreen();
+        },
+      ),
+      GoRoute(
+        path: '/epa_assesment_repository',
+        name: 'epa_assesment_repository', // Added name
+        builder: (context, state) {
+          return EpaAssesmentPpdsRepository();
         },
       ),
 

@@ -133,7 +133,7 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
 
       final resp = await rx.fetchDashboardData();
 
-      int _toInt(dynamic v) {
+      int toInt(dynamic v) {
         if (v == null) return 0;
         if (v is int) return v;
         if (v is double) return v.toInt();
@@ -143,10 +143,13 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
 
       final group = resp.data?.cardCountGroub;
       _lastCardGroup = group;
-
-      final epaAssessedCount = _toInt(group?.epaAssessed?.count);
       final researchCompletedCount = _toInt(group?.researchCompleted?.count);
       numbers = [epaAssessedCount, researchCompletedCount];
+      final epaAssessedCount = toInt(group?.epaAssessed?.count);
+      numbers = [
+        epaAssessedCount,
+        researchCompletedCount,
+      ];
 
       datas = [
         {'title': texts[0], 'icon': iconPathsKonsulen[0], 'value': numbers[0]},

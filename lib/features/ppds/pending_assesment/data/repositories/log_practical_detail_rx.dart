@@ -1,7 +1,5 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
-import 'package:urolog/database/model/research/research_reqeust_model.dart';
-import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
