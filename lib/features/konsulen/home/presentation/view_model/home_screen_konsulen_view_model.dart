@@ -143,13 +143,10 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
 
       final group = resp.data?.cardCountGroub;
       _lastCardGroup = group;
-      final researchCompletedCount = _toInt(group?.researchCompleted?.count);
-      numbers = [epaAssessedCount, researchCompletedCount];
+      final researchCompletedCount = toInt(group?.researchCompleted?.count);
+
       final epaAssessedCount = toInt(group?.epaAssessed?.count);
-      numbers = [
-        epaAssessedCount,
-        researchCompletedCount,
-      ];
+      numbers = [epaAssessedCount, researchCompletedCount];
 
       datas = [
         {'title': texts[0], 'icon': iconPathsKonsulen[0], 'value': numbers[0]},
