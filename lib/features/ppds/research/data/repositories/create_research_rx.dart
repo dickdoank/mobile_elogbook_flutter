@@ -48,14 +48,12 @@
 //   @override
 //   Future<CreateResearchResponseModel> handleErrorWithReturn(error) async {
 //     ToastUtil.showShortToast('Create research failed ❌');
-//     // Jika ingin mem-push error ke stream:
-//     // dataFetcher.addError(error);
-//     // dan tetap return empty agar tanda tangan fungsi terpenuhi.
+  
 //     return CreateResearchResponseModel(
 //       status: 0,
 //       statusMessage: error.toString(),
 
-//       data: null,
+//       data: 
 //     );
 //   }
 // }
