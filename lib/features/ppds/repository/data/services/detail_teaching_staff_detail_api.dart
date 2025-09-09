@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:urolog/database/model/repository_ppds/teaching_staff_detail_request_model.dart';
-import 'package:urolog/features/ppds/repository/model/resident_model_response.dart';
 import 'package:urolog/features/ppds/repository/model/teaching_staff_detail_model_response.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';

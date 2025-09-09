@@ -220,7 +220,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
                                 ),
                                 SizedBox(height: 4.h),
 
-                                const _AlignedLabel(label: 'Notes'),
+                                _AlignedLabel(label: 'Notes'),
                                 SizedBox(height: 4.h),
                                 Container(
                                   decoration: BoxDecoration(
@@ -285,7 +285,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
                                 ),
                                 SizedBox(height: 4.h),
 
-                                const _AlignedLabel(label: 'Notes'),
+                                _AlignedLabel(label: 'Notes'),
                                 SizedBox(height: 4.h),
                                 Container(
                                   decoration: BoxDecoration(
@@ -325,14 +325,9 @@ class _ApproveEpaAssessmentFeedbackScreenState
 class _AlignedRow extends StatelessWidget {
   final String label;
   final String value;
-  final double labelWidth;
+  double? labelWidth;
 
-  const _AlignedRow({
-    super.key,
-    required this.label,
-    required this.value,
-    this.labelWidth = 160,
-  });
+  _AlignedRow({required this.label, required this.value, this.labelWidth});
 
   @override
   Widget build(BuildContext context) {
@@ -340,7 +335,7 @@ class _AlignedRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: labelWidth.w,
+          width: labelWidth?.w,
           child: Text(label, style: const TextStyle(color: Colors.black87)),
         ),
         const Text(':  '),
@@ -360,16 +355,16 @@ class _AlignedRow extends StatelessWidget {
 /// Label section (tanpa value) yang ikut grid label agar sejajar
 class _AlignedLabel extends StatelessWidget {
   final String label;
-  final double labelWidth;
+  double? labelWidth;
 
-  const _AlignedLabel({super.key, required this.label, this.labelWidth = 160});
+  _AlignedLabel({required this.label, this.labelWidth});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         SizedBox(
-          width: labelWidth.w,
+          width: labelWidth?.w,
           child: Text(label, style: const TextStyle(color: Colors.black87)),
         ),
         const Text(':  '),

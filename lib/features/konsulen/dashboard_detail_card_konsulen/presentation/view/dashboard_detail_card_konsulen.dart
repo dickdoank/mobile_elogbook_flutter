@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:graphic/graphic.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
-import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 Map<String, Color> getGroupColorMap(

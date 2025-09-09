@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 
-import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/database/model/epa_assesment/status_log_request_model_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/status_log_view_model_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/epa_detail_view_model.dart';

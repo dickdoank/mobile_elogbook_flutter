@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
-import 'package:urolog/features/konsulen/home/presentation/widgets/period_tab_bar.dart';
 
 import '../../../../../utils/helper_methods.dart';
 import 'graphic_bar_chart_konsulen.dart';

@@ -5,8 +5,6 @@ import 'package:urolog/database/model/epa_assesment/status_log_request_model_kon
 import 'package:urolog/features/konsulen/epa_assessment/data/repositories/status_log_konsulen_rx.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/status_log_request_model_konsulen.dart';
 
-import '../../../../../database/model/epa_assesment/status_log_request_model.dart';
-
 class StatusLogViewModelKonsulen extends ChangeNotifier {
   /// Subject untuk menghubungkan Rx ke ViewModel (sesuai pola RxResponseInt)
   final _subject = BehaviorSubject<StatusLogResponseModelKonsulen>();
@@ -39,10 +37,10 @@ class StatusLogViewModelKonsulen extends ChangeNotifier {
     dataFetcher: _subject,
   );
 
-  StatusLogViewModel() {
+  void StatusLogViewModel() {
     // Sink dari Rx -> ViewModel (auto sync)
     _rx.getFileData.listen(
-          (r) {
+      (r) {
         _resp = r;
         notifyListeners();
       },

@@ -1,7 +1,6 @@
 // dashboard_detail_view_model_konsulen.dart
 import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:urolog/database/model/dashboard/dashboard_card_konsulen_detail_request_model.dart';
 import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_card_konsulen_detail_respone.dart';
 import 'package:urolog/features/konsulen/home/data/repositories/dashboard_card_konsulen_detail_rx.dart';
 
