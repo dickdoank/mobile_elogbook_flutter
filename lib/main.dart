@@ -2,7 +2,10 @@
 import 'dart:io';
 
 // import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
@@ -18,6 +21,7 @@ import 'package:urolog/app/provider/register/register_provider.dart';
 import 'package:urolog/app/router/app_router.dart';
 import 'package:urolog/database/model/konsulen/konsulen_response_model.dart';
 import 'package:urolog/features/auth/model/local/login_local_model.dart';
+import 'package:urolog/firebase_options.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/helper_methods.dart';
@@ -32,7 +36,26 @@ import 'package:urolog/utils/helper_methods.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  await _initLocalNotifications();
   runApp(MyApp());
+}
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // TODO: bisa log / simpan payload di sini
+}
+
+final _fln = FlutterLocalNotificationsPlugin();
+
+Future<void> _initLocalNotifications() async {
+  const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+  const ios = DarwinInitializationSettings();
+  await _fln.initialize(
+    const InitializationSettings(android: android, iOS: ios),
+  );
 }
 
 Future<void> initializeApp() async {
