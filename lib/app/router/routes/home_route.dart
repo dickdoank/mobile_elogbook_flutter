@@ -54,6 +54,13 @@ class HomeRoute {
           return EpaAssessmentScreen();
         },
       ),
+      GoRoute(
+        path: '/epa_assesment_repository',
+        name: 'epa_assesment_repository', // Added name
+        builder: (context, state) {
+          return EpaAssesmentPpdsRepository();
+        },
+      ),
 
       GoRoute(
         path: '/dashboard_detail_card',
