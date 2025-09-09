@@ -1,9 +1,13 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/konsulen/research/presentation/view_model/research_konsulen_model.dart';
+import 'package:urolog/features/konsulen/research/presentation/view_model/research_view_model.dart';
 import 'package:urolog/gen/assets.gen.dart';
+import 'package:urolog/utils/di.dart';
 
 class ResearchScreenKonsulen extends StatefulWidget {
   const ResearchScreenKonsulen({super.key});
@@ -13,61 +17,21 @@ class ResearchScreenKonsulen extends StatefulWidget {
 }
 
 class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
-  // Track which assessment is expanded
+  final ResearchViewModelKonsulen _viewModel = ResearchViewModelKonsulen();
   int? _expandedSection;
-  String? _expandedUser;
+  int? _konsulenId;
 
-  // Dummy data for demonstration
-  List<UserResearchModel> dummyUsers = [
-    UserResearchModel(
-      name: 'Reno Pino Putra',
-      semester: 'Semester 4',
-      program: 'PPDS Urologi',
-      university: 'Universitas Indonesia',
-      imageUrl: 'https://i.pravatar.cc/150?img=68',
-      notifications: 2,
-    ),
-    UserResearchModel(
-      name: 'Naomi Marbun',
-      semester: 'Semester 4',
-      program: 'PPDS Urologi',
-      university: 'Universitas Indonesia',
-      imageUrl: 'https://i.pravatar.cc/150?img=43',
-      notifications: 2,
-    ),
-    UserResearchModel(
-      name: 'Sidik Mochtar',
-      semester: 'Semester 4',
-      program: 'PPDS Urologi',
-      university: 'Universitas Indonesia',
-      imageUrl: 'https://i.pravatar.cc/150?img=33',
-      notifications: 3,
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    // Ambil konsulenId dari local storage
+    _konsulenId = appData.read(kKeyKonsulenId);
 
-  String getStatusText(int status) {
-    switch (status) {
-      case 0:
-        return 'Pending';
-      case 1:
-        return 'Approved';
-      case 2:
-        return 'Rejected';
-      default:
-        return 'Unknown';
-    }
-  }
-
-  Color getStatusColor(int status) {
-    switch (status) {
-      case 0:
-        return Colors.orange;
-      case 1:
-        return Colors.green;
-      case 2:
-        return Colors.red;
-      default:
-        return Colors.grey;
+    if (_konsulenId == null) {
+      log("⚠️ konsulenId NULL - kemungkinan login bukan sebagai konsulen");
+    } else {
+      log("✅ konsulenId berhasil ditemukan: $_konsulenId");
+      _viewModel.fetchResearch(_konsulenId!);
     }
   }
 
@@ -86,21 +50,6 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
     ),
   ];
 
-  Color getCardColor(int status) {
-    switch (status) {
-      case 0:
-        return Colors.yellow.shade300;
-      case 1:
-        return Colors.blue.shade300;
-      case 2:
-        return Colors.red.shade300;
-      case 3:
-        return Colors.grey.shade300;
-      default:
-        return Colors.grey.shade300;
-    }
-  }
-
   Color getUserCardColor(int status) {
     switch (status) {
       case 0:
@@ -109,25 +58,8 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
         return Colors.blue.shade200;
       case 2:
         return Colors.red.shade200;
-      case 3:
-        return Colors.grey.shade200;
       default:
         return Colors.grey.shade200;
-    }
-  }
-
-  Color getUserAssessmentCardColor(int status) {
-    switch (status) {
-      case 0:
-        return Colors.yellow.shade100;
-      case 1:
-        return Colors.blue.shade100;
-      case 2:
-        return Colors.red.shade100;
-      case 3:
-        return Colors.grey.shade100;
-      default:
-        return Colors.grey.shade100;
     }
   }
 
@@ -145,101 +77,114 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children:
-              assessments.map((assessment) {
-                final isExpanded = _expandedSection == assessment.status;
-                final shouldShowUsers = assessment.status;
-                return Column(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _expandedSection =
-                              isExpanded ? null : assessment.status;
-                        });
-                      },
-                      child: Card(
-                        color:
-                            (assessment.status == 0)
-                                ? const Color(0xFFFFF1C7)
-                                : (assessment.status == 1)
-                                ? const Color(0xFFBCDDFF)
-                                : (assessment.status == 2)
-                                ? const Color(0xFFFF9C9C)
-                                : const Color(0xFFE3E5E7),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        elevation: 0,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              left: 0,
-                              top: 0,
-                              child: SizedBox(
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.white.withValues(
-                                    alpha: 0.6,
-                                  ),
-                                  highlightColor: Colors.white,
-                                  child: Opacity(
-                                    opacity: 1,
-                                    child: Image.asset(
-                                      Assets.images.backgroundListview.path,
-                                      fit: BoxFit.contain,
+      body: AnimatedBuilder(
+        animation: _viewModel,
+        builder: (context, _) {
+          if (_viewModel.isLoading) {
+            log("inside loading build");
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final researches = _viewModel.response.data;
+          log("📊 Total research fetched = ${researches.length}");
+
+          for (var r in researches) {
+            log(
+              "👀 Research #${r.id} "
+              "Agent=${r.agentOfChangeName}, "
+              "Status=${r.latestHistoryStatusName}",
+            );
+          }
+
+          return SingleChildScrollView(
+            child: Column(
+              children:
+                  assessments.map((assessment) {
+                    final isExpanded = _expandedSection == assessment.status;
+
+                    return Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _expandedSection =
+                                  isExpanded ? null : assessment.status;
+                            });
+                          },
+                          child: Card(
+                            color:
+                                (assessment.status == 0)
+                                    ? const Color(0xFFFFF1C7)
+                                    : (assessment.status == 1)
+                                    ? const Color(0xFFBCDDFF)
+                                    : const Color(0xFFE3E5E7),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.r),
+                            ),
+                            elevation: 0,
+                            child: Stack(
+                              children: [
+                                Positioned(
+                                  left: 0,
+                                  top: 0,
+                                  child: SizedBox(
+                                    child: Shimmer.fromColors(
+                                      baseColor: Colors.white.withValues(
+                                        alpha: 0.6,
+                                      ),
+                                      highlightColor: Colors.white,
+                                      child: Opacity(
+                                        opacity: 1,
+                                        child: Image.asset(
+                                          Assets.images.backgroundListview.path,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: 16.h,
-                                right: 18.w,
-                                bottom: 12.h,
-                                top: 16.h,
-                              ),
-
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    left: 16.h,
+                                    right: 18.w,
+                                    bottom: 12.h,
+                                    top: 16.h,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        assessment.title,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            assessment.title,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          Text(assessment.date),
+                                        ],
                                       ),
-                                      Text(assessment.date),
+                                      Icon(
+                                        isExpanded
+                                            ? Icons.keyboard_arrow_up
+                                            : Icons.keyboard_arrow_down,
+                                        size: 28,
+                                      ),
                                     ],
                                   ),
-                                  Icon(
-                                    isExpanded
-                                        ? Icons.keyboard_arrow_up
-                                        : Icons.keyboard_arrow_down,
-                                    size: 28,
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                    if (isExpanded)
-                      Column(
-                        children:
-                            dummyUsers.map((user) {
-                              final isUserExpanded = _expandedUser == user.name;
-                              return Column(
-                                children: [
-                                  GestureDetector(
+                        if (isExpanded)
+                          Column(
+                            children:
+                                researches.map((user) {
+                                  return GestureDetector(
                                     onTap: () {
                                       nav.toResearchDetailKonsulen(
                                         assessment.status,
@@ -267,81 +212,46 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                                       ),
                                       child: ListTile(
                                         leading: CircleAvatar(
-                                          backgroundImage: NetworkImage(
-                                            user.imageUrl,
+                                          backgroundColor: Colors.grey.shade300,
+                                          child: Text(
+                                            (user
+                                                        .agentOfChangeName
+                                                        ?.isNotEmpty ??
+                                                    false)
+                                                ? user.agentOfChangeName![0]
+                                                : "?",
+                                            style: const TextStyle(
+                                              color: Colors.black,
+                                            ),
                                           ),
-                                          onBackgroundImageError: (_, _) {},
                                         ),
-                                        title: Text(user.name),
+                                        title: Text(
+                                          user.agentOfChangeName ?? "-",
+                                        ),
                                         subtitle: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            Text(user.semester),
+                                            Text("ID: ${user.id}"),
                                             Text(
-                                              '${user.program}\n${user.university}',
+                                              "Status: ${user.latestHistoryStatusName ?? "-"}",
                                             ),
                                           ],
                                         ),
-                                        trailing:
-                                            user.notifications > 0
-                                                ? Stack(
-                                                  alignment: Alignment.topRight,
-                                                  children: [
-                                                    const Icon(
-                                                      Icons.notifications_none,
-                                                    ),
-                                                    Positioned(
-                                                      right: 0,
-                                                      top: 0,
-                                                      child: Container(
-                                                        padding:
-                                                            const EdgeInsets.all(
-                                                              4,
-                                                            ),
-                                                        decoration:
-                                                            const BoxDecoration(
-                                                              color:
-                                                                  Colors.orange,
-                                                              shape:
-                                                                  BoxShape
-                                                                      .circle,
-                                                            ),
-                                                        constraints:
-                                                            const BoxConstraints(
-                                                              minWidth: 18,
-                                                              minHeight: 18,
-                                                            ),
-                                                        child: Text(
-                                                          '${user.notifications}',
-                                                          style:
-                                                              const TextStyle(
-                                                                color:
-                                                                    Colors
-                                                                        .white,
-                                                                fontSize: 10,
-                                                              ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                )
-                                                : const Icon(
-                                                  Icons.notifications_none,
-                                                ),
+                                        trailing: const Icon(
+                                          Icons.chevron_right,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
-                              );
-                            }).toList(),
-                      ),
-                  ],
-                );
-              }).toList(),
-        ),
+                                  );
+                                }).toList(),
+                          ),
+                      ],
+                    );
+                  }).toList(),
+            ),
+          );
+        },
       ),
     );
   }

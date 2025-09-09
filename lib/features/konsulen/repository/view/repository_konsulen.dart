@@ -1,11 +1,23 @@
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:flutter_svg/svg.dart';
+// import 'package:provider/provider.dart';
+// import 'package:urolog/features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
+
+// import 'package:urolog/gen/assets.gen.dart';
+// import 'package:urolog/app/router/config/route_extention.dart';
+
+// class RepositoryKonsulen extends StatelessWidget {
+//   const RepositoryKonsulen({super.key});
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
-import 'package:urolog/features/ppds/home/presentation/widgets/card_list_view.dart';
-import 'package:urolog/gen/assets.gen.dart';
+
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
+import 'package:urolog/shared/widgets/card_list_view_main.dart';
+import 'package:urolog/shared/widgets/custom_app_bar.dart';
 
 class RepositoryKonsulen extends StatelessWidget {
   const RepositoryKonsulen({super.key});
@@ -14,10 +26,10 @@ class RepositoryKonsulen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) {
-        final viewModel = HomeScreenViewModel();
+        final viewModel = HomeScreenKonsulenViewModel();
         // Fetch dashboard data when screen is created
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          viewModel.fetchProcedureLogChartData('week', '');
+          viewModel.fetchGrafikashboardKonsulen('week', '');
         });
         return viewModel;
       },
@@ -31,58 +43,50 @@ class _RepositoryBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<HomeScreenViewModel>();
+    final vm = context.watch<HomeScreenKonsulenViewModel>();
 
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Repository'),
-          leading: IconButton(
-            icon: SvgPicture.asset(Assets.icons.backNavigator),
-            onPressed: () {
-              nav.toHome();
-            },
-          ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-        ),
-        backgroundColor: Colors.white,
-        body: Container(
-          color: Colors.white,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-            child: Column(
-              children: [
-                CardListSection(
-                  items: vm.repositoryListItems,
-                  cardColorBuilder: (index) {
-                    // Example: alternate colors by index
-                    if (index == 0) {
-                      return Color(0xFFFFF1C7); // default color
-                    } else if (index == 1) {
-                      return Color(0xFFBCDDFF);
-                    } else if (index == 2) {
-                      return Color(0xFFE3E5E7);
-                    } else {
-                      return Color(0xFFE3E5E7); // fallback color
-                    }
-                  },
-                  onItemTap: (index, text) {
-                    if (index == 0) {
-                      nav.toTeachingStaff();
-                    } else if (index == 1) {
-                      nav.toResidentRepositori();
-                    } else if (index == 2) {
-                      nav.toEpaRepositoriKonsulen();
-                    }
-                    // nav.toEpaActiveAssessment();
-                    // Add your dynamic logic here (navigation, state update, etc.)
-                  },
-                ),
-              ],
-            ),
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: 'Repository',
+        onBackPressed: () {
+          // Custom back action or fallback to Navigator.pop()
+          nav.toHome();
+        },
+      ),
+      backgroundColor: Colors.white,
+      body: Container(
+        color: Colors.white,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+          child: Column(
+            children: [
+              CardListViewMain(
+                items: vm.repositoryListItems,
+                cardColorBuilder: (index) {
+                  // Example: alternate colors by index
+                  if (index == 0) {
+                    return Color(0xFFFFF1C7); // default color
+                  } else if (index == 1) {
+                    return Color(0xFFBCDDFF);
+                  } else if (index == 2) {
+                    return Color(0xFFE3E5E7);
+                  } else {
+                    return Color(0xFFE3E5E7); // fallback color
+                  }
+                },
+                onItemTap: (index, text) {
+                  if (index == 0) {
+                    nav.toTeachingStaffPpds();
+                  } else if (index == 1) {
+                    nav.toResidentPpdsRepository();
+                  } else if (index == 2) {
+                    nav.toEpaAssesmentRepository();
+                  }
+                  // nav.toEpaActiveAssessment();
+                  // Add your dynamic logic here (navigation, state update, etc.)
+                },
+              ),
+            ],
           ),
         ),
       ),

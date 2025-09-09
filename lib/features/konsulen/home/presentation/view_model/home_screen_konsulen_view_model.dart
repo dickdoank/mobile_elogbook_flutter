@@ -29,12 +29,14 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
     'Repository',
     'MINI CEX',
   ];
+  final List<String> repositoryListItems = [
+    'Teaching Staff',
+    'Resident',
+    'EPA Assessment',
+  ];
 
   // ======= Dashboard cards (summary) =======
-  List<Map<String, dynamic>> datas = [
-    <String, dynamic>{},
-    <String, dynamic>{},
-  ];
+  List<Map<String, dynamic>> datas = [<String, dynamic>{}, <String, dynamic>{}];
 
   Map<String, dynamic> grafikDataDasboard = {};
   List<int> numbers = [0, 0];
@@ -45,7 +47,6 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
     _lastCardGroup?.epaAssessed?.setupId,
     _lastCardGroup?.researchCompleted?.setupId,
   ];
-
 
   final List<String> iconPathsKonsulen = [
     Assets.icons.coloredEpaCardIcon,
@@ -58,21 +59,21 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-
   // Simpan group terakhir buat ambil setupId per kartu
   CardCountGroub? _lastCardGroup;
   CardCountGroub? get group => _lastCardGroup;
 
   // ======= Dashboard Cart (summary) Konsulen =======
   Future<void> fetchGrafikashboardKonsulen(
-      String period,
-      String showUpChart,
-      )
-  async {
-       try {
+    String period,
+    String showUpChart,
+  ) async {
+    try {
       _isLoading = true;
       notifyListeners();
-      debugPrint("➡️ Request Body: {periodicFilter: $period, showUpChart: $showUpChart}");
+      debugPrint(
+        "➡️ Request Body: {periodicFilter: $period, showUpChart: $showUpChart}",
+      );
 
       final dashboardRx = DashboarGrafikdKonsulenRx(
         empty: DasboardGrafikKonseulenResponse.empty(),
@@ -87,9 +88,8 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
       debugPrint("✅ [Dashboard] Response berhasil diterima");
       debugPrint("📊 Response Data: ${resp.toJson()}");
       // Ambil node sesuai kunci: 'procedureLogChart' | 'researchChart'
-      final dataNode = (resp.data ?? DashboardChartKonsulenData.empty()).chartByKey(
-        showUpChart,
-      );
+      final dataNode = (resp.data ?? DashboardChartKonsulenData.empty())
+          .chartByKey(showUpChart);
 
       List<String> labels = List<String>.from(dataNode.labels);
       List<int> values = List<int>.from(dataNode.data);
@@ -102,23 +102,23 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
         values = const [0];
       }
       grafikDataDasboard = {'labels': labels, 'data': values};
-       } catch (e) {
-         // Fallback aman saat error
-         grafikDataDasboard = {
-           'labels': const ['-'],
-           'data': const [0],
-         };
-         rethrow;
-       } finally {
-         _isLoading = false;
-         notifyListeners();
-       }
+    } catch (e) {
+      // Fallback aman saat error
+      grafikDataDasboard = {
+        'labels': const ['-'],
+        'data': const [0],
+      };
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
+
   void setSelectedTab(int index) {
     _selectedTab = index;
     notifyListeners();
   }
-
 
   // ======= SUMMARY CARDS =======
   Future<void> fetchDashboardCardsKonsulen() async {
@@ -143,11 +143,9 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
 
       final group = resp.data?.cardCountGroub;
       _lastCardGroup = group;
-
+      final researchCompletedCount = _toInt(group?.researchCompleted?.count);
+      numbers = [epaAssessedCount, researchCompletedCount];
       final epaAssessedCount = toInt(group?.epaAssessed?.count);
-      final researchCompletedCount = toInt(
-        group?.researchCompleted?.count,
-      );
       numbers = [
         epaAssessedCount,
         researchCompletedCount,
@@ -168,6 +166,4 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
-
 }
-
