@@ -115,7 +115,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
     final int konsulenId = _selectedKonsulenId!;
     final String nama = _titleController.text.trim();
 
-    // Format tanggal ke "yyyy-MM-dd HH:mm:ss"
     final dateStr = DateFormat(
       'yyyy-MM-dd HH:mm:ss',
     ).format(_selectedDate!.copyWith(hour: 0, minute: 0, second: 0));
@@ -141,9 +140,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
       if (!mounted) return;
       Navigator.of(context).pop(); // tutup loading
 
-      // Cek status dari BE
       if (res.status == 200 || res.status == 201) {
-        // Sukses → dialog sukses
         await showDialog(
           context: context,
           barrierDismissible: false,
@@ -157,7 +154,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                 actions: [
                   TextButton(
                     onPressed: () {
-                      Navigator.of(context).pop(); // tutup dialog success
+                      Navigator.of(context).pop();
                       nav.toHome();
                       nav.toResearchList();
                     },
@@ -167,14 +164,13 @@ class _ResearchScreenState extends State<ResearchScreen> {
               ),
         );
       } else {
-        // Gagal dari sisi BE (status bukan 200/201)
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(res.statusMessage)));
       }
     } catch (e) {
       if (!mounted) return;
-      Navigator.of(context).pop(); // tutup loading bila error
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Failed to submit: $e')));

@@ -14,8 +14,6 @@ import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
-import '../../../../firebase/fcm_service.dart';
-
 final class LoginRx extends RxResponseInt<LoginResponseModel> {
   final api = LoginApi.instance;
   final profileApi = ProfileApi.instance;
@@ -29,16 +27,10 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     required String password,
   }) async {
     try {
-      final String? fcmToken = await FcmService.instance.requestFcmToken();
-
-      await FcmService.instance.initForegroundHandlers();
-
       final LoginResponseModel data = await api.login(
         studentID: studentID,
         password: password,
-        fcmToken: fcmToken,
       );
-
       return await handleSuccessWithReturn(data);
     } catch (error) {
       return handleErrorWithReturn(error);
@@ -79,7 +71,6 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyRoleName, "PPDS");
       await appData.write(kKeyMajorName, "Urologi");
 
-      // --- Ambil MahasiswaID & HospitalID dari payload login (bukan dari profile)
       final int? mahasiswaId = user.mahasiswa.id;
 
       final String? hospitalId =
@@ -96,8 +87,8 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write('kKeyMahasiswaID', mahasiswaId);
       await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
 
-      await appData.write(kKeyRumahSakitID, hospitalId); // 'rumah_sakit_id'
-      await appData.write('kKeyRumahSakitID', hospitalId); // legacy literal
+      await appData.write(kKeyRumahSakitID, hospitalId);
+      await appData.write('kKeyRumahSakitID', hospitalId);
       await hiveBox.put(kKeyRumahSakitID, hospitalId);
       await hiveBox.put('kKeyRumahSakitID', hospitalId);
 
