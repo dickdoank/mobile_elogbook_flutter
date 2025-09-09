@@ -68,7 +68,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     if (response.user is MahasiswaUser) {
       // =======================
       // USER: PPDS (Mahasiswa)
-      // =======================
+
       final user = response.user as MahasiswaUser;
 
       await appData.write(kKeyIsLoggedIn, true);
