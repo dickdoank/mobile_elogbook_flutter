@@ -6,7 +6,6 @@ import 'package:urolog/features/ppds/home/model/dashboard_card_ppds_detail_respo
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
-import 'package:urolog/features/ppds/home/model/dashboard_card_ppds_response.dart';
 import 'package:urolog/features/ppds/home/data/services/dashboard_card_ppds_detail_api.dart';
 import 'package:urolog/database/model/dashboard/dashboard_card_ppds_detail_request_model.dart';
 

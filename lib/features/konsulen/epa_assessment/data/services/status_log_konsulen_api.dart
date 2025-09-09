@@ -5,7 +5,6 @@ import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';
 
-import '../../../../../database/model/epa_assesment/status_log_request_model.dart';
 
 final class StatusLogKonsulenApi {
   StatusLogKonsulenApi._internal();

@@ -4,7 +4,6 @@
 
 import 'dart:convert';
 
-import 'package:urolog/features/konsulen/epa_assessment/response/status_log_response_model_konsulen.dart';
 
 StatusLogResponseModelKonsulen statusLogResponseModelFromJson(String str) =>
     StatusLogResponseModelKonsulen.fromJson(json.decode(str));

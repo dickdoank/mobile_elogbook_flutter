@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
-import 'package:urolog/features/ppds/home/model/dashboard_ppds_response.dart';
 import 'package:urolog/features/ppds/home/model/dashboard_chart_ppds_response.dart';
 
 import 'package:urolog/shared/networks/dio/dio.dart';

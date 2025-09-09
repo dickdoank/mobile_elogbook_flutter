@@ -1,8 +1,6 @@
-import 'package:dio/dio.dart' show DioException;
 import 'package:rxdart/streams.dart';
 import 'package:urolog/features/konsulen/home/data/services/dashboard_konsulen_api.dart';
 import 'package:urolog/features/konsulen/home/model/dasboard_grafik_konsulen_response.dart';
-import 'package:urolog/features/konsulen/home/model/dashboard_konsulen_response.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart' show ToastUtil;
 
@@ -19,7 +17,7 @@ final class DashboarGrafikdKonsulenRx
           await api.getProcedureLogChartKonsulen();
       return await handleSuccessWithReturn(data);
     } catch (error) {
-      return await handleErrorWithReturn(error);
+      return handleErrorWithReturn(error);
     }
   }
 

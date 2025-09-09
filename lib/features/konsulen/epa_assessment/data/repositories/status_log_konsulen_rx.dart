@@ -3,11 +3,9 @@ import 'package:rxdart/streams.dart';
 import 'package:urolog/database/model/epa_assesment/status_log_request_model_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/data/services/status_log_konsulen_api.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/status_log_request_model_konsulen.dart';
-import 'package:urolog/features/ppds/epa_procedure_log/response/status_log_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
-import '../../../../../database/model/epa_assesment/status_log_request_model.dart';
 
 final class StatusLogKonsulenRx extends RxResponseInt<StatusLogResponseModelKonsulen> {
   final api = StatusLogKonsulenApi.instance;

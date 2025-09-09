@@ -187,7 +187,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
   @override
   Widget build(BuildContext context) {
     return Consumer<MiniCexListViewModel>(
-      builder: (_, vm, __) {
+      builder: (_, vm, _) {
         final detail = vm.miniCexDetailResp?.data;
 
         if (detail != null && dateController.text.isEmpty && mounted) {
@@ -393,7 +393,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
                                     scrollDirection: Axis.horizontal,
                                     itemCount: 3,
                                     separatorBuilder:
-                                        (_, __) => const SizedBox(width: 1),
+                                        (_, _) => const SizedBox(width: 1),
                                     itemBuilder: (context, idx) {
                                       final labels = [
                                         'Simple',

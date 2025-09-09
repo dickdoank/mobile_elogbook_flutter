@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "597215582010",
+    "project_id": "logbook-c90a4",
+    "storage_bucket": "logbook-c90a4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:597215582010:android:3d0c9640dff79daed82203",
+        "android_client_info": {
+          "package_name": "com.apbatech.urolog.urolog"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmjzsfJLoz7slxZxv0gck_e3cH_Z9Ziz0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

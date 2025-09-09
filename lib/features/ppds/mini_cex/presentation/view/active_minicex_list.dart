@@ -55,7 +55,7 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
   @override
   Widget build(BuildContext context) {
     // Tambahkan helper ini di dalam _ActiveMinicexListState
-    DateTime? _parseDateTimeStr(String? s) {
+    DateTime? parseDateTimeStr(String? s) {
       if (s == null || s.trim().isEmpty) return null;
       // Coba langsung ISO
       try {
@@ -73,7 +73,7 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
       child: Builder(
         builder: (context) {
           final vm = context.watch<MiniCexListViewModel>();
-          void _openDetailByStatus(String slug) {
+          void openDetailByStatus(String slug) {
             switch (slug) {
               case '21':
                 nav.toFiledMiniCex(
@@ -182,7 +182,7 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
                             // Sesuaikan mapping dengan model kamu:
                             final DateTime? dt =
                                 row.estimateTanggalWaktuDilakukan ??
-                                _parseDateTimeStr(row.tanggalWaktuDilakukan);
+                                parseDateTimeStr(row.tanggalWaktuDilakukan);
 
                             final examName = row.namaUjian ?? 'EXAM ATTEMPT';
                             final konsulenName =
@@ -193,7 +193,7 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
                             return [_fmtDateTime(dt), examName, konsulenName];
                           },
                           onItemTap:
-                              (_, __) => _openDetailByStatus(widget.statusId),
+                              (_, _) => openDetailByStatus(widget.statusId),
                         );
                       },
                     ),

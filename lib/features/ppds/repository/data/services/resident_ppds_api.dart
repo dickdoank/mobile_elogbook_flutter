@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:urolog/database/model/mini_cex/create_exam_request_model.dart';
 import 'package:urolog/database/model/repository_ppds/resident_ppds_request_model.dart';
 import 'package:urolog/features/ppds/repository/model/resident_model_response.dart';
 

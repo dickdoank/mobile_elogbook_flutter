@@ -104,6 +104,8 @@ dependencies:
   skeletonizer: ^2.0.1
 
   path: any
+  firebase_messaging: ^16.0.1
+  firebase_core: ^4.1.0
 dev_dependencies:
   dependency_validator: ^4.0.0
   build_runner:
