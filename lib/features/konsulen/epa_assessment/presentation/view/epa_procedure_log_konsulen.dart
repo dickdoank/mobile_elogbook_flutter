@@ -1,3 +1,4 @@
+// lib/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,8 @@ import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view_model/epa_detail_view_model.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/utils/di.dart';
+
+import '../../../../../app/router/config/route_extention.dart';
 
 class EpaProcedureLogKonsulen extends StatelessWidget {
   const EpaProcedureLogKonsulen({super.key});
@@ -52,6 +55,10 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
   final Set<int> _expanded = {};
   int? _konsulenId;
 
+  // --- state untuk dialog reject
+  final TextEditingController _rejectNoteCtrl = TextEditingController();
+  bool _isRecReject = false;
+
   @override
   void initState() {
     super.initState();
@@ -63,6 +70,12 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
     } else {
       log("✅ konsulenId berhasil ditemukan: $_konsulenId");
     }
+  }
+
+  @override
+  void dispose() {
+    _rejectNoteCtrl.dispose();
+    super.dispose();
   }
 
   @override
@@ -299,15 +312,46 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                                                                 fontSize: 12,
                                                               ),
                                                         ),
-                                                        trailing: Text(
-                                                          "Nilai: ${praktik.nilai ?? '-'}",
-                                                          style:
-                                                              const TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontSize: 12,
+                                                        trailing: Wrap(
+                                                          spacing: 4,
+                                                          children: [
+                                                            // ❌ Reject
+                                                            IconButton(
+                                                              onPressed: () {
+                                                                final logId =
+                                                                    praktik
+                                                                        .id ??
+                                                                    0;
+                                                                _showRejectDialog(
+                                                                  logId,
+                                                                );
+                                                              },
+                                                              icon: const Icon(
+                                                                Icons.close,
+                                                                color:
+                                                                    Colors.red,
                                                               ),
+                                                              tooltip: 'Reject',
+                                                            ),
+
+                                                            // ✅ Approve
+                                                            IconButton(
+                                                              onPressed: () {
+                                                                nav.toApproveAssessment(
+                                                                  praktik.id ??
+                                                                      0,
+                                                                );
+                                                              },
+                                                              icon: const Icon(
+                                                                Icons.check,
+                                                                color:
+                                                                    Colors
+                                                                        .green,
+                                                              ),
+                                                              tooltip:
+                                                                  'Approve',
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
                                                     );
@@ -327,130 +371,176 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
               ),
     );
   }
-}
 
-// class _EpaProcedureLogBody extends StatefulWidget {
-//   const _EpaProcedureLogBody();
+  Color _getCardColor(int statusId) {
+    switch (statusId) {
+      case 3: // Pending
+        return const Color(0xFFFFF1C7);
+      case 7: // Assessed
+        return const Color(0xFFD6EAF8);
+      case 8: // Rejected
+        return const Color(0xFFE5E7E9);
+      default:
+        return Colors.white;
+    }
+  }
 
-//   @override
-//   State<_EpaProcedureLogBody> createState() => _EpaProcedureLogBodyState();
-// }
+  // ===================== DIALOG REJECT =====================
+  Future<void> _showRejectDialog(int logId) async {
+    // reset optional note setiap buka dialog
+    _rejectNoteCtrl.text = '';
 
-// class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
-//   final Map<int, EpaDetailViewModel> _detailVMs = {};
-//   final Set<int> _expanded = {};
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          contentPadding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          title: const Text('Confirmation', textAlign: TextAlign.center),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 4),
+              const Text(
+                'Kindly review your input before proceeding.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+              const SizedBox(height: 16),
 
-//   @override
-//   Widget build(BuildContext context) {
-//     final vm = context.watch<StatusLogViewModelKonsulen>();
+              // Label "Feedback (Optional)"
+              const Text(
+                'Feedback (Optional)',
+                style: TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+              const SizedBox(height: 6),
 
-//     return Scaffold(
-//       backgroundColor: Colors.white,
-//       appBar: CustomAppBar(
-//         title: 'EPA Procedure Log',
-//         onBackPressed: () => Navigator.of(context).pop(),
-//       ),
-//       body: vm.isLoading
-//           ? const Center(child: CircularProgressIndicator())
-//           : ListView.builder(
-//               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-//               itemCount: vm.response.data?.length ?? 0,
-//               itemBuilder: (context, index) {
-//                 final item = vm.response.data![index];
-//                 final title = item.name ?? '-';
-//                 final statusId = item.id ?? 0; // contoh: 6=pending,7=assessed,8=rejected
+              // TextField + ikon mic (seperti SS)
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _rejectNoteCtrl,
+                      maxLines: 1,
+                      decoration: InputDecoration(
+                        hintText: 'Lorem Ipsum',
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // Ikon mic (dummy). Sambungkan ke recorder kalau dibutuhkan.
+                  InkWell(
+                    onTap: () {
+                      // TODO: sambungkan ke audio recorder kalau diperlukan
+                      setState(() => _isRecReject = !_isRecReject);
+                    },
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEAF2FB),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        _isRecReject ? Icons.stop : Icons.mic,
+                        color: const Color(0xFF084287),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          actionsAlignment: MainAxisAlignment.spaceBetween,
+          actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          actions: [
+            // Tombol Back (abu)
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.black87,
+                backgroundColor: const Color(0xFFEAEAEA),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: const Text('Back'),
+            ),
 
-//                 final isExpanded = _expanded.contains(statusId);
-//                 final detailVM = _detailVMs[statusId];
+            // Tombol Reject (biru)
+            ElevatedButton(
+              onPressed: () async {
+                // Ambil vm dan kirim reject ke BE (logId dibawa dari parameter)
+                final vm = context.read<StatusLogViewModelKonsulen>();
 
-//                 return Card(
-//                   color: _getCardColor(statusId),
-//                   margin: const EdgeInsets.symmetric(vertical: 8),
-//                   child: ExpansionTile(
-//                     key: Key("category_$statusId"),
-//                     title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-//                     trailing: Icon(
-//                       isExpanded
-//                           ? Icons.keyboard_arrow_up
-//                           : Icons.keyboard_arrow_right,
-//                     ),
-//                     onExpansionChanged: (expanded) async {
-//                       setState(() {
-//                         if (expanded) {
-//                           _expanded.add(statusId);
-//                         } else {
-//                           _expanded.remove(statusId);
-//                         }
-//                       });
+                try {
+                  // Panggil method reject di VM
+                  final note = _rejectNoteCtrl.text.trim();
+                  await vm.rejectEpa(
+                    logPraktikId: logId,
+                    deskripsiText: note.isEmpty ? null : note,
+                    deskripsiFile: null, // kalau ada file/audio, lempar di sini
+                  );
 
-//                       if (expanded && detailVM == null) {
-//                         final newVM = EpaDetailViewModel();
-//                         setState(() {
-//                           _detailVMs[statusId] = newVM;
-//                         });
-//                         await newVM.fetchDetail(6, statusId); // konsulenId=6 contoh hardcode
-//                       }
-//                     },
-//                     children: [
-//                       if (detailVM == null || detailVM.isLoading)
-//                         const Padding(
-//                           padding: EdgeInsets.all(16.0),
-//                           child: Center(child: CircularProgressIndicator()),
-//                         )
-//                       else if (detailVM.error != null)
-//                         Padding(
-//                           padding: const EdgeInsets.all(16.0),
-//                           child: Text("Error: ${detailVM.error}"),
-//                         )
-//                       else
-//                         Column(
-//                           children: detailVM.response.map((mahasiswa) {
-//                             return Card(
-//                               margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-//                               shape: RoundedRectangleBorder(
-//                                 borderRadius: BorderRadius.circular(12),
-//                               ),
-//                               elevation: 2,
-//                               child: ExpansionTile(
-//                                 title: Text(
-//                                   "${mahasiswa.mahasiswaNama} (${mahasiswa.mahasiswaUniversitasNama})",
-//                                   style: const TextStyle(
-//                                     fontWeight: FontWeight.bold,
-//                                     fontSize: 14,
-//                                   ),
-//                                 ),
-//                                 subtitle: Text(mahasiswa.rumahSakitNama ?? "-"),
-//                                 children: mahasiswa.praktiks.map((praktik) {
-//                                   return ListTile(
-//                                     title: Text(praktik.namaKegiatan ?? "-"),
-//                                     subtitle: Text(
-//                                       "${praktik.namaTindakan ?? ''} (${praktik.patientName ?? '-'})",
-//                                     ),
-//                                     trailing: Text("Nilai: ${praktik.nilai ?? '-'}"),
-//                                   );
-//                                 }).toList(),
-//                               ),
-//                             );
-//                           }).toList(),
-//                         ),
-//                     ],
-//                   ),
-//                 );
-//               },
-//             ),
-//     );
-//   }
-// }
+                  if (!mounted) return;
 
-Color _getCardColor(int statusId) {
-  switch (statusId) {
-    case 3: // Pending
-      return const Color(0xFFFFF1C7);
-    case 7: // Assessed
-      return const Color(0xFFD6EAF8);
-    case 8: // Rejected
-      return const Color(0xFFE5E7E9);
-    default:
-      return Colors.white;
+                  // Snackbar sukses
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Assessment rejected successfully ❌'),
+                      behavior: SnackBarBehavior.floating,
+                      backgroundColor: Colors.redAccent,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  Navigator.of(ctx).pop();
+
+                  // Refresh list biar status terbaru tampil
+                  await vm.refresh();
+                } catch (e) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Gagal reject: $e'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: const Color(0xFF084287),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: const Text('Reject'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

@@ -682,7 +682,9 @@ class _ActiveAssessmentSecreenState extends State<ActiveAssessmentSecreen> {
                                                               ),
                                                               IconButton(
                                                                 onPressed: () {
-                                                                  nav.toApproveAssessment();
+                                                                  nav.toApproveAssessment(
+                                                                    0,
+                                                                  );
                                                                 },
                                                                 icon: const Icon(
                                                                   Icons.check,
