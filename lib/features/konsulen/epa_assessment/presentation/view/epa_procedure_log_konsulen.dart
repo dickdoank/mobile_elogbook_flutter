@@ -312,51 +312,94 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                                                                 fontSize: 12,
                                                               ),
                                                         ),
-                                                        trailing:
-                                                            statusId == 3
-                                                                ? Wrap(
-                                                                  spacing: 4,
-                                                                  children: [
-                                                                    // ❌ Reject
-                                                                    IconButton(
-                                                                      onPressed: () {
-                                                                        final logId =
-                                                                            praktik.id ??
-                                                                            0;
-                                                                        _showRejectDialog(
-                                                                          logId,
-                                                                        );
-                                                                      },
-                                                                      icon: const Icon(
-                                                                        Icons
-                                                                            .close,
-                                                                        color:
-                                                                            Colors.red,
-                                                                      ),
-                                                                      tooltip:
-                                                                          'Reject',
-                                                                    ),
+                                                        trailing: () {
+                                                          if (statusId == 3) {
+                                                            // Pending → show both Reject + Approve
+                                                            return Wrap(
+                                                              spacing: 4,
+                                                              children: [
+                                                                // ❌ Reject
+                                                                IconButton(
+                                                                  onPressed: () {
+                                                                    final logId =
+                                                                        praktik
+                                                                            .id ??
+                                                                        0;
+                                                                    _showRejectDialog(
+                                                                      logId,
+                                                                    );
+                                                                  },
+                                                                  icon: const Icon(
+                                                                    Icons.close,
+                                                                    color:
+                                                                        Colors
+                                                                            .red,
+                                                                  ),
+                                                                  tooltip:
+                                                                      'Reject',
+                                                                ),
 
-                                                                    // ✅ Approve
-                                                                    IconButton(
-                                                                      onPressed: () {
-                                                                        nav.toApproveAssessment(
-                                                                          praktik.id ??
-                                                                              0,
-                                                                        );
-                                                                      },
-                                                                      icon: const Icon(
-                                                                        Icons
-                                                                            .check,
-                                                                        color:
-                                                                            Colors.green,
-                                                                      ),
-                                                                      tooltip:
-                                                                          'Approve',
-                                                                    ),
-                                                                  ],
-                                                                )
-                                                                : null,
+                                                                // ✅ Approve
+                                                                IconButton(
+                                                                  onPressed: () {
+                                                                    nav.toApproveAssessment(
+                                                                      praktik.id ??
+                                                                          0,
+                                                                    );
+                                                                  },
+                                                                  icon: const Icon(
+                                                                    Icons.check,
+                                                                    color:
+                                                                        Colors
+                                                                            .green,
+                                                                  ),
+                                                                  tooltip:
+                                                                      'Approve',
+                                                                ),
+                                                              ],
+                                                            );
+                                                          } else if (statusId ==
+                                                              7) {
+                                                            // Assessed → Approve only
+                                                            return IconButton(
+                                                              onPressed: () {
+                                                                nav.toApproveAssessment(
+                                                                  praktik.id ??
+                                                                      0,
+                                                                );
+                                                              },
+                                                              icon: const Icon(
+                                                                Icons.check,
+                                                                color:
+                                                                    Colors
+                                                                        .green,
+                                                              ),
+                                                              tooltip:
+                                                                  'Approve',
+                                                            );
+                                                          } else if (statusId ==
+                                                              8) {
+                                                            // Rejected → Reject only
+                                                            return IconButton(
+                                                              onPressed: () {
+                                                                final logId =
+                                                                    praktik
+                                                                        .id ??
+                                                                    0;
+                                                                _showRejectDialog(
+                                                                  logId,
+                                                                );
+                                                              },
+                                                              icon: const Icon(
+                                                                Icons.close,
+                                                                color:
+                                                                    Colors.red,
+                                                              ),
+                                                              tooltip: 'Reject',
+                                                            );
+                                                          }
+                                                          return null; // selain itu tidak ada tombol
+                                                        }(),
                                                       ),
                                                     );
                                                   }).toList(),
