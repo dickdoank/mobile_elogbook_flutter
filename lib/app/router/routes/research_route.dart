@@ -46,8 +46,11 @@ class ResearchRoute {
         path: '/research_detail_konsulen',
         name: 'research_detail_konsulen',
         builder: (context, state) {
-          final status = state.extra as int;
-          return ResearchDetailScreenKonsulen(status: status);
+          final extra = state.extra as Map<String, dynamic>;
+          return ResearchDetailScreenKonsulen(
+            status: extra['status'] as int,
+            researchId: extra['researchId'] as int,
+          );
         },
       ),
       GoRoute(

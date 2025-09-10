@@ -10,9 +10,16 @@ final class ResearchRx extends RxResponseInt<ResearchResponseModel> {
 
   ValueStream<ResearchResponseModel> get researchStream => dataFetcher.stream;
 
-  Future<ResearchResponseModel> call(int konsulenId) async {
+  /// [completed] true = complete endpoint, false = active endpoint
+  Future<ResearchResponseModel> call(
+    int konsulenId, {
+    required bool completed,
+  }) async {
     try {
-      final resp = await api.fetchResearchList(konsulenId: konsulenId);
+      final resp = await api.fetchResearchList(
+        konsulenId: konsulenId,
+        completed: completed,
+      );
       return await handleSuccessWithReturn(resp);
     } catch (error) {
       return await handleErrorWithReturn(error);
