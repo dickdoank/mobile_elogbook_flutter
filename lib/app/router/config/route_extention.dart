@@ -35,7 +35,8 @@ extension NavHelpers on NavigationService {
   void toResearchListKonsulen() => pushNamed('research_list_konsulen');
   void toResearchDetailKonsulen(int status) =>
       pushNamedWithExtra('research_detail_konsulen', extra: status);
-  void toApproveAssessment() => pushNamed('approve_assessment');
+  void toApproveAssessment(int logId) =>
+      pushNamedWithExtra('approve_assessment', extra: logId);
   void toFilledEpaAssessment() => pushNamedWithExtra('filled_epa_assessment');
   void toDetailLogProcedureAssesment(int? logId) =>
       pushNamedWithExtra('detail_procedure_log_assesment', extra: logId);
