@@ -33,8 +33,13 @@ extension NavHelpers on NavigationService {
   void toResearchDetail(String slug) =>
       pushNamedWithExtra('research-detail', extra: slug);
   void toResearchListKonsulen() => pushNamed('research_list_konsulen');
-  void toResearchDetailKonsulen(int status) =>
-      pushNamedWithExtra('research_detail_konsulen', extra: status);
+  void toResearchDetailKonsulen({
+    required int status,
+    required int researchId,
+  }) => pushNamedWithExtra(
+    'research_detail_konsulen',
+    extra: {'status': status, 'researchId': researchId},
+  );
   void toApproveAssessment(int logId) =>
       pushNamedWithExtra('approve_assessment', extra: logId);
   void toFilledEpaAssessment() => pushNamedWithExtra('filled_epa_assessment');

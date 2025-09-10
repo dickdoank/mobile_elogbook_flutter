@@ -8,8 +8,11 @@ final class ResearchApi {
   static final ResearchApi _singleton = ResearchApi._internal();
   static ResearchApi get instance => _singleton;
 
+  /// Jika [completed] == true -> pakai endpoint research/konsulen-complete
+  /// jika false -> pakai research/konsulen-active
   Future<ResearchResponseModel> fetchResearchList({
     required int konsulenId,
+    required bool completed,
   }) async {
     try {
       final body = {
@@ -39,11 +42,12 @@ final class ResearchApi {
         "makeVisibleTimeStamp": "created_at",
       };
 
-      /// 🔥 POST request ke API
-      Response response = await postHttp(
-        Endpoints.researchKonsulenComplete(),
-        body,
-      );
+      final endpoint =
+          completed
+              ? Endpoints.researchKonsulenComplete()
+              : Endpoints.researchKonsulenActive();
+
+      Response response = await postHttp(endpoint, body);
 
       if (response.statusCode == 200) {
         return ResearchResponseModel.fromJson(response.data);
