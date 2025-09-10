@@ -11,7 +11,8 @@ class AssessmentKonsulenRoute {
         path: '/approve_assessment',
         name: 'approve_assessment', // Added name
         builder: (context, state) {
-          return ApproveAssessmentScreen();
+          final logId = state.extra as int;
+          return ApproveAssessmentScreen(logId: logId);
         },
       ),
 
