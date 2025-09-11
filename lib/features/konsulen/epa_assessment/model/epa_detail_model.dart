@@ -65,34 +65,34 @@ class PraktikDetail {
   });
 
   factory PraktikDetail.fromJson(Map<String, dynamic> json) {
-    int? _asInt(dynamic v) {
+    int? asInt(dynamic v) {
       if (v == null) return null;
       if (v is int) return v;
       return int.tryParse(v.toString());
     }
 
-    String? _asStr(dynamic v) => v?.toString();
+    String? asStr(dynamic v) => v?.toString();
 
     return PraktikDetail(
-      id: _asInt(json['id']),
-      mahasiswaPraktikId: _asInt(json['mahasiswa_praktik_id']),
-      statusId: _asInt(json['status_id']),
-      tindakanId: _asInt(json['tindakan_id']),
-      konsulenId: _asInt(json['konsulen_id']),
+      id: asInt(json['id']),
+      mahasiswaPraktikId: asInt(json['mahasiswa_praktik_id']),
+      statusId: asInt(json['status_id']),
+      tindakanId: asInt(json['tindakan_id']),
+      konsulenId: asInt(json['konsulen_id']),
 
-      namaKegiatan: _asStr(json['nama_kegiatan']),
-      deskripsi: _asStr(json['deskripsi']),
-      tanggalWaktuLog: _asStr(json['tanggal_waktu_log']),
-      nilai: _asStr(json['nilai']),
-      deskripsiNilai: _asStr(json['deskripsi_nilai']),
-      medicalRecordNumber: _asStr(json['medical_record_number']),
-      patientName: _asStr(json['patient_name']),
-      selfReflection: _asStr(json['self_reflection']),
+      namaKegiatan: asStr(json['nama_kegiatan']),
+      deskripsi: asStr(json['deskripsi']),
+      tanggalWaktuLog: asStr(json['tanggal_waktu_log']),
+      nilai: asStr(json['nilai']),
+      deskripsiNilai: asStr(json['deskripsi_nilai']),
+      medicalRecordNumber: asStr(json['medical_record_number']),
+      patientName: asStr(json['patient_name']),
+      selfReflection: asStr(json['self_reflection']),
 
-      namaTindakan: _asStr(json['nama_tindakan']),
-      descTindakan: _asStr(json['desc_tindakan']),
+      namaTindakan: asStr(json['nama_tindakan']),
+      descTindakan: asStr(json['desc_tindakan']),
 
-      praktiksId: _asInt(json['praktiks_id']),
+      praktiksId: asInt(json['praktiks_id']),
     );
   }
 

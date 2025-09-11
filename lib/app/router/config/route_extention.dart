@@ -1,4 +1,5 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
+import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
 import 'package:urolog/utils/di.dart';
 
 import '../../../features/ppds/epa_assessment/model/procedure_group_action_response_model.dart';
@@ -33,8 +34,13 @@ extension NavHelpers on NavigationService {
   void toResearchDetail(String slug) =>
       pushNamedWithExtra('research-detail', extra: slug);
   void toResearchListKonsulen() => pushNamed('research_list_konsulen');
-  void toResearchDetailKonsulen(int status) =>
-      pushNamedWithExtra('research_detail_konsulen', extra: status);
+  void toResearchDetailKonsulen({
+    required int status,
+    required int researchId,
+  }) => pushNamedWithExtra(
+    'research_detail_konsulen',
+    extra: {'status': status, 'researchId': researchId},
+  );
   void toApproveAssessment(int logId) =>
       pushNamedWithExtra('approve_assessment', extra: logId);
   void toFilledEpaAssessment() => pushNamedWithExtra('filled_epa_assessment');
@@ -88,7 +94,10 @@ extension NavHelpers on NavigationService {
       pushNamed('repository_konsulen'); //repository_konsulen
   void toTeachingStaff() => pushNamed('teaching_staff');
   void toResident() => pushNamed('research_list');
-  void toTeachingStaffDetail() => pushNamed('teaching_staff_detail');
+  void toTeachingStaffDetail({required DataKonsulenResponseTeaching doctor}) {
+    pushNamedWithExtra('teaching_staff_detail', extra: doctor);
+  }
+
   void toResidentRepositori() => pushNamed('resident_repository');
   void toResearchRejectedKonsulen(int status) =>
       pushNamedWithExtra('research_rejected_konsulen', extra: status);

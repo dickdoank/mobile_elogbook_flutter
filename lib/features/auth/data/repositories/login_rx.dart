@@ -66,7 +66,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     if (response.user is MahasiswaUser) {
       // =======================
       // USER: PPDS (Mahasiswa)
-      // =======================
+
       final user = response.user as MahasiswaUser;
 
       await appData.write(kKeyIsLoggedIn, true);
@@ -94,9 +94,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await hiveBox.put('kKeyMahasiswaID', mahasiswaId);
 
       await appData.write(kKeyRumahSakitID, hospitalId);
-      await appData.write('kKeyRumahSakitID', hospitalId);
       await hiveBox.put(kKeyRumahSakitID, hospitalId);
-      await hiveBox.put('kKeyRumahSakitID', hospitalId);
 
       log(
         '[LoginRx] Saved hospitalId=$hospitalId '
@@ -148,6 +146,15 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
       await appData.write(kKeyKonsulenId, user.konsulen.id);
+
+      final rumahSakits = user.konsulen.rumah_sakits;
+      if (rumahSakits != null && rumahSakits.isNotEmpty) {
+        await appData.write(kKeyKonsulenRsId, rumahSakits[0].id);
+        print("ID RS Konsulen: ${rumahSakits[0].id}");
+      } else {
+        await appData.write(kKeyKonsulenRsId, null);
+        print("Tidak ada rumah sakit tersedia untuk konsulen ini");
+      }
 
       print("ID Konsulen: ${user.konsulen.id}");
 

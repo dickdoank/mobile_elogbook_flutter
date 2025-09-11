@@ -33,7 +33,7 @@ class _HomeScreenKonsulenState extends State<HomeScreenKonsulen> {
       default:
         return 'procedureLogChart';
     }
-    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class _HomeScreenKonsulenState extends State<HomeScreenKonsulen> {
         // Fetch dashboard data ketika screen dibuat
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final initialChart = getChartKeyFromTab(selectedTab);
-          viewModel.fetchGrafikashboardKonsulen(currentPeriod,initialChart);
+          viewModel.fetchGrafikashboardKonsulen(currentPeriod, initialChart);
           viewModel.fetchDashboardCardsKonsulen();
         });
         return viewModel;

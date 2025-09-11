@@ -54,7 +54,7 @@ class _ApproveEpaRejectedAssessmentFeedbackScreenBodyState
   String? _selectedEntrustmentLevel;
   final AudioRecorder _recorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
-  bool _isRecording = false;
+  final bool _isRecording = false;
   String? _audioPath;
 
   @override

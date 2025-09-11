@@ -194,7 +194,7 @@ class Konsulen {
   // dynamic cityId;
   // dynamic provinceId;
   // dynamic noTelp;
-  // List<RumahSakit>? rumahSakits;
+  List<RumahSakit>? rumah_sakits;
   // List<Universita>? universitas;
 
   Konsulen({
@@ -215,7 +215,7 @@ class Konsulen {
     // this.cityId,
     // this.provinceId,
     // this.noTelp,
-    // this.rumahSakits,
+    this.rumah_sakits,
     // this.universitas,
   });
 
@@ -237,7 +237,7 @@ class Konsulen {
     // dynamic cityId,
     // dynamic provinceId,
     // dynamic noTelp,
-    // List<RumahSakit>? rumahSakits,
+    List<RumahSakit>? rumah_sakits,
     // List<Universita>? universitas,
   }) => Konsulen(
     id: id ?? this.id,
@@ -279,9 +279,9 @@ class Konsulen {
     // cityId: json["city_id"],
     // provinceId: json["province_id"],
     // noTelp: json["no_telp"],
-    // rumahSakits: List<RumahSakit>.from(
-    //   json["rumah_sakits"].map((x) => RumahSakit.fromJson(x)),
-    // ),
+    rumah_sakits: List<RumahSakit>.from(
+      json["rumah_sakits"].map((x) => RumahSakit.fromJson(x)),
+    ),
     // universitas: List<Universita>.from(
     //   json["universitas"].map((x) => Universita.fromJson(x)),
     // ),
@@ -305,7 +305,7 @@ class Konsulen {
     // "city_id": cityId,
     // "province_id": provinceId,
     // "no_telp": noTelp,
-    // "rumah_sakits": List<dynamic>.from(rumahSakits!.map((x) => x.toJson())),
+    "rumah_sakits": List<dynamic>.from(rumah_sakits!.map((x) => x.toJson())),
     // "universitas": List<dynamic>.from(universitas!.map((x) => x.toJson())),
   };
 }

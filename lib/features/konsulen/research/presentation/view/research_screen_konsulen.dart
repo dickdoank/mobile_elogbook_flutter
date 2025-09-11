@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/features/konsulen/research/presentation/model/research_response_model.dart';
 import 'package:urolog/features/konsulen/research/presentation/view_model/research_konsulen_model.dart';
 import 'package:urolog/features/konsulen/research/presentation/view_model/research_view_model.dart';
 import 'package:urolog/gen/assets.gen.dart';
@@ -24,6 +25,7 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
   @override
   void initState() {
     super.initState();
+
     // Ambil konsulenId dari local storage
     _konsulenId = appData.read(kKeyKonsulenId);
 
@@ -31,20 +33,20 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
       log("⚠️ konsulenId NULL - kemungkinan login bukan sebagai konsulen");
     } else {
       log("✅ konsulenId berhasil ditemukan: $_konsulenId");
-      _viewModel.fetchResearch(_konsulenId!);
+      // jangan auto fetch semua — kita akan fetch saat user klik tiap section
     }
   }
 
   final List<ActiveResearchModel> assessments = [
     ActiveResearchModel(
       title: 'Active Research',
-      date: 'Last entry: 10 April, 2025',
+      date: 'Last entry: -',
       status: 0,
       users: [],
     ),
     ActiveResearchModel(
       title: 'Completed Research',
-      date: 'Last entry: 10 April, 2025',
+      date: 'Last entry: -',
       status: 1,
       users: [],
     ),
@@ -56,8 +58,6 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
         return Colors.yellow.shade200;
       case 1:
         return Colors.blue.shade200;
-      case 2:
-        return Colors.red.shade200;
       default:
         return Colors.grey.shade200;
     }
@@ -80,36 +80,46 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
       body: AnimatedBuilder(
         animation: _viewModel,
         builder: (context, _) {
-          if (_viewModel.isLoading) {
-            log("inside loading build");
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          final researches = _viewModel.response.data;
-          log("📊 Total research fetched = ${researches.length}");
-
-          for (var r in researches) {
-            log(
-              "👀 Research #${r.id} "
-              "Agent=${r.agentOfChangeName}, "
-              "Status=${r.latestHistoryStatusName}",
-            );
-          }
-
           return SingleChildScrollView(
             child: Column(
               children:
                   assessments.map((assessment) {
                     final isExpanded = _expandedSection == assessment.status;
 
+                    // Pilih source data & loading berdasarkan section
+                    final List<ResearchDataModel> sectionData =
+                        (assessment.status == 0)
+                            ? _viewModel.activeItems
+                            : _viewModel.completedItems;
+                    final bool isLoading =
+                        (assessment.status == 0)
+                            ? _viewModel.loadingActive
+                            : _viewModel.loadingCompleted;
+                    final String? sectionError =
+                        (assessment.status == 0)
+                            ? _viewModel.errorActive
+                            : _viewModel.errorCompleted;
+
                     return Column(
                       children: [
                         GestureDetector(
                           onTap: () {
+                            final newExpanded =
+                                isExpanded ? null : assessment.status;
                             setState(() {
-                              _expandedSection =
-                                  isExpanded ? null : assessment.status;
+                              _expandedSection = newExpanded;
                             });
+
+                            // Jika baru di-expand dan data belum ada -> fetch
+                            if (newExpanded != null && _konsulenId != null) {
+                              if (newExpanded == 0 &&
+                                  _viewModel.activeItems.isEmpty) {
+                                _viewModel.fetchActive(_konsulenId!);
+                              } else if (newExpanded == 1 &&
+                                  _viewModel.completedItems.isEmpty) {
+                                _viewModel.fetchCompleted(_konsulenId!);
+                              }
+                            }
                           },
                           child: Card(
                             color:
@@ -180,71 +190,98 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                             ),
                           ),
                         ),
+
+                        // CONTENT saat di-expand:
                         if (isExpanded)
-                          Column(
-                            children:
-                                researches.map((user) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      nav.toResearchDetailKonsulen(
-                                        assessment.status,
-                                      );
-                                    },
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(
-                                        horizontal: 16.0,
-                                        vertical: 6,
-                                      ),
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: getUserCardColor(
-                                          assessment.status,
-                                        ),
-                                        borderRadius: BorderRadius.circular(12),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            blurRadius: 5,
-                                            color: Colors.grey.withValues(
-                                              alpha: 0.2,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      child: ListTile(
-                                        leading: CircleAvatar(
-                                          backgroundColor: Colors.grey.shade300,
-                                          child: Text(
-                                            (user
-                                                        .agentOfChangeName
-                                                        ?.isNotEmpty ??
-                                                    false)
-                                                ? user.agentOfChangeName![0]
-                                                : "?",
-                                            style: const TextStyle(
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                        ),
-                                        title: Text(
-                                          user.agentOfChangeName ?? "-",
-                                        ),
-                                        subtitle: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text("ID: ${user.id}"),
-                                            Text(
-                                              "Status: ${user.latestHistoryStatusName ?? "-"}",
-                                            ),
-                                          ],
-                                        ),
-                                        trailing: const Icon(
-                                          Icons.chevron_right,
-                                        ),
-                                      ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 6.0),
+                            child: Builder(
+                              builder: (_) {
+                                if (isLoading) {
+                                  return const Center(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(12.0),
+                                      child: CircularProgressIndicator(),
                                     ),
                                   );
-                                }).toList(),
+                                }
+
+                                if (sectionError != null) {
+                                  return Padding(
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: Text("Error: $sectionError"),
+                                  );
+                                }
+
+                                if (sectionData.isEmpty) {
+                                  return const Padding(
+                                    padding: EdgeInsets.all(12.0),
+                                    child: Text("No data available"),
+                                  );
+                                }
+
+                                return Column(
+                                  children:
+                                      sectionData.map((research) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            nav.toResearchDetailKonsulen(
+                                              status: assessment.status,
+                                              researchId: research.id,
+                                            );
+                                          },
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 16.0,
+                                              vertical: 6,
+                                            ),
+                                            padding: const EdgeInsets.all(8),
+                                            decoration: BoxDecoration(
+                                              color: getUserCardColor(
+                                                assessment.status,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  blurRadius: 5,
+                                                  color: Colors.grey.withValues(
+                                                    alpha: 0.2,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            child: ListTile(
+                                              leading: CircleAvatar(
+                                                backgroundColor:
+                                                    Colors.blueGrey,
+                                                child: Text(
+                                                  (research
+                                                              .agentOfChangeName
+                                                              .isNotEmpty ??
+                                                          false)
+                                                      ? research
+                                                          .agentOfChangeName[0]
+                                                      : "?",
+                                                ),
+                                              ),
+                                              title: Text(
+                                                research.agentOfChangeName ??
+                                                    "-",
+                                              ),
+                                              subtitle: Text(
+                                                "${research.nama}\n${research.konsulenNama}",
+                                              ),
+                                              trailing: const Icon(
+                                                Icons.chevron_right,
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      }).toList(),
+                                );
+                              },
+                            ),
                           ),
                       ],
                     );

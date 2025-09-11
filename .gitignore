@@ -48,3 +48,51 @@ app.*.map.json
 echo ".vscode/" >> .gitignore
 git add .gitignore
 git commit -m "chore: ignore vscode settings"
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# Android
+android/.gradle/
+android/captures/
+android/app/*.apk
+android/app/*.aar
+android/app/*.ap_
+android/local.properties
+*.iml
+
+# iOS/macOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/ServiceDefinitions.json
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Pods/
+macos/.symlinks/
+macos/Flutter/Flutter-Debug.xcconfig
+macos/Flutter/Flutter-Release.xcconfig
+macos/Flutter/ephemeral/
+macos/Flutter/GeneratedPluginRegistrant.swift
+
+# Linux
+linux/flutter/ephemeral/
+
+# Windows
+windows/flutter/ephemeral/
+
+# Web
+web/.dart_tool/
+
+# VS Code / IntelliJ / Xcode / Android Studio
+.vscode/
+.ide
+
+
+# Flutter generated files
+**/Flutter/GeneratedPluginRegistrant.*
+**/Flutter/ephemeral/
