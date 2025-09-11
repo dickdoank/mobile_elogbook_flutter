@@ -327,7 +327,7 @@ class _AlignedRow extends StatelessWidget {
   final String value;
   double? labelWidth;
 
-  _AlignedRow({required this.label, required this.value, this.labelWidth});
+  _AlignedRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -357,7 +357,7 @@ class _AlignedLabel extends StatelessWidget {
   final String label;
   double? labelWidth;
 
-  _AlignedLabel({required this.label, this.labelWidth});
+  _AlignedLabel({required this.label});
 
   @override
   Widget build(BuildContext context) {

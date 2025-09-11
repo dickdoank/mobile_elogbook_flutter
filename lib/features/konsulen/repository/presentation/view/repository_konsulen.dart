@@ -76,7 +76,7 @@ class _RepositoryBody extends StatelessWidget {
                 },
                 onItemTap: (index, text) {
                   if (index == 0) {
-                    nav.toTeachingStaffPpds();
+                    nav.toTeachingStaff();
                   } else if (index == 1) {
                     nav.toResidentPpdsRepository();
                   } else if (index == 2) {

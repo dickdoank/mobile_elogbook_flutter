@@ -28,6 +28,8 @@ class ResearchDetailViewModelKonsulen {
     required int historyId,
     String? desc,
     required int researchId,
+    required int stepStatusId,
+    required String tanggalWaktu,
   }) async {
     try {
       rx.setLoading(true);
@@ -44,6 +46,11 @@ class ResearchDetailViewModelKonsulen {
             tanggalWaktu: formattedDate,
             desc: desc ?? "Approved by Konsulen",
           );
+
+      if (response.success) {
+        // refresh detail agar UI update otomatis
+        await loadDetail(researchId);
+      }
 
       return response.success;
     } catch (e) {

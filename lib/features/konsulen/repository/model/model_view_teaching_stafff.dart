@@ -1,38 +1,57 @@
-import 'package:flutter/cupertino.dart';
-import 'package:urolog/features/konsulen/repository/model/model_teaching_staff.dart';
+import 'package:flutter/material.dart';
+import 'package:urolog/features/konsulen/repository/model/teaching_staff_request.dart';
+import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
+import 'package:urolog/features/konsulen/repository/services/teaching_staff_konsulen_api.dart';
 
 class ModelViewTeachingStafff extends ChangeNotifier {
-  final List<ModelTeachingStaff> _doctors = [
-    ModelTeachingStaff(
-      name: 'dr. Jonathan, Sp.u (K)',
-      title: 'Konsulen Spesialis Urologi',
-      hospital: 'RS. Cipto Mangun Kusumo',
-      imageUrl: 'https://i.pravatar.cc/150?img=1',
-    ),
-    ModelTeachingStaff(
-      name: 'dr. Wempy Supit, Sp.u (K)',
-      title: 'Konsulen Spesialis Urologi',
-      hospital: 'RS. Hermina',
-      imageUrl: 'https://i.pravatar.cc/150?img=2',
-    ),
-    ModelTeachingStaff(
-      name: 'dr. Bob Bachsinar, Sp.u',
-      title: 'Konsulen Spesialis Urologi',
-      hospital: 'RS. Bhayangkara',
-      imageUrl: 'https://i.pravatar.cc/150?img=3',
-    ),
-  ];
+  List<DataKonsulenResponseTeaching> _doctors = [];
+  List<DataKonsulenResponseTeaching> _filteredDoctors = [];
 
-  String _query = '';
+  List<DataKonsulenResponseTeaching> get doctors =>
+      _filteredDoctors.isEmpty ? _doctors : _filteredDoctors;
 
-  List<ModelTeachingStaff> get doctors => _query.isEmpty
-      ? _doctors
-      : _doctors
-      .where((d) => d.name.toLowerCase().contains(_query.toLowerCase()))
-      .toList();
+  bool isLoading = false;
+  String errorMessage = '';
 
+  /// Fetch Teaching Staff dari API
+  Future<void> fetchTeachingStaff(TeachingStaffRequest requestData) async {
+    try {
+      isLoading = true;
+      errorMessage = '';
+      notifyListeners();
+
+      final response = await TeachingStaffKonsulenApi.instance.call(
+        requestData,
+      );
+
+      _doctors = response.data ?? [];
+      _filteredDoctors = [];
+    } catch (e) {
+      errorMessage = e.toString();
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  /// Search filter (by nama atau spesialisasi)
   void search(String query) {
-    _query = query;
+    if (query.isEmpty) {
+      _filteredDoctors = [];
+    } else {
+      _filteredDoctors =
+          _doctors
+              .where(
+                (doc) =>
+                    (doc.nama?.toLowerCase().contains(query.toLowerCase()) ??
+                        false) ||
+                    (doc.spesialisasi?.toLowerCase().contains(
+                          query.toLowerCase(),
+                        ) ??
+                        false),
+              )
+              .toList();
+    }
     notifyListeners();
   }
 }

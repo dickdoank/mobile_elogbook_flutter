@@ -258,10 +258,10 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                                                 child: Text(
                                                   (research
                                                               .agentOfChangeName
-                                                              ?.isNotEmpty ??
+                                                              .isNotEmpty ??
                                                           false)
                                                       ? research
-                                                          .agentOfChangeName![0]
+                                                          .agentOfChangeName[0]
                                                       : "?",
                                                 ),
                                               ),

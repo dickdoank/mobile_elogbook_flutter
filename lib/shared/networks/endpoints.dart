@@ -67,4 +67,5 @@ final class Endpoints {
   static String researchKonsulenActive() => "research/konsulen-active";
   static String researchDetailKonsulen() => 'research/show';
   static String researchApproveKonsulen() => 'research/history/update';
+  static String teachingStaffkonsulen() => 'konsulen';
 }
