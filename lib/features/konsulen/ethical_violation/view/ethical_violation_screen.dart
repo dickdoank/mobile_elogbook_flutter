@@ -4,12 +4,10 @@ import 'package:record/record.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 
-import 'package:flutter_sound/flutter_sound.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
-// FlutterSoundRecorder _recorder = FlutterSoundRecorder();
-FlutterSoundPlayer _player = FlutterSoundPlayer();
+final _player = AudioPlayer();
 // bool _isRecorderInitialized = false;
 // bool _isRecording = false;
 // String? _filePath;
@@ -62,8 +60,6 @@ class _EthicalViolationScreenState extends State<EthicalViolationScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-    // _initRecorder();
-    _player.openPlayer();
   }
 
   @override
