@@ -503,7 +503,7 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
                             SizedBox(width: 16),
                             Expanded(
                               child: DropdownButtonFormField<String>(
-                                initialValue: null,
+                                value: null,
                                 decoration: InputDecoration(
                                   hintText: '',
                                   border: OutlineInputBorder(),
