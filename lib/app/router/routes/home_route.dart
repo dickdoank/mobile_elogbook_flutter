@@ -2,11 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
-import 'package:urolog/features/konsulen/repository/view/epa_repository_konsulen/epa_repositori_k.dart';
-import 'package:urolog/features/konsulen/repository/view/repository_konsulen.dart';
-import 'package:urolog/features/konsulen/repository/view/resident/resident_repository.dart';
-import 'package:urolog/features/konsulen/repository/view/teaching_staff.dart';
-import 'package:urolog/features/konsulen/repository/view/teaching_staff_detail.dart';
+import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/epa_repository_konsulen/epa_repositori_k.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/repository_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/resident/resident_repository.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff_detail.dart';
+import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_response_model.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
 import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
@@ -150,9 +152,10 @@ class HomeRoute {
       ),
       GoRoute(
         path: '/teaching_staff_detail',
-        name: 'teaching_staff_detail', // Added name
+        name: 'teaching_staff_detail',
         builder: (context, state) {
-          return TeachingStaffDetail();
+          final doctor = state.extra as DataKonsulenResponseTeaching;
+          return TeachingStaffDetail(doctor: doctor);
         },
       ),
       GoRoute(

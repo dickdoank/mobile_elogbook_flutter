@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/features/konsulen/repository/model/model_view_teaching_stafff.dart';
-import 'package:urolog/features/konsulen/repository/view/teaching_staff_screen.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff_screen_konsulen.dart';
 
 class TeachingStaff extends StatelessWidget {
   const TeachingStaff({super.key});
@@ -12,7 +12,7 @@ class TeachingStaff extends StatelessWidget {
       create: (_) => ModelViewTeachingStafff(),
       child: const MyAppTeaching(),
     );
-}
+  }
 }
 
 class MyAppTeaching extends StatelessWidget {
@@ -22,10 +22,8 @@ class MyAppTeaching extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const TeachingStaffScreen(),
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const TeachingStaffScreenKonsulen(),
     );
   }
 }

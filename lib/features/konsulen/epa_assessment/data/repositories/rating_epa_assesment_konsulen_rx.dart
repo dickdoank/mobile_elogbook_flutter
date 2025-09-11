@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'package:rxdart/streams.dart';
 
-import 'package:urolog/database/model/procedure/level_of_complexity_request_model.dart';
 import 'package:urolog/features/konsulen/epa_assessment/data/services/rating_epa_assesment_konsulen_api.dart';
 import 'package:urolog/features/ppds/epa_assessment/model/level_of_complexity_response_model.dart';
 import 'package:urolog/shared/networks/rx_base.dart';
