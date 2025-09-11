@@ -1,7 +1,9 @@
 // lib/shared/firebase/fcm_service.dart
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 final FlutterLocalNotificationsPlugin _fln = FlutterLocalNotificationsPlugin();
 
@@ -13,14 +15,15 @@ class FcmService {
 
   Future<void> initForegroundHandlers() async {
     if (_initialized) return;
-    // Local notifications init (sekali saja)
+
+    // Init local notif
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const ios = DarwinInitializationSettings();
     await _fln.initialize(
       const InitializationSettings(android: android, iOS: ios),
     );
 
-    // Listener pesan saat app foreground
+    // Listener pesan foreground
     FirebaseMessaging.onMessage.listen((msg) async {
       final n = msg.notification;
       if (n != null) {
@@ -45,32 +48,46 @@ class FcmService {
     _initialized = true;
   }
 
-  /// Ambil token (sekalian minta izin bila perlu, khususnya iOS / Android 13+)
   Future<String?> requestFcmToken() async {
     final fcm = FirebaseMessaging.instance;
 
-    // iOS: minta permission
-    if (Platform.isIOS) {
-      await fcm.requestPermission(alert: true, badge: true, sound: true);
-    }
-    // (Android 13+ harus sudah declare POST_NOTIFICATIONS di Manifest)
+    // Biar auto init aktif
+    await fcm.setAutoInitEnabled(true);
 
-    // Get token
+    // 1) Minta izin (wajib iOS)
+    if (Platform.isIOS) {
+      final settings = await fcm.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+        // opsional flags lain...
+      );
+
+      // Kalau user menolak, jangan lanjut ambil token
+      if (settings.authorizationStatus == AuthorizationStatus.denied) {
+        debugPrint('[FCM] iOS notification permission DENIED');
+        return null;
+      }
+
+      // 2) Di iOS: pastikan APNs token sudah ada
+      final apnsToken = await fcm.getAPNSToken();
+
+      if (apnsToken == null) {
+        // Biasanya null di SIMULATOR, atau app belum register ke APNs
+        debugPrint(
+          '[FCM] APNs token NULL (simulator / belum ready). Skip getToken()',
+        );
+        return null;
+      }
+    }
+
+    // 3) Ambil FCM token (aman untuk Android & iOS real device)
     final token = await fcm.getToken();
 
-    // Optional: handle refresh token
+    // 4) (Opsional) dengarkan refresh token
     fcm.onTokenRefresh.listen((newToken) {
-      // TODO: update token ke server kalau perlu
-    });
-
-    // Optional: deep-link handlers dari notifikasi
-    FirebaseMessaging.instance.getInitialMessage().then((msg) {
-      if (msg != null) {
-        // TODO: handle deep link dari msg.data
-      }
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen((msg) {
-      // TODO: handle deep link dari msg.data
+      // TODO: kirim ke server kalau perlu
+      debugPrint('[FCM] onTokenRefresh: $newToken');
     });
 
     return token;

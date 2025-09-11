@@ -14,6 +14,8 @@ import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/toast.dart';
 
+import '../../../../firebase/fcm_service.dart';
+
 final class LoginRx extends RxResponseInt<LoginResponseModel> {
   final api = LoginApi.instance;
   final profileApi = ProfileApi.instance;
@@ -27,10 +29,14 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     required String password,
   }) async {
     try {
+      final fcmToken = await FcmService.instance.requestFcmToken();
+
       final LoginResponseModel data = await api.login(
         studentID: studentID,
         password: password,
+        fcmToken: fcmToken,
       );
+
       return await handleSuccessWithReturn(data);
     } catch (error) {
       return handleErrorWithReturn(error);

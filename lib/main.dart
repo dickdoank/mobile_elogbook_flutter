@@ -1,9 +1,9 @@
 // Firebase background handler
 import 'dart:io';
 
-// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,8 +12,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:path_provider/path_provider.dart';
-
 import 'package:provider/provider.dart';
+
 import 'package:urolog/app/constants/custome_theme.dart';
 import 'package:urolog/app/localization/app_localization.dart';
 import 'package:urolog/app/provider/current_data.dart';
@@ -26,26 +26,60 @@ import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/utils/di.dart';
 import 'package:urolog/utils/helper_methods.dart';
 
-// Future<void> backgroundHandler(RemoteMessage message) async {
-//   // Handle background notifications here (if necessary)
-//   if (kDebugMode) {
-//     print("Handling background message: ${message.messageId}");
-//   }
-// }
+import 'firebase/fcm_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Init app (Hive, DI, Router, Dio)
   await initializeApp();
+
+  // Init Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Background handler (WAJIB top-level)
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // iOS: agar notifikasi tetap tampil saat app foreground
+  await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+
+  // Local notifications (plugin) – kalau kamu masih butuh di sini
   await _initLocalNotifications();
-  runApp(MyApp());
+
+  // ✅ FCM: init listener foreground (menampilkan local notif ketika onMessage)
+  await FcmService.instance.initForegroundHandlers();
+
+  // ✅ Minta permission & ambil token
+  final token = await FcmService.instance.requestFcmToken();
+  if (kDebugMode) debugPrint('📲 FCM Token (main.dart): $token');
+
+  // (Opsional) Handle deep-link dari notifikasi
+  // - app dibuka dari terminated
+  final initialMsg = await FirebaseMessaging.instance.getInitialMessage();
+  if (initialMsg != null) {
+    _handleNotificationTap(initialMsg);
+  }
+  // - app dibuka dari background
+  FirebaseMessaging.onMessageOpenedApp.listen(_handleNotificationTap);
+
+  runApp(const MyApp());
 }
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // TODO: bisa log / simpan payload di sini
+  // TODO: kamu bisa proses payload di sini (logging / update local data)
+}
+
+void _handleNotificationTap(RemoteMessage message) {
+  // TODO: navigasi berdasarkan payload (message.data)
+  // final route = message.data['route'];
+  // final extra = message.data['extra'];
+  // AppRouter.router.go(route ?? '/navigation'); // contoh
 }
 
 final _fln = FlutterLocalNotificationsPlugin();
@@ -65,7 +99,6 @@ Future<void> initializeApp() async {
   AppRouter.setupRouter();
 
   initiInternetChecker();
-
   DioSingleton.instance.create();
 }
 
@@ -74,7 +107,6 @@ Future<void> initializeHive() async {
   await Hive.initFlutter(appDocDir.path);
   Hive.registerAdapter(LoginLocalModelAdapter());
   Hive.registerAdapter(KonsulenResponseAdapter());
-  // Hive.registerAdapter(ResearchResponseIndexAdapter());
   await Hive.openBox('hive_app');
 }
 
@@ -108,10 +140,10 @@ class UtillScreenMobile extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (_, _) {
+      builder: (_, __) {
         return PopScope(
           canPop: false,
-          onPopInvokedWithResult: (_, _) async {
+          onPopInvokedWithResult: (_, __) async {
             showMaterialDialog(context);
           },
           child: Consumer<CurrentData>(
