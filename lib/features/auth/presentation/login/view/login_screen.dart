@@ -9,6 +9,8 @@ import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/utils/ui_helpers.dart';
 
+import '../../../../ppds/notifikasi/presentation/view_model/notifcation_view_model.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -340,7 +342,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 context: context,
               );
               if (success) {
-                vm.checklogin(true); // <-- Tell the provider you're logged in
+                final notifVm =
+                    context.read<NotificationPushMessageViewModel>();
+                await notifVm.sendToLoggedUser(
+                  title: 'Login berhasil',
+                  body: 'Selamat datang, $studentID 👋',
+                );
+                vm.checklogin(true);
                 nav.toNavigation(index: 0); // <-- Go back to AccountScreen
               }
             }

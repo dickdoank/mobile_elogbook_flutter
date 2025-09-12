@@ -6,6 +6,7 @@ import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view_model/mini_cex_list_view_model.dart';
+import 'package:urolog/features/ppds/notifikasi/presentation/view_model/notifcation_view_model.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view_model/log_practice_detail_view_model.dart';
 import 'package:urolog/features/ppds/repository/presentation/view_model/repsitory_view_model.dart';
 import 'package:urolog/features/ppds/repository/presentation/view_model/repository_detail_view_model.dart';
@@ -23,6 +24,9 @@ var providers = [
   ),
   ChangeNotifierProvider<SignupViewModel>(
     create: ((context) => SignupViewModel()),
+  ),
+  ChangeNotifierProvider<NotificationPushMessageViewModel>(
+    create: ((context) => NotificationPushMessageViewModel()),
   ),
   ChangeNotifierProvider<EpaAssesmentViewModel>(
     create: ((context) => EpaAssesmentViewModel()),
@@ -60,7 +64,4 @@ var providers = [
   ChangeNotifierProvider<DashboardDetailCardViewModelKonsulen>(
     create: ((context) => DashboardDetailCardViewModelKonsulen()),
   ),
-
-
-
 ];

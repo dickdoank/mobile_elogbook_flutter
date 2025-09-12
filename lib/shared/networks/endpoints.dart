@@ -40,6 +40,7 @@ final class Endpoints {
   static String patientType() => 'type-pasien';
   static String divisionExam() => 'divisi-ujian';
   static String ratingMiniCex() => 'rating';
+  static String notifPushMessage() => 'test-push-message';
   static String examIndex() => 'ujian';
   static String minicexLogDetail() => 'ujian/show';
   static String statusLog() => 'status';
