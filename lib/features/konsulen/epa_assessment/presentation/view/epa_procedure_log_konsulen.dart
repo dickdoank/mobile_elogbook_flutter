@@ -13,6 +13,13 @@ import 'package:urolog/utils/di.dart';
 
 import '../../../../../app/router/config/route_extention.dart';
 
+// 🔽 Tambahan import untuk notifikasi & fetch detail log (ambil user_id mahasiswa)
+import 'package:urolog/features/ppds/notifikasi/presentation/view_model/notifcation_view_model.dart';
+import 'package:urolog/features/ppds/pending_assesment/presentation/view_model/log_practice_detail_view_model.dart';
+
+// 🔽 Import model agar tipe PraktikDetail dikenali (berasal dari response EpaDetail)
+import 'package:urolog/features/konsulen/epa_assessment/model/epa_detail_model.dart';
+
 class EpaProcedureLogKonsulen extends StatelessWidget {
   const EpaProcedureLogKonsulen({super.key});
 
@@ -321,12 +328,8 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                                                                 // ❌ Reject
                                                                 IconButton(
                                                                   onPressed: () {
-                                                                    final logId =
-                                                                        praktik
-                                                                            .id ??
-                                                                        0;
                                                                     _showRejectDialog(
-                                                                      logId,
+                                                                      praktik,
                                                                     );
                                                                   },
                                                                   icon: const Icon(
@@ -382,12 +385,8 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                                                             // Rejected → Reject only
                                                             return IconButton(
                                                               onPressed: () {
-                                                                final logId =
-                                                                    praktik
-                                                                        .id ??
-                                                                    0;
                                                                 _showRejectDialog(
-                                                                  logId,
+                                                                  praktik,
                                                                 );
                                                               },
                                                               icon: const Icon(
@@ -433,9 +432,11 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
   }
 
   // ===================== DIALOG REJECT =====================
-  Future<void> _showRejectDialog(int logId) async {
+  Future<void> _showRejectDialog(PraktikDetail praktik) async {
     // reset optional note setiap buka dialog
     _rejectNoteCtrl.text = '';
+
+    final int logId = praktik.id ?? 0;
 
     await showDialog(
       context: context,
@@ -546,6 +547,26 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                     deskripsiFile: null, // kalau ada file/audio, lempar di sini
                   );
 
+                  // ✅ Ambil user_id mahasiswa dari detail log (receiver push)
+                  final int? receiverUserId = await _resolveMahasiswaUserId(
+                    logId,
+                  );
+
+                  // ✅ Kirim push notif kalau user id ketemu
+                  if (receiverUserId != null) {
+                    final notifVm =
+                        context.read<NotificationPushMessageViewModel>();
+                    final konsulenName =
+                        (appData.read(kKeyName) as String?) ?? 'Konsulen';
+                    final kegiatan = praktik.namaKegiatan ?? 'log praktik';
+
+                    await notifVm.send(
+                      userId: receiverUserId,
+                      title: 'Penilaian ditolak',
+                      body: '$konsulenName menolak penilaian pada "$kegiatan".',
+                    );
+                  }
+
                   if (!mounted) return;
 
                   // Snackbar sukses
@@ -589,5 +610,21 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
         );
       },
     );
+  }
+
+  /// Ambil user_id mahasiswa dari detail log (fallback kalau tidak tersedia di list)
+  Future<int?> _resolveMahasiswaUserId(int logId) async {
+    try {
+      final detailVm = LogPracticalDetailViewModel();
+      await detailVm.fetchDetail(logId);
+
+      final uidStr =
+          detailVm.data.data?.mahasiswaPraktik?.mahasiswa?.userId?.toString();
+      final uid = int.tryParse(uidStr ?? '');
+
+      return uid; // bisa null kalau tak ketemu
+    } catch (_) {
+      return null;
+    }
   }
 }
