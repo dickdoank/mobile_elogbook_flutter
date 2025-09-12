@@ -49,6 +49,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
       hs.where((h) => h.tanggalWaktu != null).length;
   @override
   Widget build(BuildContext context) {
+    
     return ChangeNotifierProvider(
       create:
           (_) =>

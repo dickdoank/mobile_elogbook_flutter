@@ -44,7 +44,7 @@ final class NotificationPushMessageRx
   Future<NotificationPushMessageResponseModel> handleErrorWithReturn(
     error,
   ) async {
-    ToastUtil.showShortToast('Push message gagal ❌');
+    ToastUtil.showShortToast('');
     return NotificationPushMessageResponseModel(
       message: error.toString(),
       successCount: 0,

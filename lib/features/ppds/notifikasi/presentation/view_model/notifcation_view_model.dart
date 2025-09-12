@@ -32,7 +32,7 @@ class NotificationPushMessageViewModel extends ChangeNotifier {
   ValueStream<NotificationPushMessageResponseModel> get stream => _rx.stream;
 
   // ===== Kirim ke user tertentu (by id)
-  Future<NotificationPushMessageResponseModel?> sendToUser({
+  Future<NotificationPushMessageResponseModel?> send({
     required int userId,
     required String title,
     required String body,
@@ -45,22 +45,23 @@ class NotificationPushMessageViewModel extends ChangeNotifier {
       final resp = await _rx.call(userId: userId, title: title, body: body);
       _lastResponse = resp;
 
-      // feedback ringan ke UI
       if ((resp.successCount ?? 0) > 0) {
-        ToastUtil.showShortToast('Notifikasi terkirim ✔');
-      } else {
-        ToastUtil.showShortToast('Tidak ada device yang menerima ❗');
-      }
+      } else {}
       return resp;
     } catch (e) {
-      _error = e.toString();
-      ToastUtil.showShortToast('Gagal kirim notifikasi ❌');
       return null;
     } finally {
       _isSending = false;
       notifyListeners();
     }
   }
+
+  // Yang lama (optional disimpan):
+  Future<NotificationPushMessageResponseModel?> sendToUser({
+    required int userId,
+    required String title,
+    required String body,
+  }) => send(userId: userId, title: title, body: body);
 
   Future<NotificationPushMessageResponseModel?> sendToLoggedUser({
     required String title,
@@ -69,14 +70,12 @@ class NotificationPushMessageViewModel extends ChangeNotifier {
     final dynamic rawId = appData.read(kKeyUserID);
     final int? userId =
         (rawId is int) ? rawId : int.tryParse(rawId?.toString() ?? '');
-
     if (userId == null) {
       _error = 'User ID tidak ditemukan di storage';
       ToastUtil.showShortToast('User tidak valid ❌');
       notifyListeners();
       return null;
     }
-
-    return await sendToUser(userId: userId, title: title, body: body);
+    return await send(userId: userId, title: title, body: body);
   }
 }

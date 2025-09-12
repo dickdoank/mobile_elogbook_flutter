@@ -341,6 +341,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 password: password,
                 context: context,
               );
+
               if (success) {
                 final notifVm =
                     context.read<NotificationPushMessageViewModel>();
