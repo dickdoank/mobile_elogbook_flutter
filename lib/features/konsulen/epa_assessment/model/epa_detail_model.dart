@@ -30,7 +30,6 @@ class PraktikDetail {
   final int? statusId;
   final int? tindakanId;
   final int? konsulenId;
-
   final String? namaKegiatan;
   final String? deskripsi;
   final String? tanggalWaktuLog;

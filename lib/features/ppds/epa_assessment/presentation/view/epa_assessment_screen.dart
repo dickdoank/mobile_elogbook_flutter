@@ -9,9 +9,12 @@ import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/common_widgets/new_custom_procedure.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
+import '../../../../../app/constants/app_constants.dart';
 import '../../../../../shared/common_widgets/new_custom_procedure.dart' as pick;
 
 import '../../../../../database/model/procedure/create_procedure_log_request_model.dart';
+import '../../../../../utils/di.dart';
+import '../../../notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../model/level_of_complexity_response_model.dart';
 import '../view_model/epa_assesment_view_model.dart';
 
@@ -409,6 +412,20 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   }
 
   Widget _buildForm() {
+    int? _getSelectedKonsulenUserId() {
+      final vm = context.read<EpaAssesmentViewModel>();
+      final list = vm.konsulens?.data ?? const [];
+
+      try {
+        final kons = list.firstWhere((k) => k.id == _selectedKonsulenId);
+        final userIdStr = kons.userId.toString();
+        return int.tryParse(userIdStr);
+      } catch (_) {
+        // tidak ketemu
+        return null;
+      }
+    }
+
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
       child: Form(
@@ -792,6 +809,18 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                             ),
                       );
                       if (confirmed == true) {
+                        final notifVm =
+                            context.read<NotificationPushMessageViewModel>();
+                        final receiverId = _getSelectedKonsulenUserId();
+                        final studentName =
+                            (appData.read(kKeyName) as String?) ?? 'Mahasiswa';
+                        await notifVm.send(
+                          title: 'Create research mahasiswa',
+                          body:
+                              '$studentName,Telah membuat research kepada anda👋',
+                          userId: receiverId ?? 0,
+                        );
+
                         await _createProcedureLog();
                       }
                     }

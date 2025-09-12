@@ -72,14 +72,13 @@ Future<void> main() async {
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // TODO: kamu bisa proses payload di sini (logging / update local data)
 }
 
 void _handleNotificationTap(RemoteMessage message) {
-  // TODO: navigasi berdasarkan payload (message.data)
-  // final route = message.data['route'];
-  // final extra = message.data['extra'];
-  // AppRouter.router.go(route ?? '/navigation'); // contoh
+  final target = message.data['mobile_target'] as String?;
+  if (target != null && target.isNotEmpty) {
+    AppRouter.router.go(target);
+  }
 }
 
 final _fln = FlutterLocalNotificationsPlugin();

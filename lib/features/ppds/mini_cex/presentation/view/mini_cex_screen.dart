@@ -11,10 +11,14 @@ import 'package:urolog/shared/common_widgets/gender_picker.dart';
 import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
+import '../../../../../app/constants/app_constants.dart';
 import '../../../../../database/model/mini_cex/create_exam_request_model.dart';
 import '../../../../../database/model/mini_cex/rating_mini_cex_request_model.dart';
+import '../../../../../utils/di.dart';
 import '../../../../auth/model/login_response_model.dart';
 import '../../../epa_assessment/model/level_of_complexity_response_model.dart';
+import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
+import '../../../notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../model/exam_index_response_model.dart';
 import '../../model/rating_mini_cex_response_model.dart';
 import '../view_model/mini_cex_list_view_model.dart';
@@ -640,6 +644,19 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 
   @override
   Widget build(BuildContext context) {
+    int? _getSelectedKonsulenUserId() {
+      final vm = context.read<EpaAssesmentViewModel>();
+      final list = vm.konsulens?.data ?? const [];
+
+      try {
+        final kons = list.firstWhere((k) => k.id == _selectedKonsulenId);
+        final userIdStr = kons.userId.toString();
+        return int.tryParse(userIdStr);
+      } catch (_) {
+        return null;
+      }
+    }
+
     final isLoadingExam = examResponse == null;
     return Scaffold(
       appBar: CustomAppBar(
@@ -1108,8 +1125,25 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
                                                       () =>
                                                           _isSubmitting = true,
                                                     );
+                                                    final notifVm =
+                                                        context
+                                                            .read<
+                                                              NotificationPushMessageViewModel
+                                                            >();
+                                                    final receiverId =
+                                                        _getSelectedKonsulenUserId();
+                                                    final studentName =
+                                                        (appData.read(kKeyName)
+                                                            as String?) ??
+                                                        'Mahasiswa';
+                                                    await notifVm.send(
+                                                      title:
+                                                          'Create Mini-Cex mahasiswa',
+                                                      body:
+                                                          '$studentName,Telah membuat research kepada anda👋',
+                                                      userId: receiverId ?? 0,
+                                                    );
 
-                                                    // tutup dialog konfirmasi dulu
                                                     Navigator.of(context).pop();
 
                                                     // jalankan submit

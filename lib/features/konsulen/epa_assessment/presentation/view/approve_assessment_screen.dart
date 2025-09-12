@@ -16,6 +16,7 @@ import 'package:urolog/app/router/config/route_extention.dart';
 
 // Detail Log VM & Model
 import 'package:urolog/features/ppds/pending_assesment/model/log_practice_detail_response_model.dart';
+import '../../../../ppds/notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../../../ppds/pending_assesment/presentation/view_model/log_practice_detail_view_model.dart';
 
 // Level VM & Model
@@ -54,6 +55,15 @@ class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
     _audioPlayer.dispose();
     _recorder.dispose();
     super.dispose();
+  }
+
+  int? _getMahasiswaUserId(LogPracticeDetailDataResponse data) {
+    final userIdStr = data.mahasiswaPraktik?.mahasiswa?.userId?.toString();
+    return int.tryParse(userIdStr ?? '');
+  }
+
+  String _getMahasiswaNama(LogPracticeDetailDataResponse data) {
+    return (data.mahasiswaPraktik?.mahasiswa?.nama ?? '').trim();
   }
 
   Future<void> _startRecording() async {
@@ -272,6 +282,24 @@ class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
       );
 
       if (!mounted) return;
+      final vmDetail = context.read<LogPracticalDetailViewModel>();
+      final data = vmDetail.data.data ?? LogPracticeDetailDataResponse.empty();
+      final receiverId = _getMahasiswaUserId(data);
+      final mahasiswaNama = _getMahasiswaNama(data);
+
+      if (receiverId != null && receiverId > 0) {
+        // pastikan VM notifikasi sudah diprovidenya di atas (atau di root)
+        final notifVm = context.read<NotificationPushMessageViewModel>();
+        // kirim tanpa blocking proses — kalau gagal, lanjut saja
+        await notifVm.send(
+          userId: receiverId,
+          title: 'EPA Disetujui',
+          body:
+              'Penilaian untuk log "${data.namaKegiatan ?? '-'}" '
+              'telah disetujui oleh konsulen. '
+              '${mahasiswaNama.isNotEmpty ? 'Halo $mahasiswaNama! ' : ''}🎉',
+        );
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
