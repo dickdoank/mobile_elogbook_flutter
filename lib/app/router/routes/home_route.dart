@@ -2,10 +2,12 @@ import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/dashboard_detail_card_konsulen/presentation/view/dashboard_detail_card_konsulen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active_assessment_secreen.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
+import 'package:urolog/features/konsulen/repository/model/resident/resident_response_model_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/repository_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/resident/resident_repository.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/resident/resident_screen_detail_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff_detail.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
@@ -171,6 +173,15 @@ class HomeRoute {
         builder: (context, state) {
           final studentId = state.extra as int;
           return ResidentDetailScreenPpds(studentId: studentId);
+        },
+      ),
+
+      GoRoute(
+        path: '/resident_detail_konsulen',
+        name: 'resident_detail_konsulen', // Added name
+        builder: (context, state) {
+          final doctor = state.extra as ResidentData;
+          return ResidentScreenDetailKonsulen(doctor: doctor);
         },
       ),
 

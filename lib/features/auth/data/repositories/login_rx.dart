@@ -146,6 +146,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
       await appData.write(kKeyKonsulenId, user.konsulen.id);
+      await appData.write(kKeyUrlProfile, user.konsulen..avatar);
 
       final rumahSakits = user.konsulen.rumah_sakits;
       if (rumahSakits != null && rumahSakits.isNotEmpty) {

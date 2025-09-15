@@ -116,6 +116,7 @@ const String kKeyProfileImagePath = 'profile_image_path';
 const String kKeyGender = 'gender';
 const String kKeyKonsulenId = 'konsulen_id';
 const String kKeyKonsulenRsId = 'konsulen_rs_id';
+const String kKeyUrlProfile = 'url_profile_konsulen';
 
 //order statuses
 
