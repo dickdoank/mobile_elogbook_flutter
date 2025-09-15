@@ -20,7 +20,7 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
   Future<ExamIndexResponseModel> call({
     // core
     bool usePaginator = false,
-    int getDataLengthPagitor = 10,
+    int getDataLengthPagitor = 999,
     int page = 1,
 
     // optional flag dari BE
@@ -47,8 +47,6 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
         usePaginator: usePaginator,
         getDataLengthPagitor: getDataLengthPagitor,
         page: page,
-
-        
 
         orderBy: orderBy,
         orderType: orderType,

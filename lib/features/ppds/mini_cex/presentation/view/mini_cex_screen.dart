@@ -113,6 +113,21 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
   final bool _loadingGender = true;
   String? _errorGender;
   CustomPickerApi? _selectedGender;
+  int _getNextExamNumber() {
+    if (examResponse == null || examResponse!.data.isEmpty) {
+      return 1; // default kalau belum ada
+    }
+
+    // ambil semua examName, parse angkanya
+    final nums =
+        examResponse!.data.map((e) {
+          final match = RegExp(r'(\d+)$').firstMatch(e.namaUjian ?? '');
+          return match != null ? int.parse(match.group(1)!) : 0;
+        }).toList();
+
+    final maxNum = nums.isEmpty ? 0 : nums.reduce((a, b) => a > b ? a : b);
+    return maxNum + 1; // next unique
+  }
 
   Future<void> _submitMiniCex() async {
     // 1) Validasi
@@ -176,8 +191,9 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
       hour,
       minute,
     );
+
     final estimatedStr = DateFormat('yyyy-MM-dd HH:mm:ss').format(estimatedDt);
-    final nextExamNumber = (examResponse?.dataCount ?? 0) + 1;
+    final nextExamNumber = _getNextExamNumber();
     // 4) Build payload
     final req = CreateExamRequestModel(
       examName: 'Exam number $nextExamNumber',

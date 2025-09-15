@@ -465,10 +465,10 @@ class MiniCexListViewModel extends ChangeNotifier {
       //
       // → untuk logged user: mahasiswa.user.id bisa juga dipakai.
       //   Di sini aku pakai "mahasiswa.user.id|status.id" agar fleksibel:
-      final keyName = 'mahasiswa.user.id|status.id';
+      final keyName = 'mahasiswa.user.id';
       final keyOperator = '=|=';
       final keyLogic = 'and';
-      final keyValue = '${authUserId ?? 0}|21'; // 21 = contoh "Completed"
+      final keyValue = '${authUserId ?? 0}'; // 21 = contoh "Completed"
 
       final resp = await _examIndexRx.call(
         usePaginator: false,
