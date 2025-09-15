@@ -19,10 +19,10 @@ class TeachingStaffScreenKonsulen extends StatefulWidget {
 class _TeachingStaffScreenKonsulenState
     extends State<TeachingStaffScreenKonsulen> {
   int? _konsulenRsId;
+
   @override
   void initState() {
     super.initState();
-    // fetch data begitu screen dibuka
     _konsulenRsId = appData.read(kKeyKonsulenRsId);
 
     if (_konsulenRsId == null) {
@@ -30,6 +30,7 @@ class _TeachingStaffScreenKonsulenState
     } else {
       print("✅ konsulenId berhasil ditemukan: $_konsulenRsId");
     }
+
     Future.microtask(() {
       final doctorVM = Provider.of<ModelViewTeachingStafff>(
         context,
@@ -46,7 +47,7 @@ class _TeachingStaffScreenKonsulenState
             filterData: true,
             keyName: "rumahSakits.id",
             keyOperator: "=|like",
-            keyValue: _konsulenRsId.toString(), // 🔥 ambil dari appData
+            keyValue: _konsulenRsId.toString(),
             keyLogic: "and|and",
             showRelatedData: true,
           ),
@@ -109,9 +110,20 @@ class _TeachingStaffScreenKonsulenState
                               contentPadding: const EdgeInsets.all(16),
                               leading: CircleAvatar(
                                 radius: 30,
-                                backgroundImage: NetworkImage(
-                                  doctor.avatar ?? '',
-                                ),
+                                backgroundColor: Colors.grey.shade300,
+                                backgroundImage:
+                                    (doctor.avatar != null &&
+                                            doctor.avatar!.isNotEmpty)
+                                        ? NetworkImage(doctor.avatar!)
+                                        : null,
+                                child:
+                                    (doctor.avatar == null ||
+                                            doctor.avatar!.isEmpty)
+                                        ? const Icon(
+                                          Icons.person,
+                                          color: Colors.white,
+                                        )
+                                        : null,
                               ),
                               title: Text(
                                 doctor.nama ?? '-',

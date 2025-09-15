@@ -37,51 +37,42 @@ class TeachingStaffDetailScreen extends StatelessWidget {
       body: Column(
         children: [
           // Header dengan background image
-          // ClipPath(
-          // clipper: HeaderClipper(),
           Container(
             width: double.infinity,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.only(
-                top: kToolbarHeight + 55,
-                bottom: 55,
+            padding: const EdgeInsets.only(
+              top: kToolbarHeight + 55,
+              bottom: 55,
+            ),
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/bg_profile.png"),
+                fit: BoxFit.cover,
               ),
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage("assets/images/bg_profile.png"),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 40,
-                    backgroundImage:
-                        (doctor.avatar != null && doctor.avatar!.isNotEmpty)
-                            ? NetworkImage(doctor.avatar!)
-                            : const AssetImage(
-                                  'assets/images/default_avatar.png',
-                                )
-                                as ImageProvider,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    doctor.nama ?? '-',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Text(
-                    doctor.spesialisasi ?? '-',
-                    style: const TextStyle(fontSize: 14, color: Colors.white70),
-                  ),
-                ],
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(40),
+                bottomRight: Radius.circular(40),
               ),
             ),
+            child: Column(
+              children: [
+                _buildAvatar(doctor.avatar),
+                const SizedBox(height: 8),
+                Text(
+                  doctor.nama ?? '-',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  doctor.spesialisasi ?? '-',
+                  style: const TextStyle(fontSize: 14, color: Colors.white70),
+                ),
+              ],
+            ),
           ),
+
           // Detail fields
           Expanded(
             child: SingleChildScrollView(
@@ -129,15 +120,40 @@ class TeachingStaffDetailScreen extends StatelessWidget {
       ),
     );
   }
+
+  /// Avatar builder dengan fallback (abu-abu + icon orang)
+  Widget _buildAvatar(String? url) {
+    final hasValidUrl = url != null && url.trim().isNotEmpty;
+
+    return CircleAvatar(
+      radius: 40,
+      backgroundColor: Colors.grey.shade300,
+      child:
+          hasValidUrl
+              ? ClipOval(
+                child: Image.network(
+                  url!,
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Icon(
+                      Icons.person,
+                      color: Colors.white,
+                      size: 40,
+                    );
+                  },
+                ),
+              )
+              : const Icon(Icons.person, color: Colors.white, size: 40),
+    );
+  }
 }
 
 extension on DataKonsulenResponseTeaching {
   get tanggalLahir => null;
-
   get jenisKelamin => null;
-
   get email => null;
-
   get noHp => null;
 }
 
@@ -173,25 +189,4 @@ class _ProfileField extends StatelessWidget {
       ),
     );
   }
-}
-
-// ClipPath biar header bawah melengkung
-class HeaderClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    Path path = Path();
-    path.lineTo(0, size.height - 40);
-    path.quadraticBezierTo(
-      size.width / 2,
-      size.height,
-      size.width,
-      size.height - 40,
-    );
-    path.lineTo(size.width, 0);
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }

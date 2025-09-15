@@ -1,4 +1,5 @@
 import 'package:urolog/app/router/config/navigation_service.dart';
+import 'package:urolog/features/konsulen/repository/model/resident/resident_response_model_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
 import 'package:urolog/utils/di.dart';
 
@@ -96,6 +97,10 @@ extension NavHelpers on NavigationService {
   void toResident() => pushNamed('research_list');
   void toTeachingStaffDetail({required DataKonsulenResponseTeaching doctor}) {
     pushNamedWithExtra('teaching_staff_detail', extra: doctor);
+  }
+
+  void toResidentDetailKonsulen({required ResidentData doctor}) {
+    pushNamedWithExtra('resident_detail_konsulen', extra: doctor);
   }
 
   void toResidentRepositori() => pushNamed('resident_repository');
