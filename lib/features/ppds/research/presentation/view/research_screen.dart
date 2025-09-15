@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
+import 'package:urolog/features/konsulen/epa_assessment/model/accept_epa_assesment_konsulen_response_model.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:intl/intl.dart';
 import 'package:urolog/features/ppds/research/model/create_research_response_model.dart';
 
+import '../../../../../app/constants/app_constants.dart';
 import '../../../../../database/model/konsulen/konsulen_reqyest_model.dart';
 import '../../../../../database/model/research/create_research_request_model.dart';
+import '../../../../../utils/di.dart';
 import '../../../epa_assessment/data/services/konsulen_api.dart';
+import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
+import '../../../notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../data/services/create_research_api.dart';
 
 class ResearchScreen extends StatefulWidget {
@@ -179,6 +185,19 @@ class _ResearchScreenState extends State<ResearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    int? _getSelectedKonsulenUserId() {
+      final vm = context.read<EpaAssesmentViewModel>();
+      final list = vm.konsulens?.data ?? const [];
+
+      try {
+        final kons = list.firstWhere((k) => k.id == _selectedKonsulenId);
+        final userIdStr = kons.userId.toString();
+        return int.tryParse(userIdStr);
+      } catch (_) {
+        return null;
+      }
+    }
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
@@ -557,9 +576,26 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                     width: 100,
                                     height: 40,
                                     child: ElevatedButton(
-                                      onPressed: () {
+                                      onPressed: () async {
+                                        final notifVm =
+                                            context
+                                                .read<
+                                                  NotificationPushMessageViewModel
+                                                >();
+                                        final receiverId =
+                                            _getSelectedKonsulenUserId();
+                                        final studentName =
+                                            (appData.read(kKeyName)
+                                                as String?) ??
+                                            'Mahasiswa';
+                                        await notifVm.send(
+                                          title: 'Create research mahasiswa',
+                                          body:
+                                              '$studentName,Telah membuat research kepada anda👋',
+                                          userId: receiverId ?? 0,
+                                        );
                                         () => Navigator.of(context).pop(true);
-                                        _submit();
+                                        await _submit();
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.blue,

@@ -10,7 +10,6 @@ import 'package:urolog/features/konsulen/repository/presentation/view/resident/r
 import 'package:urolog/features/konsulen/repository/presentation/view/resident/resident_screen_detail_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/teaching_staff/teaching_staff_detail.dart';
-import 'package:urolog/features/ppds/epa_assessment/model/konsulen_response_response_model.dart';
 import 'package:urolog/features/ppds/pending_assesment/presentation/view/epa_pending_assessment.dart';
 import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_assessment.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
