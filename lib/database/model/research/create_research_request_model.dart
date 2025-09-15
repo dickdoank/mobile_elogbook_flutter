@@ -2,13 +2,13 @@ class CreateResearchRequestModel {
   final int konsulenId;
   final String nama;
   final String inisiateDate;
-  final String fileLink;
+  String? fileLink;
 
   CreateResearchRequestModel({
     required this.konsulenId,
     required this.nama,
     required this.inisiateDate,
-    required this.fileLink,
+    this.fileLink = "",
   });
 
   Map<String, dynamic> toJson() => {

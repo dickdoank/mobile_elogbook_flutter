@@ -36,13 +36,13 @@ class _ResearchScreenState extends State<ResearchScreen> {
   DateTime? _selectedDate;
   String? _selectedAttachmentType; // 'file' or 'url'
   List<Map<String, String>> supervisorOptions = [];
+
   @override
   void dispose() {
     _dateController.dispose();
     _attachmentController.dispose();
     _supervisorSearchController.dispose();
     _titleController.dispose();
-
     super.dispose();
   }
 
@@ -74,7 +74,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                 .map((k) => {"value": k.id.toString(), "label": k.nama})
                 .toList();
 
-        // set default selection
+        // set default selection (opsional)
         if (supervisorOptions.isNotEmpty) {
           _supervisorSearchController.text = supervisorOptions.first['label']!;
           _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
@@ -89,7 +89,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
   }
 
   Future<void> _submit() async {
-    // Validasi form
+    // Validasi form dasar
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     // Validasi tanggal
@@ -100,7 +100,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Validasi supervisor (harus dipilih)
+    // Validasi supervisor
     if (_selectedKonsulenId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select a supervisor')),
@@ -108,16 +108,10 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Validasi attachment (URL)
+    // Attachment OPSIONAL: boleh kosong
     final attach = _attachmentController.text.trim();
-    if (attach.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please attach a URL')));
-      return;
-    }
 
-    // Siapkan payload
+    // Payload
     final int konsulenId = _selectedKonsulenId!;
     final String nama = _titleController.text.trim();
 
@@ -129,10 +123,10 @@ class _ResearchScreenState extends State<ResearchScreen> {
       konsulenId: konsulenId,
       nama: nama,
       inisiateDate: dateStr,
-      fileLink: attach,
+      fileLink: attach.isEmpty ? null : attach,
     );
 
-    // Tampilkan loading
+    // Loading
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -209,7 +203,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  // Back button at left
                   Positioned(
                     left: 0,
                     child: IconButton(
@@ -219,11 +212,10 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       },
                     ),
                   ),
-                  // Center title
-                  Center(
+                  const Center(
                     child: Text(
                       'Add Research',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -245,7 +237,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
           ),
         ),
         child: Padding(
-          padding: EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(20.0),
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Form(
@@ -255,11 +247,12 @@ class _ResearchScreenState extends State<ResearchScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(24.0),
+                  padding: const EdgeInsets.all(24.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // Date
                       Text(
                         "Select Date",
                         style: TextStyle(
@@ -267,7 +260,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           fontSize: 14.sp,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       SizedBox(
                         width: double.infinity,
                         child: CustomFormField(
@@ -279,7 +272,8 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           controller: _dateController,
                           suffixIcon: GestureDetector(
                             onTap: () async {
-                              DateTime? picked = await showDatePicker(
+                              FocusScope.of(context).unfocus(); // penting
+                              final picked = await showDatePicker(
                                 context: context,
                                 initialDate: _selectedDate ?? DateTime.now(),
                                 firstDate: DateTime(2000),
@@ -301,7 +295,9 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 16.h),
+
+                      const SizedBox(height: 16),
+                      // Title
                       Text(
                         "Research Title",
                         style: TextStyle(
@@ -309,7 +305,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           fontSize: 14.sp,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       SizedBox(
                         width: double.infinity,
                         child: CustomFormField(
@@ -325,7 +321,9 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                       : null,
                         ),
                       ),
-                      SizedBox(height: 16.h),
+
+                      const SizedBox(height: 16),
+                      // Supervisor
                       Text(
                         "Supervisor",
                         style: TextStyle(
@@ -333,21 +331,24 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           fontSize: 14.sp,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       GestureDetector(
-                        onTap:
-                            () => _showSearchDialog(
-                              title: "Select Supervisor",
-                              options:
-                                  supervisorOptions, // ✅ sudah keisi dari API
-                              controller: _supervisorSearchController,
-                              onSelect:
-                                  (selected) => setState(
-                                    () =>
-                                        _supervisorSearchController.text =
-                                            selected['label']!,
-                                  ),
-                            ),
+                        onTap: () {
+                          FocusScope.of(context).unfocus(); // penting
+                          _showSearchDialog(
+                            title: "Select Supervisor",
+                            options: supervisorOptions,
+                            controller: _supervisorSearchController,
+                            onSelect:
+                                (selected) => setState(() {
+                                  _supervisorSearchController.text =
+                                      selected['label'] ?? '';
+                                  _selectedKonsulenId = int.tryParse(
+                                    selected['value'] ?? '',
+                                  );
+                                }),
+                          );
+                        },
                         child: AbsorbPointer(
                           child: CustomFormField(
                             controller: _supervisorSearchController,
@@ -359,19 +360,21 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                     (s == null || s.trim().isEmpty)
                                         ? 'Required'
                                         : null,
-                            prefixIcon: Icon(Icons.search),
+                            prefixIcon: const Icon(Icons.search),
                           ),
                         ),
                       ),
-                      SizedBox(height: 16.h),
+
+                      const SizedBox(height: 16),
+                      // Attachment (OPSIONAL)
                       Text(
-                        "Attachments",
+                        "Attachments (Optional)",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14.sp,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       SizedBox(
                         width: double.infinity,
                         child: CustomFormField(
@@ -381,32 +384,10 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           textInputAction: TextInputAction.next,
                           isRead: true,
                           controller: _attachmentController,
-                          validator:
-                              (v) =>
-                                  (v == null || v.trim().isEmpty)
-                                      ? 'URL required'
-                                      : null,
+                          // ❌ tidak ada validator -> opsional
                           suffixIcon: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              // IconButton(
-                              //   icon: Icon(
-                              //     Icons.attach_file,
-                              //     size: 21.sp,
-                              //     color: AppColors.c0C89BF,
-                              //   ),
-                              //   onPressed: () async {
-                              //     FilePickerResult? result =
-                              //         await FilePicker.platform.pickFiles();
-                              //     if (result != null && result.files.isNotEmpty) {
-                              //       setState(() {
-                              //         _selectedAttachmentType = 'file';
-                              //         _attachmentController.text =
-                              //             result.files.single.name;
-                              //       });
-                              //     }
-                              //   },
-                              // ),
                               IconButton(
                                 icon: Icon(
                                   Icons.link,
@@ -414,16 +395,19 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                   color: AppColors.c0C89BF,
                                 ),
                                 onPressed: () async {
-                                  String? url = await showDialog<String>(
+                                  // Hindari bentrok input connection
+                                  FocusScope.of(context).unfocus();
+
+                                  final url = await showDialog<String>(
                                     context: context,
                                     builder: (context) {
                                       final urlController =
                                           TextEditingController();
                                       return AlertDialog(
-                                        title: Text('Enter URL'),
+                                        title: const Text('Enter URL'),
                                         content: TextField(
                                           controller: urlController,
-                                          decoration: InputDecoration(
+                                          decoration: const InputDecoration(
                                             hintText: 'Paste or type URL',
                                           ),
                                           autofocus: true,
@@ -433,25 +417,31 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                             onPressed:
                                                 () =>
                                                     Navigator.of(context).pop(),
-                                            child: Text('Cancel'),
+                                            child: const Text('Cancel'),
                                           ),
                                           ElevatedButton(
                                             onPressed:
                                                 () => Navigator.of(
                                                   context,
                                                 ).pop(urlController.text),
-                                            child: Text('Attach'),
+                                            child: const Text('Attach'),
                                           ),
                                         ],
                                       );
                                     },
                                   );
+
+                                  if (!mounted) return;
+
                                   if (url != null && url.trim().isNotEmpty) {
                                     setState(() {
                                       _selectedAttachmentType = 'url';
                                       _attachmentController.text = url.trim();
                                     });
                                   }
+
+                                  // opsional, pastikan tidak ada input aktif
+                                  FocusScope.of(context).unfocus();
                                 },
                               ),
                             ],
@@ -468,12 +458,10 @@ class _ResearchScreenState extends State<ResearchScreen> {
       ),
       bottomNavigationBar: Container(
         color: Colors.transparent,
-        padding: EdgeInsets.symmetric(
-          horizontal: 24.0,
-          vertical: 16.0,
-        ), // For nice spacing
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Row(
           children: [
+            // Cancel
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -485,17 +473,16 @@ class _ResearchScreenState extends State<ResearchScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
+                onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Cancel'),
               ),
             ),
-            SizedBox(width: 16),
+            const SizedBox(width: 16),
+            // Send
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF084287),
+                  backgroundColor: const Color(0xFF084287),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -588,13 +575,18 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                             (appData.read(kKeyName)
                                                 as String?) ??
                                             'Mahasiswa';
+
                                         await notifVm.send(
                                           title: 'Create research mahasiswa',
                                           body:
-                                              '$studentName,Telah membuat research kepada anda👋',
+                                              '$studentName, telah membuat research kepada Anda 👋',
                                           userId: receiverId ?? 0,
                                         );
-                                        () => Navigator.of(context).pop(true);
+
+                                        // Tutup dialog konfirmasi dgn hasil true
+                                        Navigator.of(context).pop(true);
+
+                                        // Lanjut submit form
                                         await _submit();
                                       },
                                       style: ElevatedButton.styleFrom(
@@ -619,6 +611,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           ),
                         ),
                   );
+
                   if (confirmed == true) {
                     await showDialog(
                       context: context,
@@ -636,7 +629,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  CircleAvatar(
+                                  const CircleAvatar(
                                     radius: 32,
                                     backgroundColor: Colors.green,
                                     child: Icon(
@@ -647,7 +640,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                   ),
                                   const SizedBox(height: 24),
                                   const Text(
-                                    "Research Submited",
+                                    "Research Submitted",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
@@ -702,6 +695,9 @@ class _ResearchScreenState extends State<ResearchScreen> {
     required TextEditingController controller,
     required void Function(Map<String, String>) onSelect,
   }) async {
+    // Hindari bentrok input connection
+    FocusScope.of(context).unfocus();
+
     String searchValue = '';
     List<Map<String, String>> filtered = [...options];
 
@@ -717,7 +713,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                 children: [
                   TextField(
                     autofocus: true,
-                    decoration: InputDecoration(
+                    decoration: const InputDecoration(
                       hintText: "Find ...",
                       prefixIcon: Icon(Icons.search),
                     ),
@@ -735,13 +731,13 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       });
                     },
                   ),
-                  SizedBox(height: 14),
+                  const SizedBox(height: 14),
                   SizedBox(
                     width: double.maxFinite,
                     height: 200,
                     child:
                         filtered.isEmpty
-                            ? Center(child: Text("No results"))
+                            ? const Center(child: Text("No results"))
                             : ListView.builder(
                               itemCount: filtered.length,
                               itemBuilder: (_, idx) {
