@@ -55,36 +55,6 @@ class MiniCexListViewModel extends ChangeNotifier {
   final String university = appData.read(kKeyUniversityName) ?? '';
   final String majorName = appData.read(kKeyMajorName) ?? '';
 
-  // ===== UI static (sudah ada)
-  final List<String> cardTexts = [
-    'Left Card',
-    'Center Card',
-    'Right Card',
-    'Card 4',
-    'Card 5',
-  ];
-  final List<String> cardListItems = [
-    'Entrustable Professional Activity (EPA) Procedure Log',
-    'Research',
-    'Repository',
-    'MINI CEX',
-  ];
-  final List<String> procedureLogListItems = [
-    'Active Mini CEX',
-    'Completed Mini CEX',
-    'Rejected Mini CEX',
-  ];
-  final List<String> repositoryListItems = [
-    'Teaching Staff',
-    'Resident',
-    'EPA Assessment',
-  ];
-  final List<String> repository = [
-    'Teaching Staff',
-    'Resident',
-    'EPA Assessment',
-  ];
-
   List<Map<String, dynamic>> datas = [
     <String, dynamic>{},
     <String, dynamic>{},
@@ -93,18 +63,6 @@ class MiniCexListViewModel extends ChangeNotifier {
   ];
   List<int> numbers = [0, 0, 0, 0];
 
-  final List<String> texts = [
-    "EPA Assessed",
-    "Procedures Performed",
-    "Research Completed",
-    "Competency Reached",
-  ];
-  final List<String> iconPaths = [
-    'assets/icons/epa_icon.svg',
-    'assets/icons/procedures_icon.svg',
-    'assets/icons/research_icon.svg',
-    'assets/icons/completed_icon.svg',
-  ];
   // ===== Mini-CEX Log Detail state
   MiniCexLogDetailResponseModel? _miniCexDetailResp;
   bool _loadingMiniCexDetail = false;
@@ -127,38 +85,6 @@ class MiniCexListViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isSubmitting => _isSubmitting;
   String? get error => _error;
-
-  // ===== Dashboard
-  // Future<void> fetchDashboardData() async {
-  //   try {
-  //     _isLoading = true;
-  //     notifyListeners();
-
-  //     // // final dashboardRx = DashboardPPDSRx(
-  //     // //   empty: DashboardPpdsResponse(),
-  //     // //   dataFetcher: BehaviorSubject<DashboardPpdsResponse>(),
-  //     // // );
-  //     // final dashboardData = await dashboardRx.fetchDashboardData();
-  //     // final responseData = dashboardData.data;
-
-  //     datas = [
-  //       responseData?.procedureLogChart?.toJson() ?? {},
-  //       responseData?.researchChart?.toJson() ?? {},
-  //       responseData?.examRequiredChart?.toJson() ?? {},
-  //       responseData?.cardCountGroub?.toJson() ?? {},
-  //     ];
-
-  //     numbers = [
-  //       responseData?.cardCountGroub?.epaAssessed.count ?? 0,
-  //       responseData?.cardCountGroub?.proceduresPerformed.count ?? 0,
-  //       responseData?.cardCountGroub?.researchCompleted.count ?? 0,
-  //       responseData?.cardCountGroub?.competencyReached.count ?? 0,
-  //     ];
-  //   } finally {
-  //     _isLoading = false;
-  //     notifyListeners();
-  //   }
-  // }
 
   void setSelectedTab(int index) {
     _selectedTab = index;
@@ -445,30 +371,10 @@ class MiniCexListViewModel extends ChangeNotifier {
       final int? authUserId =
           (authId is int) ? authId : int.tryParse('$authId');
 
-      // ==== IKUTI JSON TERBARU YANG KAMU KASIH ====
-      // {
-      //   "usePaginator": false,
-      //   "getDataLengthPagitor": 10,
-      //   "order_by": "id",
-      //   "order_type": "asc",
-      //   "page": 1,
-      //   "filterData": true,
-      //   "key_name": "mahasiswa_id|status.id",
-      //   "key_operator": "=|=",
-      //   "key_value": "5|21",
-      //   "key_logic": "and",
-      //   "showRelatedData": true,
-      //   "additionalRelations": ["levelOfComplexity.rate","satisfying.rate","mahasiswa"],
-      //   "excludedRelations": ["pelatihanMahasiswa"],
-      //   "flatten_keys": ["mahasiswa.nama:agent_of_change_name","konsulen.nama"]
-      // }
-      //
-      // → untuk logged user: mahasiswa.user.id bisa juga dipakai.
-      //   Di sini aku pakai "mahasiswa.user.id|status.id" agar fleksibel:
       final keyName = 'mahasiswa.user.id';
       final keyOperator = '=|=';
       final keyLogic = 'and';
-      final keyValue = '${authUserId ?? 0}'; // 21 = contoh "Completed"
+      final keyValue = '${authUserId ?? 0}';
 
       final resp = await _examIndexRx.call(
         usePaginator: false,

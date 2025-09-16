@@ -101,22 +101,29 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
     // rows untuk chart dari ViewModel
     final rows = vm.chartRows;
-    final filtered = _filteredRows(rows);
 
-    final palette = Defaults.colors10;
-    final groupColorMap = getGroupColorMap(filtered, palette);
+    // ====== HANYA UBAH BAGIAN CHART ======
+    // 1) Tetap pakai filter prosedur lokal (jika ada)
+    final filteredByProcedure = _filteredRows(rows);
 
-    final yMin = _findYMinSafe(filtered);
-    final yMax = _findYMaxSafe(filtered);
+    // 2) Batasi group hanya 'PPDS' & 'Konsulen' (hilangkan Mahasiswa/PPDS warna hijau)
+    final chartData =
+        filteredByProcedure
+            .where((e) => e['group'] == 'PPDS' || e['group'] == 'Konsulen')
+            .toList();
+
+    // 3) Skala Y minimal 0..6 (seperti Figma)
+    final yMin = 0;
+    final rawMax = _findYMaxSafe(chartData);
+    final yMax = rawMax < 6 ? 6 : rawMax;
+
+    // 4) Warna fix: PPDS = biru, Konsulen = oranye
+    const ppdsColor = Colors.blue;
+    const konsulenColor = Colors.orange;
+
     final allProcedures = _allProcedures(rows);
-    final safeColors =
-        groupColorMap.values.isEmpty
-            ? [Colors.blue, Colors.red]
-            : (groupColorMap.values.length == 1
-                ? [groupColorMap.values.first, groupColorMap.values.first]
-                : groupColorMap.values.toList());
 
-    // ambil history dari response
+    // ambil history dari response (TIDAK DIUBAH)
     final histories = vm.resp?.data?.history ?? const <DetailCardHistory>[];
 
     return Scaffold(
@@ -149,13 +156,17 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          // ===== Kartu Chart =====
+                          // ===== Kartu Chart (UI selain chart tidak diubah) =====
                           Card(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            elevation: 0,
                             child: Center(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  // Header chart (info + title + filter)
+                                  // Header chart (info + title + filter) — TIDAK DIUBAH
                                   Container(
                                     padding: const EdgeInsets.fromLTRB(
                                       0,
@@ -359,7 +370,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     ),
                                   ),
 
-                                  // Chart (scroll horizontal)
+                                  // ===== Chart (HANYA BAGIAN INI YANG DIUBAH) =====
                                   Container(
                                     margin: const EdgeInsets.only(
                                       top: 10,
@@ -371,7 +382,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        // custom Y axis
+                                        // custom Y axis kiri (0..6 seperti Figma)
                                         Container(
                                           width: 38,
                                           height: 180,
@@ -390,10 +401,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                           child: SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
                                             child: SizedBox(
-                                              width: _chartWidth(filtered),
+                                              width: _chartWidth(chartData),
                                               height: 200,
                                               child: Chart(
-                                                data: filtered,
+                                                data: chartData,
                                                 variables: {
                                                   'procedure': Variable(
                                                     accessor:
@@ -409,6 +420,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                         (Map map) =>
                                                             map['totalPoints']
                                                                 as num,
+                                                    scale: LinearScale(
+                                                      min: yMin.toDouble(),
+                                                      max: yMax.toDouble(),
+                                                    ),
                                                   ),
                                                   'group': Variable(
                                                     accessor:
@@ -418,10 +433,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                   ),
                                                 },
                                                 coord: RectCoord(
-                                                  horizontalRange: [0.01, 0.99],
+                                                  horizontalRange: [0.02, 0.98],
                                                   verticalRange: [0, 1],
                                                 ),
                                                 marks: [
+                                                  // Garis halus (smooth)
                                                   LineMark(
                                                     position:
                                                         Varset('procedure') *
@@ -437,16 +453,35 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                     ),
                                                     color: ColorEncode(
                                                       variable: 'group',
-                                                      values: safeColors,
+                                                      values: [
+                                                        ppdsColor,
+                                                        konsulenColor,
+                                                      ],
                                                     ),
                                                   ),
+                                                  // Titik bulat pada node
                                                   PointMark(
+                                                    position:
+                                                        Varset('procedure') *
+                                                        Varset('totalPoints') /
+                                                        Varset('group'),
+                                                    size: SizeEncode(value: 4),
+                                                    shape: ShapeEncode(
+                                                      value: CircleShape(),
+                                                    ),
                                                     color: ColorEncode(
                                                       variable: 'group',
-                                                      values: safeColors,
+                                                      values: [
+                                                        ppdsColor,
+                                                        konsulenColor,
+                                                      ],
+                                                    ),
+                                                    elevation: ElevationEncode(
+                                                      value: 0,
                                                     ),
                                                   ),
                                                 ],
+                                                // X-axis bawah saja (label URS1..)
                                                 axes: [Defaults.horizontalAxis],
                                               ),
                                             ),
@@ -456,7 +491,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     ),
                                   ),
 
-                                  // Legend group
+                                  // ===== Legend (fix 2 item) =====
                                   Padding(
                                     padding: const EdgeInsets.only(
                                       left: 8.0,
@@ -466,68 +501,15 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     child: Center(
                                       child: Wrap(
                                         alignment: WrapAlignment.center,
-                                        spacing: 8.0,
+                                        spacing: 12.0,
                                         runSpacing: 8.0,
-                                        children:
-                                            groupColorMap.entries.map((entry) {
-                                              return Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 8,
-                                                    ),
-                                                margin:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 4,
-                                                    ),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(18),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.grey
-                                                          .withValues(
-                                                            alpha: 0.15,
-                                                          ),
-                                                      blurRadius: 4,
-                                                      offset: const Offset(
-                                                        0,
-                                                        2,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                  border: Border.all(
-                                                    color: entry.value
-                                                        .withValues(alpha: 0.6),
-                                                    width: 1.2,
-                                                  ),
-                                                ),
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Container(
-                                                      width: 10,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: entry.value,
-                                                        shape: BoxShape.circle,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 8),
-                                                    Text(
-                                                      entry.key,
-                                                      style: const TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              );
-                                            }).toList(),
+                                        children: [
+                                          _buildLegendItem('PPDS', ppdsColor),
+                                          _buildLegendItem(
+                                            'Konsulen',
+                                            konsulenColor,
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -538,7 +520,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
                           const SizedBox(height: 12),
 
-                          // ===== Header "All History" =====
+                          // ===== Header "All History" ===== (TIDAK DIUBAH)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),
                             child: Row(
@@ -582,7 +564,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                             ),
                           ),
 
-                          // ===== LIST HISTORY (scroll) =====
+                          // ===== LIST HISTORY (TIDAK DIUBAH) =====
                           Expanded(
                             child: ListView.builder(
                               itemCount: histories.length,
@@ -683,9 +665,9 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               ),
                                             ],
                                           ),
-                                          child: Row(
+                                          child: const Row(
                                             mainAxisSize: MainAxisSize.min,
-                                            children: const [
+                                            children: [
                                               Icon(
                                                 Icons.check_circle,
                                                 color: Colors.green,
@@ -713,6 +695,40 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                         ],
                       ),
                     )),
+      ),
+    );
+  }
+
+  // Legend kecil berbentuk pill
+  Widget _buildLegendItem(String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: color.withOpacity(0.6), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+          ),
+        ],
       ),
     );
   }
@@ -807,6 +823,7 @@ class _FilterButton extends StatelessWidget {
   }
 }
 
+/// Painter sederhana untuk sumbu-Y kiri agar tampak seperti Figma (0..6)
 class _YAxisPainter extends CustomPainter {
   final num min;
   final num max;
@@ -824,10 +841,13 @@ class _YAxisPainter extends CustomPainter {
       final y = size.height - (i * oneHeight);
       final value = min + i * step;
       final label = value.round().toString();
-      final textSpan = TextSpan(text: label, style: textStyle);
-      final tp = TextPainter(text: textSpan, textDirection: TextDirection.ltr);
+      final tp = TextPainter(
+        text: TextSpan(text: label, style: textStyle),
+        textDirection: TextDirection.ltr,
+      );
       tp.layout();
 
+      // tick pendek (seperti figma)
       canvas.drawLine(
         Offset(size.width - 8, y),
         Offset(size.width, y),
@@ -843,16 +863,6 @@ class _YAxisPainter extends CustomPainter {
         max != oldDelegate.max ||
         nTicks != oldDelegate.nTicks;
   }
-}
-
-num _findYMinSafe(List<Map<String, dynamic>> data) {
-  if (data.isEmpty) return 0;
-  num minVal = data.first['totalPoints'] as num? ?? 0;
-  for (final e in data) {
-    final v = e['totalPoints'] as num? ?? 0;
-    if (v < minVal) minVal = v;
-  }
-  return minVal;
 }
 
 num _findYMaxSafe(List<Map<String, dynamic>> data) {
