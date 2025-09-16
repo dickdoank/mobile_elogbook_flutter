@@ -8,6 +8,7 @@ import 'package:urolog/shared/widgets/card_list_view_detail.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../../../../app/constants/app_constants.dart';
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 
 // helper format tanggal
@@ -37,15 +38,13 @@ class _AcceptAssesmentState extends State<AcceptAssesment> {
 
     // load data pertama kali sesuai statusId yang dikirim
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final dynamic stored = await appData.read('kKeyMahasiswaID');
-      final int? mahasiswaId =
+      final dynamic stored = await appData.read(kKeyUniversityID);
+      final int? universityId =
           (stored is int) ? stored : int.tryParse('$stored');
-
-      if (mahasiswaId == null) return;
 
       final statusId = int.tryParse(widget.statusId) ?? 7;
       await _vm.init(
-        mahasiswaId: mahasiswaId,
+        universityId: universityId,
         statusId: statusId,
         perPage: 20,
         loadMasters: false,

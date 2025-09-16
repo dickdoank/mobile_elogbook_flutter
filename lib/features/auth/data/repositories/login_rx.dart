@@ -96,6 +96,9 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       await appData.write(kKeyRumahSakitID, hospitalId);
       await hiveBox.put(kKeyRumahSakitID, hospitalId);
 
+      await appData.write(kKeyUniversityID, user.mahasiswa.universitasId);
+      await hiveBox.put('kKeyUnivesityID', user.mahasiswa.universitasId);
+
       log(
         '[LoginRx] Saved hospitalId=$hospitalId '
         '(const:$kKeyRumahSakitID & literal:kKeyRumahSakitID)',
@@ -140,6 +143,7 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       // USER: Konsulen
       // ===================
       final user = response.user as KonsulenUser;
+      final userPpds = response.user as MahasiswaUser;
 
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyUserID, user.id);

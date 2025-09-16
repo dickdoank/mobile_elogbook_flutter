@@ -6,6 +6,7 @@ import 'package:urolog/shared/widgets/card_list_view_detail.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../../../../app/constants/app_constants.dart';
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 
 String _fmtDate(DateTime dt) {
@@ -32,13 +33,13 @@ class _PendingAssessmentState extends State<PendingAssesment> {
     _vm = EpaAssesmentViewModel();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final dynamic stored = await appData.read('kKeyMahasiswaID');
-      final int? mahasiswaId =
+      final dynamic stored = await appData.read(kKeyUniversityID);
+      final int? universityId =
           (stored is int) ? stored : int.tryParse('$stored');
 
-      if (mahasiswaId != null) {
+      if (universityId != null) {
         await _vm.init(
-          mahasiswaId: mahasiswaId,
+          universityId: universityId,
           statusId: _statusId,
           perPage: 1,
           loadMasters: false,

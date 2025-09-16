@@ -7,6 +7,7 @@ import 'package:urolog/shared/widgets/card_list_view_detail.dart';
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../../../../app/constants/app_constants.dart';
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 
 // helper format tanggal (dipakai di leftTextsBuilder)
@@ -35,18 +36,17 @@ class _RejectAssessmentState extends State<RejectAssessment> {
 
     // load data setelah frame pertama
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final dynamic stored = await appData.read('kKeyMahasiswaID');
-      final int? mahasiswaId =
+      final dynamic stored = await appData.read(kKeyUniversityID);
+      final int? universityId =
           (stored is int) ? stored : int.tryParse('$stored');
-
-      if (mahasiswaId == null) return;
-
-      await _vm.init(
-        mahasiswaId: mahasiswaId,
-        statusId: _statusId,
-        perPage: 20,
-        loadMasters: false,
-      );
+      if (universityId != null) {
+        await _vm.init(
+          universityId: universityId,
+          statusId: _statusId,
+          perPage: 1,
+          loadMasters: false,
+        );
+      }
     });
   }
 

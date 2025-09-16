@@ -103,6 +103,7 @@ const String kKeyMahasiswaName = 'kKeyMahasiswaName';
 const String kKeyRumahSakitID = 'rumah_sakit_id';
 const String kKeyDeviceID = 'device_id';
 const String kKeyUserID = 'user_id';
+const String kKeyUniversityID = 'universitas_id';
 const String kKeyLoginitems = 'login_items';
 const String kKeyIsExploring = 'exploring';
 const String kKeyRoleName = 'role_name';

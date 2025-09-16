@@ -63,9 +63,15 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final vm = context.read<EpaAssesmentViewModel>();
+      final dynamic stored = await appData.read('kKeyMahasiswaID');
+      final int? mahasiswaId =
+          (stored is int) ? stored : int.tryParse('$stored');
+
+      if (mahasiswaId == null) return;
+
       await vm.init(
         rumahSakitIdForKonsulen: '2',
-        mahasiswaId: 5,
+        mahasiswaId: mahasiswaId,
         statusId: 7,
         perPage: 10,
       );

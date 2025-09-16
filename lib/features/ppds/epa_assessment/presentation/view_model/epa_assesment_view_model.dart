@@ -90,7 +90,8 @@ class EpaAssesmentViewModel extends ChangeNotifier {
   /// [loadMasters] jika true akan memuat seluruh master (procedures, groups, levels, dsb)
   /// sebelum mengambil list log praktik pertama kali.
   Future<void> init({
-    required int mahasiswaId,
+    int? mahasiswaId,
+    int? universityId,
     required int statusId,
     String? rumahSakitIdForKonsulen,
     int perPage = 10,
@@ -126,9 +127,9 @@ class EpaAssesmentViewModel extends ChangeNotifier {
         getDataLengthPagitor: perPage,
         page: _page,
         filterData: true,
-        keyName: "mahasiswaPraktik.mahasiswa.id|status.id",
+        keyName: "mahasiswaPraktik.mahasiswa.universitas.id|status.id",
         keyOperator: "=|=",
-        keyValue: "$mahasiswaId|$statusId",
+        keyValue: "$universityId|$statusId",
         orderBy: "tanggal_waktu_log",
         orderType: "desc",
         showRelatedData: true,
