@@ -10,7 +10,7 @@ final nav = locator<NavigationService>();
 
 extension NavHelpers on NavigationService {
   void toHome() => go('/');
-  void toLogin() => push('/login');
+  void toLogin() => go('/login');
   void toForgotPassEmail() => pushNamed('forgotPassEmail');
   void toForgotPassEmailOtp() => pushNamed('forgotPassEmailOtp');
   void toNavigation({int? index}) => gowithExtra('/navigation', extra: index);

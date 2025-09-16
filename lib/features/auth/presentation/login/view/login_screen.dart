@@ -350,7 +350,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   body: 'Selamat datang, $studentID 👋',
                 );
                 vm.checklogin(true);
-                nav.toNavigation(index: 0); // <-- Go back to AccountScreen
+                nav.toNavigation();
               }
             }
           },
