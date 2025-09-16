@@ -36,24 +36,29 @@ class DashboardDetailCardScreen extends StatefulWidget {
 }
 
 class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
-  String? selectedProcedure;
+  String? selectedProcedureChart;
+  String? selectedProcedureHistory;
   static const double kChartPixelPerProcedure = 60;
 
   // untuk filterHistoryId
-  int? _selectedProcedureId;
-  String? _selectedProcedureName;
-
+  int? _selectedProcedureHistoryId;
+  int? _selectedProcedureChartId;
+  String? _selectedProcedureNameHistory;
+  String? _selectedProcedureNameChart;
   @override
   void initState() {
     super.initState();
-    // load awal + history aktif
-    Future.microtask(() {
+    Future.microtask(() async {
       final vm = context.read<DashboardDetailCardViewModel>();
-      vm.fetchDashboardCardDetail(
+      await vm.fetchDashboardCardDetail(
         widget.setupId,
         showHistory: true,
         historySize: 6,
       );
+
+      // load master procedures
+      final epaVm = context.read<EpaAssesmentViewModel>();
+      await epaVm.loadProcedures();
     });
   }
 
@@ -75,8 +80,16 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
   // filter lokal utk chart
   List<Map<String, dynamic>> _filteredRows(List<Map<String, dynamic>> rows) {
-    if (selectedProcedure == null) return rows;
-    return rows.where((e) => e['procedure'] == selectedProcedure).toList();
+    if (selectedProcedureChart == null) return rows;
+    return rows.where((e) => e['procedure'] == selectedProcedureChart).toList();
+  }
+
+  // filter lokal utk chart
+  List<Map<String, dynamic>> _filteredHistory(List<Map<String, dynamic>> rows) {
+    if (selectedProcedureHistory == null) return rows;
+    return rows
+        .where((e) => e['procedure'] == selectedProcedureHistory)
+        .toList();
   }
 
   // width chart dinamis
@@ -251,14 +264,14 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                         child: Row(
                                                           children: [
                                                             Icon(
-                                                              selectedProcedure ==
+                                                              selectedProcedureChart ==
                                                                       null
                                                                   ? Icons
                                                                       .radio_button_checked
                                                                   : Icons
                                                                       .radio_button_unchecked,
                                                               color:
-                                                                  selectedProcedure ==
+                                                                  selectedProcedureChart ==
                                                                           null
                                                                       ? Colors
                                                                           .blue
@@ -284,14 +297,14 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                                           child: Row(
                                                             children: [
                                                               Icon(
-                                                                selectedProcedure ==
+                                                                selectedProcedureChart ==
                                                                         proc
                                                                     ? Icons
                                                                         .radio_button_checked
                                                                     : Icons
                                                                         .radio_button_unchecked,
                                                                 color:
-                                                                    selectedProcedure ==
+                                                                    selectedProcedureChart ==
                                                                             proc
                                                                         ? Colors
                                                                             .blue
@@ -326,9 +339,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
                                             // set pilihan & panggil ulang API utk history
                                             setState(() {
-                                              selectedProcedure = result;
-                                              _selectedProcedureName = result;
-                                              _selectedProcedureId =
+                                              selectedProcedureChart = result;
+                                              _selectedProcedureNameChart =
+                                                  result;
+                                              _selectedProcedureChartId =
                                                   _findProcedureIdByName(
                                                     procedureMaster,
                                                     result,
@@ -345,14 +359,14 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               showHistory: true,
                                               historySize: 6,
                                               filterHistoryId:
-                                                  _selectedProcedureId,
+                                                  _selectedProcedureChartId,
                                             );
                                           },
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               Text(
-                                                selectedProcedure ?? 'All',
+                                                selectedProcedureChart ?? 'All',
                                                 style: const TextStyle(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 10,
@@ -534,18 +548,17 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                   ),
                                 ),
                                 _FilterButton(
-                                  current: selectedProcedure,
-                                  allProcedures: allProcedures,
+                                  current: selectedProcedureHistory,
+                                  allProcedures:
+                                      procedureMaster, // << ambil dari master, bukan chart
                                   onPick: (val) async {
                                     setState(() {
-                                      selectedProcedure = val;
-                                      _selectedProcedureName = val;
-                                      _selectedProcedureId =
-                                          _findProcedureIdByName(
-                                            procedureMaster,
-                                            val,
-                                          );
+                                      selectedProcedureHistory = val?.nama;
+                                      _selectedProcedureNameHistory = val?.nama;
+                                      _selectedProcedureHistoryId =
+                                          val?.id; // << langsung ambil ID dari ProcedurLogData
                                     });
+
                                     // panggil ulang detail card utk filter history
                                     final vm =
                                         context
@@ -556,7 +569,8 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                       widget.setupId,
                                       showHistory: true,
                                       historySize: 6,
-                                      filterHistoryId: _selectedProcedureId,
+                                      filterHistoryId:
+                                          _selectedProcedureHistoryId,
                                     );
                                   },
                                 ),
@@ -736,8 +750,8 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
 
 class _FilterButton extends StatelessWidget {
   final String? current;
-  final List<String> allProcedures;
-  final ValueChanged<String?> onPick;
+  final List<ProcedurLogData> allProcedures;
+  final ValueChanged<ProcedurLogData?> onPick;
 
   const _FilterButton({
     required this.current,
@@ -756,9 +770,12 @@ class _FilterButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           side: const BorderSide(color: Color(0x11000000)),
         ),
+        minimumSize: const Size(0, 0), // biar bisa mengecil
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
       ),
       onPressed: () async {
-        final result = await showDialog<String?>(
+        final result = await showDialog<ProcedurLogData?>(
           context: context,
           builder:
               (context) => SimpleDialog(
@@ -785,16 +802,19 @@ class _FilterButton extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(
-                            current == proc
+                            current == proc.nama
                                 ? Icons.radio_button_checked
                                 : Icons.radio_button_unchecked,
-                            color: current == proc ? Colors.blue : Colors.grey,
+                            color:
+                                current == proc.nama
+                                    ? Colors.blue
+                                    : Colors.grey,
                             size: 20,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              proc,
+                              proc.nama ?? '-',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -810,10 +830,18 @@ class _FilterButton extends StatelessWidget {
         onPick(result);
       },
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            current ?? "Filter",
-            style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: 100, // atur sesuai lebar yg aman
+            ),
+            child: Text(
+              current ?? "Filter",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+            ),
           ),
           const SizedBox(width: 4),
           const Icon(Icons.tune, size: 19),

@@ -344,6 +344,26 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     final resp = await _procedureApi.call(req);
     _procedures = resp;
   }
+  // lib/features/ppds/practical_activities/presentation/view_model/practical_activities_log_vm.dart
+
+  Future<void> loadProcedures() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final req = ProcedureRequestModel();
+      final resp = await _procedureApi.call(req);
+      _procedures = resp;
+    } catch (e) {
+      _error = e.toString();
+      _procedures = null;
+      ToastUtil.showShortToast('Load procedures gagal ❌');
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
 
   Future<void> _loadProcedureGroups() async {
     final req = ProcedureGroupActionRequestModel(
