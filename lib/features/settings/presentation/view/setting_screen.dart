@@ -131,7 +131,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   // await totalDataClean();
                   await appData.remove(kKeyIsLoggedIn);
                   await appData.remove(kKeyAccessToken);
-                  nav.toNavigation(index: 0);
+
                   nav.toLogin();
                 },
                 child: const Text('Logout'),
