@@ -42,11 +42,30 @@ class GraphicBarChart extends StatelessWidget {
       safeData.add({xKey: '-', yKey: 0});
     }
 
+    // === Atur skala Y agar bulat dan step = 1 ===
+    num maxY = 0;
+    for (final m in safeData) {
+      final v = (m[yKey] as num?) ?? 0;
+      if (v > maxY) maxY = v;
+    }
+    // minimal 1, dan bulat ke atas
+    final int maxYInt = maxY.ceil().clamp(1, 100000);
+    // tick 0..maxYInt → step 1
+    final int tickCount = maxYInt + 1;
+
     return graphic.Chart(
       data: safeData,
       variables: {
         xKey: graphic.Variable(accessor: (Map map) => map[xKey] as String),
-        yKey: graphic.Variable(accessor: (Map map) => map[yKey] as num),
+        yKey: graphic.Variable(
+          accessor: (Map map) => map[yKey] as num,
+          scale: graphic.LinearScale(
+            min: 0,
+            max: maxYInt.toDouble(),
+            tickCount: tickCount, // tick tiap 1 satuan
+            formatter: (num v) => v.toInt().toString(), // hilangkan ".0"
+          ),
+        ),
       },
       marks: [
         graphic.IntervalMark(
@@ -57,7 +76,7 @@ class GraphicBarChart extends StatelessWidget {
           label: graphic.LabelEncode(
             encoder:
                 (tuple) => graphic.Label(
-                  (tuple[yKey] ?? 0).toString(),
+                  ((tuple[yKey] ?? 0) as num).toInt().toString(), // label bulat
                   graphic.LabelStyle(
                     textStyle: TextStyle(
                       color: Colors.white,
@@ -79,7 +98,10 @@ class GraphicBarChart extends StatelessWidget {
           compare: (a, b) => (a[yKey] as num).compareTo(b[yKey] as num),
         ),
       ],
-      axes: [graphic.Defaults.horizontalAxis, graphic.Defaults.verticalAxis],
+      axes: [
+        graphic.Defaults.horizontalAxis,
+        graphic.Defaults.verticalAxis, // label sudah diformat via scale
+      ],
       coord: graphic.RectCoord(),
     );
   }
