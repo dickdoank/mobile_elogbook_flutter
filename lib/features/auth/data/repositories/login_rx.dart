@@ -71,9 +71,11 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
 
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyUserID, user.id);
+      await appData.write(kKeyAvatar, user.mahasiswa.avatar);
       await hiveBox.put(kKeyUserID, user.id);
 
       await appData.write(kKeyName, user.name);
+      await appData.write(kKeyAvatar, user.mahasiswa.avatar);
       await appData.write(kKeyRoleName, "PPDS");
       await appData.write(kKeyMajorName, "Urologi");
 

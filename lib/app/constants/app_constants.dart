@@ -62,6 +62,7 @@ class DeliveryStatusColor {
 const String kImageUrl = 'imageUrl';
 // Keys
 const String kKeyStatus = 'status';
+const String kKeyAvatar = 'avatar';
 const String kKeyJsonObject = 'json_object';
 const String kKeyJsonArray = 'json_array';
 const String kKeyStringData = 'string_data';

@@ -9,7 +9,7 @@ import 'package:urolog/utils/di.dart';
 import 'package:shimmer/shimmer.dart';
 
 class CardHeader extends StatelessWidget {
-  final IconData profileImage;
+  final IconData profileImage; // kept for API-compat (unused now)
   final String name;
   final String position;
   final String semester;
@@ -36,14 +36,19 @@ class CardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Read avatar url & gender from local storage (sync read, as in your project)
+    final String avatarUrl =
+        (appData.read(kKeyAvatar)?.toString() ?? '').trim();
+    final String gender = (appData.read(kKeyGender)?.toString() ?? '').trim();
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final cardWidth = constraints.maxWidth;
-        final circleDiameter = cardWidth * 0.38;
+        final circleDiameter = cardWidth * 0.38; // kept (not used directly)
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            gradient: RadialGradient(
+            gradient: const RadialGradient(
               center: Alignment.topLeft,
               radius: 1.2,
               colors: [Color(0xFF084287), Color(0xFF60B5FF)],
@@ -88,14 +93,15 @@ class CardHeader extends StatelessWidget {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => ProfileScreen(),
+                                  builder: (context) => const ProfileScreen(),
                                 ),
                               );
                             },
                         customBorder: const CircleBorder(),
-                        child: GenderProfileAvatar(
-                          gender: appData.read(kKeyGender),
-                          size: 70,
+                        child: _AvatarView(
+                          avatarUrl: avatarUrl,
+                          gender: gender,
+                          size: 70, // same visual size as before
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -122,7 +128,7 @@ class CardHeader extends StatelessWidget {
                               hasNotification: notificationIcon,
                             ),
                           )
-                          : SizedBox(height: 0),
+                          : const SizedBox(height: 0),
                     ],
                   ),
                 ),
@@ -132,6 +138,34 @@ class CardHeader extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// Small wrapper to keep your UI but source image from kKeyAvatar if available.
+/// Falls back to GenderProfileAvatar (uses gender) when no avatar URL.
+class _AvatarView extends StatelessWidget {
+  final String avatarUrl;
+  final String gender;
+  final double size;
+
+  const _AvatarView({
+    required this.avatarUrl,
+    required this.gender,
+    required this.size,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (avatarUrl.isNotEmpty) {
+      return CircleAvatar(
+        radius: size / 2,
+        backgroundImage: NetworkImage(avatarUrl),
+      );
+    }
+    // fallback exactly like before
+    return GenderProfileAvatar(gender: gender, size: size);
+    // If your GenderProfileAvatar previously received something else,
+    // it's still the same usage as in your code, just with the real gender.
   }
 }
 
@@ -149,12 +183,10 @@ class _WaveLinePainter extends CustomPainter {
 
     final path = Path();
 
-    // Draw multiple wave lines like in the image
     const int lineCount = 20;
     for (int i = 0; i < lineCount; i++) {
-      double offset = i * 2.0; // spacing between lines
+      final double offset = i * 2.0;
       path.moveTo(0, size.height * 0.5 - offset);
-
       path.cubicTo(
         size.width * 0.25,
         size.height * 0.1 - offset,
@@ -163,7 +195,6 @@ class _WaveLinePainter extends CustomPainter {
         size.width,
         size.height * 0.5 - offset,
       );
-
       canvas.drawPath(path, paint);
       path.reset();
     }

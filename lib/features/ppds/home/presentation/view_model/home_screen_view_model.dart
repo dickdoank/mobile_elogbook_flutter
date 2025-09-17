@@ -17,6 +17,7 @@ class HomeScreenViewModel extends ChangeNotifier {
   final String semester = appData.read(kKeySemesterName) ?? '';
   final String university = appData.read(kKeyUniversityName) ?? '';
   final String majorName = appData.read(kKeyMajorName) ?? '';
+  final String avatar = appData.read(kKeyAvatar);
   List<int?> cardSetupIds = [null, null, null, null];
 
   final List<String> cardTexts = [
@@ -175,9 +176,7 @@ class HomeScreenViewModel extends ChangeNotifier {
       _lastCardGroup = group;
 
       final epaAssessedCount = toInt(group?.epaAssessed?.count);
-      final proceduresPerformedCount = toInt(
-        group?.proceduresPerformed?.count,
-      );
+      final proceduresPerformedCount = toInt(group?.proceduresPerformed?.count);
       final researchCompletedCount = toInt(group?.researchCompleted?.count);
       final competencyReachedCount = toInt(group?.competencyReached?.count);
 

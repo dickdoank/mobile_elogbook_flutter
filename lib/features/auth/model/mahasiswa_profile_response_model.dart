@@ -150,7 +150,7 @@ class Data {
 
 class Mahasiswa {
   String? alamat;
-  dynamic avatar;
+  String? avatar;
   dynamic cityId;
   dynamic districtId;
   int? id;
