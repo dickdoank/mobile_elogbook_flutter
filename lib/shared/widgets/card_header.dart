@@ -141,9 +141,8 @@ class CardHeader extends StatelessWidget {
   }
 }
 
-/// Small wrapper to keep your UI but source image from kKeyAvatar if available.
-/// Falls back to GenderProfileAvatar (uses gender) when no avatar URL.
-class _AvatarView extends StatelessWidget {
+/// KEEP UI the same — just make it stateful so the NetworkImage is cached
+class _AvatarView extends StatefulWidget {
   final String avatarUrl;
   final String gender;
   final double size;
@@ -155,17 +154,69 @@ class _AvatarView extends StatelessWidget {
   });
 
   @override
+  State<_AvatarView> createState() => _AvatarViewState();
+}
+
+class _AvatarViewState extends State<_AvatarView> {
+  ImageProvider? _provider;
+
+  bool get _hasValidUrl {
+    final u = widget.avatarUrl;
+    if (u.isEmpty) return false;
+    final uri = Uri.tryParse(u);
+    return uri != null && (uri.isScheme('http') || uri.isScheme('https'));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _setProvider();
+  }
+
+  @override
+  void didUpdateWidget(covariant _AvatarView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.avatarUrl != widget.avatarUrl) {
+      _setProvider();
+    }
+  }
+
+  void _setProvider() {
+    // cache the provider once; no flicker on rebuilds
+    _provider = _hasValidUrl ? NetworkImage(widget.avatarUrl) : null;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (avatarUrl.isNotEmpty) {
-      return CircleAvatar(
-        radius: size / 2,
-        backgroundImage: NetworkImage(avatarUrl),
+    if (_provider != null) {
+      return ClipOval(
+        child: Image(
+          image: _provider!,
+          width: widget.size,
+          height: widget.size,
+          fit: BoxFit.cover,
+          // keep previous frame while fetching new one (reduces flicker)
+          gaplessPlayback: true,
+          errorBuilder:
+              (_, __, ___) =>
+                  GenderProfileAvatar(gender: widget.gender, size: widget.size),
+          // optional: simple placeholder while first load happens
+          loadingBuilder: (ctx, child, progress) {
+            if (progress == null) return child;
+            return SizedBox(
+              width: widget.size,
+              height: widget.size,
+              child: const Center(
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            );
+          },
+        ),
       );
     }
-    // fallback exactly like before
-    return GenderProfileAvatar(gender: gender, size: size);
-    // If your GenderProfileAvatar previously received something else,
-    // it's still the same usage as in your code, just with the real gender.
+
+    // Fallback (no/invalid URL)
+    return GenderProfileAvatar(gender: widget.gender, size: widget.size);
   }
 }
 

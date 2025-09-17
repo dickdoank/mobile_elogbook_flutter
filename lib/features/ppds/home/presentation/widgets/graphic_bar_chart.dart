@@ -3,13 +3,11 @@ import 'package:graphic/graphic.dart' as graphic;
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:urolog/features/ppds/home/presentation/widgets/period_tab_bar.dart';
 
-/// Bar chart yang tahan banting:
-/// - Tidak crash saat data kosong / null / type mismatch
-/// - Selalu fallback minimal 1 bar {'x':'-', 'y':0}
 class GraphicBarChart extends StatelessWidget {
   final List<Map<String, dynamic>> data;
   final String xKey;
   final String yKey;
+  final String period;
   final Color barColor;
   final double labelFontSize;
   final double barWidth;
@@ -19,20 +17,68 @@ class GraphicBarChart extends StatelessWidget {
     required this.data,
     required this.xKey,
     required this.yKey,
+    required this.period,
     this.barColor = const Color(0xFF1976D2),
     this.labelFontSize = 12,
     this.barWidth = 30,
   });
 
+  int _monthIndex(dynamic x) {
+    if (x == null) return -1;
+    final s = x.toString().trim();
+
+    final n = int.tryParse(s);
+    if (n != null && n >= 1 && n <= 12) return n - 1;
+
+    const names = [
+      ['jan', 'january'],
+      ['feb', 'february'],
+      ['mar', 'march'],
+      ['apr', 'april'],
+      ['may'],
+      ['jun', 'june'],
+      ['jul', 'july'],
+      ['aug', 'august'],
+      ['sep', 'september'],
+      ['oct', 'october'],
+      ['nov', 'november'],
+      ['dec', 'december'],
+    ];
+    final lower = s.toLowerCase();
+    for (var i = 0; i < names.length; i++) {
+      if (names[i].any((alt) => lower == alt)) return i;
+    }
+    return -1;
+  }
+
+  String _monthShortLabel(dynamic x) {
+    const short = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final idx = _monthIndex(x);
+    if (idx >= 0) return short[idx];
+    return x?.toString() ?? '-';
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Sanitize & fallback supaya encoder position tidak pernah null.
     final List<Map<String, dynamic>> safeData =
         data
-            .where((m) => m[xKey] is String && m[yKey] is num)
+            .where((m) => m[xKey] != null && m[yKey] is num)
             .map(
               (m) => <String, dynamic>{
-                xKey: m[xKey] as String,
+                xKey: m[xKey].toString(),
                 yKey: m[yKey] as num,
               },
             )
@@ -42,19 +88,37 @@ class GraphicBarChart extends StatelessWidget {
       safeData.add({xKey: '-', yKey: 0});
     }
 
-    // === Atur skala Y agar bulat dan step = 1 ===
+    List<Map<String, dynamic>> sorted = List.of(safeData);
+    final isYear = period.toLowerCase() == 'year';
+    if (isYear) {
+      final allMonthy = sorted.every((e) => _monthIndex(e[xKey]) >= 0);
+      if (allMonthy) {
+        sorted.sort(
+          (a, b) => _monthIndex(a[xKey]).compareTo(_monthIndex(b[xKey])),
+        );
+      }
+    }
+
+    final List<Map<String, dynamic>> displayData =
+        sorted
+            .map(
+              (m) => <String, dynamic>{
+                xKey: isYear ? _monthShortLabel(m[xKey]) : m[xKey],
+                yKey: m[yKey],
+              },
+            )
+            .toList();
+
     num maxY = 0;
-    for (final m in safeData) {
+    for (final m in displayData) {
       final v = (m[yKey] as num?) ?? 0;
       if (v > maxY) maxY = v;
     }
-    // minimal 1, dan bulat ke atas
     final int maxYInt = maxY.ceil().clamp(1, 100000);
-    // tick 0..maxYInt → step 1
-    final int tickCount = maxYInt + 1;
+    final int tickCount = (maxYInt + 1).clamp(2, 12);
 
     return graphic.Chart(
-      data: safeData,
+      data: displayData,
       variables: {
         xKey: graphic.Variable(accessor: (Map map) => map[xKey] as String),
         yKey: graphic.Variable(
@@ -62,21 +126,20 @@ class GraphicBarChart extends StatelessWidget {
           scale: graphic.LinearScale(
             min: 0,
             max: maxYInt.toDouble(),
-            tickCount: tickCount, // tick tiap 1 satuan
-            formatter: (num v) => v.toInt().toString(), // hilangkan ".0"
+            tickCount: tickCount,
+            formatter: (num v) => v.toInt().toString(),
           ),
         ),
       },
       marks: [
         graphic.IntervalMark(
-          // Wajib ada: kalau null, library akan lempar error PositionEncoder.
           position: graphic.Varset(xKey) * graphic.Varset(yKey),
           color: graphic.ColorEncode(value: barColor),
           size: graphic.SizeEncode(value: barWidth),
           label: graphic.LabelEncode(
             encoder:
                 (tuple) => graphic.Label(
-                  ((tuple[yKey] ?? 0) as num).toInt().toString(), // label bulat
+                  ((tuple[yKey] ?? 0) as num).toInt().toString(),
                   graphic.LabelStyle(
                     textStyle: TextStyle(
                       color: Colors.white,
@@ -93,22 +156,13 @@ class GraphicBarChart extends StatelessWidget {
           elevation: graphic.ElevationEncode(value: 5),
         ),
       ],
-      transforms: [
-        graphic.Sort(
-          compare: (a, b) => (a[yKey] as num).compareTo(b[yKey] as num),
-        ),
-      ],
-      axes: [
-        graphic.Defaults.horizontalAxis,
-        graphic.Defaults.verticalAxis, // label sudah diformat via scale
-      ],
+
+      axes: [graphic.Defaults.horizontalAxis, graphic.Defaults.verticalAxis],
       coord: graphic.RectCoord(),
     );
   }
 }
 
-/// Section chart + period picker.
-/// Aman untuk kondisi loading & data kosong.
 class GraphicBarSection extends StatelessWidget {
   final String selectedPeriod;
   final ValueChanged<String> onPeriodChanged;
@@ -129,7 +183,6 @@ class GraphicBarSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ambil data periode aktif (boleh kosong), nanti GraphicBarChart yang fallback.
     final List<Map<String, dynamic>> raw =
         dataByPeriod[selectedPeriod] ?? const <Map<String, dynamic>>[];
 
@@ -182,9 +235,10 @@ class GraphicBarSection extends StatelessWidget {
                           ),
                         )
                         : GraphicBarChart(
-                          data: raw, // boleh kosong; akan di-fallback di dalam
+                          data: raw,
                           xKey: 'x',
                           yKey: 'y',
+                          period: selectedPeriod,
                           barWidth: barWidth,
                         ),
               ),
