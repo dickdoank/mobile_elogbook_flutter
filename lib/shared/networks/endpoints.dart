@@ -44,7 +44,7 @@ final class Endpoints {
   static String examIndex() => 'ujian';
   static String minicexLogDetail() => 'ujian/show';
   static String statusLog() => 'status';
-
+  static String profileEdit() => 'profile/edit-profile';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
   static String levelOfComplexity() => '/rating';

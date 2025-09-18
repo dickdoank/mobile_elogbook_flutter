@@ -19,6 +19,9 @@ class HomeScreenViewModel extends ChangeNotifier {
   final String majorName = appData.read(kKeyMajorName) ?? '';
   final String avatar = appData.read(kKeyAvatar);
   List<int?> cardSetupIds = [null, null, null, null];
+  // String get avatarUrl => (appData.read(kKeyAvatar)?.toString() ?? '');
+
+  // void refreshHeader() => notifyListeners();
 
   final List<String> cardTexts = [
     'Left Card',
@@ -113,11 +116,9 @@ class HomeScreenViewModel extends ChangeNotifier {
         empty: DashboardChartPPPDSResponseModel.empty(),
         dataFetcher: BehaviorSubject<DashboardChartPPPDSResponseModel>(),
       );
-
-      // ✅ panggil pakai method fetch() di Rx, bukan langsung api
       final resp = await dashGraphicRx.fetchDashboardData(
-        periodicFilter: period, // misal: "week"
-        showUpChart: showUpChart, // misal: "procedureLogChart"
+        periodicFilter: period,
+        showUpChart: showUpChart,
       );
 
       final dataNode = (resp.data ?? DashboardChartPPDSData.empty()).chartByKey(

@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +9,7 @@ import 'package:urolog/utils/di.dart';
 
 import '../profile/profile_model/profile_model.dart';
 import '../profile/view_model/profile_view_model.dart';
+import '../../../../database/model/profile/edit_profile_request.dart'; // import request model
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -53,44 +54,79 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _phoneC.dispose();
     super.dispose();
   }
+void _applyProfile(ProfileModel p) {
+  if (_appliedFromVm) return;
 
-  void _applyProfile(ProfileModel p) {
-    if (_appliedFromVm) return;
+  _nameHeader = p.name;
+  _roleHeader = p.role;
+  _majorHeader = p.major;
+  _universityHeader = p.university;
 
-    _nameHeader = p.name;
-    _roleHeader = p.role;
-    _majorHeader = p.major;
-    _universityHeader = p.university;
-    _avatarUrl = p.avatar;
-
-    _nameC.text = p.name;
-    _addressC.text = p.address;
-    _emailC.text = p.email;
-    _phoneC.text = p.phone;
-
-    _appliedFromVm = true;
+  // JANGAN override kalau _avatarUrl sudah diisi dari storage / picker
+  if (_avatarUrl == null || _avatarUrl!.isEmpty) {
+    _avatarUrl = p.avatar; // fallback dari API kalau lokal kosong
   }
+
+  _nameC.text = p.name;
+  _addressC.text = p.address;
+  _emailC.text = p.email;
+  _phoneC.text = p.phone;
+
+  _appliedFromVm = true;
+}
 
   Future<String> _readRole() async {
     final r = await appData.read(kKeyRoleName);
     return (r?.toString() ?? '').trim();
   }
 
-  Future<void> _save() async {
-    await appData.write(kKeyName, _nameC.text.trim());
-    await appData.write(kKeyAddress, _addressC.text.trim());
-    await appData.write(kKeyUser, _emailC.text.trim());
-    await appData.write(kPhone, _phoneC.text.trim());
-    await appData.write(kKeyAvatar, _avatarUrl ?? '');
+  Future<void> _save(ProfileViewModel vm) async {
+    try {
+      MultipartFile? avatarFile;
+      String? avatarString;
 
-    setState(() {
-      _nameHeader = _nameC.text.trim();
-    });
+      if (_avatarUrl != null && _avatarUrl!.isNotEmpty) {
+        final uri = Uri.tryParse(_avatarUrl!);
 
-    if (mounted) {
+        // Jika http/https → kirim sebagai String (link)
+        if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+          avatarString = _avatarUrl!;
+        } else {
+          // Kalau path lokal & filenya ada → kirim sebagai Multipart
+          final f = File(_avatarUrl!);
+          if (f.existsSync()) {
+            avatarFile = await MultipartFile.fromFile(
+              _avatarUrl!,
+              filename: 'avatar.jpg',
+            );
+          }
+        }
+      }
+
+      final request = ProfileEditRequestModel(
+        name: _nameC.text.trim(),
+        alamat: _addressC.text.trim(),
+        email: _emailC.text.trim(),
+        noTelp: _phoneC.text.trim(),
+        avatar: avatarString, // URL/path (opsional)
+        avatarFile: avatarFile, // Multipart (opsional)
+      );
+
+      final ok = await vm.editProfile(request);
+      if (ok && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profil berhasil diperbarui ✔')),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal update: ${vm.error ?? 'unknown'}')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Profil tersimpan')));
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
@@ -99,11 +135,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       final picker = ImagePicker();
       final XFile? picked = await picker.pickImage(
         source: ImageSource.gallery,
-        imageQuality: 85, // kompres dikit
+        imageQuality: 85,
       );
       if (picked == null) return;
 
-      final path = picked.path; // local file path
+      final path = picked.path;
       await appData.write(kKeyAvatar, path);
 
       if (!mounted) return;
@@ -116,26 +152,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
   }
 
-  // Helper untuk resolve ImageProvider dari _avatarUrl
   ImageProvider _avatarProvider() {
     final v = _avatarUrl;
     if (v == null || v.isEmpty) {
       return const AssetImage('assets/avatar.jpg');
     }
-
-    // kalau path file lokal valid → FileImage
     final file = File(v);
-    if (file.existsSync()) {
-      return FileImage(file);
-    }
-
-    // kalau URL http/https → NetworkImage
+    if (file.existsSync()) return FileImage(file);
     final uri = Uri.tryParse(v);
     if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
       return NetworkImage(v);
     }
-
-    // fallback asset
     return const AssetImage('assets/avatar.jpg');
   }
 
@@ -180,7 +207,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 body: SingleChildScrollView(
                   child: Column(
                     children: [
-                      // HEADER
                       Container(
                         margin: const EdgeInsets.only(bottom: 24),
                         padding: const EdgeInsets.symmetric(
@@ -202,14 +228,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 40,
-                                  backgroundImage:
-                                      (_avatarUrl == null ||
-                                              _avatarUrl!.isEmpty)
-                                          ? const AssetImage(
-                                                'assets/avatar.jpg',
-                                              )
-                                              as ImageProvider
-                                          : NetworkImage(_avatarUrl!),
+                                  backgroundImage: _avatarProvider(),
                                 ),
                                 InkWell(
                                   onTap: _editAvatar,
@@ -256,40 +275,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                       ),
 
-                      // FORM
                       Padding(
                         padding: const EdgeInsets.all(20.0),
                         child: Column(
                           children: [
-                            _buildTextField(
-                              'Name',
-                              _nameC,
-                              textInputAction: TextInputAction.next,
-                            ),
-                            _buildTextField(
-                              'Address',
-                              _addressC,
-                              maxLines: 3,
-                              keyboardType: TextInputType.multiline,
-                              textInputAction: TextInputAction.newline,
-                            ),
-                            _buildTextField(
-                              'Email',
-                              _emailC,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.next,
-                            ),
-                            _buildTextField(
-                              'Phone Number',
-                              _phoneC,
-                              keyboardType: TextInputType.phone,
-                              textInputAction: TextInputAction.done,
-                            ),
+                            _buildTextField('Name', _nameC),
+                            _buildTextField('Address', _addressC, maxLines: 3),
+                            _buildTextField('Email', _emailC),
+                            _buildTextField('Phone Number', _phoneC),
                             const SizedBox(height: 20),
                             SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
-                                onPressed: _save,
+                                onPressed: () => _save(vm),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF003C91),
                                   shape: RoundedRectangleBorder(
@@ -300,7 +298,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     vertical: 14,
                                   ),
                                 ),
-                                child: const Text('Simpan'),
+                                child:
+                                    vm.isSaving
+                                        ? const CircularProgressIndicator(
+                                          color: Colors.white,
+                                        )
+                                        : const Text('Simpan'),
                               ),
                             ),
                           ],
@@ -320,16 +323,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget _buildTextField(
     String label,
     TextEditingController controller, {
-    TextInputType? keyboardType,
-    TextInputAction? textInputAction,
     int maxLines = 1,
   }) {
-    var finalKeyboardType = keyboardType ?? TextInputType.text;
-
-    if (maxLines > 1 && textInputAction == TextInputAction.newline) {
-      finalKeyboardType = TextInputType.multiline;
-    }
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -339,8 +334,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           const SizedBox(height: 6),
           TextField(
             controller: controller,
-            keyboardType: finalKeyboardType,
-            textInputAction: textInputAction,
             maxLines: maxLines,
             decoration: InputDecoration(
               filled: true,
