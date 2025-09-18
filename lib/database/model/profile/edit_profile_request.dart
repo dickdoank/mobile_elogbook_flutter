@@ -1,4 +1,5 @@
 // lib/database/model/profile/edit_profile_request.dart
+import 'dart:io';
 import 'package:dio/dio.dart';
 
 class ProfileEditRequestModel {
@@ -16,9 +17,8 @@ class ProfileEditRequestModel {
   final String? tempatLahir;
   final String? tanggalLahir;
 
-  /// avatar bisa berupa URL/path (String) ATAU file (MultipartFile)
-  final String? avatar; // ex: "https://...." atau "/path/local.jpg"
-  final MultipartFile? avatarFile; // kalau mau kirim multipart
+  /// Kirim FILE (bukan URL)
+  final File? avatar;
 
   final String? jurusan;
   final String? universitasId;
@@ -38,13 +38,14 @@ class ProfileEditRequestModel {
     this.tempatLahir,
     this.tanggalLahir,
     this.avatar,
-    this.avatarFile,
     this.jurusan,
     this.universitasId,
   });
 
-  Map<String, dynamic> toFormData() {
-    final Map<String, dynamic> map = {};
+  /// Bikin FormData multipart
+  Future<FormData> toFormData() async {
+    final map = <String, dynamic>{};
+
     if (name != null) map['name'] = name;
     if (email != null) map['email'] = email;
     if (alamat != null) map['alamat'] = alamat;
@@ -58,17 +59,18 @@ class ProfileEditRequestModel {
     if (nim != null) map['nim'] = nim;
     if (tempatLahir != null) map['tempat_lahir'] = tempatLahir;
     if (tanggalLahir != null) map['tanggal_lahir'] = tanggalLahir;
-
-    // kirim salah satu: file kalau ada, kalau tidak pakai stringnya
-    if (avatarFile != null) {
-      map['avatar'] = avatarFile;
-    } else if (avatar != null) {
-      map['avatar'] = avatar;
-    }
-
     if (jurusan != null) map['jurusan'] = jurusan;
     if (universitasId != null) map['universitas_id'] = universitasId;
 
-    return map;
+    // <<< PENTING: convert File -> MultipartFile
+    if (avatar != null) {
+      final filename = avatar!.path.split('/').last; // simple basename
+      map['avatar'] = await MultipartFile.fromFile(
+        avatar!.path,
+        filename: filename,
+      );
+    }
+
+    return FormData.fromMap(map);
   }
 }

@@ -122,7 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         const SizedBox(height: 12),
                         CircleAvatar(
                           radius: 40,
-                          backgroundImage: _providerFrom(avatarCandidate),
+                          backgroundImage: NetworkImage(profile.avatar),
                         ),
                         const SizedBox(height: 12),
                         Text(

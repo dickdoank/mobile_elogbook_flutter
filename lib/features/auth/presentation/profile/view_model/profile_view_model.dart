@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:rxdart/rxdart.dart';
 
 import 'package:urolog/features/auth/model/mahasiswa_profile_response_model.dart';
@@ -47,9 +48,13 @@ class ProfileViewModel extends ChangeNotifier {
 
       if (result is MahasiswaProfileResponseModel) {
         final m = result.data.mahasiswa;
+        final raw = (m.avatar ?? '').trim();
+        final buster = DateTime.now().millisecondsSinceEpoch;
+        final avatarUrl = raw.isEmpty ? '' : '$raw?ts=$buster';
+
         _profile = ProfileModel(
           name: m.nama ?? '',
-          avatar: m.avatar ?? '',
+          avatar: avatarUrl,
           role: "PPDS",
           university: m.universitas?.nama ?? '',
           major: m.jurusan?.toString() ?? '',
@@ -89,11 +94,17 @@ class ProfileViewModel extends ChangeNotifier {
     _saving = true;
     _error = null;
     notifyListeners();
-
     try {
       final resp = await _editRx.call(request: request);
 
-      if (_lastRole != null && _lastRole!.isNotEmpty) {
+      // Hapus cache URL lama (kalau ada)
+      final oldUrl = _profile?.avatar ?? '';
+      if (oldUrl.isNotEmpty) {
+        final img = NetworkImage(oldUrl);
+        await img.evict(); // buang dari cache
+      }
+
+      if ((_lastRole ?? '').isNotEmpty) {
         await fetchProfile(_lastRole!);
       }
 
