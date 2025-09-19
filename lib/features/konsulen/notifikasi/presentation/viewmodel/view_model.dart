@@ -25,7 +25,7 @@ class NotificationViewModel extends ChangeNotifier {
   NotificationResponseModel get data => _data;
 
   /// ✅ inilah yang dipakai di screen: vm.items
-  List<NotificationResponseData> get items => _data.data ?? const [];
+  List<NotificationResponseData> get items => _data.data;
 
   /// (opsional) unread counter buat badge dkk
   int get unreadCount =>
