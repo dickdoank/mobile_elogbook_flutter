@@ -47,6 +47,7 @@ final class Endpoints {
   static String profileEdit() => 'profile/edit-profile';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
+  static String getNotification() => 'notifications/refresh';
   static String levelOfComplexity() => '/rating';
   static String procedureGroup() => 'group-tindakan';
   static String notificationsRefresh() => 'notifications/refresh';

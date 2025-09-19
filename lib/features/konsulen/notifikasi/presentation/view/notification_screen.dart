@@ -1,87 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class NotificationScreen extends StatefulWidget {
+import 'package:urolog/features/konsulen/notifikasi/model/notification_response_model.dart';
+
+import '../viewmodel/view_model.dart';
+
+class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
-}
-
-class AssessmentItem {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final Color iconColor;
-  final bool isActive;
-
-  AssessmentItem({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.iconColor,
-    this.isActive = true,
-  });
-}
-
-class _NotificationScreenState extends State<NotificationScreen> {
-  // Track which assessment is expanded
-
-  @override
-  void initState() {
-    super.initState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      // langsung fetch saat dibuat
+      create: (_) => NotificationViewModel()..load(),
+      child: const _NotificationBody(),
+    );
   }
+}
 
-  final Map<String, List<AssessmentItem>> data = {
-    'Hari ini': [
-      AssessmentItem(
-        title: 'Assessment Required',
-        subtitle: 'Perform Assessment',
-        icon: Icons.check_circle,
-        iconColor: Colors.green,
-      ),
-      AssessmentItem(
-        title: 'Mini CEX Required',
-        subtitle: 'Perform Mini CEX',
-        icon: Icons.check_circle,
-        iconColor: Colors.green,
-      ),
-      AssessmentItem(
-        title: 'Research Verification',
-        subtitle: 'Perform Verification',
-        icon: Icons.check_circle,
-        iconColor: Colors.green,
-      ),
-      AssessmentItem(
-        title: 'Assessment Discarded',
-        subtitle: 'Assessment Overdue by More Than 30 Days',
-        icon: Icons.cancel,
-        iconColor: Colors.red,
-      ),
-    ],
-    'Kemarin': List.generate(
-      4,
-      (index) => AssessmentItem(
-        title: index == 3 ? 'LogBook Sudah Dinilai' : 'Assessment Required',
-        subtitle: 'Perform Assessment',
-        icon: Icons.check_circle,
-        iconColor: Colors.grey,
-        isActive: false,
-      ),
-    ),
-    '26 Maret': List.generate(
-      4,
-      (index) => AssessmentItem(
-        title: 'Assessment Required',
-        subtitle: 'Perform Assessment',
-        icon: Icons.check_circle,
-        iconColor: Colors.grey,
-        isActive: false,
-      ),
-    ),
-  };
+class _NotificationBody extends StatelessWidget {
+  const _NotificationBody();
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<NotificationViewModel>();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notification'),
@@ -94,39 +37,109 @@ class _NotificationScreenState extends State<NotificationScreen> {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
       ),
-      body: ListView(
-        children:
-            data.entries.map((entry) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-                    child: Text(
-                      entry.key,
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
+      body: Builder(
+        builder: (_) {
+          if (vm.isLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (vm.error != null && vm.error!.isNotEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  vm.error!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+            );
+          }
+          if (vm.items.isEmpty) {
+            return const Center(child: Text('Belum ada notifikasi'));
+          }
+
+          // Flat list (kalau butuh pengelompokan berdasarkan tanggal,
+          // tinggal tambahkan grouping di sini bila API punya timestamp)
+          return ListView.separated(
+            itemCount: vm.items.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 6),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+            itemBuilder: (_, i) {
+              final n = vm.items[i];
+
+              final unread =
+                  n.pivot?.status?.name == StatusName.NOT_SEAN ||
+                  n.pivot?.status?.name == null;
+
+              final icon = _iconFor(n.name);
+              final color = _colorFor(n.name);
+              final title = _titleFor(n.name);
+              final subtitle = n.message ?? '-';
+
+              return Opacity(
+                opacity: unread ? 1.0 : 0.45,
+                child: Card(
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  ...entry.value.map(
-                    (item) => Opacity(
-                      opacity: item.isActive ? 1.0 : 0.4,
-                      child: Card(
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: ListTile(
-                          leading: Icon(item.icon, color: item.iconColor),
-                          title: Text(item.title),
-                          subtitle: Text(item.subtitle),
-                        ),
-                      ),
-                    ),
+                  child: ListTile(
+                    leading: Icon(icon, color: color),
+                    title: Text(title),
+                    subtitle: Text(subtitle),
+                    onTap: () {
+                      // TODO: arahkan ke screen sesuai target/payload
+                      // contoh:
+                      // final target = n.mobileTarget;
+                      // final payload = n.payload;
+                    },
                   ),
-                ],
+                ),
               );
-            }).toList(),
+            },
+          );
+        },
       ),
     );
+  }
+
+  // ===== helpers ui mapping =====
+  String _titleFor(NotificationResponseDataName? name) {
+    switch (name) {
+      case NotificationResponseDataName.MINI_CEX_EVALUATED:
+        return 'Mini-CEX Evaluated';
+      case NotificationResponseDataName.MINI_CEX_REJECTED:
+        return 'Mini-CEX Rejected';
+      case NotificationResponseDataName.RESEARCH_UPDATED:
+        return 'Research Updated';
+      default:
+        return 'Notification';
+    }
+  }
+
+  IconData _iconFor(NotificationResponseDataName? name) {
+    switch (name) {
+      case NotificationResponseDataName.MINI_CEX_EVALUATED:
+        return Icons.verified;
+      case NotificationResponseDataName.MINI_CEX_REJECTED:
+        return Icons.cancel;
+      case NotificationResponseDataName.RESEARCH_UPDATED:
+        return Icons.science;
+      default:
+        return Icons.notifications;
+    }
+  }
+
+  Color _colorFor(NotificationResponseDataName? name) {
+    switch (name) {
+      case NotificationResponseDataName.MINI_CEX_EVALUATED:
+        return Colors.green;
+      case NotificationResponseDataName.MINI_CEX_REJECTED:
+        return Colors.red;
+      case NotificationResponseDataName.RESEARCH_UPDATED:
+        return Colors.blue;
+      default:
+        return Colors.grey;
+    }
   }
 }

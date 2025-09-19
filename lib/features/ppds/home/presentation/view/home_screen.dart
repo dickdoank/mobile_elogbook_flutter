@@ -93,7 +93,7 @@ class _HomeScreenBodyState extends State<_HomeScreenBody> {
                   position: vm.majorName,
                   semester: vm.semester,
                   university: vm.university,
-
+                  onNotificationTap: nav.toNotification,
                   onProfileTap: () async {
                     final changed = await Navigator.push(
                       context,
