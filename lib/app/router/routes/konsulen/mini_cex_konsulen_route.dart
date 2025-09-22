@@ -18,7 +18,8 @@ class MiniCexKonsulenRoute {
         path: '/approve_mini_cex_list_konsulent',
         name: 'approve_mini_cex_list_konsulent', // Added name
         builder: (context, state) {
-          return ApproveMiniCexScreen();
+          final slugId = state.extra as String;
+          return ApproveMiniCexScreen(slugID: slugId);
         },
       ),
 

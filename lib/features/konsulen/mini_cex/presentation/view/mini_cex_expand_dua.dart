@@ -71,9 +71,8 @@ class MiniCexExpandDua extends StatelessWidget {
           MaterialPageRoute(
             builder:
                 (_) => DetailMiniCekAssessmentScreen(
-                  ujianId: ujian.id.toString(), // <- bawa ID ujian
-                  slugID: ujian.id.toString(),
-                  ujian: UjianData(),
+                  slugID: ujian.slug.toString(),
+
                   statusCard: statusCard,
                   //     ),
                 ),

@@ -50,8 +50,8 @@ extension NavHelpers on NavigationService {
   void toFilledApproveAssessment(int status) =>
       pushNamedWithExtra('filled_approve_assessment', extra: status);
   void toMiniCexKonsulen() => pushNamed('mini_cex_list_konsulent');
-  void toApproveMiniCexKonsulen() =>
-      pushNamed('approve_mini_cex_list_konsulent');
+  void toApproveMiniCexKonsulen(String slugID) =>
+      pushNamedWithExtra('approve_mini_cex_list_konsulent', extra: slugID);
   void toNotificationKonsulen() => pushNamed('notification_konsulen');
   void toNotification() => pushNamed('notification');
   void toApproveEpaAssessment(int? logId) =>

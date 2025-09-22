@@ -73,5 +73,6 @@ final class Endpoints {
   static String residentKonsulen() => 'mahasiswa';
   static String statusMinicex() => 'status';
   static String miniCexKonsulen() => 'mahasiswa';
+  static String penilaianMiniCexKonsulen() => 'penilaian';
   static String miniCexKonsulenExpandSatu() => 'ujian/show';
 }
