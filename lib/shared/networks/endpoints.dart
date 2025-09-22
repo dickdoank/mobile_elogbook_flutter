@@ -70,4 +70,7 @@ final class Endpoints {
   static String researchApproveKonsulen() => 'research/history/update';
   static String teachingStaffkonsulen() => 'konsulen';
   static String residentKonsulen() => 'mahasiswa';
+  static String statusMinicex() => 'status';
+  static String miniCexKonsulen() => 'mahasiswa';
+  static String miniCexKonsulenExpandSatu() => 'ujian/show';
 }
