@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../model/mini_cex_expand_dua_model.dart';
+import '../../model/mini_cex_expand_dua_model.dart';
 
 class MiniCexExpandDuaViewModel extends ChangeNotifier {
   MiniCexExpandDuaModel? data;

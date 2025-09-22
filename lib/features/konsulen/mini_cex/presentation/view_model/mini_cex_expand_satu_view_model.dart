@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
-import '../model/mini_cex_expand_satu_model.dart';
+
+import '../../model/mini_cex_expand_satu_model.dart';
 
 class MiniCexExpandSatuViewModel extends ChangeNotifier {
   List<MiniCexExpandSatuModel> data = [];

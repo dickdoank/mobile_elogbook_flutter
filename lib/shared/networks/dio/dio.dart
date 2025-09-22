@@ -5,6 +5,8 @@ import 'package:urolog/shared/networks/dio/log.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/utils/di.dart';
 
+import '../../../auth_stripper_interceptor.dart';
+
 final class DioSingleton {
   static final DioSingleton _singleton = DioSingleton._internal();
   static CancelToken cancelToken = CancelToken();
@@ -24,28 +26,42 @@ final class DioSingleton {
         NetworkConstants.ACCEPT_LANGUAGE: appData.read(kKeyCountryCode) ?? "pt",
         NetworkConstants.APP_KEY: NetworkConstants.APP_KEY_VALUE,
       },
+      // (opsional) supaya 3xx tidak dilempar sebagai exception:
+      followRedirects: false,
+      validateStatus: (status) => status != null && status < 500,
     );
-    dio = Dio(options)..interceptors.add(Logger());
+    dio =
+        Dio(options)
+          ..interceptors.add(Logger())
+          ..interceptors.add(AuthStripperInterceptor()); // <<<<<<
   }
 
   void update(String auth) {
-    if (kDebugMode) {
-      print("Dio update");
-    }
-    BaseOptions options = BaseOptions(
-      baseUrl: url,
-      responseType: ResponseType.json,
-      headers: {
-        NetworkConstants.ACCEPT: NetworkConstants.ACCEPT_TYPE,
-        NetworkConstants.ACCEPT_LANGUAGE: appData.read(kKeyLanguage) ?? "pt",
-        NetworkConstants.APP_KEY: NetworkConstants.APP_KEY_VALUE,
-        NetworkConstants.AUTHORIZATION: "Bearer $auth",
-      },
-      connectTimeout: const Duration(milliseconds: 100000),
-      receiveTimeout: const Duration(milliseconds: 100000),
-    );
+    final headers = {
+      NetworkConstants.ACCEPT: NetworkConstants.ACCEPT_TYPE,
+      NetworkConstants.ACCEPT_LANGUAGE: appData.read(kKeyLanguage) ?? "pt",
+      NetworkConstants.APP_KEY: NetworkConstants.APP_KEY_VALUE,
+    };
 
-    dio = Dio(options)..interceptors.add(Logger());
+    // hanya set Authorization kalau token-nya ada & tidak kosong
+    if (auth.isNotEmpty) {
+      headers[NetworkConstants.AUTHORIZATION] = "Bearer $auth";
+    }
+
+    dio =
+        Dio(
+            BaseOptions(
+              baseUrl: url,
+              responseType: ResponseType.json,
+              headers: headers,
+              connectTimeout: const Duration(milliseconds: 100000),
+              receiveTimeout: const Duration(milliseconds: 100000),
+              followRedirects: false,
+              validateStatus: (status) => status != null && status < 500,
+            ),
+          )
+          ..interceptors.add(Logger())
+          ..interceptors.add(AuthStripperInterceptor()); // <<<<<<
   }
 
   void updateLanguage(String countryCode) {
