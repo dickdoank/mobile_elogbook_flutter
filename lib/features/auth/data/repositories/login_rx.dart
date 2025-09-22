@@ -66,7 +66,6 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
     if (response.user is MahasiswaUser) {
       // =======================
       // USER: PPDS (Mahasiswa)
-
       final user = response.user as MahasiswaUser;
 
       await appData.write(kKeyIsLoggedIn, true);
@@ -145,14 +144,15 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
       // USER: Konsulen
       // ===================
       final user = response.user as KonsulenUser;
-      final userPpds = response.user as MahasiswaUser;
 
       await appData.write(kKeyIsLoggedIn, true);
       await appData.write(kKeyUserID, user.id);
       await appData.write(kKeyName, user.name);
       await appData.write(kKeyRoleName, "Konsulen");
       await appData.write(kKeyKonsulenId, user.konsulen.id);
-      await appData.write(kKeyUrlProfile, user.konsulen..avatar);
+
+      // 🔧 FIX: gunakan properti avatar yang benar (bukan cascade ..)
+      await appData.write(kKeyUrlProfile, user.konsulen.avatar);
 
       final rumahSakits = user.konsulen.rumah_sakits;
       if (rumahSakits != null && rumahSakits.isNotEmpty) {
@@ -165,20 +165,14 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
 
       print("ID Konsulen: ${user.konsulen.id}");
 
-      // await appData.write(kKeyMajorName, 'RS Bunda Margonda');
-      // await appData.write(kKeyUniversityName, 'Universitas Indonesia');
+      // (opsional) ambil profil tambahan
       await getProfile(role: "Konsulen").then((value) async {
         if (value != null) {
           try {
             await appData.write(kKeyMajorName, '');
-            // await appData.write(
-            //   kKeyUniversityName,
-            //   resp.data.konsulen.universitas?.nama,
-            // );
             await appData.write(kKeyUniversityName, "");
-            // var resp = KonsulenProfileResponseModel.fromJson(value.data);
+            // parse KonsulenProfileResponseModel jika dibutuhkan
           } catch (e) {
-            // await appData.write(kKeyIsLoggedIn, false);
             DioSingleton.instance.update("");
             log('Error saving profile image or phone: $e');
           }
@@ -187,7 +181,18 @@ final class LoginRx extends RxResponseInt<LoginResponseModel> {
         }
       });
 
-      // You can create a LoginLocalModel for Konsulen if needed
+      // (opsional) simpan ke LoginLocalService seperti PPDS
+      final item = LoginLocalModel(
+        id: user.id?.toString() ?? '',
+        image: user.konsulen.avatar ?? "",
+        userEmail: user.email ?? "",
+        userName: user.username ?? "",
+        userPhone: "",
+        semesterName: "",
+        majorName: "",
+        universityName: "",
+      );
+      await LoginLocalService.addToLogin(item: item);
     } else {
       ToastUtil.showShortToast(
         '❌ You Don\'t Have Any Permission To Access Mobile Application',

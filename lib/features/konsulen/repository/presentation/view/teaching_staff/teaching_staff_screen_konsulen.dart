@@ -26,9 +26,9 @@ class _TeachingStaffScreenKonsulenState
     _konsulenRsId = appData.read(kKeyKonsulenRsId);
 
     if (_konsulenRsId == null) {
-      print("⚠️ konsulenId NULL - kemungkinan login bukan sebagai konsulen");
+      print("⚠️ _konsulenRsId NULL - kemungkinan login bukan sebagai konsulen");
     } else {
-      print("✅ konsulenId berhasil ditemukan: $_konsulenRsId");
+      print("✅ _konsulenRsId berhasil ditemukan: $_konsulenRsId");
     }
 
     Future.microtask(() {

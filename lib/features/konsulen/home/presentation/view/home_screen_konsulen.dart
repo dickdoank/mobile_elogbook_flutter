@@ -194,7 +194,7 @@ class _HomeScreenKonsulenBody extends StatelessWidget {
                 },
                 onItemTap: (index, text) {
                   if (index == 0) {
-                    nav.toTeachingStaff();
+                    nav.toEpaKonsulen();
                   } else if (index == 1) {
                     nav.toResearchListKonsulen();
                   } else if (index == 2) {
