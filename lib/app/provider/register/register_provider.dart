@@ -3,7 +3,6 @@ import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/features/auth/presentation/forgot_password/view_model/forgot_pass_view_model.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
-
 import 'package:urolog/features/konsulen/repository/presentation/view_model/model_view_resident_repository_konsulen.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
@@ -74,6 +73,7 @@ var providers = [
   ChangeNotifierProvider<MiniCekKonsulenViewModel>(
     create: (_) => MiniCekKonsulenViewModel(),
   ),
+
   // ChangeNotifierProvider<MiniCexDetailKonsulenViewModel>(
   //   create: (_) => MiniCexDetailKonsulenViewModel(),
   // ),
