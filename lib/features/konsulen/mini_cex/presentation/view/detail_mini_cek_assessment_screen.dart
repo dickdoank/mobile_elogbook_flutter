@@ -13,6 +13,8 @@ import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
 import '../../model/penilaian_mini_cex_request_modek.dart';
+
+import '../../model/penilaian_minicex_response_model.dart';
 import '../view_model/mini_cex_penilaian_view_model.dart';
 import '../view_model/minicex_detail_konsulen_view_model.dart';
 
@@ -33,6 +35,7 @@ class DetailMiniCekAssessmentScreen extends StatefulWidget {
 
 // untuk menyimpan pilihan per panel (pakai id item dari API)
 Map<int, int?> selectedIndexMap = {};
+Map<int, int?> selectedOrderMap = {}; // tambahan untuk simpan "order"
 
 class _DetailMiniCekAssessmentScreenState
     extends State<DetailMiniCekAssessmentScreen> {
@@ -53,12 +56,10 @@ class _DetailMiniCekAssessmentScreenState
     _recorder = AudioRecorder();
     _audioPlayer = AudioPlayer();
 
-    // Load detail MiniCEX, Penilaian, dan Rating
     Future.microtask(() {
       // Detail ujian
       context.read<ApproveMiniCexViewModel>().fetchDetail(widget.slugID);
 
-      // Daftar penilaian MiniCEX (kategori + setPenilaian)
       final req = MiniCexPenilaianRequest(
         filterData: true,
         keyName: "kategori",
@@ -72,8 +73,6 @@ class _DetailMiniCekAssessmentScreenState
       );
       context.read<MiniCexPenilaianViewModel>().fetchPenilaian(req);
 
-      // Master Rating (mis. Satisfaction / Final Evaluation)
-      // Kalau kamu butuh filter khusus, tambahkan request di loadRating(request: ...)
       context.read<ApproveMiniCexViewModel>().loadRating();
     });
   }
@@ -180,79 +179,26 @@ class _DetailMiniCekAssessmentScreenState
     );
   }
 
-  // Rating dynamic chips UI
-  Widget _buildRatingSection(ApproveMiniCexViewModel vm) {
-    final loading = vm.loadingRating;
-    final err = vm.ratingError;
-    final ratingList = vm.rating?.data ?? const [];
+  double _calculateOverallScore(PenilaianMiniCexResponseModel? response) {
+    if (response == null ||
+        response.dataCount == null ||
+        response.dataCount == 0) {
+      return 0;
+    }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const CustomTitleFormText(text: "Accessor Satisfaction with MiniCEX"),
-        const SizedBox(height: 8),
-        if (loading)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
-            child: LinearProgressIndicator(),
-          )
-        else if (err != null)
-          Text(
-            "Gagal memuat rating: $err",
-            style: const TextStyle(color: Colors.red),
-          )
-        else if (ratingList.isEmpty)
-          const Text("- rating belum tersedia -")
-        else
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: List.generate(ratingList.length, (i) {
-              final item = ratingList[i];
-              // Beberapa model rating di project kamu biasanya punya field: id, name, desc, order, rate, dsb.
-              // Kita ambil yang aman (null-safety):
-              final int? id = _tryParseInt(item.id);
-              final String label =
-                  (item.name ?? '').isNotEmpty
-                      ? item.name!
-                      : (item.desc ?? 'Rating');
+    int totalOrder = 0;
+    int count = 0;
 
-              final bool selected = _selectedRatingId == id;
+    selectedOrderMap.forEach((_, order) {
+      if (order != null) {
+        totalOrder += order;
+        count++;
+      }
+    });
 
-              return ChoiceChip(
-                label: Text(label),
-                selected: selected,
-                onSelected: (_) {
-                  setState(() {
-                    _selectedRatingId = id;
-                  });
-                },
-                selectedColor: const Color(0xFF1976D2),
-                labelStyle: TextStyle(
-                  color: selected ? Colors.white : const Color(0xFF1976D2),
-                  fontWeight: FontWeight.w600,
-                ),
-                backgroundColor: const Color(0xFFE3F2FD),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  side: BorderSide(
-                    color:
-                        selected
-                            ? const Color(0xFF1976D2)
-                            : const Color(0xFF90CAF9),
-                  ),
-                ),
-              );
-            }),
-          ),
-      ],
-    );
-  }
+    if (count == 0) return 0;
 
-  int? _tryParseInt(dynamic v) {
-    if (v == null) return null;
-    if (v is int) return v;
-    return int.tryParse('$v');
+    return totalOrder / response.dataCount!;
   }
 
   // ======================================================
@@ -346,6 +292,8 @@ class _DetailMiniCekAssessmentScreenState
                 ? data.tanggalWaktuDilakukan!.substring(11, 16)
                 : "-";
 
+        final overallScore = _calculateOverallScore(penilaianVm.detail);
+
         return Scaffold(
           appBar: AppBar(
             title: const Text('Mini CEX'),
@@ -400,9 +348,7 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 12),
 
-                    // =========================
-                    // Expansion Panels (dinamis dari API Penilaian)
-                    // =========================
+                    // Expansion Panels
                     ExpansionPanelList(
                       expansionCallback: (i, isExpanded) {
                         setState(() {
@@ -429,6 +375,9 @@ class _DetailMiniCekAssessmentScreenState
                                     onTap: () {
                                       setState(() {
                                         selectedIndexMap[index] = item.id;
+                                        selectedOrderMap[index] = int.tryParse(
+                                          item.order ?? '0',
+                                        );
                                       });
                                     },
                                     child: Row(
@@ -503,8 +452,11 @@ class _DetailMiniCekAssessmentScreenState
                           child: SizedBox(
                             height: 40,
                             child: TextFormField(
+                              readOnly: true,
+                              controller: TextEditingController(
+                                text: overallScore.toStringAsFixed(2),
+                              ),
                               decoration: _blueInputDecoration(),
-                              onChanged: (val) {},
                             ),
                           ),
                         ),
@@ -532,42 +484,6 @@ class _DetailMiniCekAssessmentScreenState
                           child: TextFormField(
                             decoration: _blueInputDecoration(),
                           ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    // =========================
-                    // Rating (dynamic dari ApproveMiniCexViewModel.rating)
-                    // =========================
-                    _buildRatingSection(vm),
-
-                    const SizedBox(height: 16),
-
-                    // Feedback + Audio
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomFormField(
-                            hintText: "Enter your feedback here",
-                            onChanged: (v) {},
-                          ),
-                        ),
-                        IconButton(
-                          icon: Icon(
-                            _isRecording ? Icons.stop : Icons.mic,
-                            color: Colors.blue,
-                          ),
-                          onPressed:
-                              _isRecording ? _stopRecording : _startRecording,
-                        ),
-                        IconButton(
-                          icon: const Icon(
-                            Icons.play_arrow,
-                            color: Colors.green,
-                          ),
-                          onPressed: _audioPath != null ? _playAudio : null,
                         ),
                       ],
                     ),
