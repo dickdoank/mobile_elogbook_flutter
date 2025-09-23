@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/app/constants/app_constants.dart';
@@ -6,8 +8,33 @@ import 'package:urolog/utils/di.dart';
 import 'profile_model/profile_model.dart';
 import 'view_model/profile_view_model.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  /// Helper: bikin ImageProvider dari string (path lokal / url / null)
+  ImageProvider _providerFrom(String? v) {
+    final val = (v ?? '').trim();
+    if (val.isEmpty) {
+      return const AssetImage('assets/avatar.jpg');
+    }
+    // Cek file lokal
+    final file = File(val);
+    if (file.existsSync()) return FileImage(file);
+
+    // Cek URL http/https
+    final uri = Uri.tryParse(val);
+    if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+      return NetworkImage(val);
+    }
+
+    // Fallback
+    return const AssetImage('assets/avatar.jpg');
+  }
 
   Widget buildTextField(String label, String value) {
     return Column(
@@ -48,6 +75,15 @@ class ProfileScreen extends StatelessWidget {
 
           final ProfileModel profile = vm.profile!;
 
+          // === FIX: Tentukan avatar yang dipakai ===
+          // 1) pakai dari API (profile.avatar) kalau ada
+          // 2) fallback ke local storage kKeyAvatar (hasil pilih di EditProfile)
+          final String avatarCandidate =
+              (profile.avatar.isNotEmpty
+                      ? profile.avatar
+                      : (appData.read(kKeyAvatar)?.toString() ?? ''))
+                  .trim();
+
           return Scaffold(
             appBar: AppBar(
               title: const Text(
@@ -57,7 +93,11 @@ class ProfileScreen extends StatelessWidget {
               centerTitle: true,
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back),
-                onPressed: () => Navigator.pop(context),
+                onPressed:
+                    () => Navigator.pop(
+                      context,
+                      true,
+                    ), // biar Home bisa detect changed
               ),
               backgroundColor: const Color(0xFF003C91),
             ),
@@ -82,11 +122,7 @@ class ProfileScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         CircleAvatar(
                           radius: 40,
-                          backgroundImage:
-                              (profile.avatar.isEmpty)
-                                  ? const AssetImage('assets/avatar.jpg')
-                                      as ImageProvider
-                                  : NetworkImage(profile.avatar),
+                          backgroundImage: NetworkImage(profile.avatar),
                         ),
                         const SizedBox(height: 12),
                         Text(
@@ -122,14 +158,11 @@ class ProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           buildTextField('Academic Status:', profile.semester),
-                          // buildTextField('Hospital:', profile.hospital),
                           buildTextField(
                             'Faculty Name:',
                             profile.spesialisasi ?? '',
                           ),
-                          // buildTextField('Stase:', profile.major),
                           buildTextField('Name:', profile.name),
-                          // buildTextField('Role:', profile.role),
                           buildTextField('Gender:', profile.gender),
                           buildTextField('Address:', profile.address),
                           buildTextField('Email:', profile.email),

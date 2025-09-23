@@ -44,9 +44,10 @@ final class Endpoints {
   static String examIndex() => 'ujian';
   static String minicexLogDetail() => 'ujian/show';
   static String statusLog() => 'status';
-
+  static String profileEdit() => 'profile/edit-profile';
   static String createProcedurelog() =>
       'combinated-log-praktik-mahasiswa/create';
+  static String getNotification() => 'notifications/refresh';
   static String levelOfComplexity() => '/rating';
   static String procedureGroup() => 'group-tindakan';
   static String notificationsRefresh() => 'notifications/refresh';
@@ -72,6 +73,7 @@ final class Endpoints {
   static String residentKonsulen() => 'mahasiswa';
   static String statusMinicex() => 'status';
   static String miniCexKonsulen() => 'mahasiswa';
+  static String penilaianMiniCexKonsulen() => 'penilaian';
   static String miniCexKonsulenExpandSatu() => 'ujian/show';
   static String residentKonsulenEthical() => 'mahasiswa';
 }

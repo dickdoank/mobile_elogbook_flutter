@@ -1,164 +1,32 @@
-// import 'package:flutter/material.dart';
-// import 'package:provider/provider.dart';
-// import 'package:urolog/features/konsulen/mini_cex/model/expand_satu/mini_cex_expand_satu_response_model.dart';
-// import 'package:urolog/features/konsulen/mini_cex/view_model/minicex_detail_konsulen_view_model.dart';
-// import 'package:urolog/features/konsulen/mini_cex/model/detail_mini_cex/minicex_detail_konsulen_response_model.dart';
-
-// class DetailMiniCekAssessmentScreen extends StatelessWidget {
-//   final String ujianId;
-//   final UjianData ujian;
-//   final String statusCard;
-//   final String slugID;
-
-//   const DetailMiniCekAssessmentScreen({
-//     super.key,
-//     required this.ujianId,
-//     required this.ujian,
-//     required this.statusCard,
-//     required this.slugID,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return ChangeNotifierProvider(
-//       create:
-//           (_) => MiniCexDetailKonsulenViewModel()..fetchMiniCexDetail(slugID),
-//       child: Scaffold(
-//         appBar: AppBar(title: const Text("Detail Mini-CEX Assessment")),
-//         body: Consumer<MiniCexDetailKonsulenViewModel>(
-//           builder: (context, vm, _) {
-//             if (vm.isLoading) {
-//               return const Center(child: CircularProgressIndicator());
-//             }
-
-//             if (vm.error != null) {
-//               return Center(child: Text("Error: ${vm.error}"));
-//             }
-
-//             if (vm.detail == null || vm.detail!.data == null) {
-//               return const Center(child: Text("No data available"));
-//             }
-
-//             final detail = vm.detail!.data!;
-
-//             return SingleChildScrollView(
-//               padding: const EdgeInsets.all(16),
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   _buildInfoCard(detail),
-//                   const SizedBox(height: 16),
-//                   _buildPenilaianList(detail),
-//                 ],
-//               ),
-//             );
-//           },
-//         ),
-//       ),
-//     );
-//   }
-
-//   /// Card Informasi Utama
-//   Widget _buildInfoCard(MiniCexDetailData detail) {
-//     return Card(
-//       elevation: 2,
-//       margin: EdgeInsets.zero,
-//       child: Padding(
-//         padding: const EdgeInsets.all(16),
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Text(
-//               "Nama Ujian: ${detail.namaUjian ?? '-'}",
-//               style: const TextStyle(fontWeight: FontWeight.bold),
-//             ),
-//             const SizedBox(height: 8),
-//             Text("Mahasiswa: ${detail.namaMahasiswa ?? '-'}"),
-//             Text("Universitas: ${detail.mahasiswaUniv ?? '-'}"),
-//             Text("Divisi: ${detail.namaDivisi ?? '-'}"),
-//             Text("Fokus: ${detail.namaFocus ?? '-'}"),
-//             const SizedBox(height: 8),
-//             Text("Tanggal Diajukan: ${detail.tanggalWaktuDiajukan ?? '-'}"),
-//             Text("Tanggal Disetujui: ${detail.tanggalWaktuDisetujui ?? '-'}"),
-//             Text(
-//               "Estimasi Pelaksanaan: ${detail.estimateTanggalDilakukan ?? '-'}",
-//             ),
-//             Text("Feedback: ${detail.desc ?? '-'}"),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   /// List Penilaian
-//   Widget _buildPenilaianList(MiniCexDetailData detail) {
-//     if (detail.penilaian == null || detail.penilaian!.isEmpty) {
-//       return const Text("Belum ada penilaian.");
-//     }
-
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         const Text(
-//           "Daftar Penilaian",
-//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-//         ),
-//         const SizedBox(height: 8),
-//         ListView.separated(
-//           shrinkWrap: true,
-//           physics: const NeverScrollableScrollPhysics(),
-//           itemCount: detail.penilaian!.length,
-//           separatorBuilder: (_, __) => const Divider(),
-//           itemBuilder: (context, index) {
-//             final item = detail.penilaian![index];
-//             return ListTile(
-//               title: Text(item.itemPenilaian?.nama ?? "-"),
-//               subtitle: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text("Kategori: ${item.itemPenilaian?.kategori ?? '-'}"),
-//                   Text(
-//                     "Nilai: ${item.nilai?.name ?? '-'} "
-//                     "(${item.nilai?.romawiGrader ?? '-'})",
-//                   ),
-//                 ],
-//               ),
-//             );
-//           },
-//         ),
-//       ],
-//     );
-//   }
-// }
-
-///////////////////////
-
+// detail_mini_cek_assessment_screen.dart
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:record/record.dart';
+import 'package:urolog/features/konsulen/mini_cex/model/final_score_minicex_request_mode.dart';
 
-import 'package:urolog/features/konsulen/mini_cex/model/expand_satu/mini_cex_expand_satu_response_model.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
-import 'package:urolog/shared/common_widgets/rating_selector.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
+import '../../model/final_score_minicex_response_model.dart' as finalscore;
+import '../../model/penilaian_mini_cex_request_modek.dart';
+import '../../model/penilaian_minicex_response_model.dart';
+import '../view_model/mini_cex_penilaian_view_model.dart';
+import '../view_model/minicex_detail_konsulen_view_model.dart';
+
 class DetailMiniCekAssessmentScreen extends StatefulWidget {
-  final String ujianId;
-  final UjianData ujian;
-  final String statusCard;
   final String slugID;
+  final String statusCard;
 
   const DetailMiniCekAssessmentScreen({
     super.key,
-    required this.ujianId,
-    required this.ujian,
-    required this.statusCard,
     required this.slugID,
+    required this.statusCard,
   });
 
   @override
@@ -166,36 +34,11 @@ class DetailMiniCekAssessmentScreen extends StatefulWidget {
       _DetailMiniCekAssessmentScreenState();
 }
 
-// ======================================================
-//  DATA / HELPER
-// ======================================================
-final List<Map<String, String>> gradeOptions = [
-  {'value': 'A', 'desc': '85-100: Superior'},
-  {'value': 'A-', 'desc': '80-84: Superior'},
-  {'value': 'B+', 'desc': '75-79: Satisfactory'},
-  {'value': 'B', 'desc': '70-74: Satisfactory'},
-  {'value': 'B-', 'desc': '65-69: Satisfactory'},
-  {'value': 'C+', 'desc': '60-64: Satisfactory'},
-  {'value': 'C', 'desc': '55-59: Not Satisfactory'},
-  {'value': 'D', 'desc': '40-54: Not Satisfactory'},
-  {'value': 'E', 'desc': '<40: Not Satisfactory'},
-];
-
-final List<String> sections = [
-  'History Taking Skills',
-  'Physical Examination Skills',
-  'Clinical Decision Making',
-  'Clinical Judgment',
-  'Counseling Skills',
-  'Organization/Efficiency',
-  'Overall Clinical Competence',
-];
-
+// untuk menyimpan pilihan per panel (pakai id item dari API)
 Map<int, int?> selectedIndexMap = {};
+Map<int, int?> selectedOrderMap =
+    {}; // simpan nilai "order" yang dipilih per panel
 
-// ======================================================
-//  STATE
-// ======================================================
 class _DetailMiniCekAssessmentScreenState
     extends State<DetailMiniCekAssessmentScreen> {
   late List<bool> _expandedPanels;
@@ -205,12 +48,51 @@ class _DetailMiniCekAssessmentScreenState
   bool _isRecording = false;
   String? _audioPath;
 
+  // ===== pilihan rating (dynamic)
+  int? _selectedRatingId;
+
   @override
   void initState() {
     super.initState();
-    _expandedPanels = List.filled(sections.length, false);
+    _expandedPanels = <bool>[];
     _recorder = AudioRecorder();
     _audioPlayer = AudioPlayer();
+
+    Future.microtask(() {
+      // Detail ujian
+      context.read<ApproveMiniCexViewModel>().fetchDetail(widget.slugID);
+
+      // Master penilaian Mini-CEK
+      final req = MiniCexPenilaianRequest(
+        filterData: true,
+        keyName: "kategori",
+        keyOperator: "=",
+        keyValue: "Penilaian Mini-CEK",
+        orderBy: "id",
+        orderType: "asc",
+        showRelatedData: true,
+        excludedRelations: const ["praktikMahasiswa"],
+        additionalRelations: const ["setPenilaian"],
+      );
+      context.read<MiniCexPenilaianViewModel>().fetchPenilaian(req);
+
+      // Master Final Score (Final Evaluation Penilaian Mini CEK)
+      final reqFinalScore = FinalMiniCexRequestModel(
+        filterData: true,
+        keyName: "kategori",
+        keyOperator: "=",
+        keyValue: "Penilaian Final Mini CEK",
+        orderBy: "id",
+        orderType: "asc",
+        showRelatedData: true,
+        excludedRelations: ["praktikMahasiswa"],
+        additionalRelations: ["setPenilaian"],
+      );
+      context.read<MiniCexPenilaianViewModel>().fetchFinalScore(reqFinalScore);
+
+      // Master rating (kepuasan asesor)
+      context.read<ApproveMiniCexViewModel>().loadRating();
+    });
   }
 
   @override
@@ -315,6 +197,121 @@ class _DetailMiniCekAssessmentScreenState
     );
   }
 
+  // ===== Rating dynamic chips (kepuasan asesor)
+  Widget _buildRatingSection(ApproveMiniCexViewModel vm) {
+    final loading = vm.loadingRating;
+    final err = vm.ratingError;
+    final ratingList = vm.rating?.data ?? const [];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const CustomTitleFormText(text: "Accessor Satisfaction with MiniCEX"),
+        const SizedBox(height: 8),
+        if (loading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: LinearProgressIndicator(),
+          )
+        else if (err != null)
+          Text(
+            "Gagal memuat rating: $err",
+            style: const TextStyle(color: Colors.red),
+          )
+        else if (ratingList.isEmpty)
+          const Text("- rating belum tersedia -")
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: List.generate(ratingList.length, (i) {
+              final item = ratingList[i];
+              final int? id = _tryParseInt(item.id);
+              final String label =
+                  (item.name ?? '').isNotEmpty
+                      ? item.name!
+                      : (item.desc ?? 'Rating');
+
+              final bool selected = _selectedRatingId == id;
+
+              return ChoiceChip(
+                label: Text(label),
+                selected: selected,
+                onSelected: (_) {
+                  setState(() {
+                    _selectedRatingId = id;
+                  });
+                },
+                selectedColor: const Color(0xFF1976D2),
+                labelStyle: TextStyle(
+                  color: selected ? Colors.white : const Color(0xFF1976D2),
+                  fontWeight: FontWeight.w600,
+                ),
+                backgroundColor: const Color(0xFFE3F2FD),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: BorderSide(
+                    color:
+                        selected
+                            ? const Color(0xFF1976D2)
+                            : const Color(0xFF90CAF9),
+                  ),
+                ),
+              );
+            }),
+          ),
+      ],
+    );
+  }
+
+  int? _tryParseInt(dynamic v) {
+    if (v == null) return null;
+    if (v is int) return v;
+    return int.tryParse('$v');
+  }
+
+  // ===== Hitung Overall Score: total order terpilih ÷ dataCount
+  double _calculateOverallScore(PenilaianMiniCexResponseModel? response) {
+    if (response == null || (response.dataCount ?? 0) == 0) {
+      return 0;
+    }
+
+    int totalOrder = 0;
+    int count = 0;
+
+    selectedOrderMap.forEach((_, order) {
+      if (order != null) {
+        totalOrder += order;
+        count++;
+      }
+    });
+
+    if (count == 0) return 0;
+
+    // sesuai perintah: dibagi dataCount dari response (bukan jumlah yang dipilih)
+    return totalOrder / (response.dataCount!);
+  }
+
+  String _getRomawiGrade(MiniCexPenilaianViewModel vm, double overallScore) {
+    final finalDetail = vm.finalDetail;
+    if (finalDetail == null || finalDetail.data == null) return "-";
+
+    final data = finalDetail.data!;
+    if (data.isEmpty) return "-";
+
+    final setPenilaian = data.first.setPenilaian ?? [];
+    if (setPenilaian.isEmpty) return "-";
+
+    final int roundedOrder = overallScore.round();
+
+    final match = setPenilaian.firstWhere(
+      (s) => int.tryParse(s.order ?? '') == roundedOrder,
+      orElse: () => finalscore.SetPenilaian(romawiGrader: "-"),
+    );
+
+    return match.romawiGrader ?? "-";
+  }
+
   // ======================================================
   //  DIALOG
   // ======================================================
@@ -371,283 +368,302 @@ class _DetailMiniCekAssessmentScreenState
   // ======================================================
   @override
   Widget build(BuildContext context) {
-    final ujian = widget.ujian;
-    final tanggal =
-        ujian.tanggalWaktuDiajukan != null
-            ? "${ujian.tanggalWaktuDiajukan!.day.toString().padLeft(2, '0')}-"
-                "${ujian.tanggalWaktuDiajukan!.month.toString().padLeft(2, '0')}-"
-                "${ujian.tanggalWaktuDiajukan!.year}"
-            : "N/A";
+    final penilaianVm = context.watch<MiniCexPenilaianViewModel>();
 
-    final waktu =
-        ujian.tanggalWaktuDiajukan != null
-            ? "${ujian.tanggalWaktuDiajukan!.hour.toString().padLeft(2, '0')}:"
-                "${ujian.tanggalWaktuDiajukan!.minute.toString().padLeft(2, '0')}"
-            : "N/A";
+    return Consumer<ApproveMiniCexViewModel>(
+      builder: (context, vm, _) {
+        // Loading dari salah satu VM
+        if (vm.isLoading || penilaianVm.isLoading) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mini CEX'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-      ),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Container(
-            color: Colors.white,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              children: [
-                SizedBox(height: 5.h),
-                CardHeader(
-                  profileImage: Icons.person,
-                  name: ujian.namaUjian ?? "-",
-                  position: ujian.namaKonsulen ?? "-",
-                  semester: "Semester ?",
-                  university: "Universitas Indonesia",
-                  notificationIcon: false,
-                  notificationIconData: Icons.notifications_none,
-                ),
+        // Error dari salah satu VM
+        final err = vm.errorMessage ?? penilaianVm.errorMessage;
+        if (err != null) {
+          return Scaffold(body: Center(child: Text("Error: $err")));
+        }
 
-                // Info Card
-                Card(
-                  color: const Color(0xFFFFF6DA),
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        final data = vm.detail;
+        if (data == null) {
+          return const Scaffold(body: Center(child: Text("No data")));
+        }
+
+        final penilaianList = penilaianVm.detail?.data ?? [];
+
+        // Sinkronkan jumlah panel dengan panjang penilaianList
+        if (_expandedPanels.length != penilaianList.length) {
+          _expandedPanels = List<bool>.filled(penilaianList.length, false);
+        }
+
+        final tanggal = data.tanggalWaktuDilakukan ?? "-";
+        final waktu =
+            data.tanggalWaktuDilakukan != null
+                ? data.tanggalWaktuDilakukan!.substring(11, 16)
+                : "-";
+
+        final overallScore = _calculateOverallScore(penilaianVm.detail);
+        final romawi = _getRomawiGrade(penilaianVm, overallScore);
+
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Mini CEX'),
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            centerTitle: true,
+            elevation: 0,
+            backgroundColor: Colors.white,
+            foregroundColor: Colors.black,
+          ),
+          body: SingleChildScrollView(
+            child: SafeArea(
+              child: Container(
+                color: Colors.white,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  children: [
+                    SizedBox(height: 5.h),
+                    CardHeader(
+                      profileImage: Icons.person,
+                      name: data.namaMahasiswa ?? "-",
+                      position: "PPDS Urologi",
+                      semester: "Semester ?",
+                      university: data.mahasiswaUniv ?? "-",
+                      notificationIcon: false,
+                      notificationIconData: Icons.notifications_none,
+                    ),
+
+                    // Info Card
+                    Card(
+                      color: const Color(0xFFFFF6DA),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildRow("Date", tanggal),
+                            _buildRow("Time", waktu),
+                            _buildRow("Procedure", data.namaFocus ?? "-"),
+                            _buildRow("Entrustment Level", widget.statusCard),
+                            _buildRow("Notes", data.desc ?? "-"),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // =========================
+                    // Expansion Panels (dinamis dari API Penilaian)
+                    // =========================
+                    ExpansionPanelList(
+                      expansionCallback: (i, isExpanded) {
+                        setState(() {
+                          _expandedPanels[i] = !_expandedPanels[i];
+                        });
+                      },
+                      children: List.generate(penilaianList.length, (index) {
+                        final penilaian = penilaianList[index];
+                        final items = penilaian.setPenilaian ?? [];
+
+                        return ExpansionPanel(
+                          isExpanded: _expandedPanels[index],
+                          headerBuilder:
+                              (_, __) => ListTile(
+                                title: Text(
+                                  "${index + 1}. ${penilaian.nama ?? '-'}",
+                                ),
+                                subtitle: Text(penilaian.deskripsi ?? ""),
+                              ),
+                          body: Column(
+                            children:
+                                items.map((item) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedIndexMap[index] = item.id;
+                                        // simpan nilai "order" (string) sebagai int
+                                        selectedOrderMap[index] = int.tryParse(
+                                          item.order ?? '0',
+                                        );
+                                      });
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 36,
+                                          height: 36,
+                                          alignment: Alignment.center,
+                                          margin: const EdgeInsets.all(6),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                selectedIndexMap[index] ==
+                                                        item.id
+                                                    ? const Color(0xFF1976D2)
+                                                    : const Color(0xFFE3F2FD),
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
+                                            border: Border.all(
+                                              color:
+                                                  selectedIndexMap[index] ==
+                                                          item.id
+                                                      ? const Color(0xFF1976D2)
+                                                      : const Color(0xFF90CAF9),
+                                            ),
+                                          ),
+                                          child: Text(
+                                            item.romawiGrader ?? "-",
+                                            style: TextStyle(
+                                              color:
+                                                  selectedIndexMap[index] ==
+                                                          item.id
+                                                      ? Colors.white
+                                                      : const Color(0xFF1976D2),
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Text(item.desc?.name ?? ""),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                          ),
+                        );
+                      }),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Final Evaluation
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Final Evaluation",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Overall Score (otomatis dari total order / dataCount) + Romawi
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        _buildRow("Date", tanggal),
-                        _buildRow("Time", waktu),
-                        _buildRow("Procedure", ujian.namaUjian ?? "-"),
-                        _buildRow("Entrustment Level", widget.statusCard),
-                        _buildRow("Notes", ujian.desc ?? "-"),
+                        const SizedBox(
+                          width: 140,
+                          child: Text("Overall Score"),
+                        ),
+                        Expanded(
+                          child: SizedBox(
+                            height: 40,
+                            child: TextFormField(
+                              readOnly: true,
+                              controller: TextEditingController(text: romawi),
+                              decoration: _blueInputDecoration(),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                ),
 
-                const SizedBox(height: 12),
+                    const SizedBox(height: 16),
 
-                // Expansion Panels
-                ExpansionPanelList(
-                  expansionCallback: (i, isExpanded) {
-                    setState(() {
-                      _expandedPanels[i] = !_expandedPanels[i];
-                    });
-                  },
-                  children: List.generate(sections.length, (index) {
-                    return ExpansionPanel(
-                      isExpanded: _expandedPanels[index],
-                      headerBuilder:
-                          (_, __) => ListTile(
-                            title: Text("${index + 1}. ${sections[index]}"),
+                    // Observation + Feedback
+                    Row(
+                      children: [
+                        const SizedBox(width: 140, child: Text("Observation")),
+                        Expanded(
+                          child: TextFormField(
+                            decoration: _blueInputDecoration(),
                           ),
-                      body: Column(
-                        children:
-                            gradeOptions.map((option) {
-                              final gradeIndex = gradeOptions.indexOf(option);
-                              return GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    selectedIndexMap[index] = gradeIndex;
-                                  });
-                                },
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 36,
-                                      height: 36,
-                                      alignment: Alignment.center,
-                                      margin: const EdgeInsets.all(6),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            selectedIndexMap[index] ==
-                                                    gradeIndex
-                                                ? const Color(0xFF1976D2)
-                                                : const Color(0xFFE3F2FD),
-                                        borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(
-                                          color:
-                                              selectedIndexMap[index] ==
-                                                      gradeIndex
-                                                  ? const Color(0xFF1976D2)
-                                                  : const Color(0xFF90CAF9),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        option['value']!,
-                                        style: TextStyle(
-                                          color:
-                                              selectedIndexMap[index] ==
-                                                      gradeIndex
-                                                  ? Colors.white
-                                                  : const Color(0xFF1976D2),
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(child: Text(option['desc']!)),
-                                  ],
-                                ),
-                              );
-                            }).toList(),
-                      ),
-                    );
-                  }),
-                ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        const SizedBox(width: 140, child: Text("Feedback")),
+                        Expanded(
+                          child: TextFormField(
+                            decoration: _blueInputDecoration(),
+                          ),
+                        ),
+                      ],
+                    ),
 
-                const SizedBox(height: 16),
+                    const SizedBox(height: 16),
 
-                // Final Evaluation
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Final Evaluation",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                const SizedBox(height: 8),
+                    // =========================
+                    // Rating (dynamic dari ApproveMiniCexViewModel.rating)
+                    // =========================
+                    _buildRatingSection(vm),
 
-                // Overall Score
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(width: 140, child: Text("Overall Score")),
-                    Expanded(
-                      child: SizedBox(
-                        height: 40,
-                        child: TextFormField(
-                          decoration: _blueInputDecoration(),
-                          onChanged: (val) {},
+                    const SizedBox(height: 16),
+
+                    // Feedback + Audio
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomFormField(
+                            hintText: "Enter your feedback here",
+                            onChanged: (v) {},
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            _isRecording ? Icons.stop : Icons.mic,
+                            color: Colors.blue,
+                          ),
+                          onPressed:
+                              _isRecording ? _stopRecording : _startRecording,
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.play_arrow,
+                            color: Colors.green,
+                          ),
+                          onPressed: _audioPath != null ? _playAudio : null,
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // Submit Button
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF084287),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(50),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 16),
-
-                // Time Mini CEX
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Time Mini CEX",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                const SizedBox(height: 8),
-
-                // Observation
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(width: 140, child: Text("Observation")),
-                    Expanded(
-                      child: SizedBox(
-                        height: 40,
-                        child: TextFormField(
-                          keyboardType: TextInputType.number,
-                          decoration: _blueInputDecoration(
-                            suffixIcon: const Icon(
-                              Icons.access_time,
-                              color: Color(0xFF1976D2),
-                            ),
-                          ),
-                          onChanged: (val) {},
+                      onPressed: _showConfirmationDialog,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 40,
+                          vertical: 12,
                         ),
+                        child: Text("Approve", style: TextStyle(fontSize: 16)),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-
-                // Feedback
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(width: 140, child: Text("Feedback")),
-                    Expanded(
-                      child: SizedBox(
-                        height: 40,
-                        child: TextFormField(
-                          keyboardType: TextInputType.number,
-                          decoration: _blueInputDecoration(
-                            suffixIcon: const Icon(
-                              Icons.access_time,
-                              color: Color(0xFF1976D2),
-                            ),
-                          ),
-                          onChanged: (val) {},
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 16),
-
-                // Satisfaction
-                CustomTitleFormText(text: "Accessor Satisfaction with MiniCEX"),
-                RatingSelector(onChanged: (val) {}),
-                const SizedBox(height: 16),
-
-                // Feedback + Audio
-                Row(
-                  children: [
-                    Expanded(
-                      child: CustomFormField(
-                        hintText: "Enter your feedback here",
-                        onChanged: (v) {},
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(
-                        _isRecording ? Icons.stop : Icons.mic,
-                        color: Colors.blue,
-                      ),
-                      onPressed:
-                          _isRecording ? _stopRecording : _startRecording,
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.play_arrow, color: Colors.green),
-                      onPressed: _audioPath != null ? _playAudio : null,
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 24),
-
-                // Submit Button
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF084287),
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  onPressed: _showConfirmationDialog,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
-                    child: Text("Approve", style: TextStyle(fontSize: 16)),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
