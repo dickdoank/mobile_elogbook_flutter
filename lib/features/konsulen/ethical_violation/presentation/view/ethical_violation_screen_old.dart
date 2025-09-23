@@ -12,13 +12,13 @@ final _player = AudioPlayer();
 // bool _isRecording = false;
 // String? _filePath;
 
-class EthicalViolationScreen extends StatefulWidget {
-  const EthicalViolationScreen({super.key});
+class EthicalViolationScreenOLD extends StatefulWidget {
+  const EthicalViolationScreenOLD({super.key});
   @override
   _EthicalViolationScreenState createState() => _EthicalViolationScreenState();
 }
 
-class _EthicalViolationScreenState extends State<EthicalViolationScreen>
+class _EthicalViolationScreenState extends State<EthicalViolationScreenOLD>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final TextEditingController _noteController = TextEditingController();

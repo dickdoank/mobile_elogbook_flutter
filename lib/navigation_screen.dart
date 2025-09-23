@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:urolog/app/constants/app_constants.dart';
 import 'package:urolog/app/constants/text_font_style.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/konsulen/ethical_violation/view/ethical_violation_screen.dart';
+import 'package:urolog/features/konsulen/ethical_violation/presentation/view/ethical_violation_screen.dart';
 import 'package:urolog/features/konsulen/home/presentation/view/home_screen_konsulen.dart';
 import 'package:urolog/features/ppds/home/presentation/view/home_screen.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
