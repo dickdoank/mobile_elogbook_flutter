@@ -7,13 +7,14 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:record/record.dart';
+import 'package:urolog/features/konsulen/mini_cex/model/final_score_minicex_request_mode.dart';
 
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/shared/widgets/custom_title_form_text.dart';
 
+import '../../model/final_score_minicex_response_model.dart' as finalscore;
 import '../../model/penilaian_mini_cex_request_modek.dart';
-
 import '../../model/penilaian_minicex_response_model.dart';
 import '../view_model/mini_cex_penilaian_view_model.dart';
 import '../view_model/minicex_detail_konsulen_view_model.dart';
@@ -35,7 +36,8 @@ class DetailMiniCekAssessmentScreen extends StatefulWidget {
 
 // untuk menyimpan pilihan per panel (pakai id item dari API)
 Map<int, int?> selectedIndexMap = {};
-Map<int, int?> selectedOrderMap = {}; // tambahan untuk simpan "order"
+Map<int, int?> selectedOrderMap =
+    {}; // simpan nilai "order" yang dipilih per panel
 
 class _DetailMiniCekAssessmentScreenState
     extends State<DetailMiniCekAssessmentScreen> {
@@ -60,6 +62,7 @@ class _DetailMiniCekAssessmentScreenState
       // Detail ujian
       context.read<ApproveMiniCexViewModel>().fetchDetail(widget.slugID);
 
+      // Master penilaian Mini-CEK
       final req = MiniCexPenilaianRequest(
         filterData: true,
         keyName: "kategori",
@@ -73,6 +76,21 @@ class _DetailMiniCekAssessmentScreenState
       );
       context.read<MiniCexPenilaianViewModel>().fetchPenilaian(req);
 
+      // Master Final Score (Final Evaluation Penilaian Mini CEK)
+      final reqFinalScore = FinalMiniCexRequestModel(
+        filterData: true,
+        keyName: "kategori",
+        keyOperator: "=",
+        keyValue: "Penilaian Final Mini CEK",
+        orderBy: "id",
+        orderType: "asc",
+        showRelatedData: true,
+        excludedRelations: ["praktikMahasiswa"],
+        additionalRelations: ["setPenilaian"],
+      );
+      context.read<MiniCexPenilaianViewModel>().fetchFinalScore(reqFinalScore);
+
+      // Master rating (kepuasan asesor)
       context.read<ApproveMiniCexViewModel>().loadRating();
     });
   }
@@ -179,10 +197,82 @@ class _DetailMiniCekAssessmentScreenState
     );
   }
 
+  // ===== Rating dynamic chips (kepuasan asesor)
+  Widget _buildRatingSection(ApproveMiniCexViewModel vm) {
+    final loading = vm.loadingRating;
+    final err = vm.ratingError;
+    final ratingList = vm.rating?.data ?? const [];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const CustomTitleFormText(text: "Accessor Satisfaction with MiniCEX"),
+        const SizedBox(height: 8),
+        if (loading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: LinearProgressIndicator(),
+          )
+        else if (err != null)
+          Text(
+            "Gagal memuat rating: $err",
+            style: const TextStyle(color: Colors.red),
+          )
+        else if (ratingList.isEmpty)
+          const Text("- rating belum tersedia -")
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: List.generate(ratingList.length, (i) {
+              final item = ratingList[i];
+              final int? id = _tryParseInt(item.id);
+              final String label =
+                  (item.name ?? '').isNotEmpty
+                      ? item.name!
+                      : (item.desc ?? 'Rating');
+
+              final bool selected = _selectedRatingId == id;
+
+              return ChoiceChip(
+                label: Text(label),
+                selected: selected,
+                onSelected: (_) {
+                  setState(() {
+                    _selectedRatingId = id;
+                  });
+                },
+                selectedColor: const Color(0xFF1976D2),
+                labelStyle: TextStyle(
+                  color: selected ? Colors.white : const Color(0xFF1976D2),
+                  fontWeight: FontWeight.w600,
+                ),
+                backgroundColor: const Color(0xFFE3F2FD),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: BorderSide(
+                    color:
+                        selected
+                            ? const Color(0xFF1976D2)
+                            : const Color(0xFF90CAF9),
+                  ),
+                ),
+              );
+            }),
+          ),
+      ],
+    );
+  }
+
+  int? _tryParseInt(dynamic v) {
+    if (v == null) return null;
+    if (v is int) return v;
+    return int.tryParse('$v');
+  }
+
+  // ===== Hitung Overall Score: total order terpilih ÷ dataCount
   double _calculateOverallScore(PenilaianMiniCexResponseModel? response) {
-    if (response == null ||
-        response.dataCount == null ||
-        response.dataCount == 0) {
+    if (response == null || (response.dataCount ?? 0) == 0) {
       return 0;
     }
 
@@ -198,7 +288,28 @@ class _DetailMiniCekAssessmentScreenState
 
     if (count == 0) return 0;
 
-    return totalOrder / response.dataCount!;
+    // sesuai perintah: dibagi dataCount dari response (bukan jumlah yang dipilih)
+    return totalOrder / (response.dataCount!);
+  }
+
+  String _getRomawiGrade(MiniCexPenilaianViewModel vm, double overallScore) {
+    final finalDetail = vm.finalDetail;
+    if (finalDetail == null || finalDetail.data == null) return "-";
+
+    final data = finalDetail.data!;
+    if (data.isEmpty) return "-";
+
+    final setPenilaian = data.first.setPenilaian ?? [];
+    if (setPenilaian.isEmpty) return "-";
+
+    final int roundedOrder = overallScore.round();
+
+    final match = setPenilaian.firstWhere(
+      (s) => int.tryParse(s.order ?? '') == roundedOrder,
+      orElse: () => finalscore.SetPenilaian(romawiGrader: "-"),
+    );
+
+    return match.romawiGrader ?? "-";
   }
 
   // ======================================================
@@ -293,6 +404,7 @@ class _DetailMiniCekAssessmentScreenState
                 : "-";
 
         final overallScore = _calculateOverallScore(penilaianVm.detail);
+        final romawi = _getRomawiGrade(penilaianVm, overallScore);
 
         return Scaffold(
           appBar: AppBar(
@@ -348,7 +460,9 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 12),
 
-                    // Expansion Panels
+                    // =========================
+                    // Expansion Panels (dinamis dari API Penilaian)
+                    // =========================
                     ExpansionPanelList(
                       expansionCallback: (i, isExpanded) {
                         setState(() {
@@ -375,6 +489,7 @@ class _DetailMiniCekAssessmentScreenState
                                     onTap: () {
                                       setState(() {
                                         selectedIndexMap[index] = item.id;
+                                        // simpan nilai "order" (string) sebagai int
                                         selectedOrderMap[index] = int.tryParse(
                                           item.order ?? '0',
                                         );
@@ -440,7 +555,7 @@ class _DetailMiniCekAssessmentScreenState
                     ),
                     const SizedBox(height: 8),
 
-                    // Overall Score
+                    // Overall Score (otomatis dari total order / dataCount) + Romawi
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -453,9 +568,7 @@ class _DetailMiniCekAssessmentScreenState
                             height: 40,
                             child: TextFormField(
                               readOnly: true,
-                              controller: TextEditingController(
-                                text: overallScore.toStringAsFixed(2),
-                              ),
+                              controller: TextEditingController(text: romawi),
                               decoration: _blueInputDecoration(),
                             ),
                           ),
@@ -484,6 +597,42 @@ class _DetailMiniCekAssessmentScreenState
                           child: TextFormField(
                             decoration: _blueInputDecoration(),
                           ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // =========================
+                    // Rating (dynamic dari ApproveMiniCexViewModel.rating)
+                    // =========================
+                    _buildRatingSection(vm),
+
+                    const SizedBox(height: 16),
+
+                    // Feedback + Audio
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomFormField(
+                            hintText: "Enter your feedback here",
+                            onChanged: (v) {},
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            _isRecording ? Icons.stop : Icons.mic,
+                            color: Colors.blue,
+                          ),
+                          onPressed:
+                              _isRecording ? _stopRecording : _startRecording,
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.play_arrow,
+                            color: Colors.green,
+                          ),
+                          onPressed: _audioPath != null ? _playAudio : null,
                         ),
                       ],
                     ),
