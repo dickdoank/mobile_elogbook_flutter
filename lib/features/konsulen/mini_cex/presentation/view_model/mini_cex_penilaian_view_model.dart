@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:rxdart/subjects.dart';
-import 'package:urolog/features/konsulen/mini_cex/model/minicex_konsulen_request_model.dart';
-import 'package:urolog/features/konsulen/mini_cex/model/minicex_konsulen_response_model.dart';
 
 import '../../data/repositories/final_mini_cex_rx.dart';
 import '../../data/repositories/mini_cex_penilaian_rx.dart';

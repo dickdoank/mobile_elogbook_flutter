@@ -73,6 +73,9 @@ var providers = [
   ChangeNotifierProvider<ModelViewResidentRepositoryKonsulen>(
     create: (_) => ModelViewResidentRepositoryKonsulen(),
   ),
+  ChangeNotifierProvider<MiniCexPenilaianViewModel>(
+    create: (_) => MiniCexPenilaianViewModel(),
+  ),
   ChangeNotifierProvider<ApproveMiniCexViewModel>(
     create: (_) => ApproveMiniCexViewModel(),
   ),
