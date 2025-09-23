@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+
 import 'package:urolog/app/localization/app_localization.dart';
 import 'package:urolog/features/konsulen/home/presentation/widgets/card_list_view.dart';
 import 'package:urolog/features/ppds/home/presentation/view_model/home_screen_view_model.dart';
@@ -14,6 +15,8 @@ import 'package:urolog/shared/component/spacer_custom.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/shared/widgets/logo_row.dart';
+
+import '../../../../auth/presentation/profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -59,9 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _HomeScreenBody extends StatelessWidget {
+class _HomeScreenBody extends StatefulWidget {
   const _HomeScreenBody();
 
+  @override
+  State<_HomeScreenBody> createState() => _HomeScreenBodyState();
+}
+
+class _HomeScreenBodyState extends State<_HomeScreenBody> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<HomeScreenViewModel>();
@@ -85,8 +93,15 @@ class _HomeScreenBody extends StatelessWidget {
                   position: vm.majorName,
                   semester: vm.semester,
                   university: vm.university,
-                  onNotificationTap: () {
-                    nav.toNotification();
+                  onNotificationTap: nav.toNotification,
+                  onProfileTap: () async {
+                    final changed = await Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                    );
+                    if (changed == true && mounted) {
+                      setState(() {});
+                    }
                   },
                 ),
 
