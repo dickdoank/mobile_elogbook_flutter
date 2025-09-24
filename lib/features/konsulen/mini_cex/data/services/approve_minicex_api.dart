@@ -28,9 +28,8 @@ final class MiniCexApproveApi {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return ApproveMinicexResponseModel.fromJson(
-          response.data as Map<String, dynamic>,
-        );
+        final data = ApproveMinicexResponseModel.fromJson(response.data);
+        return data;
       } else {
         throw DataSource.DEFAULT.getFailure();
       }
