@@ -64,6 +64,7 @@ final class Endpoints {
   static String cardKonsulenDetail() => 'konsulen-dashboard/card-detail';
   static String detailEpaProcedureLogKonsulen() =>
       'list-mahasiswa-praktik-for-konsulen';
+  static String approveMinicex() => 'ujian/tambah-penilaian';
 
   static String researchKonsulenComplete() => "research/konsulen-complete";
   static String researchKonsulenActive() => "research/konsulen-active";
