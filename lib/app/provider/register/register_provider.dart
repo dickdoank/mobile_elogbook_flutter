@@ -4,7 +4,6 @@ import 'package:urolog/features/auth/presentation/forgot_password/view_model/for
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
 import 'package:urolog/features/konsulen/mini_cex/presentation/view_model/minicex_detail_konsulen_view_model.dart';
-
 import 'package:urolog/features/konsulen/repository/presentation/view_model/model_view_resident_repository_konsulen.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
@@ -15,7 +14,6 @@ import 'package:urolog/features/ppds/repository/presentation/view_model/repsitor
 import 'package:urolog/features/ppds/repository/presentation/view_model/repository_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_detail_view_model.dart';
 import 'package:urolog/features/ppds/research/presentation/view_model/research_view_model.dart';
-
 import '../../../features/konsulen/dashboard_detail_card_konsulen/presentation/detail_view_model/dashboard_detail_view_model_konsulen.dart';
 import '../../../features/konsulen/home/presentation/view_model/home_screen_konsulen_view_model.dart';
 import '../../../features/konsulen/mini_cex/presentation/view_model/mini_cex_penilaian_view_model.dart';
@@ -69,7 +67,6 @@ var providers = [
   ChangeNotifierProvider<DashboardDetailCardViewModelKonsulen>(
     create: ((context) => DashboardDetailCardViewModelKonsulen()),
   ),
-
   ChangeNotifierProvider<ModelViewResidentRepositoryKonsulen>(
     create: (_) => ModelViewResidentRepositoryKonsulen(),
   ),
