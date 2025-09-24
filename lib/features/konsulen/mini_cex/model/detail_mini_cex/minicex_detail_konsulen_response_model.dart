@@ -45,6 +45,7 @@ class MiniCexDetailData {
   final String? tanggalWaktuSelesai;
   final String? desc;
   final String? slug;
+  final String? statusId;
   final List<Penilaian> penilaian;
   final String? namaMahasiswa;
   final String? mahasiswaUniv;
@@ -61,6 +62,7 @@ class MiniCexDetailData {
     this.tanggalWaktuSelesai,
     this.desc,
     this.slug,
+    this.statusId,
     required this.penilaian,
     this.namaMahasiswa,
     this.mahasiswaUniv,
@@ -74,6 +76,7 @@ class MiniCexDetailData {
       namaUjian: json["nama_ujian"],
       tanggalWaktuDiajukan: json["tanggal_waktu_diajukan"],
       estimateTanggalDilakukan: json["estimate_tanggal_waktu_dilakukan"],
+      statusId: json["status_id"],
       tanggalWaktuDisetujui: json["tanggal_waktu_disetujui"],
       tanggalWaktuDilakukan: json["tanggal_waktu_dilakukan"],
       tanggalWaktuSelesai: json["tanggal_waktu_selesai"],
@@ -99,6 +102,7 @@ class MiniCexDetailData {
       tanggalWaktuDisetujui: '',
       tanggalWaktuDilakukan: '',
       tanggalWaktuSelesai: '',
+      statusId: '',
       desc: '',
       slug: '',
       penilaian: [],
