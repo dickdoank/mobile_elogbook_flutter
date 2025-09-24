@@ -382,10 +382,10 @@ class _DetailMiniCekAssessmentScreenState
       context: context,
       barrierDismissible: false,
       builder:
-          (_) => AlertDialog(
+          (_) => const AlertDialog(
             content: Column(
               mainAxisSize: MainAxisSize.min,
-              children: const [
+              children: [
                 Icon(Icons.check_circle, color: Colors.green, size: 64),
                 SizedBox(height: 12),
                 Text(
@@ -399,6 +399,72 @@ class _DetailMiniCekAssessmentScreenState
     Future.delayed(const Duration(seconds: 2), () {
       Navigator.of(context).popUntil((route) => route.isFirst);
     });
+  }
+
+  void _showRejectDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder:
+          (_) => const AlertDialog(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.cancel, color: Colors.red, size: 64),
+                SizedBox(height: 12),
+                Text(
+                  "Submission Rejected!",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+    );
+    Future.delayed(const Duration(seconds: 2), () {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    });
+  }
+
+  // Tombol aksi tergantung statusId
+  Widget _buildActionButton({
+    required String? statusId,
+    required VoidCallback onApprove,
+    required VoidCallback onReject,
+  }) {
+    // 19 = Approve, 20 = no button, 21 = Reject
+    if (statusId == 19) {
+      return ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF084287),
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
+          ),
+        ),
+        onPressed: onApprove,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+          child: Text("Approve", style: TextStyle(fontSize: 16)),
+        ),
+      );
+    } else if (statusId == 21) {
+      return ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.red,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
+          ),
+        ),
+        onPressed: onReject,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+          child: Text("Reject", style: TextStyle(fontSize: 16)),
+        ),
+      );
+    }
+    // statusId == 20 atau lainnya → tidak tampilkan tombol
+    return const SizedBox.shrink();
   }
 
   // ======================================================
@@ -443,6 +509,9 @@ class _DetailMiniCekAssessmentScreenState
 
         final overallScore = _calculateOverallScore(penilaianVm.detail);
         final romawi = _getRomawiGrade(penilaianVm, overallScore);
+
+        // Ambil status id dari detail (ganti sesuai field di model detail kamu jika berbeda)
+        final String? statusId = vm.detail?.statusId;
 
         return Scaffold(
           appBar: AppBar(
@@ -686,20 +755,14 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 24),
 
-                    // Submit Button
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF084287),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                      ),
-                      onPressed: () {
+                    // ======= Action button tergantung statusId (19=Approve, 20=none, 21=Reject)
+                    _buildActionButton(
+                      statusId: statusId,
+                      onApprove: () {
                         _showConfirmationDialog(() async {
                           // --- Kumpulkan payload approve ---
 
-                          // 1) ujian_id → kirim sebagai String (fix error int -> String)
+                          // 1) ujian_id → kirim sebagai String
                           final ujianIdFromDetail = vm.detail?.id;
                           final String ujianIdStr =
                               (ujianIdFromDetail != null)
@@ -722,9 +785,7 @@ class _DetailMiniCekAssessmentScreenState
                             }
                           }
 
-                          // 3) final_evaluation[]: (FinalEvaluationItem) dari Final Score response + order overall
-                          //    penilaian_id → finalDetail.data[0].id
-                          //    nilai_id      → item set_penilaian yg order == rounded(overall) → id
+                          // 3) final_evaluation[]: dari Final Score response + order overall
                           final int? finalPenilaianId =
                               penilaianVm.finalDetail?.data?.isNotEmpty == true
                                   ? penilaianVm.finalDetail!.data!.first.id
@@ -761,12 +822,11 @@ class _DetailMiniCekAssessmentScreenState
                                   ? null
                                   : _feedbackCtrl.text.trim();
 
-                          // Bangun request model (perhatikan tipe2 String yg diperlukan)
+                          // Bangun request model
                           final req = ApproveMinicexRequestModel(
-                            ujianId: ujianIdStr, // String (fix error)
-                            penilaian: penilaianPairs, // List<PenilaianItem>
-                            finalEvaluation:
-                                finalPairs, // List<FinalEvaluationItem> (fix error)
+                            ujianId: ujianIdStr,
+                            penilaian: penilaianPairs,
+                            finalEvaluation: finalPairs,
                             observationDuration: obsDur.toString(),
                             feedbackDuration: fbDur.toString(),
                             satisfyingExam: satisfying.toString(),
@@ -780,17 +840,14 @@ class _DetailMiniCekAssessmentScreenState
                               .read<MiniCexPenilaianViewModel>()
                               .approve(req);
 
-                          // Tampilkan sukses (atau cek result dari viewmodel dulu)
+                          // Tampilkan sukses
                           _showSuccessDialog();
                         });
                       },
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 40,
-                          vertical: 12,
-                        ),
-                        child: Text("Approve", style: TextStyle(fontSize: 16)),
-                      ),
+                      onReject: () {
+                        // TODO: panggil API reject jika sudah tersedia
+                        _showRejectDialog();
+                      },
                     ),
                   ],
                 ),
