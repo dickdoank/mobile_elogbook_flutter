@@ -76,4 +76,6 @@ final class Endpoints {
   static String penilaianMiniCexKonsulen() => 'penilaian';
   static String miniCexKonsulenExpandSatu() => 'ujian/show';
   static String residentKonsulenEthical() => 'mahasiswa';
+  static String EthicaHistori() => 'penilaian-etika';
+  static String ViolationKonsulenPenilaianEtika() => 'penilaian-etika/create';
 }
