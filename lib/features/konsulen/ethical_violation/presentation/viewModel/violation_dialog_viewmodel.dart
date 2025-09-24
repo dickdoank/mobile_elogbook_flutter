@@ -1,42 +1,58 @@
-import 'package:flutter/material.dart';
-import 'package:rxdart/rxdart.dart';
+// lib/features/konsulen/ethical_violation/presentation/viewmodel/violation_viewmodel.dart
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart';
 import 'package:urolog/features/konsulen/ethical_violation/data/repositories/violation_rx.dart';
 import 'package:urolog/features/konsulen/ethical_violation/model/violation_request_model.dart';
-import 'package:urolog/features/konsulen/ethical_violation/model/violation_response_model.dart';
 
-class ViolationDialogViewModel extends ChangeNotifier {
-  final ViolationRx rx = ViolationRx(
-    empty: ViolationResponseModel(),
-    dataFetcher: BehaviorSubject<ViolationResponseModel>(),
-  );
+class ViolationViewModel extends ChangeNotifier {
+  final ViolationRx _rx = ViolationRx();
 
   bool isLoading = false;
+  String? errorMessage;
+  bool isSuccess = false;
 
-  Future<ViolationResponseModel?> submitViolation({
+  ViolationViewModel() {
+    _rx.loadingStream.listen((loading) {
+      isLoading = loading;
+      notifyListeners();
+    });
+
+    _rx.responseStream.listen((response) {
+      if (response != null) {
+        isSuccess = response.success;
+        notifyListeners();
+      }
+    });
+
+    _rx.errorStream.listen((error) {
+      if (error != null) {
+        errorMessage = error;
+        notifyListeners();
+      }
+    });
+  }
+
+  Future<void> submit({
     required String mahasiswaId,
-    required DateTime recorderDate,
+    required File feedbackFile,
     required String notes,
-    required String audioPath,
+    required DateTime recorderDate,
   }) async {
-    try {
-      isLoading = true;
-      notifyListeners();
+    final dateNow = DateFormat("yyyy-MM-dd").format(recorderDate);
+    final request = ViolationRequestModel(
+      mahasiswaId: mahasiswaId,
+      recordDate: dateNow,
+      notes: notes,
+      feedbackFile: feedbackFile,
+    );
 
-      final request = ViolationRequestModel(
-        mahasiswaId: mahasiswaId,
-        recorderDate: recorderDate,
-        notes: notes,
-        audioPath: audioPath,
-      );
+    await _rx.submitViolation(request);
+  }
 
-      final result = await rx.call(request: request);
-      return result;
-    } catch (e) {
-      debugPrint("❌ Violation submit error: $e");
-      return null;
-    } finally {
-      isLoading = false;
-      notifyListeners();
-    }
+  @override
+  void dispose() {
+    _rx.dispose();
+    super.dispose();
   }
 }

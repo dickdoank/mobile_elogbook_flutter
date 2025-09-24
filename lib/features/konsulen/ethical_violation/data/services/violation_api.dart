@@ -1,41 +1,41 @@
+// lib/features/konsulen/ethical_violation/data/services/violation_api.dart
 import 'package:dio/dio.dart';
-import 'package:urolog/features/konsulen/ethical_violation/model/violation_request_model.dart';
-import 'package:urolog/features/konsulen/ethical_violation/model/violation_response_model.dart';
-import 'package:urolog/shared/networks/endpoints.dart';
+import 'package:flutter/material.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
+import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';
+
+import '../../model/violation_request_model.dart';
+import '../../model/violation_response_model.dart';
 
 final class ViolationApi {
   ViolationApi._internal();
   static final ViolationApi _singleton = ViolationApi._internal();
   static ViolationApi get instance => _singleton;
 
-  Future<ViolationResponseModel> call(ViolationRequestModel request) async {
+  Future<ViolationResponseModel> call(ViolationRequestModel requestData) async {
     try {
-      final file = await MultipartFile.fromFile(
-        request.audioPath,
-        filename: request.audioPath.split('/').last,
-      );
+      final formData = await requestData.toFormData();
 
-      final formData = FormData.fromMap({
-        "mahasiswa_id": request.mahasiswaId,
-        "recorder_date": request.recorderDate.toIso8601String(),
-        "notes": request.notes,
-        "feedback_file": file,
-      });
+      // 🔥 Log semua field dan file di FormData
+      debugPrint("===== DEBUG REQUEST FORM DATA =====");
+      for (final field in formData.fields) {
+        debugPrint("${field.key} : ${field.value}");
+      }
+      for (final file in formData.files) {
+        debugPrint("File ${file.key} : ${file.value.filename}");
+      }
+      debugPrint("===================================");
 
-      print("===== FORM DATA =====");
-      print(formData.fields);
-      print(formData.files);
-      print("===== END FORM DATA =====");
-
-      final response = await postHttp(
+      final Response response = await postHttp(
         Endpoints.ViolationKonsulenPenilaianEtika(),
         formData,
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return ViolationResponseModel.fromJson(response.data);
+        return ViolationResponseModel.fromJson(
+          response.data as Map<String, dynamic>,
+        );
       } else {
         throw DataSource.DEFAULT.getFailure();
       }

@@ -1,23 +1,29 @@
+// lib/features/konsulen/ethical_violation/model/violation_request_model.dart
+import 'dart:io';
+import 'package:dio/dio.dart';
+
 class ViolationRequestModel {
   final String mahasiswaId;
-  final DateTime recorderDate;
+  final String recordDate; // format yyyy-MM-dd
   final String notes;
-  final String audioPath;
+  final File feedbackFile;
 
   ViolationRequestModel({
     required this.mahasiswaId,
-    required this.recorderDate,
+    required this.recordDate,
     required this.notes,
-    required this.audioPath,
+    required this.feedbackFile,
   });
 
-  Map<String, dynamic> toMap() {
-    return {
+  Future<FormData> toFormData() async {
+    return FormData.fromMap({
       "mahasiswa_id": mahasiswaId,
-      "recorder_date": recorderDate.toIso8601String(),
+      "record_date": recordDate,
       "notes": notes,
-      "feedback_file":
-          audioPath, // Hanya path, nanti MultipartFile dibuat di API
-    };
+      "feedback": await MultipartFile.fromFile(
+        feedbackFile.path,
+        filename: feedbackFile.uri.pathSegments.last,
+      ),
+    });
   }
 }

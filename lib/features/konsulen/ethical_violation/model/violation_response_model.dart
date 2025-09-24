@@ -1,17 +1,14 @@
+// lib/features/konsulen/ethical_violation/model/violation_response_model.dart
 class ViolationResponseModel {
-  final int? status;
-  final String? statusMessage;
+  final bool success;
+  final String message;
 
-  ViolationResponseModel({this.status, this.statusMessage});
+  ViolationResponseModel({required this.success, required this.message});
 
   factory ViolationResponseModel.fromJson(Map<String, dynamic> json) {
     return ViolationResponseModel(
-      status: json['status'],
-      statusMessage: json['statusMessage'],
+      success: json["success"] ?? false,
+      message: json["message"] ?? "",
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {"status": status, "statusMessage": statusMessage};
   }
 }
