@@ -21,7 +21,7 @@ class EthicalViolationViewModel extends ChangeNotifier {
       final request = EthicalViolationRequestModel(
         keyValue: konsulenId.toString(),
         usePaginator: true,
-        getDataLengthPagitor: 3,
+        getDataLengthPagitor: 100,
       );
 
       final result = await _api.call(request);
