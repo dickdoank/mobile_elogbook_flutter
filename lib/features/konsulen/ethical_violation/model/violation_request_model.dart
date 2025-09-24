@@ -1,10 +1,11 @@
-// lib/features/konsulen/ethical_violation/model/violation_request_model.dart
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:http_parser/http_parser.dart' show MediaType;
+import 'package:path/path.dart' as p;
 
 class ViolationRequestModel {
   final String mahasiswaId;
-  final String recordDate; // format yyyy-MM-dd
+  final String recordDate;
   final String notes;
   final File feedbackFile;
 
@@ -16,6 +17,15 @@ class ViolationRequestModel {
   });
 
   Future<FormData> toFormData() async {
+    // Tentukan MIME type dari ekstensi file
+    final ext = p.extension(feedbackFile.path).toLowerCase();
+    final mediaType =
+        ext == '.wav'
+            ? MediaType('audio', 'wav')
+            : ext == '.mp3'
+            ? MediaType('audio', 'mpeg')
+            : MediaType('application', 'octet-stream');
+
     return FormData.fromMap({
       "mahasiswa_id": mahasiswaId,
       "record_date": recordDate,
@@ -23,6 +33,7 @@ class ViolationRequestModel {
       "feedback": await MultipartFile.fromFile(
         feedbackFile.path,
         filename: feedbackFile.uri.pathSegments.last,
+        contentType: mediaType, // pastikan MIME benar
       ),
     });
   }

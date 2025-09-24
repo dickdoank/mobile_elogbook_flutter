@@ -17,15 +17,8 @@ final class ViolationApi {
     try {
       final formData = await requestData.toFormData();
 
-      // 🔥 Log semua field dan file di FormData
       debugPrint("===== DEBUG REQUEST FORM DATA =====");
-      for (final field in formData.fields) {
-        debugPrint("${field.key} : ${field.value}");
-      }
-      for (final file in formData.files) {
-        debugPrint("File ${file.key} : ${file.value.filename}");
-      }
-      debugPrint("===================================");
+      print(formData);
 
       final Response response = await postHttp(
         Endpoints.ViolationKonsulenPenilaianEtika(),
@@ -33,9 +26,9 @@ final class ViolationApi {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return ViolationResponseModel.fromJson(
-          response.data as Map<String, dynamic>,
-        );
+        final data = ViolationResponseModel.fromJson(response.data);
+        print(data);
+        return data;
       } else {
         throw DataSource.DEFAULT.getFailure();
       }

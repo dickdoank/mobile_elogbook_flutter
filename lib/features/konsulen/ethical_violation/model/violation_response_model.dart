@@ -1,4 +1,3 @@
-// lib/features/konsulen/ethical_violation/model/violation_response_model.dart
 class ViolationResponseModel {
   final bool success;
   final String message;
