@@ -7,7 +7,10 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:record/record.dart';
+
 import 'package:urolog/features/konsulen/mini_cex/model/final_score_minicex_request_mode.dart';
+import 'package:urolog/features/konsulen/mini_cex/model/approve_minicex_request_model.dart';
+import 'package:urolog/features/konsulen/mini_cex/model/approve_minicex_response_model.dart';
 
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
@@ -50,6 +53,17 @@ class _DetailMiniCekAssessmentScreenState
 
   // ===== pilihan rating (dynamic)
   int? _selectedRatingId;
+
+  // ===== input teks feedback (untuk kasus feedback sebagai text)
+  final TextEditingController _feedbackCtrl = TextEditingController();
+
+  // (opsional) durasi
+  final TextEditingController _obsDurationCtrl = TextEditingController(
+    text: "0",
+  );
+  final TextEditingController _fbDurationCtrl = TextEditingController(
+    text: "0",
+  );
 
   @override
   void initState() {
@@ -99,6 +113,9 @@ class _DetailMiniCekAssessmentScreenState
   void dispose() {
     _audioPlayer.dispose();
     _recorder.dispose();
+    _feedbackCtrl.dispose();
+    _obsDurationCtrl.dispose();
+    _fbDurationCtrl.dispose();
     super.dispose();
   }
 
@@ -292,6 +309,7 @@ class _DetailMiniCekAssessmentScreenState
     return totalOrder / (response.dataCount!);
   }
 
+  // Cari romawi final berdasarkan order hasil overall
   String _getRomawiGrade(MiniCexPenilaianViewModel vm, double overallScore) {
     final finalDetail = vm.finalDetail;
     if (finalDetail == null || finalDetail.data == null) return "-";
@@ -312,10 +330,30 @@ class _DetailMiniCekAssessmentScreenState
     return match.romawiGrader ?? "-";
   }
 
+  // Ambil nilai_id final evaluation (id dari item Final Score) berdasarkan order
+  int? _getFinalNilaiIdByOrder(
+    MiniCexPenilaianViewModel vm,
+    double overallScore,
+  ) {
+    final detail = vm.finalDetail;
+    if (detail == null || detail.data == null || detail.data!.isEmpty)
+      return null;
+
+    final list = detail.data!.first.setPenilaian ?? [];
+    if (list.isEmpty) return null;
+
+    final int target = overallScore.round();
+    final item = list.firstWhere(
+      (e) => int.tryParse(e.order ?? '') == target,
+      orElse: () => finalscore.SetPenilaian(),
+    );
+    return item.id;
+  }
+
   // ======================================================
   //  DIALOG
   // ======================================================
-  void _showConfirmationDialog() {
+  void _showConfirmationDialog(VoidCallback onConfirm) {
     showDialog(
       context: context,
       builder:
@@ -330,9 +368,9 @@ class _DetailMiniCekAssessmentScreenState
               ElevatedButton(
                 onPressed: () {
                   Navigator.pop(context);
-                  _showSuccessDialog();
+                  onConfirm();
                 },
-                child: const Text("Completed"),
+                child: const Text("Submit"),
               ),
             ],
           ),
@@ -578,12 +616,14 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 16),
 
-                    // Observation + Feedback
+                    // Durasi (opsional)
                     Row(
                       children: [
                         const SizedBox(width: 140, child: Text("Observation")),
                         Expanded(
                           child: TextFormField(
+                            controller: _obsDurationCtrl,
+                            keyboardType: TextInputType.number,
                             decoration: _blueInputDecoration(),
                           ),
                         ),
@@ -592,16 +632,21 @@ class _DetailMiniCekAssessmentScreenState
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        const SizedBox(width: 140, child: Text("Feedback")),
+                        const SizedBox(
+                          width: 140,
+                          child: Text("Feedback dur."),
+                        ),
                         Expanded(
                           child: TextFormField(
+                            controller: _fbDurationCtrl,
+                            keyboardType: TextInputType.number,
                             decoration: _blueInputDecoration(),
                           ),
                         ),
                       ],
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
 
                     // =========================
                     // Rating (dynamic dari ApproveMiniCexViewModel.rating)
@@ -614,9 +659,11 @@ class _DetailMiniCekAssessmentScreenState
                     Row(
                       children: [
                         Expanded(
-                          child: CustomFormField(
-                            hintText: "Enter your feedback here",
-                            onChanged: (v) {},
+                          child: TextFormField(
+                            controller: _feedbackCtrl,
+                            decoration: _blueInputDecoration().copyWith(
+                              hintText: "Enter your feedback here",
+                            ),
                           ),
                         ),
                         IconButton(
@@ -648,7 +695,95 @@ class _DetailMiniCekAssessmentScreenState
                           borderRadius: BorderRadius.circular(50),
                         ),
                       ),
-                      onPressed: _showConfirmationDialog,
+                      onPressed: () {
+                        _showConfirmationDialog(() async {
+                          // --- Kumpulkan payload approve ---
+
+                          // 1) ujian_id → kirim sebagai String (fix error int -> String)
+                          final ujianIdFromDetail = vm.detail?.id;
+                          final String ujianIdStr =
+                              (ujianIdFromDetail != null)
+                                  ? '$ujianIdFromDetail'
+                                  : widget.slugID;
+
+                          // 2) penilaian[] dari panel user memilih (PenilaianItem)
+                          final penilaianPairs = <PenilaianItem>[];
+                          final list = penilaianVm.detail?.data ?? [];
+                          for (var i = 0; i < list.length; i++) {
+                            final p = list[i];
+                            final nilaiId = selectedIndexMap[i];
+                            if (p.id != null && nilaiId != null) {
+                              penilaianPairs.add(
+                                PenilaianItem(
+                                  penilaianId: p.id!.toString(), // String
+                                  nilaiId: nilaiId.toString(), // String
+                                ),
+                              );
+                            }
+                          }
+
+                          // 3) final_evaluation[]: (FinalEvaluationItem) dari Final Score response + order overall
+                          //    penilaian_id → finalDetail.data[0].id
+                          //    nilai_id      → item set_penilaian yg order == rounded(overall) → id
+                          final int? finalPenilaianId =
+                              penilaianVm.finalDetail?.data?.isNotEmpty == true
+                                  ? penilaianVm.finalDetail!.data!.first.id
+                                  : null;
+
+                          final int? finalNilaiId = _getFinalNilaiIdByOrder(
+                            penilaianVm,
+                            overallScore,
+                          );
+
+                          final finalPairs = <FinalEvaluationItem>[];
+                          if (finalPenilaianId != null &&
+                              finalNilaiId != null) {
+                            finalPairs.add(
+                              FinalEvaluationItem(
+                                penilaianId:
+                                    finalPenilaianId.toString(), // String
+                                nilaiId: finalNilaiId.toString(), // String
+                              ),
+                            );
+                          }
+
+                          // 4) durasi & rating kepuasan
+                          final obsDur =
+                              int.tryParse(_obsDurationCtrl.text) ?? 0;
+                          final fbDur = int.tryParse(_fbDurationCtrl.text) ?? 0;
+                          final satisfying = _selectedRatingId ?? 0;
+
+                          // 5) feedback: text atau file audio (prioritas file bila ada)
+                          File? feedbackFile =
+                              _audioPath != null ? File(_audioPath!) : null;
+                          final feedbackText =
+                              _feedbackCtrl.text.trim().isEmpty
+                                  ? null
+                                  : _feedbackCtrl.text.trim();
+
+                          // Bangun request model (perhatikan tipe2 String yg diperlukan)
+                          final req = ApproveMinicexRequestModel(
+                            ujianId: ujianIdStr, // String (fix error)
+                            penilaian: penilaianPairs, // List<PenilaianItem>
+                            finalEvaluation:
+                                finalPairs, // List<FinalEvaluationItem> (fix error)
+                            observationDuration: obsDur.toString(),
+                            feedbackDuration: fbDur.toString(),
+                            satisfyingExam: satisfying.toString(),
+                            feedbackText:
+                                feedbackFile == null ? feedbackText : null,
+                            feedbackFile: feedbackFile,
+                          );
+
+                          // Panggil approve
+                          await context
+                              .read<MiniCexPenilaianViewModel>()
+                              .approve(req);
+
+                          // Tampilkan sukses (atau cek result dari viewmodel dulu)
+                          _showSuccessDialog();
+                        });
+                      },
                       child: const Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: 40,
