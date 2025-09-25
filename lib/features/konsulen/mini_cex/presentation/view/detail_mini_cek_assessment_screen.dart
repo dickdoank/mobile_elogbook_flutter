@@ -22,6 +22,10 @@ import '../../model/penilaian_minicex_response_model.dart';
 import '../view_model/mini_cex_penilaian_view_model.dart';
 import '../view_model/minicex_detail_konsulen_view_model.dart';
 
+// simpan pilihan per panel
+Map<int, int?> selectedIndexMap = {};
+Map<int, int?> selectedOrderMap = {}; // simpan nilai "order"
+
 class DetailMiniCekAssessmentScreen extends StatefulWidget {
   final String slugID;
   final String statusCard;
@@ -37,11 +41,6 @@ class DetailMiniCekAssessmentScreen extends StatefulWidget {
       _DetailMiniCekAssessmentScreenState();
 }
 
-// untuk menyimpan pilihan per panel (pakai id item dari API)
-Map<int, int?> selectedIndexMap = {};
-Map<int, int?> selectedOrderMap =
-    {}; // simpan nilai "order" yang dipilih per panel
-
 class _DetailMiniCekAssessmentScreenState
     extends State<DetailMiniCekAssessmentScreen> {
   late List<bool> _expandedPanels;
@@ -51,13 +50,13 @@ class _DetailMiniCekAssessmentScreenState
   bool _isRecording = false;
   String? _audioPath;
 
-  // ===== pilihan rating (dynamic)
+  // rating dinamis
   int? _selectedRatingId;
 
-  // ===== input teks feedback (untuk kasus feedback sebagai text)
+  // feedback text (kalau tidak pakai audio)
   final TextEditingController _feedbackCtrl = TextEditingController();
 
-  // (opsional) durasi
+  // durasi (opsional)
   final TextEditingController _obsDurationCtrl = TextEditingController(
     text: "0",
   );
@@ -90,7 +89,7 @@ class _DetailMiniCekAssessmentScreenState
       );
       context.read<MiniCexPenilaianViewModel>().fetchPenilaian(req);
 
-      // Master Final Score (Final Evaluation Penilaian Mini CEK)
+      // Master Final Score
       final reqFinalScore = FinalMiniCexRequestModel(
         filterData: true,
         keyName: "kategori",
@@ -144,7 +143,7 @@ class _DetailMiniCekAssessmentScreenState
   }
 
   // ======================================================
-  //  AUDIO HANDLER
+  //  AUDIO HANDLER (rekam ke WAV agar aman)
   // ======================================================
   Future<void> _startRecording() async {
     try {
@@ -152,13 +151,10 @@ class _DetailMiniCekAssessmentScreenState
       if (hasPermission) {
         final dir = await getTemporaryDirectory();
         final path =
-            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.m4a';
+            '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.wav';
+
         await _recorder.start(
-          const RecordConfig(
-            encoder: AudioEncoder.aacLc,
-            bitRate: 128000,
-            sampleRate: 44100,
-          ),
+          const RecordConfig(encoder: AudioEncoder.wav, sampleRate: 44100),
           path: path,
         );
         setState(() {
@@ -214,7 +210,7 @@ class _DetailMiniCekAssessmentScreenState
     );
   }
 
-  // ===== Rating dynamic chips (kepuasan asesor)
+  // Rating (kepuasan asesor)
   Widget _buildRatingSection(ApproveMiniCexViewModel vm) {
     final loading = vm.loadingRating;
     final err = vm.ratingError;
@@ -289,9 +285,7 @@ class _DetailMiniCekAssessmentScreenState
 
   // ===== Hitung Overall Score: total order terpilih ÷ dataCount
   double _calculateOverallScore(PenilaianMiniCexResponseModel? response) {
-    if (response == null || (response.dataCount ?? 0) == 0) {
-      return 0;
-    }
+    if (response == null || (response.dataCount ?? 0) == 0) return 0;
 
     int totalOrder = 0;
     int count = 0;
@@ -304,8 +298,6 @@ class _DetailMiniCekAssessmentScreenState
     });
 
     if (count == 0) return 0;
-
-    // sesuai perintah: dibagi dataCount dari response (bukan jumlah yang dipilih)
     return totalOrder / (response.dataCount!);
   }
 
@@ -330,7 +322,7 @@ class _DetailMiniCekAssessmentScreenState
     return match.romawiGrader ?? "-";
   }
 
-  // Ambil nilai_id final evaluation (id dari item Final Score) berdasarkan order
+  // Ambil nilai_id final evaluation berdasarkan order
   int? _getFinalNilaiIdByOrder(
     MiniCexPenilaianViewModel vm,
     double overallScore,
@@ -425,14 +417,13 @@ class _DetailMiniCekAssessmentScreenState
     });
   }
 
-  // Tombol aksi tergantung statusId
+  // Tombol aksi tergantung statusId (string: '19','20','21')
   Widget _buildActionButton({
     required String? statusId,
     required VoidCallback onApprove,
     required VoidCallback onReject,
   }) {
-    // 19 = Approve, 20 = no button, 21 = Reject
-    if (statusId == 19) {
+    if (statusId == '19') {
       return ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF084287),
@@ -447,7 +438,7 @@ class _DetailMiniCekAssessmentScreenState
           child: Text("Approve", style: TextStyle(fontSize: 16)),
         ),
       );
-    } else if (statusId == 21) {
+    } else if (statusId == '21') {
       return ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.red,
@@ -463,8 +454,7 @@ class _DetailMiniCekAssessmentScreenState
         ),
       );
     }
-    // statusId == 20 atau lainnya → tidak tampilkan tombol
-    return const SizedBox.shrink();
+    return const SizedBox.shrink(); // '20' atau selainnya → tidak tampil
   }
 
   // ======================================================
@@ -476,14 +466,12 @@ class _DetailMiniCekAssessmentScreenState
 
     return Consumer<ApproveMiniCexViewModel>(
       builder: (context, vm, _) {
-        // Loading dari salah satu VM
         if (vm.isLoading || penilaianVm.isLoading) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
-        // Error dari salah satu VM
         final err = vm.errorMessage ?? penilaianVm.errorMessage;
         if (err != null) {
           return Scaffold(body: Center(child: Text("Error: $err")));
@@ -495,8 +483,6 @@ class _DetailMiniCekAssessmentScreenState
         }
 
         final penilaianList = penilaianVm.detail?.data ?? [];
-
-        // Sinkronkan jumlah panel dengan panjang penilaianList
         if (_expandedPanels.length != penilaianList.length) {
           _expandedPanels = List<bool>.filled(penilaianList.length, false);
         }
@@ -510,8 +496,8 @@ class _DetailMiniCekAssessmentScreenState
         final overallScore = _calculateOverallScore(penilaianVm.detail);
         final romawi = _getRomawiGrade(penilaianVm, overallScore);
 
-        // Ambil status id dari detail (ganti sesuai field di model detail kamu jika berbeda)
-        final String? statusId = vm.detail?.statusId;
+        // pastikan statusId bertipe String
+        final String? statusId = vm.detail?.statusId?.toString();
 
         return Scaffold(
           appBar: AppBar(
@@ -567,9 +553,7 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 12),
 
-                    // =========================
-                    // Expansion Panels (dinamis dari API Penilaian)
-                    // =========================
+                    // Expansion Panels dinamis
                     ExpansionPanelList(
                       expansionCallback: (i, isExpanded) {
                         setState(() {
@@ -596,7 +580,6 @@ class _DetailMiniCekAssessmentScreenState
                                     onTap: () {
                                       setState(() {
                                         selectedIndexMap[index] = item.id;
-                                        // simpan nilai "order" (string) sebagai int
                                         selectedOrderMap[index] = int.tryParse(
                                           item.order ?? '0',
                                         );
@@ -662,7 +645,7 @@ class _DetailMiniCekAssessmentScreenState
                     ),
                     const SizedBox(height: 8),
 
-                    // Overall Score (otomatis dari total order / dataCount) + Romawi
+                    // Overall Score (romawi)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -685,7 +668,7 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 16),
 
-                    // Durasi (opsional)
+                    // Durasi
                     Row(
                       children: [
                         const SizedBox(width: 140, child: Text("Observation")),
@@ -717,9 +700,7 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 12),
 
-                    // =========================
-                    // Rating (dynamic dari ApproveMiniCexViewModel.rating)
-                    // =========================
+                    // Rating
                     _buildRatingSection(vm),
 
                     const SizedBox(height: 16),
@@ -755,21 +736,19 @@ class _DetailMiniCekAssessmentScreenState
 
                     const SizedBox(height: 24),
 
-                    // ======= Action button tergantung statusId (19=Approve, 20=none, 21=Reject)
+                    // Action button: 19 Approve, 20 none, 21 Reject
                     _buildActionButton(
                       statusId: statusId,
                       onApprove: () {
                         _showConfirmationDialog(() async {
-                          // --- Kumpulkan payload approve ---
-
-                          // 1) ujian_id → kirim sebagai String
+                          // 1) ujian_id → String
                           final ujianIdFromDetail = vm.detail?.id;
                           final String ujianIdStr =
                               (ujianIdFromDetail != null)
                                   ? '$ujianIdFromDetail'
                                   : widget.slugID;
 
-                          // 2) penilaian[] dari panel user memilih (PenilaianItem)
+                          // 2) penilaian[]
                           final penilaianPairs = <PenilaianItem>[];
                           final list = penilaianVm.detail?.data ?? [];
                           for (var i = 0; i < list.length; i++) {
@@ -778,19 +757,18 @@ class _DetailMiniCekAssessmentScreenState
                             if (p.id != null && nilaiId != null) {
                               penilaianPairs.add(
                                 PenilaianItem(
-                                  penilaianId: p.id!.toString(), // String
-                                  nilaiId: nilaiId.toString(), // String
+                                  penilaianId: p.id!.toString(),
+                                  nilaiId: nilaiId.toString(),
                                 ),
                               );
                             }
                           }
 
-                          // 3) final_evaluation[]: dari Final Score response + order overall
+                          // 3) final_evaluation[]
                           final int? finalPenilaianId =
                               penilaianVm.finalDetail?.data?.isNotEmpty == true
                                   ? penilaianVm.finalDetail!.data!.first.id
                                   : null;
-
                           final int? finalNilaiId = _getFinalNilaiIdByOrder(
                             penilaianVm,
                             overallScore,
@@ -801,20 +779,19 @@ class _DetailMiniCekAssessmentScreenState
                               finalNilaiId != null) {
                             finalPairs.add(
                               FinalEvaluationItem(
-                                penilaianId:
-                                    finalPenilaianId.toString(), // String
-                                nilaiId: finalNilaiId.toString(), // String
+                                penilaianId: finalPenilaianId.toString(),
+                                nilaiId: finalNilaiId.toString(),
                               ),
                             );
                           }
 
-                          // 4) durasi & rating kepuasan
+                          // 4) durasi & rating
                           final obsDur =
                               int.tryParse(_obsDurationCtrl.text) ?? 0;
                           final fbDur = int.tryParse(_fbDurationCtrl.text) ?? 0;
                           final satisfying = _selectedRatingId ?? 0;
 
-                          // 5) feedback: text atau file audio (prioritas file bila ada)
+                          // 5) feedback → file (jika ada) atau teks
                           File? feedbackFile =
                               _audioPath != null ? File(_audioPath!) : null;
                           final feedbackText =
@@ -822,7 +799,6 @@ class _DetailMiniCekAssessmentScreenState
                                   ? null
                                   : _feedbackCtrl.text.trim();
 
-                          // Bangun request model
                           final req = ApproveMinicexRequestModel(
                             ujianId: ujianIdStr,
                             penilaian: penilaianPairs,
@@ -835,17 +811,15 @@ class _DetailMiniCekAssessmentScreenState
                             feedbackFile: feedbackFile,
                           );
 
-                          // Panggil approve
                           await context
                               .read<MiniCexPenilaianViewModel>()
                               .approve(req);
 
-                          // Tampilkan sukses
                           _showSuccessDialog();
                         });
                       },
                       onReject: () {
-                        // TODO: panggil API reject jika sudah tersedia
+                        // TODO: panggil API reject jika tersedia
                         _showRejectDialog();
                       },
                     ),
