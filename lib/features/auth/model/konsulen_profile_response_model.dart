@@ -1,26 +1,53 @@
+// konsulen_profile_response_model.dart
 // To parse this JSON data, do
 //
-//     final konsulenProfileResponseModel = konsulenProfileResponseModelFromJson(jsonString);
+//   final konsulen = konsulenProfileResponseModelFromJson(jsonString);
 
 import 'dart:convert';
 
-KonsulenProfileResponseModel konsulenProfileResponseModelFromJson(String str) =>
-    KonsulenProfileResponseModel.fromJson(json.decode(str));
+KonsulenProfileResponseModel konsulenProfileResponseModelFromJson(String str) {
+  final dynamic raw = json.decode(str);
+  if (raw is Map<String, dynamic>) {
+    return KonsulenProfileResponseModel.fromJson(raw);
+  }
+  // Antisipasi jika server mengirim array (tidak semestinya untuk endpoint ini)
+  if (raw is List && raw.isNotEmpty && raw.first is Map<String, dynamic>) {
+    return KonsulenProfileResponseModel.fromJson(
+      raw.first as Map<String, dynamic>,
+    );
+  }
+  // Supaya tidak crash, kembalikan object kosong
+  return KonsulenProfileResponseModel();
+}
 
 String konsulenProfileResponseModelToJson(KonsulenProfileResponseModel data) =>
     json.encode(data.toJson());
 
-///Request
-class KonsulenProfileResponseModel {
-  Data data;
-  int status;
-  String statusMessage;
+/// Helper: aman untuk "Map | List | null"
+Map<String, dynamic>? _asMapOrNull(dynamic v) {
+  if (v is Map<String, dynamic>) return v;
+  if (v is List && v.isNotEmpty && v.first is Map<String, dynamic>) {
+    return v.first as Map<String, dynamic>;
+  }
+  return null; // null atau list kosong
+}
 
-  KonsulenProfileResponseModel({
-    required this.data,
-    required this.status,
-    required this.statusMessage,
-  });
+/// Helper: aman untuk ambil String
+String? _asString(dynamic v) => v == null ? null : v.toString();
+
+/// Helper: aman untuk ambil int (menerima int/string)
+int? _asInt(dynamic v) {
+  if (v == null) return null;
+  if (v is int) return v;
+  return int.tryParse(v.toString());
+}
+
+class KonsulenProfileResponseModel {
+  final Data? data;
+  final int? status;
+  final String? statusMessage;
+
+  KonsulenProfileResponseModel({this.data, this.status, this.statusMessage});
 
   KonsulenProfileResponseModel copyWith({
     Data? data,
@@ -32,51 +59,55 @@ class KonsulenProfileResponseModel {
     statusMessage: statusMessage ?? this.statusMessage,
   );
 
-  factory KonsulenProfileResponseModel.fromJson(Map<String, dynamic> json) =>
-      KonsulenProfileResponseModel(
-        data: Data.fromJson(json["data"]),
-        status: json["status"],
-        statusMessage: json["statusMessage"],
-      );
+  factory KonsulenProfileResponseModel.fromJson(Map<String, dynamic> json) {
+    return KonsulenProfileResponseModel(
+      data:
+          _asMapOrNull(json['data']) == null
+              ? null
+              : Data.fromJson(_asMapOrNull(json['data'])!),
+      status: _asInt(json['status']),
+      statusMessage: _asString(json['statusMessage']),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
-    "data": data.toJson(),
-    "status": status,
-    "statusMessage": statusMessage,
+    'data': data?.toJson(),
+    'status': status,
+    'statusMessage': statusMessage,
   };
 }
 
 class Data {
-  String createdAt;
-  String email;
-  int id;
-  Konsulen konsulen;
-  String langId;
-  String lastLogin;
-  String loginStatus;
-  dynamic logoutTime;
-  String name;
-  String status;
-  String updatedAt;
-  String username;
-  dynamic verificationAt;
-  String verificationCode;
+  final String? createdAt;
+  final String? email;
+  final int? id;
+  final Konsulen? konsulen;
+  final String? langId;
+  final String? lastLogin;
+  final String? loginStatus;
+  final dynamic logoutTime;
+  final String? name;
+  final String? status;
+  final String? updatedAt;
+  final String? username;
+  final dynamic verificationAt;
+  final String? verificationCode;
 
   Data({
-    required this.createdAt,
-    required this.email,
-    required this.id,
-    required this.konsulen,
-    required this.langId,
-    required this.lastLogin,
-    required this.loginStatus,
-    required this.logoutTime,
-    required this.name,
-    required this.status,
-    required this.updatedAt,
-    required this.username,
-    required this.verificationAt,
-    required this.verificationCode,
+    this.createdAt,
+    this.email,
+    this.id,
+    this.konsulen,
+    this.langId,
+    this.lastLogin,
+    this.loginStatus,
+    this.logoutTime,
+    this.name,
+    this.status,
+    this.updatedAt,
+    this.username,
+    this.verificationAt,
+    this.verificationCode,
   });
 
   Data copyWith({
@@ -112,79 +143,82 @@ class Data {
   );
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    createdAt: json["created_at"],
-    email: json["email"],
-    id: json["id"],
-    konsulen: Konsulen.fromJson(json["konsulen"]),
-    langId: json["lang_id"],
-    lastLogin: json["last_login"],
-    loginStatus: json["login_status"],
-    logoutTime: json["logout_time"],
-    name: json["name"],
-    status: json["status"],
-    updatedAt: json["updated_at"],
-    username: json["username"],
-    verificationAt: json["verification_at"],
-    verificationCode: json["verification_code"],
+    createdAt: _asString(json['created_at']),
+    email: _asString(json['email']),
+    id: _asInt(json['id']),
+    konsulen:
+        _asMapOrNull(json['konsulen']) == null
+            ? null
+            : Konsulen.fromJson(_asMapOrNull(json['konsulen'])!),
+    langId: _asString(json['lang_id']),
+    lastLogin: _asString(json['last_login']),
+    loginStatus: _asString(json['login_status']),
+    logoutTime: json['logout_time'],
+    name: _asString(json['name']),
+    status: _asString(json['status']),
+    updatedAt: _asString(json['updated_at']),
+    username: _asString(json['username']),
+    verificationAt: json['verification_at'],
+    verificationCode: _asString(json['verification_code']),
   );
 
   Map<String, dynamic> toJson() => {
-    "created_at": createdAt,
-    "email": email,
-    "id": id,
-    "konsulen": konsulen.toJson(),
-    "lang_id": langId,
-    "last_login": lastLogin,
-    "login_status": loginStatus,
-    "logout_time": logoutTime,
-    "name": name,
-    "status": status,
-    "updated_at": updatedAt,
-    "username": username,
-    "verification_at": verificationAt,
-    "verification_code": verificationCode,
+    'created_at': createdAt,
+    'email': email,
+    'id': id,
+    'konsulen': konsulen?.toJson(),
+    'lang_id': langId,
+    'last_login': lastLogin,
+    'login_status': loginStatus,
+    'logout_time': logoutTime,
+    'name': name,
+    'status': status,
+    'updated_at': updatedAt,
+    'username': username,
+    'verification_at': verificationAt,
+    'verification_code': verificationCode,
   };
 }
 
 class Konsulen {
-  dynamic alamat;
-  String avatar;
-  dynamic cityId;
-  dynamic districtId;
-  int id;
-  String kode;
-  String kodeBpjs;
-  String lulusan;
-  String nama;
-  String nik;
-  String nip;
-  dynamic noTelp;
-  dynamic postalCode;
-  dynamic provinceId;
-  String spesialisasi;
-  Universita? universitas;
-  String userId;
-  dynamic villageId;
+  final dynamic alamat;
+  final String? avatar;
+  final dynamic cityId; // string/int/null
+  final dynamic districtId; // string/int/null
+  final int? id;
+  final String? kode;
+  final String? kodeBpjs;
+  final String? lulusan;
+  final String? nama;
+  final String? nik;
+  final String? nip;
+  final dynamic noTelp; // string/int/null
+  final dynamic postalCode; // string/int/null
+  final dynamic provinceId; // string/int/null
+  final String? spesialisasi;
+  final Universita? universitas;
+  final String? userId;
+  final dynamic villageId; // string/int/null
 
   Konsulen({
-    required this.alamat,
-    required this.avatar,
-    required this.cityId,
-    required this.districtId,
-    required this.id,
-    required this.kode,
-    required this.kodeBpjs,
-    required this.lulusan,
-    required this.nama,
-    required this.nik,
-    required this.nip,
-    required this.noTelp,
-    required this.postalCode,
-    required this.provinceId,
-    required this.spesialisasi,
-    required this.universitas,
-    required this.userId,
-    required this.villageId,
+    this.alamat,
+    this.avatar,
+    this.cityId,
+    this.districtId,
+    this.id,
+    this.kode,
+    this.kodeBpjs,
+    this.lulusan,
+    this.nama,
+    this.nik,
+    this.nip,
+    this.noTelp,
+    this.postalCode,
+    this.provinceId,
+    this.spesialisasi,
+    this.universitas,
+    this.userId,
+    this.villageId,
   });
 
   Konsulen copyWith({
@@ -228,86 +262,86 @@ class Konsulen {
   );
 
   factory Konsulen.fromJson(Map<String, dynamic> json) => Konsulen(
-    alamat: json["alamat"],
-    avatar: json["avatar"],
-    cityId: json["city_id"],
-    districtId: json["district_id"],
-    id: json["id"],
-    kode: json["kode"],
-    kodeBpjs: json["kode_bpjs"],
-    lulusan: json["lulusan"],
-    nama: json["nama"],
-    nik: json["nik"],
-    nip: json["nip"],
-    noTelp: json["no_telp"],
-    postalCode: json["postal_code"],
-    provinceId: json["province_id"],
-    spesialisasi: json["spesialisasi"],
+    alamat: json['alamat'],
+    avatar: _asString(json['avatar']),
+    cityId: json['city_id'],
+    districtId: json['district_id'],
+    id: _asInt(json['id']),
+    kode: _asString(json['kode']),
+    kodeBpjs: _asString(json['kode_bpjs']),
+    lulusan: _asString(json['lulusan']),
+    nama: _asString(json['nama']),
+    nik: _asString(json['nik']),
+    nip: _asString(json['nip']),
+    noTelp: json['no_telp'],
+    postalCode: json['postal_code'],
+    provinceId: json['province_id'],
+    spesialisasi: _asString(json['spesialisasi']),
     universitas:
-        json["universitas"] != null
-            ? Universita.fromJson(json["universitas"])
-            : null,
-    userId: json["user_id"],
-    villageId: json["village_id"],
+        _asMapOrNull(json['universitas']) == null
+            ? null
+            : Universita.fromJson(_asMapOrNull(json['universitas'])!),
+    userId: _asString(json['user_id']),
+    villageId: json['village_id'],
   );
 
   Map<String, dynamic> toJson() => {
-    "alamat": alamat,
-    "avatar": avatar,
-    "city_id": cityId,
-    "district_id": districtId,
-    "id": id,
-    "kode": kode,
-    "kode_bpjs": kodeBpjs,
-    "lulusan": lulusan,
-    "nama": nama,
-    "nik": nik,
-    "nip": nip,
-    "no_telp": noTelp,
-    "postal_code": postalCode,
-    "province_id": provinceId,
-    "spesialisasi": spesialisasi,
-    "universitas": universitas?.toJson(),
-    "user_id": userId,
-    "village_id": villageId,
+    'alamat': alamat,
+    'avatar': avatar,
+    'city_id': cityId,
+    'district_id': districtId,
+    'id': id,
+    'kode': kode,
+    'kode_bpjs': kodeBpjs,
+    'lulusan': lulusan,
+    'nama': nama,
+    'nik': nik,
+    'nip': nip,
+    'no_telp': noTelp,
+    'postal_code': postalCode,
+    'province_id': provinceId,
+    'spesialisasi': spesialisasi,
+    'universitas': universitas?.toJson(),
+    'user_id': userId,
+    'village_id': villageId,
   };
 }
 
 class Universita {
-  String alamat;
-  String cityId;
-  String deskripsi;
-  Details details;
-  String districtId;
-  String email;
-  int id;
-  String logo;
-  String nama;
-  String noTelp;
-  String postalCode;
-  String provinceId;
-  String slug;
-  String userId;
-  String villageId;
-  String website;
+  final String? alamat;
+  final String? cityId;
+  final String? deskripsi;
+  final Details? details;
+  final String? districtId;
+  final String? email;
+  final int? id;
+  final String? logo;
+  final String? nama;
+  final String? noTelp;
+  final String? postalCode;
+  final String? provinceId;
+  final String? slug;
+  final String? userId;
+  final String? villageId;
+  final String? website;
 
   Universita({
-    required this.alamat,
-    required this.cityId,
-    required this.deskripsi,
-    required this.details,
-    required this.districtId,
-    required this.email,
-    required this.id,
-    required this.logo,
-    required this.nama,
-    required this.noTelp,
-    required this.postalCode,
-    required this.provinceId,
-    required this.slug,
-    required this.userId,
-    required this.villageId,
-    required this.website,
+    this.alamat,
+    this.cityId,
+    this.deskripsi,
+    this.details,
+    this.districtId,
+    this.email,
+    this.id,
+    this.logo,
+    this.nama,
+    this.noTelp,
+    this.postalCode,
+    this.provinceId,
+    this.slug,
+    this.userId,
+    this.villageId,
+    this.website,
   });
 
   Universita copyWith({
@@ -347,49 +381,52 @@ class Universita {
   );
 
   factory Universita.fromJson(Map<String, dynamic> json) => Universita(
-    alamat: json["alamat"],
-    cityId: json["city_id"],
-    deskripsi: json["deskripsi"],
-    details: Details.fromJson(json["details"]),
-    districtId: json["district_id"],
-    email: json["email"],
-    id: json["id"],
-    logo: json["logo"],
-    nama: json["nama"],
-    noTelp: json["no_telp"],
-    postalCode: json["postal_code"],
-    provinceId: json["province_id"],
-    slug: json["slug"],
-    userId: json["user_id"],
-    villageId: json["village_id"],
-    website: json["website"],
+    alamat: _asString(json['alamat']),
+    cityId: _asString(json['city_id']),
+    deskripsi: _asString(json['deskripsi']),
+    details:
+        _asMapOrNull(json['details']) == null
+            ? null
+            : Details.fromJson(_asMapOrNull(json['details'])!),
+    districtId: _asString(json['district_id']),
+    email: _asString(json['email']),
+    id: _asInt(json['id']),
+    logo: _asString(json['logo']),
+    nama: _asString(json['nama']),
+    noTelp: _asString(json['no_telp']),
+    postalCode: _asString(json['postal_code']),
+    provinceId: _asString(json['province_id']),
+    slug: _asString(json['slug']),
+    userId: _asString(json['user_id']),
+    villageId: _asString(json['village_id']),
+    website: _asString(json['website']),
   );
 
   Map<String, dynamic> toJson() => {
-    "alamat": alamat,
-    "city_id": cityId,
-    "deskripsi": deskripsi,
-    "details": details.toJson(),
-    "district_id": districtId,
-    "email": email,
-    "id": id,
-    "logo": logo,
-    "nama": nama,
-    "no_telp": noTelp,
-    "postal_code": postalCode,
-    "province_id": provinceId,
-    "slug": slug,
-    "user_id": userId,
-    "village_id": villageId,
-    "website": website,
+    'alamat': alamat,
+    'city_id': cityId,
+    'deskripsi': deskripsi,
+    'details': details?.toJson(),
+    'district_id': districtId,
+    'email': email,
+    'id': id,
+    'logo': logo,
+    'nama': nama,
+    'no_telp': noTelp,
+    'postal_code': postalCode,
+    'province_id': provinceId,
+    'slug': slug,
+    'user_id': userId,
+    'village_id': villageId,
+    'website': website,
   };
 }
 
 class Details {
-  String konsulenId;
-  String universitasId;
+  final String? konsulenId;
+  final String? universitasId;
 
-  Details({required this.konsulenId, required this.universitasId});
+  Details({this.konsulenId, this.universitasId});
 
   Details copyWith({String? konsulenId, String? universitasId}) => Details(
     konsulenId: konsulenId ?? this.konsulenId,
@@ -397,12 +434,12 @@ class Details {
   );
 
   factory Details.fromJson(Map<String, dynamic> json) => Details(
-    konsulenId: json["konsulen_id"],
-    universitasId: json["universitas_id"],
+    konsulenId: _asString(json['konsulen_id']),
+    universitasId: _asString(json['universitas_id']),
   );
 
   Map<String, dynamic> toJson() => {
-    "konsulen_id": konsulenId,
-    "universitas_id": universitasId,
+    'konsulen_id': konsulenId,
+    'universitas_id': universitasId,
   };
 }

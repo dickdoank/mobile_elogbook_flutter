@@ -21,7 +21,7 @@ class ProfileViewModel extends ChangeNotifier {
 
   // ------- edit profile -------
   final ProfileEditRx _editRx = ProfileEditRx(
-    empty: EditProfileResponseModel(), // kosongkan sesuai modelmu
+    empty: EditProfileResponseModel(),
     dataFetcher: BehaviorSubject<EditProfileResponseModel>(),
   );
 
@@ -35,10 +35,11 @@ class ProfileViewModel extends ChangeNotifier {
   bool get isLoading => _loading;
   bool get isSaving => _saving;
   String? get error => _error;
+  String? get lastRole => _lastRole;
 
-  /// Fetch profile berdasarkan role
+  /// Versi lama (tetap disediakan): fetch dengan role eksplisit
   Future<void> fetchProfile(String role) async {
-    _lastRole = role; // simpan untuk re-fetch setelah edit
+    _lastRole = role;
     _loading = true;
     _error = null;
     notifyListeners();
@@ -66,21 +67,27 @@ class ProfileViewModel extends ChangeNotifier {
           address: m.alamat ?? '',
         );
       } else if (result is KonsulenProfileResponseModel) {
-        final k = result.data.konsulen;
+        final k = result.data?.konsulen;
+        final raw = (k?.avatar ?? '').trim();
+        final buster = DateTime.now().millisecondsSinceEpoch;
+        final avatarUrl = raw.isEmpty ? '' : '$raw?ts=$buster';
+
         _profile = ProfileModel(
-          name: k.nama,
-          avatar: k.avatar,
+          name: k?.nama ?? '',
+          avatar: avatarUrl,
           role: "Konsulen",
-          university: k.universitas?.nama ?? '',
-          major: k.spesialisasi,
+          university: k?.universitas?.nama ?? '',
+          major: k?.spesialisasi ?? '',
           semester: '',
           hospital: '',
-          email: result.data.email,
-          phone: k.noTelp?.toString() ?? '',
+          email: result.data?.email ?? '',
+          phone: k?.noTelp?.toString() ?? '',
           gender: '',
-          address: k.alamat?.toString() ?? '',
-          spesialisasi: k.spesialisasi,
+          address: k?.alamat?.toString() ?? '',
+          spesialisasi: k?.spesialisasi,
         );
+      } else {
+        _error = 'Tipe respons tidak dikenali.';
       }
     } catch (e) {
       _error = e.toString();
@@ -90,12 +97,100 @@ class ProfileViewModel extends ChangeNotifier {
     }
   }
 
+  /// Versi baru: otomatis deteksi PPDS/Konsulen.
+  /// - preferredRole bisa diisi "PPDS" atau "Konsulen" untuk prioritas.
+  /// - Kalau gagal / modelnya tidak cocok, akan fallback ke role lain.
+  Future<void> fetchProfileAuto({String? preferredRole}) async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    // Urutan percobaan
+    final List<String> tryOrder =
+        (preferredRole == null)
+            ? const ['PPDS', 'Konsulen']
+            : (preferredRole.toLowerCase() == 'ppds'
+                ? const ['PPDS', 'Konsulen']
+                : const ['Konsulen', 'PPDS']);
+
+    dynamic lastErr;
+
+    for (final role in tryOrder) {
+      try {
+        final result = await _rx.fetchProfile(role: role);
+
+        if (result is MahasiswaProfileResponseModel) {
+          final m = result.data.mahasiswa;
+          final raw = (m.avatar ?? '').trim();
+          final buster = DateTime.now().millisecondsSinceEpoch;
+          final avatarUrl = raw.isEmpty ? '' : '$raw?ts=$buster';
+
+          _profile = ProfileModel(
+            name: m.nama ?? '',
+            avatar: avatarUrl,
+            role: "PPDS",
+            university: m.universitas?.nama ?? '',
+            major: m.jurusan?.toString() ?? '',
+            semester: m.tahunAngkatan ?? '',
+            hospital: '',
+            email: result.data.email,
+            phone: m.noTelp ?? '',
+            gender: m.jenisKelamin ?? '',
+            address: m.alamat ?? '',
+          );
+          _lastRole = 'PPDS';
+          lastErr = null;
+          break;
+        }
+
+        if (result is KonsulenProfileResponseModel) {
+          final k = result.data?.konsulen;
+          final raw = (k?.avatar ?? '').trim();
+          final buster = DateTime.now().millisecondsSinceEpoch;
+          final avatarUrl = raw.isEmpty ? '' : '$raw?ts=$buster';
+
+          _profile = ProfileModel(
+            name: k?.nama ?? '',
+            avatar: avatarUrl,
+            role: "Konsulen",
+            university: k?.universitas?.nama ?? '',
+            major: k?.spesialisasi ?? '',
+            semester: '',
+            hospital: '',
+            email: result.data?.email ?? '',
+            phone: k?.noTelp?.toString() ?? '',
+            gender: '',
+            address: k?.alamat?.toString() ?? '',
+            spesialisasi: k?.spesialisasi,
+          );
+          _lastRole = 'Konsulen';
+          lastErr = null;
+          break;
+        }
+
+        // kalau tipe tidak cocok, simpan kesalahan ringan dan lanjut coba role lain
+        lastErr = 'Tipe respons tidak dikenali untuk role $role';
+      } catch (e) {
+        // simpan error terakhir lalu lanjut ke role lain
+        lastErr = e;
+      }
+    }
+
+    if (_profile == null && lastErr != null) {
+      _error = lastErr.toString();
+    }
+
+    _loading = false;
+    notifyListeners();
+  }
+
   Future<bool> editProfile(ProfileEditRequestModel request) async {
     _saving = true;
     _error = null;
     notifyListeners();
     try {
       final resp = await _editRx.call(request: request);
+      // resp bisa kamu cek kalau butuh
 
       // Hapus cache URL lama (kalau ada)
       final oldUrl = _profile?.avatar ?? '';
@@ -104,8 +199,11 @@ class ProfileViewModel extends ChangeNotifier {
         await img.evict(); // buang dari cache
       }
 
+      // re-fetch sesuai role terakhir / fallback auto
       if ((_lastRole ?? '').isNotEmpty) {
-        await fetchProfile(_lastRole!);
+        await fetchProfileAuto(preferredRole: _lastRole);
+      } else {
+        await fetchProfileAuto();
       }
 
       _saving = false;

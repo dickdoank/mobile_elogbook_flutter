@@ -117,7 +117,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           const SnackBar(content: Text('Profil berhasil diperbarui ✔')),
         );
 
-        await vm.fetchProfile(vm.profile?.role ?? 'PPDS');
+        // re-fetch otomatis sesuai role terakhir yg dipakai VM
+        await vm.fetchProfileAuto(preferredRole: vm.lastRole);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Gagal update: ${vm.error ?? 'unknown'}')),
@@ -133,9 +134,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Ambil role di ViewModel profile kamu (kalau sebelumnya dari storage, ganti sesuai implementasi VM-mu)
+    // Gunakan fetchProfileAuto() agar otomatis deteksi PPDS/Konsulen
     return ChangeNotifierProvider(
-      create: (_) => ProfileViewModel()..fetchProfile('PPDS'), // ← sesuaikan
+      create: (_) => ProfileViewModel()..fetchProfileAuto(),
       child: Consumer<ProfileViewModel>(
         builder: (context, vm, _) {
           if (vm.isLoading || vm.profile == null) {
