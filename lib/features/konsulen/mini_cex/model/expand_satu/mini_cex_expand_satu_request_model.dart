@@ -22,10 +22,9 @@ class MiniCexExpandSatuRequestModel {
         "tingkat_semester",
       ],
       "filterData": true,
-      "key_name":
-          "pelatihanMahasiswa.konsulen_id|ujian.status_id|ujian.konsulen_id",
+      "key_name": "ujian.status_id|ujian.konsulen_id",
       "key_operator": "=|=|=",
-      "key_value": "$konsulenId|$cardID|$konsulenId",
+      "key_value": "$cardID|$konsulenId",
       "key_logic": "and|and|and",
       "order_by": "tahun_angkatan",
       "order_type": "desc",

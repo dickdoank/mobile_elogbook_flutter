@@ -3,6 +3,8 @@ import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/features/auth/presentation/forgot_password/view_model/forgot_pass_view_model.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
+import 'package:urolog/features/konsulen/ethical_violation/presentation/viewModel/ethical_history_viewmodel.dart';
+import 'package:urolog/features/konsulen/ethical_violation/presentation/viewModel/ethical_violation_viewmodel.dart';
 import 'package:urolog/features/konsulen/mini_cex/presentation/view_model/minicex_detail_konsulen_view_model.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view_model/model_view_resident_repository_konsulen.dart';
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/detail_view_model/detail_view_model.dart';
@@ -79,6 +81,13 @@ var providers = [
   ChangeNotifierProvider<MiniCekKonsulenViewModel>(
     create: (_) => MiniCekKonsulenViewModel(),
   ),
+  ChangeNotifierProvider<EthicalViolationViewModel>(
+    create: (_) => EthicalViolationViewModel(),
+  ),
+  ChangeNotifierProvider<EthicalHistoryViewModel>(
+    create: (_) => EthicalHistoryViewModel(),
+  ),
+
   // ChangeNotifierProvider<MiniCexDetailKonsulenViewModel>(
   //   create: (_) => MiniCexDetailKonsulenViewModel(),
   // ),
