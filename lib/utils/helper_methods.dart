@@ -237,3 +237,143 @@ List<Map<String, dynamic>> transformToGraphicData(
   }
   return weekData;
 }
+
+
+Future<bool> showExitConfirmationDialogDik(BuildContext context) async {
+  return await showGeneralDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    barrierLabel: "Exit",
+    barrierColor: Colors.black54,
+    transitionDuration: const Duration(milliseconds: 300),
+    pageBuilder: (_, __, ___) => const SizedBox.shrink(),
+    transitionBuilder: (ctx, anim1, anim2, child) {
+      return Transform.scale(
+        scale: Curves.easeOutBack.transform(anim1.value),
+        child: Opacity(
+          opacity: anim1.value,
+          child: _ExitDialog(), // custom dialog dengan animasi ikon
+        ),
+      );
+    },
+  ) ?? false;
+}
+
+class _ExitDialog extends StatefulWidget {
+  @override
+  State<_ExitDialog> createState() => _ExitDialogState();
+}
+
+class _ExitDialogState extends State<_ExitDialog>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _shakeAnimation;
+  late Animation<double> _pulseAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat(reverse: true);
+
+    // Animasi goyang kiri-kanan
+    _shakeAnimation = TweenSequence<double>([
+      TweenSequenceItem(tween: Tween(begin: 0, end: -6), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: -6, end: 6), weight: 2),
+      TweenSequenceItem(tween: Tween(begin: 6, end: -3), weight: 2),
+      TweenSequenceItem(tween: Tween(begin: -3, end: 3), weight: 2),
+      TweenSequenceItem(tween: Tween(begin: 3, end: 0), weight: 1),
+    ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+    // Animasi pulse (scale up-down)
+    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.15).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(_shakeAnimation.value, 0),
+                  child: Transform.scale(
+                    scale: _pulseAnimation.value,
+                    child: child,
+                  ),
+                );
+              },
+              child: const Icon(
+                Icons.exit_to_app,
+                size: 56,
+                color: Color(0xFF084287), // 🔹 ikon biru tua
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              "Do you want to exit the app?",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.grey.shade400,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text("No", style: TextStyle(color: Colors.white)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(true);
+                      if (Platform.isAndroid) {
+                        SystemNavigator.pop();
+                      } else if (Platform.isIOS) {
+                        exit(0); // ⚠️ iOS tidak direkomendasikan, tapi bisa dipakai
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF084287), // 🔹 tombol biru tua
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text("Yes", style: TextStyle(color: Colors.white)),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

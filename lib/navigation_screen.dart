@@ -267,7 +267,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
         _showEpaAssessment || _showMiniCex || _showResearch;
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, _) async => showMaterialDialog(context),
+      onPopInvokedWithResult: (didPop, _) async => showExitConfirmationDialogDik(context),
       child: Scaffold(
         key: _scaffoldKey,
         body: Container(
