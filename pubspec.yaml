@@ -100,6 +100,7 @@ dependencies:
   speech_to_text: ^7.0.0
   record: ^6.1.1
   just_audio: ^0.10.4
+  audioplayers: ^6.0.0
   skeletonizer: ^2.0.1
 
   path: any

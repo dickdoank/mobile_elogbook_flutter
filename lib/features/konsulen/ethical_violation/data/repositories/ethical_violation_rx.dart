@@ -16,9 +16,9 @@ final class EthicalViolationRx
       dataFetcher.stream;
 
   /// Panggil API dengan request dan update stream
-  Future<EthicalViolationResponseModel> call({
-    required EthicalViolationRequestModel request,
-  }) async {
+  Future<EthicalViolationResponseModel> call(
+    EthicalViolationRequestModel request,
+  ) async {
     try {
       final resp = await api.call(request);
       final result = handleSuccessWithReturn(resp);
