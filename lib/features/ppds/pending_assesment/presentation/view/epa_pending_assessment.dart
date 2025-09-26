@@ -70,7 +70,7 @@ class _PendingAssessmentBody extends StatelessWidget {
         row == null
             ? const ['', '', '']
             : [
-              _fmtDate(row.tanggalWaktuLog),
+              _fmtDate(row.createdAt),
               row.tindakanNama.isEmpty ? row.namaKegiatan : row.tindakanNama,
               row.konsulenNama.isEmpty ? '-' : 'dr. ${row.konsulenNama}',
             ];

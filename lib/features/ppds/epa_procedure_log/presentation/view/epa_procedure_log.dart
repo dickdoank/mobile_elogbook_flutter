@@ -121,6 +121,9 @@ class _EpaProcedureLogBody extends StatelessWidget {
                               } else if (index == 2) {
                                 statusId = "8"; // Expired
                                 nav.toRejectProcedureLog(statusId);
+                              } else if (index == 3) {
+                                statusId = "9";
+                                nav.toExpiredProcedurLog(statusId);
                               }
                             },
                           ),

@@ -66,8 +66,8 @@ class _ResidentRepositoryPpdsScreenState
                   );
                 }
 
-                final items =
-                    vm.residents; // List<ResidentPpdsModelResponseData>
+                // 🔥 Balikkan agar terbaru di atas
+                final items = vm.residents.reversed.toList();
                 if (items.isEmpty) {
                   return const Center(child: Text('No residents found.'));
                 }
