@@ -77,7 +77,7 @@ class _PendingAssessmentBody extends StatelessWidget {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Pending Assessment',
+        title: 'Active Assessment',
         onBackPressed: () => Navigator.of(context).pop(),
       ),
       backgroundColor: Colors.white,

@@ -69,7 +69,7 @@ class _ExpiredAssessmentBody extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'Reject Assessment',
+          title: 'Expired Assessment',
           onBackPressed: () {
             // Custom back action or fallback to Navigator.pop()
             Navigator.of(context).pop();
