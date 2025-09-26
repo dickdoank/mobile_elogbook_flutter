@@ -1,3 +1,4 @@
+// lib/features/ppds/research/widget/card_list_research.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -15,43 +16,20 @@ class CardListResearch extends StatelessWidget {
     super.key,
   });
 
-  /// Parse tanggal ke DateTime untuk sorting.
-  /// - Support DateTime langsung
-  /// - Support string ISO atau `'yyyy-MM-dd HH:mm:ss'`
-  /// - Fallback ke epoch(0) jika gagal
-  DateTime _toDate(dynamic raw) {
-    try {
-      if (raw == null) return DateTime.fromMillisecondsSinceEpoch(0);
-      if (raw is DateTime) return raw;
-
-      final s = raw.toString().trim();
-      if (s.isEmpty) return DateTime.fromMillisecondsSinceEpoch(0);
-
-      // Coba ISO dulu
-      final iso = DateTime.tryParse(s);
-      if (iso != null) return iso;
-
-      // Coba format khas BE: 2025-09-26 10:42:44
-      try {
-        return DateFormat('yyyy-MM-dd HH:mm:ss').parse(s, true).toLocal();
-      } catch (_) {
-        // Coba tanpa second
-        try {
-          return DateFormat('yyyy-MM-dd HH:mm').parse(s, true).toLocal();
-        } catch (_) {
-          // Coba dengan slash (jaga-jaga)
-          return DateFormat('dd/MM/yyyy HH:mm').parse(s, true).toLocal();
-        }
-      }
-    } catch (_) {
-      return DateTime.fromMillisecondsSinceEpoch(0);
-    }
-  }
-
-  /// Format untuk tampilan kartu (tanpa millisecond).
   String _formatDate(dynamic rawDate) {
-    final dt = _toDate(rawDate);
-    return DateFormat('dd-MM-yyyy HH:mm').format(dt);
+    try {
+      if (rawDate == null) return '-';
+      if (rawDate is DateTime) {
+        return DateFormat('dd-MM-yyyy HH:mm').format(rawDate);
+      }
+      final parsed = DateTime.tryParse(rawDate.toString());
+      if (parsed != null) {
+        return DateFormat('dd-MM-yyyy HH:mm').format(parsed);
+      }
+      return rawDate.toString();
+    } catch (_) {
+      return rawDate.toString();
+    }
   }
 
   Color stageColor(String? stageRaw) {
@@ -59,7 +37,7 @@ class CardListResearch extends StatelessWidget {
     switch (s) {
       case 'accepted':
         return Colors.green;
-      case 'prosesed': // sesuai ejaan BE
+      case 'prosesed':
         return Colors.orange;
       default:
         return Colors.grey;
@@ -104,10 +82,8 @@ class CardListResearch extends StatelessWidget {
       );
     }
 
-    // ✅ Urutkan DESC by tanggal (terbaru paling atas)
-    final displayItems = List<ResearchListData>.from(items)..sort(
-      (a, b) => _toDate(b.inisiateDate).compareTo(_toDate(a.inisiateDate)),
-    );
+    // ✅ Balik urutan biar data terbaru ada di atas
+    final displayItems = List<ResearchListData>.from(items.reversed);
 
     return ListView.separated(
       shrinkWrap: true,
