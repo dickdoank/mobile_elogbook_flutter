@@ -119,5 +119,8 @@ extension NavHelpers on NavigationService {
   void toDashboardDetailCardKonsulen({int? setupId}) =>
       pushNamedWithExtra('dashboard_detail_card_konsulen', extra: setupId);
 
+  void toEpaAssesmentKonsulenRepository() =>
+      pushNamed('epa_assesment_konsulen_repository');
+
   void goBack() => pop();
 }

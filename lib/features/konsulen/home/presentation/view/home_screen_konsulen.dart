@@ -41,10 +41,13 @@ class _HomeScreenKonsulenState extends State<HomeScreenKonsulen> {
       create: (_) {
         final viewModel = HomeScreenKonsulenViewModel();
         // Fetch dashboard data ketika screen dibuat
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
           final initialChart = getChartKeyFromTab(selectedTab);
-          viewModel.fetchGrafikashboardKonsulen(currentPeriod, initialChart);
-          viewModel.fetchDashboardCardsKonsulen();
+          await viewModel.fetchGrafikashboardKonsulen(
+            currentPeriod,
+            initialChart,
+          );
+          await viewModel.fetchDashboardCardsKonsulen();
         });
         return viewModel;
       },

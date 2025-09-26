@@ -4,6 +4,7 @@ import 'package:urolog/features/konsulen/epa_assessment/presentation/view/active
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/epa_procedure_log_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/model/resident/resident_response_model_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/model/teaching_staff_response_model.dart';
+import 'package:urolog/features/konsulen/repository/presentation/view/epa_repository_konsulen/epa_assesment_konsulen_repository.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/epa_repository_konsulen/epa_repositori_k.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/repository_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/presentation/view/resident/resident_repository.dart';
@@ -221,6 +222,13 @@ class HomeRoute {
         builder: (context, state) {
           final setupId = state.extra as int;
           return DashboardDetailCardScreenKonsulen(setupId: setupId);
+        },
+      ),
+      GoRoute(
+        path: '/epa_assesment_konsulen_repository',
+        name: 'epa_assesment_konsulen_repository', // Added name
+        builder: (context, state) {
+          return EpaAssesmentKonsulenRepository();
         },
       ),
     ];

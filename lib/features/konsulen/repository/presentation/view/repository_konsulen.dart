@@ -80,7 +80,7 @@ class _RepositoryBody extends StatelessWidget {
                   } else if (index == 1) {
                     nav.toResidentRepositori();
                   } else if (index == 2) {
-                    nav.toEpaAssesmentRepository();
+                    nav.toEpaAssesmentKonsulenRepository();
                   }
                   // nav.toEpaActiveAssessment();
                   // Add your dynamic logic here (navigation, state update, etc.)
