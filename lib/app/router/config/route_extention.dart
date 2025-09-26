@@ -30,6 +30,8 @@ extension NavHelpers on NavigationService {
       pushNamedWithExtra('accept_assesment', extra: statusId);
   void toRejectProcedureLog(String? statusId) =>
       pushNamedWithExtra('reject_assesment', extra: statusId);
+  void toExpiredProcedurLog(String? statusId) =>
+      pushNamedWithExtra('expired_assesment', extra: statusId);
   void toRepository() => pushNamed('repository');
   void toResearchList() => pushNamed('research_list');
   void toResearchDetail(String slug) =>

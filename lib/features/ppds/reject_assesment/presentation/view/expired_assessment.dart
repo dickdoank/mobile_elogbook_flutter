@@ -15,15 +15,15 @@ String _fmtDate(DateTime dt) {
   return '${two(dt.day)}-${two(dt.month)}-${dt.year} ${two(dt.hour)}:${two(dt.minute)}';
 }
 
-class RejectAssessment extends StatefulWidget {
+class ExpiredAssessment extends StatefulWidget {
   final String statusId; // kirim "8" dari router
-  const RejectAssessment({super.key, required this.statusId});
+  const ExpiredAssessment({super.key, required this.statusId});
 
   @override
-  State<RejectAssessment> createState() => _RejectAssessmentState();
+  State<ExpiredAssessment> createState() => _ExpiredAssessmentState();
 }
 
-class _RejectAssessmentState extends State<RejectAssessment> {
+class _ExpiredAssessmentState extends State<ExpiredAssessment> {
   late final EpaAssesmentViewModel _vm;
   late final int _statusId;
 
@@ -31,7 +31,7 @@ class _RejectAssessmentState extends State<RejectAssessment> {
   void initState() {
     super.initState();
     _vm = EpaAssesmentViewModel();
-    _statusId = int.tryParse(widget.statusId) ?? 8; // default Reject=8
+    _statusId = int.tryParse(widget.statusId) ?? 9; // default Reject=8
 
     // load data setelah frame pertama
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -54,13 +54,13 @@ class _RejectAssessmentState extends State<RejectAssessment> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: const _RejectAssessmentBody(),
+      child: const _ExpiredAssessmentBody(),
     );
   }
 }
 
-class _RejectAssessmentBody extends StatelessWidget {
-  const _RejectAssessmentBody();
+class _ExpiredAssessmentBody extends StatelessWidget {
+  const _ExpiredAssessmentBody();
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +89,7 @@ class _RejectAssessmentBody extends StatelessWidget {
                               child: Text('Tidak ada data untuk ditampilkan'),
                             )
                             : CardListViewDetail(
-                              status: 'Reject',
+                              status: 'Expired',
                               // jumlah item = jumlah data dari BE
                               itemCount: vm.items.length,
                               // leftTexts lama tetap dipassing tapi diabaikan oleh builder

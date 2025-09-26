@@ -31,8 +31,13 @@ class _EpaAssesmentPpdsRepositoryState
           final groups = vm.groups?.data ?? [];
 
           final q = _query.toLowerCase();
+          // 🔥 filter lalu balik agar terbaru di atas
           final items =
-              groups.where((g) => (g.nama).toLowerCase().contains(q)).toList();
+              groups
+                  .where((g) => (g.nama).toLowerCase().contains(q))
+                  .toList()
+                  .reversed
+                  .toList();
 
           return Scaffold(
             backgroundColor: Colors.white,

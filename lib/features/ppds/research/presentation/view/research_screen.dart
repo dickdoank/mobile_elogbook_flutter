@@ -154,7 +154,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                   TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
-                      nav.toHome();
+
                       nav.toResearchList();
                     },
                     child: const Text('Close'),

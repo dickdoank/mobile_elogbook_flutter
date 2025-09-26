@@ -1,18 +1,22 @@
-// lib/features/ppds/research/model/research_detail_response_model.dart
+// To parse this JSON data, do
+//
+//     final researchDetailResponseModel = researchDetailResponseModelFromJson(jsonString);
 
 import 'dart:convert';
 
-ResearchDetailResponseModel detailResearchResponseModelFromJson(String str) =>
-    ResearchDetailResponseModel.fromJson(json.decode(str));
+ResearchDetailResponseModel researchDetailResponseModelFromJson(String str) =>
+    ResearchDetailResponseModel.fromJson(
+      json.decode(str) as Map<String, dynamic>,
+    );
 
-String detailResearchResponseModelToJson(ResearchDetailResponseModel data) =>
+String researchDetailResponseModelToJson(ResearchDetailResponseModel data) =>
     json.encode(data.toJson());
 
 class ResearchDetailResponseModel {
   final int status;
   final String statusMessage;
   final int dataCount;
-  final ResearchDetailData data;
+  final ResearchDetailResponseData data;
 
   ResearchDetailResponseModel({
     required this.status,
@@ -23,13 +27,21 @@ class ResearchDetailResponseModel {
 
   factory ResearchDetailResponseModel.fromJson(Map<String, dynamic> json) =>
       ResearchDetailResponseModel(
-        status: json["status"] ?? 0,
-        statusMessage: json["statusMessage"] ?? '',
-        dataCount: json["dataCount"] ?? 0,
+        status:
+            (json["status"] is int)
+                ? json["status"] as int
+                : int.tryParse("${json["status"]}") ?? 0,
+        statusMessage: json["statusMessage"]?.toString() ?? '',
+        dataCount:
+            (json["dataCount"] is int)
+                ? json["dataCount"] as int
+                : int.tryParse("${json["dataCount"]}") ?? 0,
         data:
             (json["data"] != null)
-                ? ResearchDetailData.fromJson(json["data"])
-                : ResearchDetailData.empty(),
+                ? ResearchDetailResponseData.fromJson(
+                  json["data"] as Map<String, dynamic>,
+                )
+                : ResearchDetailResponseData.empty(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -39,76 +51,77 @@ class ResearchDetailResponseModel {
     "data": data.toJson(),
   };
 
-  /// ✅ versi kosong
   factory ResearchDetailResponseModel.empty([String? message]) =>
       ResearchDetailResponseModel(
         status: 0,
         statusMessage: message ?? 'Empty',
         dataCount: 0,
-        data: ResearchDetailData.empty(),
+        data: ResearchDetailResponseData.empty(),
       );
 }
 
-class ResearchDetailData {
+class ResearchDetailResponseData {
   final int id;
   final String nama;
   final String slug;
-  final dynamic desc;
-  final dynamic fileLink;
+  final String? desc;
+  final String? fileLink;
   final DateTime inisiateDate;
   final List<History> history;
-  final String agentOfChangeName;
-  final String konsulenNama;
+  final String? agentOfChangeName;
+  final String? konsulenNama;
 
-  ResearchDetailData({
+  ResearchDetailResponseData({
     required this.id,
     required this.nama,
     required this.slug,
-    required this.desc,
-    required this.fileLink,
+    this.desc,
+    this.fileLink,
     required this.inisiateDate,
     required this.history,
-    required this.agentOfChangeName,
-    required this.konsulenNama,
+    this.agentOfChangeName,
+    this.konsulenNama,
   });
 
-  factory ResearchDetailData.fromJson(Map<String, dynamic> json) =>
-      ResearchDetailData(
-        id: json["id"] ?? 0,
-        nama: json["nama"] ?? '',
-        slug: json["slug"] ?? '',
-        desc: json["desc"],
-        fileLink: json["file_link"],
+  factory ResearchDetailResponseData.fromJson(Map<String, dynamic> json) =>
+      ResearchDetailResponseData(
+        id:
+            (json["id"] is int)
+                ? json["id"] as int
+                : int.tryParse("${json["id"]}") ?? 0,
+        nama: json["nama"]?.toString() ?? '',
+        slug: json["slug"]?.toString() ?? '',
+        desc: json["desc"]?.toString() ?? '',
+        fileLink: json["file_link"]?.toString() ?? '',
         inisiateDate:
-            DateTime.tryParse(json["inisiate_date"] ?? '') ??
+            DateTime.tryParse(json["inisiate_date"]?.toString() ?? '') ??
             DateTime.fromMillisecondsSinceEpoch(0),
         history:
             (json["history"] as List<dynamic>? ?? [])
-                .map((x) => History.fromJson(x))
+                .map((x) => History.fromJson(x as Map<String, dynamic>))
                 .toList(),
-        agentOfChangeName: json["agent_of_change_name"] ?? '',
-        konsulenNama: json["konsulen_nama"] ?? '',
+        agentOfChangeName: json["agent_of_change_name"]?.toString() ?? '',
+        konsulenNama: json["konsulen_nama"]?.toString() ?? '',
       );
 
   Map<String, dynamic> toJson() => {
     "id": id,
     "nama": nama,
     "slug": slug,
-    "desc": desc,
-    "file_link": fileLink,
+    "desc": desc ?? '',
+    "file_link": fileLink ?? '',
     "inisiate_date": inisiateDate.toIso8601String(),
     "history": history.map((x) => x.toJson()).toList(),
-    "agent_of_change_name": agentOfChangeName,
-    "konsulen_nama": konsulenNama,
+    "agent_of_change_name": agentOfChangeName ?? '',
+    "konsulen_nama": konsulenNama ?? '',
   };
 
-  /// ✅ versi kosong
-  factory ResearchDetailData.empty() => ResearchDetailData(
+  factory ResearchDetailResponseData.empty() => ResearchDetailResponseData(
     id: 0,
     nama: '',
     slug: '',
-    desc: null,
-    fileLink: null,
+    desc: '',
+    fileLink: '',
     inisiateDate: DateTime.fromMillisecondsSinceEpoch(0),
     history: const [],
     agentOfChangeName: '',
@@ -119,7 +132,7 @@ class ResearchDetailData {
 class History {
   final int id;
   final String stateStatusId;
-  final dynamic desc;
+  final String? desc;
   final DateTime? tanggalWaktu;
   final String statusName;
   final String state;
@@ -127,39 +140,41 @@ class History {
   History({
     required this.id,
     required this.stateStatusId,
-    required this.desc,
-    required this.tanggalWaktu,
+    this.desc,
+    this.tanggalWaktu,
     required this.statusName,
     required this.state,
   });
 
   factory History.fromJson(Map<String, dynamic> json) => History(
-    id: json["id"] ?? 0,
+    id:
+        (json["id"] is int)
+            ? json["id"] as int
+            : int.tryParse("${json["id"]}") ?? 0,
     stateStatusId: json["state_status_id"]?.toString() ?? '',
-    desc: json["desc"],
+    desc: json["desc"]?.toString() ?? '',
     tanggalWaktu:
         (json["tanggal_waktu"] != null &&
                 json["tanggal_waktu"].toString().isNotEmpty)
             ? DateTime.tryParse(json["tanggal_waktu"].toString())
             : null,
-    statusName: json["status_name"] ?? '',
-    state: json["state"] ?? '',
+    statusName: json["status_name"]?.toString() ?? '',
+    state: json["state"]?.toString() ?? '',
   );
 
   Map<String, dynamic> toJson() => {
     "id": id,
     "state_status_id": stateStatusId,
-    "desc": desc,
+    "desc": desc ?? '',
     "tanggal_waktu": tanggalWaktu?.toIso8601String(),
     "status_name": statusName,
     "state": state,
   };
 
-  /// ✅ versi kosong
   factory History.empty() => History(
     id: 0,
     stateStatusId: '',
-    desc: null,
+    desc: '',
     tanggalWaktu: null,
     statusName: '',
     state: '',
