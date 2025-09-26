@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:urolog/features/ppds/research/model/research_list_response_model.dart';
 
 class CardListResearch extends StatelessWidget {
@@ -7,13 +8,58 @@ class CardListResearch extends StatelessWidget {
   final void Function(int index, ResearchListData item)? onItemTap;
   final Color Function(int index)? cardColorBuilder;
 
-  // Warna chip berdasar "stage" (Accepted / Prosesed)
+  const CardListResearch({
+    required this.items,
+    this.onItemTap,
+    this.cardColorBuilder,
+    super.key,
+  });
+
+  /// Parse tanggal ke DateTime untuk sorting.
+  /// - Support DateTime langsung
+  /// - Support string ISO atau `'yyyy-MM-dd HH:mm:ss'`
+  /// - Fallback ke epoch(0) jika gagal
+  DateTime _toDate(dynamic raw) {
+    try {
+      if (raw == null) return DateTime.fromMillisecondsSinceEpoch(0);
+      if (raw is DateTime) return raw;
+
+      final s = raw.toString().trim();
+      if (s.isEmpty) return DateTime.fromMillisecondsSinceEpoch(0);
+
+      // Coba ISO dulu
+      final iso = DateTime.tryParse(s);
+      if (iso != null) return iso;
+
+      // Coba format khas BE: 2025-09-26 10:42:44
+      try {
+        return DateFormat('yyyy-MM-dd HH:mm:ss').parse(s, true).toLocal();
+      } catch (_) {
+        // Coba tanpa second
+        try {
+          return DateFormat('yyyy-MM-dd HH:mm').parse(s, true).toLocal();
+        } catch (_) {
+          // Coba dengan slash (jaga-jaga)
+          return DateFormat('dd/MM/yyyy HH:mm').parse(s, true).toLocal();
+        }
+      }
+    } catch (_) {
+      return DateTime.fromMillisecondsSinceEpoch(0);
+    }
+  }
+
+  /// Format untuk tampilan kartu (tanpa millisecond).
+  String _formatDate(dynamic rawDate) {
+    final dt = _toDate(rawDate);
+    return DateFormat('dd-MM-yyyy HH:mm').format(dt);
+  }
+
   Color stageColor(String? stageRaw) {
     final s = (stageRaw ?? '').toLowerCase().trim();
     switch (s) {
       case 'accepted':
         return Colors.green;
-      case 'prosesed': // ejaan dari BE
+      case 'prosesed': // sesuai ejaan BE
         return Colors.orange;
       default:
         return Colors.grey;
@@ -32,21 +78,6 @@ class CardListResearch extends StatelessWidget {
     }
   }
 
-  // Label human-readable untuk status
-  String statusLabel(String? statusRaw) {
-    final s = (statusRaw ?? '').trim();
-    // BE sudah kirim string yang siap tampil, tapi kalau mau normalisasi:
-    switch (s) {
-      case 'Conceptualization/Protocol':
-        return 'Conceptualization/Protocol';
-      case 'Finalization / Review':
-        return 'Finalization / Review';
-      default:
-        return s.isEmpty ? '-' : s;
-    }
-  }
-
-  // Label untuk stage
   String stageLabel(String? stageRaw) {
     final s = (stageRaw ?? '').trim();
     switch (s) {
@@ -59,19 +90,12 @@ class CardListResearch extends StatelessWidget {
     }
   }
 
-  const CardListResearch({
-    required this.items,
-    this.onItemTap,
-    this.cardColorBuilder,
-    super.key,
-  });
-
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 5.h),
-        child: Center(
+        child: const Center(
           child: Text(
             "No items available",
             style: TextStyle(fontSize: 10, color: Colors.grey),
@@ -80,13 +104,18 @@ class CardListResearch extends StatelessWidget {
       );
     }
 
+    // ✅ Urutkan DESC by tanggal (terbaru paling atas)
+    final displayItems = List<ResearchListData>.from(items)..sort(
+      (a, b) => _toDate(b.inisiateDate).compareTo(_toDate(a.inisiateDate)),
+    );
+
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: items.length,
-      separatorBuilder: (_, _) => SizedBox(height: 0.h),
+      itemCount: displayItems.length,
+      separatorBuilder: (_, __) => SizedBox(height: 0.h),
       itemBuilder: (context, idx) {
-        final item = items[idx];
+        final item = displayItems[idx];
 
         return Material(
           color: Colors.transparent,
@@ -105,43 +134,41 @@ class CardListResearch extends StatelessWidget {
                   color: Colors.grey.shade300,
                 ),
               ),
-              margin: EdgeInsets.all(8),
+              margin: const EdgeInsets.all(8),
               child: Padding(
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.inisiateDate.toString(),
+                      _formatDate(item.inisiateDate),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Colors.grey[700],
                       ),
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     Text(
                       item.nama,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 5),
+                    const SizedBox(height: 5),
                     Text(
                       item.konsulenNama,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          constraints: const BoxConstraints(minWidth: 160),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 6,
@@ -155,7 +182,7 @@ class CardListResearch extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                             color: stageColor(
                               item.latestHistoryStageStatusName,
-                            ).withValues(alpha: 0.1),
+                            ).withOpacity(0.1),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -169,7 +196,6 @@ class CardListResearch extends StatelessWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                // tampilkan label stage (Accepted/Prosesed)
                                 stageLabel(item.latestHistoryStageStatusName),
                                 style: TextStyle(
                                   fontSize: 12,

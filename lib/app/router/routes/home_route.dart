@@ -15,6 +15,7 @@ import 'package:urolog/features/ppds/accept_assesment/presentation/view/accept_a
 import 'package:urolog/features/ppds/dashboard_detail_card/presentation/view/dashboard_detail_card.dart';
 import 'package:urolog/features/ppds/epa_assessment/presentation/view/epa_assessment_screen.dart';
 import 'package:urolog/features/ppds/epa_procedure_log/presentation/view/epa_procedure_log.dart';
+import 'package:urolog/features/ppds/reject_assesment/presentation/view/expired_assessment.dart';
 import 'package:urolog/features/ppds/reject_assesment/presentation/view/reject_assessment.dart';
 import 'package:urolog/features/ppds/mini_cex/presentation/view/mini_cex_screen.dart';
 import 'package:urolog/features/ppds/repository/presentation/view/epa_assesment/epa_assesment_repository.dart';
@@ -117,6 +118,14 @@ class HomeRoute {
         builder: (context, state) {
           final statusId = state.extra as String;
           return RejectAssessment(statusId: statusId);
+        },
+      ),
+      GoRoute(
+        path: '/expired_assesment',
+        name: 'expired_assesment', // Added name
+        builder: (context, state) {
+          final statusId = state.extra as String;
+          return ExpiredAssessment(statusId: statusId);
         },
       ),
 

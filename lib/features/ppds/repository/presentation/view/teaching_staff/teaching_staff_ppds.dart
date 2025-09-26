@@ -39,13 +39,16 @@ class _TeachingStaffPpdsScreenState extends State<TeachingStaffPpdsScreen> {
 
     // Filter lokal
     final q = _query.toLowerCase();
-    final List<DataKonsulenResponse> items =
+    final List<DataKonsulenResponse> filtered =
         all.where((k) {
           final name = (k.nama).toLowerCase();
           final spec = (k.spesialisasi).toLowerCase();
           final grad = (k.lulusan).toLowerCase();
           return name.contains(q) || spec.contains(q) || grad.contains(q);
         }).toList();
+
+    // 🔥 Balikkan urutan supaya data terbaru ada di paling atas
+    final items = filtered.reversed.toList();
 
     return Scaffold(
       backgroundColor: Colors.white,

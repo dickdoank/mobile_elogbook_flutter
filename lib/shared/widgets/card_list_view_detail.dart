@@ -119,16 +119,26 @@ class CardListViewDetail extends StatelessWidget {
       itemCount: effectiveCount == 0 ? 1 : effectiveCount,
       separatorBuilder: (_, __) => SizedBox(height: 1.h),
       itemBuilder: (context, idx) {
+        // === NEW: tampilkan data terbaru di paling atas ===
+        final reversedIndex =
+            (effectiveCount == 0) ? 0 : (effectiveCount - 1) - idx;
+
         final rowTexts =
-            (leftTextsBuilder != null) ? leftTextsBuilder!(idx) : leftTexts;
+            (leftTextsBuilder != null)
+                ? leftTextsBuilder!(reversedIndex)
+                : leftTexts;
 
         return InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap:
               onItemTap != null && rowTexts.isNotEmpty
-                  ? () => onItemTap!(idx, rowTexts.last)
+                  ? () => onItemTap!(reversedIndex, rowTexts.last)
                   : null,
           child: Card(
+            color:
+                cardColorBuilder != null
+                    ? cardColorBuilder!(reversedIndex)
+                    : null,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: Colors.grey.shade100, width: 1),
@@ -145,6 +155,7 @@ class CardListViewDetail extends StatelessWidget {
                         gradient: LinearGradient(
                           colors: [
                             getStatusColor(status),
+                            // biarkan sesuai kode asalmu; jika perlu, ganti ke withOpacity(0.0)
                             Colors.white.withValues(alpha: 0.0),
                           ],
                           begin: Alignment.bottomRight,
