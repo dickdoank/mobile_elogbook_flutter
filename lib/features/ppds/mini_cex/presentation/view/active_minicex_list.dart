@@ -26,12 +26,14 @@ class ActiveMinicexList extends StatefulWidget {
 class _ActiveMinicexListState extends State<ActiveMinicexList> {
   String _titleByStatus(String s) {
     switch (s) {
-      case '21':
+      case '19':
+        return 'Active Mini CEX';
+      case '20':
         return 'Completed Mini CEX';
-      case '22':
+      case '21':
         return 'Rejected Mini CEX';
       default:
-        return 'Active Mini CEX';
+        return 'Mini CEX';
     }
   }
 

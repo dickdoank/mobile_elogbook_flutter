@@ -1,3 +1,4 @@
+// lib/features/ppds/research/presentation/view/research_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -15,6 +16,7 @@ import '../../../epa_assessment/data/services/konsulen_api.dart';
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 import '../../../notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../data/services/create_research_api.dart';
+import '../view/research_list.dart'; // << untuk pushReplacement setelah submit
 
 class ResearchScreen extends StatefulWidget {
   const ResearchScreen({super.key});
@@ -73,7 +75,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                 .map((k) => {"value": k.id.toString(), "label": k.nama})
                 .toList();
 
-        // set default selection (opsional)
         if (supervisorOptions.isNotEmpty) {
           _supervisorSearchController.text = supervisorOptions.first['label']!;
           _selectedKonsulenId = int.tryParse(supervisorOptions.first['value']!);
@@ -85,6 +86,29 @@ class _ResearchScreenState extends State<ResearchScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
     }
+  }
+
+  /// Validasi URL yang “benar-benar URL”
+  /// - Harus absolute
+  /// - Skema http/https
+  /// - Host tidak kosong
+  bool _isValidHttpUrl(String input) {
+    final s = input.trim();
+    if (s.isEmpty) return false;
+
+    Uri? uri;
+    try {
+      uri = Uri.tryParse(s);
+    } catch (_) {
+      return false;
+    }
+    if (uri == null) return false;
+
+    final schemeOk =
+        uri.scheme.toLowerCase() == 'http' ||
+        uri.scheme.toLowerCase() == 'https';
+    final hostOk = (uri.host.isNotEmpty);
+    return uri.hasAbsolutePath && schemeOk && hostOk;
   }
 
   Future<void> _submit() async {
@@ -107,8 +131,14 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Attachment OPSIONAL: boleh kosong
+    // Attachment OPSIONAL: boleh kosong, tapi jika ada harus URL valid
     final attach = _attachmentController.text.trim();
+    if (attach.isNotEmpty && !_isValidHttpUrl(attach)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter a valid URL (http/https)')),
+      );
+      return;
+    }
 
     // Payload
     final int konsulenId = _selectedKonsulenId!;
@@ -140,27 +170,19 @@ class _ResearchScreenState extends State<ResearchScreen> {
       Navigator.of(context).pop(); // tutup loading
 
       if (res.status == 200 || res.status == 201) {
-        await showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder:
-              (_) => AlertDialog(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                title: const Text('Success'),
-                content: Text(res.statusMessage),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
+        // langsung replace ke ResearchList (biar “fresh” dan tidak double page)
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const ResearchList()),
+        );
 
-                      nav.toResearchList();
-                    },
-                    child: const Text('Close'),
-                  ),
-                ],
-              ),
+        // Kirim notifikasi (opsional, tetap dikerjakan setelah navigasi)
+        final notifVm = context.read<NotificationPushMessageViewModel>();
+        final receiverId = _getSelectedKonsulenUserId();
+        final studentName = (appData.read(kKeyName) as String?) ?? 'Mahasiswa';
+        await notifVm.send(
+          title: 'Create research mahasiswa',
+          body: '$studentName, telah membuat research kepada Anda 👋',
+          userId: receiverId ?? 0,
         );
       } else {
         ScaffoldMessenger.of(
@@ -176,21 +198,21 @@ class _ResearchScreenState extends State<ResearchScreen> {
     }
   }
 
+  int? _getSelectedKonsulenUserId() {
+    final vm = context.read<EpaAssesmentViewModel>();
+    final list = vm.konsulens?.data ?? const [];
+
+    try {
+      final kons = list.firstWhere((k) => k.id == _selectedKonsulenId);
+      final userIdStr = kons.userId.toString();
+      return int.tryParse(userIdStr);
+    } catch (_) {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    int? _getSelectedKonsulenUserId() {
-      final vm = context.read<EpaAssesmentViewModel>();
-      final list = vm.konsulens?.data ?? const [];
-
-      try {
-        final kons = list.firstWhere((k) => k.id == _selectedKonsulenId);
-        final userIdStr = kons.userId.toString();
-        return int.tryParse(userIdStr);
-      } catch (_) {
-        return null;
-      }
-    }
-
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
@@ -271,7 +293,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           controller: _dateController,
                           suffixIcon: GestureDetector(
                             onTap: () async {
-                              FocusScope.of(context).unfocus(); // penting
+                              FocusScope.of(context).unfocus();
                               final picked = await showDatePicker(
                                 context: context,
                                 initialDate: _selectedDate ?? DateTime.now(),
@@ -333,7 +355,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       const SizedBox(height: 4),
                       GestureDetector(
                         onTap: () {
-                          FocusScope.of(context).unfocus(); // penting
+                          FocusScope.of(context).unfocus();
                           _showSearchDialog(
                             title: "Select Supervisor",
                             options: supervisorOptions,
@@ -380,10 +402,8 @@ class _ResearchScreenState extends State<ResearchScreen> {
                           borderRadius: 10.sp,
                           borderCOlor: AppColors.textInputBorder,
                           fillColor: AppColors.textInputFill,
-                          textInputAction: TextInputAction.next,
                           isRead: true,
                           controller: _attachmentController,
-                          // ❌ tidak ada validator -> opsional
                           suffixIcon: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -394,14 +414,15 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                   color: AppColors.c0C89BF,
                                 ),
                                 onPressed: () async {
-                                  // Hindari bentrok input connection
                                   FocusScope.of(context).unfocus();
 
                                   final url = await showDialog<String>(
                                     context: context,
                                     builder: (context) {
                                       final urlController =
-                                          TextEditingController();
+                                          TextEditingController(
+                                            text: _attachmentController.text,
+                                          );
                                       return AlertDialog(
                                         title: const Text('Enter URL'),
                                         content: TextField(
@@ -410,6 +431,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                             hintText: 'Paste or type URL',
                                           ),
                                           autofocus: true,
+                                          keyboardType: TextInputType.url,
                                         ),
                                         actions: [
                                           TextButton(
@@ -419,10 +441,27 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                             child: const Text('Cancel'),
                                           ),
                                           ElevatedButton(
-                                            onPressed:
-                                                () => Navigator.of(
+                                            onPressed: () {
+                                              final candidate =
+                                                  urlController.text.trim();
+                                              if (candidate.isEmpty ||
+                                                  _isValidHttpUrl(candidate)) {
+                                                Navigator.of(
                                                   context,
-                                                ).pop(urlController.text),
+                                                ).pop(candidate);
+                                              } else {
+                                                // tampilkan error ringan di dialog
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
+                                                  const SnackBar(
+                                                    content: Text(
+                                                      'URL tidak valid. Gunakan http/https.',
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                            },
                                             child: const Text('Attach'),
                                           ),
                                         ],
@@ -432,14 +471,14 @@ class _ResearchScreenState extends State<ResearchScreen> {
 
                                   if (!mounted) return;
 
-                                  if (url != null && url.trim().isNotEmpty) {
+                                  if (url != null) {
+                                    // jika kosong, berarti user menghapus URL
                                     setState(() {
-                                      _selectedAttachmentType = 'url';
-                                      _attachmentController.text = url.trim();
+                                      _selectedAttachmentType =
+                                          url.isEmpty ? null : 'url';
+                                      _attachmentController.text = url;
                                     });
                                   }
-
-                                  // opsional, pastikan tidak ada input aktif
                                   FocusScope.of(context).unfocus();
                                 },
                               ),
@@ -488,197 +527,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () async {
-                  final confirmed = await showDialog<bool>(
-                    context: context,
-                    barrierDismissible: false,
-                    builder:
-                        (context) => WillPopScope(
-                          onWillPop: () async => false,
-                          child: AlertDialog(
-                            titlePadding: const EdgeInsets.fromLTRB(
-                              8,
-                              32,
-                              8,
-                              8,
-                            ),
-                            contentPadding: const EdgeInsets.fromLTRB(
-                              8,
-                              0,
-                              8,
-                              8,
-                            ),
-                            actionsAlignment: MainAxisAlignment.center,
-                            actionsPadding: const EdgeInsets.symmetric(
-                              vertical: 20,
-                            ),
-                            title: const Text(
-                              "Confirm Submission",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 19,
-                                height: 1.3,
-                              ),
-                            ),
-                            content: const Text(
-                              "Are you sure you want to continue?",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 15, height: 1.5),
-                            ),
-                            actions: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SizedBox(
-                                    width: 100,
-                                    height: 40,
-                                    child: OutlinedButton(
-                                      onPressed:
-                                          () =>
-                                              Navigator.of(context).pop(false),
-                                      style: OutlinedButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            24,
-                                          ),
-                                        ),
-                                        backgroundColor: Colors.grey[300],
-                                        side: BorderSide.none,
-                                        textStyle: const TextStyle(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      child: const Text(
-                                        "Back",
-                                        style: TextStyle(color: Colors.black),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 16),
-                                  SizedBox(
-                                    width: 100,
-                                    height: 40,
-                                    child: ElevatedButton(
-                                      onPressed: () async {
-                                        final notifVm =
-                                            context
-                                                .read<
-                                                  NotificationPushMessageViewModel
-                                                >();
-                                        final receiverId =
-                                            _getSelectedKonsulenUserId();
-                                        final studentName =
-                                            (appData.read(kKeyName)
-                                                as String?) ??
-                                            'Mahasiswa';
-
-                                        await notifVm.send(
-                                          title: 'Create research mahasiswa',
-                                          body:
-                                              '$studentName, telah membuat research kepada Anda 👋',
-                                          userId: receiverId ?? 0,
-                                        );
-
-                                        // Tutup dialog konfirmasi dgn hasil true
-                                        Navigator.of(context).pop(true);
-
-                                        // Lanjut submit form
-                                        await _submit();
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.blue,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            24,
-                                          ),
-                                        ),
-                                        elevation: 0,
-                                        textStyle: const TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      child: const Text("Send"),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                  );
-
-                  if (confirmed == true) {
-                    await showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder:
-                          (context) => Dialog(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 32,
-                                horizontal: 24,
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const CircleAvatar(
-                                    radius: 32,
-                                    backgroundColor: Colors.green,
-                                    child: Icon(
-                                      Icons.check,
-                                      color: Colors.white,
-                                      size: 40,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  const Text(
-                                    "Research Submitted",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                        nav.toHome();
-                                        nav.toResearchList();
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.blue,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            24,
-                                          ),
-                                        ),
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 12,
-                                        ),
-                                      ),
-                                      child: const Text(
-                                        "Close",
-                                        style: TextStyle(fontSize: 16),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                    );
-                  }
-                },
+                onPressed: _submit,
                 child: const Text('Send'),
               ),
             ),
@@ -694,7 +543,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
     required TextEditingController controller,
     required void Function(Map<String, String>) onSelect,
   }) async {
-    // Hindari bentrok input connection
     FocusScope.of(context).unfocus();
 
     String searchValue = '';
