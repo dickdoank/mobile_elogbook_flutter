@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:urolog/app/provider/current_data.dart';
 import 'package:urolog/features/auth/presentation/forgot_password/view_model/forgot_pass_view_model.dart';
 import 'package:urolog/features/auth/presentation/login/view_model/login_view_model.dart';
+import 'package:urolog/features/auth/presentation/profile/view_model/profile_view_model.dart';
 import 'package:urolog/features/auth/presentation/signup/view_model/signup_view_model.dart';
 import 'package:urolog/features/konsulen/ethical_violation/presentation/viewModel/ethical_history_viewmodel.dart';
 import 'package:urolog/features/konsulen/ethical_violation/presentation/viewModel/ethical_violation_viewmodel.dart';
@@ -87,6 +88,7 @@ var providers = [
   ChangeNotifierProvider<EthicalHistoryViewModel>(
     create: (_) => EthicalHistoryViewModel(),
   ),
+  ChangeNotifierProvider<ProfileViewModel>(create: (_) => ProfileViewModel()),
 
   // ChangeNotifierProvider<MiniCexDetailKonsulenViewModel>(
   //   create: (_) => MiniCexDetailKonsulenViewModel(),

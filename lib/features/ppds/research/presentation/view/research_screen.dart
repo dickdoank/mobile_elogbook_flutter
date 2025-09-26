@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
-import 'package:urolog/features/konsulen/epa_assessment/model/accept_epa_assesment_konsulen_response_model.dart';
 import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:intl/intl.dart';

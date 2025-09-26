@@ -242,7 +242,7 @@ class _DetailMiniCekAssessmentScreenState
               final int? id = _tryParseInt(item.id);
               final String label =
                   (item.name ?? '').isNotEmpty
-                      ? item.name!
+                      ? item.name
                       : (item.desc ?? 'Rating');
 
               final bool selected = _selectedRatingId == id;
@@ -328,8 +328,9 @@ class _DetailMiniCekAssessmentScreenState
     double overallScore,
   ) {
     final detail = vm.finalDetail;
-    if (detail == null || detail.data == null || detail.data!.isEmpty)
+    if (detail == null || detail.data == null || detail.data!.isEmpty) {
       return null;
+    }
 
     final list = detail.data!.first.setPenilaian ?? [];
     if (list.isEmpty) return null;

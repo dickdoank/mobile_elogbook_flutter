@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/expand_satu/mini_cex_expand_satu_request_model.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/expand_satu/mini_cex_expand_satu_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';

@@ -36,7 +36,7 @@ final class ProfileRx extends RxResponseInt<dynamic> {
   @override
   Future<dynamic> handleSuccessWithReturn(dynamic data) async {
     log("[ProfileRx] Success fetch profile");
-    ToastUtil.showShortToast("✔ Profile fetched successfully");
+    // ToastUtil.showShortToast("✔ Profile fetched successfully");
     dataFetcher.sink.add(data);
     return data;
   }

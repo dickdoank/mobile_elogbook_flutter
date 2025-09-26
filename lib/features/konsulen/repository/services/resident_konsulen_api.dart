@@ -1,6 +1,5 @@
 // resident_api.dart
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:urolog/features/konsulen/repository/model/resident/resident_request_konsulen.dart';
 import 'package:urolog/features/konsulen/repository/model/resident/resident_response_model_konsulen.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';

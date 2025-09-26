@@ -33,7 +33,7 @@ Map<String, dynamic>? _asMapOrNull(dynamic v) {
 }
 
 /// Helper: aman untuk ambil String
-String? _asString(dynamic v) => v == null ? null : v.toString();
+String? _asString(dynamic v) => v?.toString();
 
 /// Helper: aman untuk ambil int (menerima int/string)
 int? _asInt(dynamic v) {

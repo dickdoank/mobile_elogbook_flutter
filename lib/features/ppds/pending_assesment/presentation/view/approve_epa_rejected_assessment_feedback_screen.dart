@@ -4,8 +4,6 @@ import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/shared/widgets/card_header.dart';
 import 'package:record/record.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:path_provider/path_provider.dart';
-import 'dart:io';
 
 import 'package:urolog/shared/widgets/custom_app_bar.dart';
 

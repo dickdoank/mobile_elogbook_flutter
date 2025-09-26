@@ -108,8 +108,8 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
             Expanded(
               child: Text(
                 "${selectedDate.day.toString().padLeft(2, '0')}-"
-                    "${selectedDate.month.toString().padLeft(2, '0')}-"
-                    "${selectedDate.year}",
+                "${selectedDate.month.toString().padLeft(2, '0')}-"
+                "${selectedDate.year}",
                 style: const TextStyle(fontSize: 16),
               ),
             ),
@@ -126,12 +126,35 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
         Expanded(
           child: TextField(
             controller: _noteController,
+            minLines: 1, // minimal 3 baris
+            maxLines:
+                null, // tidak dibatasi, bisa nambah baris sesuai panjang teks
+            style: const TextStyle(
+              fontSize: 13, // ukuran teks input
+            ),
             decoration: const InputDecoration(
               hintText: "Enter your feedback",
+              hintStyle: TextStyle(
+                fontSize: 12, // ukuran hint lebih kecil
+                color: Colors.grey, // opsional, biar lebih soft
+              ),
               border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 12,
+              ),
             ),
           ),
         ),
+        // Expanded(
+        //   child: TextField(
+        //     controller: _noteController,
+        //     decoration: const InputDecoration(
+        //       hintText: "Enter your feedback",
+        //       border: OutlineInputBorder(),
+        //     ),
+        //   ),
+        // ),
         const SizedBox(width: 8),
         IconButton(
           icon: Icon(_isRecording ? Icons.stop : Icons.mic),
@@ -142,7 +165,7 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
           icon: Icon(_isPlaying ? Icons.pause : Icons.play_arrow),
           color: Colors.green,
           onPressed:
-          (_audioPath != null && _recordSaved) ? _playPauseAudio : null,
+              (_audioPath != null && _recordSaved) ? _playPauseAudio : null,
         ),
       ],
     );
@@ -199,22 +222,22 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
         Expanded(
           child: ElevatedButton(
             onPressed:
-            (vm.isLoading || !_recordSaved)
-                ? null
-                : () async {
-              if (_audioPath == null) return;
+                (vm.isLoading || !_recordSaved)
+                    ? null
+                    : () async {
+                      if (_audioPath == null) return;
 
-              await vm.submit(
-                mahasiswaId: widget.idMahasiswa,
-                feedbackFile: File(_audioPath!),
-                notes: _noteController.text,
-                recorderDate: selectedDate,
-              );
+                      await vm.submit(
+                        mahasiswaId: widget.idMahasiswa,
+                        feedbackFile: File(_audioPath!),
+                        notes: _noteController.text,
+                        recorderDate: selectedDate,
+                      );
 
-              if (vm.isSuccess && mounted) {
-                showSuccessDialog(context);
-              }
-            },
+                      if (vm.isSuccess && mounted) {
+                        showSuccessDialog(context);
+                      }
+                    },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.blue.shade800,
               shape: RoundedRectangleBorder(
@@ -222,16 +245,16 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
               ),
             ),
             child:
-            vm.isLoading
-                ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                color: Colors.white,
-                strokeWidth: 2,
-              ),
-            )
-                : const Text("Submit"),
+                vm.isLoading
+                    ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
+                    )
+                    : const Text("Submit"),
           ),
         ),
       ],
@@ -248,10 +271,7 @@ class _ViolationDialogFinalState extends State<ViolationDialogFinal> {
           '${dir.path}/feedback_${DateTime.now().millisecondsSinceEpoch}.wav';
 
       await _recorder.start(
-        const RecordConfig(
-          encoder: AudioEncoder.wav,
-          sampleRate: 44100,
-        ),
+        const RecordConfig(encoder: AudioEncoder.wav, sampleRate: 44100),
         path: path,
       );
       setState(() {
@@ -352,9 +372,10 @@ class _PulseSuccessDialogState extends State<_PulseSuccessDialog>
       duration: const Duration(milliseconds: 800),
     )..repeat(reverse: true);
 
-    _pulseAnim = Tween<double>(begin: 1.0, end: 1.2).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _pulseAnim = Tween<double>(
+      begin: 1.0,
+      end: 1.2,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -366,9 +387,7 @@ class _PulseSuccessDialogState extends State<_PulseSuccessDialog>
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: Colors.white,
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -381,16 +400,9 @@ class _PulseSuccessDialogState extends State<_PulseSuccessDialog>
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.blue.shade900,
-                    width: 2,
-                  ),
+                  border: Border.all(color: Colors.blue.shade900, width: 2),
                 ),
-                child: Icon(
-                  Icons.check,
-                  color: Colors.blue.shade900,
-                  size: 40,
-                ),
+                child: Icon(Icons.check, color: Colors.blue.shade900, size: 40),
               ),
             ),
             const SizedBox(height: 16),
