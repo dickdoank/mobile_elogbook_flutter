@@ -15,17 +15,43 @@ class CardListResearch extends StatelessWidget {
     super.key,
   });
 
-  // Format tanggal agar tanpa millisecond → dd-MM-yyyy HH:mm
-  String formatDate(dynamic rawDate) {
+  /// Parse tanggal ke DateTime untuk sorting.
+  /// - Support DateTime langsung
+  /// - Support string ISO atau `'yyyy-MM-dd HH:mm:ss'`
+  /// - Fallback ke epoch(0) jika gagal
+  DateTime _toDate(dynamic raw) {
     try {
-      final parsed = DateTime.tryParse(rawDate.toString());
-      if (parsed != null) {
-        return DateFormat('dd-MM-yyyy HH:mm').format(parsed);
+      if (raw == null) return DateTime.fromMillisecondsSinceEpoch(0);
+      if (raw is DateTime) return raw;
+
+      final s = raw.toString().trim();
+      if (s.isEmpty) return DateTime.fromMillisecondsSinceEpoch(0);
+
+      // Coba ISO dulu
+      final iso = DateTime.tryParse(s);
+      if (iso != null) return iso;
+
+      // Coba format khas BE: 2025-09-26 10:42:44
+      try {
+        return DateFormat('yyyy-MM-dd HH:mm:ss').parse(s, true).toLocal();
+      } catch (_) {
+        // Coba tanpa second
+        try {
+          return DateFormat('yyyy-MM-dd HH:mm').parse(s, true).toLocal();
+        } catch (_) {
+          // Coba dengan slash (jaga-jaga)
+          return DateFormat('dd/MM/yyyy HH:mm').parse(s, true).toLocal();
+        }
       }
-      return rawDate.toString();
     } catch (_) {
-      return rawDate.toString();
+      return DateTime.fromMillisecondsSinceEpoch(0);
     }
+  }
+
+  /// Format untuk tampilan kartu (tanpa millisecond).
+  String _formatDate(dynamic rawDate) {
+    final dt = _toDate(rawDate);
+    return DateFormat('dd-MM-yyyy HH:mm').format(dt);
   }
 
   Color stageColor(String? stageRaw) {
@@ -33,7 +59,7 @@ class CardListResearch extends StatelessWidget {
     switch (s) {
       case 'accepted':
         return Colors.green;
-      case 'prosesed':
+      case 'prosesed': // sesuai ejaan BE
         return Colors.orange;
       default:
         return Colors.grey;
@@ -78,7 +104,10 @@ class CardListResearch extends StatelessWidget {
       );
     }
 
-    final displayItems = List<ResearchListData>.from(items.reversed);
+    // ✅ Urutkan DESC by tanggal (terbaru paling atas)
+    final displayItems = List<ResearchListData>.from(items)..sort(
+      (a, b) => _toDate(b.inisiateDate).compareTo(_toDate(a.inisiateDate)),
+    );
 
     return ListView.separated(
       shrinkWrap: true,
@@ -113,7 +142,7 @@ class CardListResearch extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      formatDate(item.inisiateDate), // ✅ sudah terformat
+                      _formatDate(item.inisiateDate),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
