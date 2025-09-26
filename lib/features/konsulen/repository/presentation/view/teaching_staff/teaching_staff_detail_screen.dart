@@ -132,7 +132,7 @@ class TeachingStaffDetailScreen extends StatelessWidget {
           hasValidUrl
               ? ClipOval(
                 child: Image.network(
-                  url!,
+                  url,
                   width: 80,
                   height: 80,
                   fit: BoxFit.cover,

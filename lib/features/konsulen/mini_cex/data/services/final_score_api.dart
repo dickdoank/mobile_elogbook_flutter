@@ -1,9 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/final_score_minicex_request_mode.dart';
 import 'package:urolog/features/konsulen/mini_cex/model/final_score_minicex_response_model.dart';
-import 'package:urolog/features/konsulen/mini_cex/model/penilaian_mini_cex_request_modek.dart';
 
-import 'package:urolog/features/konsulen/mini_cex/model/penilaian_minicex_response_model.dart';
 import 'package:urolog/shared/networks/dio/dio.dart';
 import 'package:urolog/shared/networks/endpoints.dart';
 import 'package:urolog/shared/networks/exception_handler/data_source.dart';

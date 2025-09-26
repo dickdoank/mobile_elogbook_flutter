@@ -29,14 +29,14 @@ final class ProfileEditRx extends RxResponseInt<EditProfileResponseModel> {
   @override
   Future<EditProfileResponseModel> handleSuccessWithReturn(data) async {
     log('Edit Profile success');
-    ToastUtil.showShortToast('Berhasil memproses ✔');
+    // ToastUtil.showShortToast('Berhasil memproses ✔');
     return data;
   }
 
   @override
   Future<EditProfileResponseModel> handleErrorWithReturn(error) async {
     log('Edit Profile failed: $error');
-    ToastUtil.showShortToast('Gagal memproses ❌');
+    // ToastUtil.showShortToast('Gagal memproses ❌');
     return empty;
   }
 }

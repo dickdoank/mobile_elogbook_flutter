@@ -697,10 +697,7 @@ class Sender {
       loginStatus: (json['login_status'] ?? '').toString(),
       lastLogin: _parseFlexibleDate(json['last_login']),
       verificationAt: json['verification_at'],
-      verificationCode:
-          json['verification_code'] == null
-              ? null
-              : json['verification_code'].toString(),
+      verificationCode: json['verification_code']?.toString(),
       langId: (json['lang_id'] ?? '').toString(),
       createdAt: _parseFlexibleDate(json['created_at']),
       updatedAt: _parseFlexibleDate(json['updated_at']),

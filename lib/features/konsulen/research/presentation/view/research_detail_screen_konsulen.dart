@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:urolog/app/router/config/route_extention.dart';
 import 'package:urolog/features/konsulen/research/response/research_detail_response_konsulen.dart';
 import 'package:urolog/gen/colors.gen.dart';
@@ -227,31 +228,33 @@ class _ResearchDetailScreenKonsulenState
                                     borderCOlor: AppColors.textInputBorder,
                                     fillColor: AppColors.textInputFill,
                                     isRead: true,
+                                    hintText: datum.fileLink ?? "-",
                                     controller: _attachmentController,
                                     suffixIcon: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        IconButton(
-                                          icon: Icon(
-                                            Icons.attach_file,
-                                            size: 21.sp,
-                                            color: AppColors.c0C89BF,
-                                          ),
-                                          onPressed: () async {
-                                            FilePickerResult? result =
-                                                await FilePicker.platform
-                                                    .pickFiles();
-                                            if (result != null &&
-                                                result.files.isNotEmpty) {
-                                              setState(() {
-                                                _selectedAttachmentType =
-                                                    'file';
-                                                _attachmentController.text =
-                                                    result.files.single.name;
-                                              });
-                                            }
-                                          },
-                                        ),
+                                        // IconButton(
+                                        //   icon: Icon(
+                                        //     Icons.attach_file,
+                                        //     size: 21.sp,
+                                        //     color: AppColors.c0C89BF,
+                                        //   ),
+                                        //   onPressed: () async {
+
+                                        //     // FilePickerResult? result =
+                                        //     //     await FilePicker.platform
+                                        //     //         .pickFiles();
+                                        //     // if (result != null &&
+                                        //     //     result.files.isNotEmpty) {
+                                        //     //   setState(() {
+                                        //     //     _selectedAttachmentType =
+                                        //     //         'file';
+                                        //     //     _attachmentController.text =
+                                        //     //         result.files.single.name;
+                                        //     //   });
+                                        //     // }
+                                        //   },
+                                        // ),
                                         IconButton(
                                           icon: Icon(
                                             Icons.link,
@@ -259,58 +262,91 @@ class _ResearchDetailScreenKonsulenState
                                             color: AppColors.c0C89BF,
                                           ),
                                           onPressed: () async {
-                                            final urlController =
-                                                TextEditingController();
-                                            String?
-                                            url = await showDialog<String>(
-                                              context: context,
-                                              builder: (context) {
-                                                return AlertDialog(
-                                                  title: const Text(
-                                                    'Enter URL',
-                                                  ),
-                                                  content: TextField(
-                                                    controller: urlController,
-                                                    decoration:
-                                                        const InputDecoration(
-                                                          hintText:
-                                                              'Paste or type URL',
-                                                        ),
-                                                  ),
-                                                  actions: [
-                                                    TextButton(
-                                                      onPressed:
-                                                          () =>
-                                                              Navigator.of(
-                                                                context,
-                                                              ).pop(),
-                                                      child: const Text(
-                                                        'Cancel',
-                                                      ),
-                                                    ),
-                                                    ElevatedButton(
-                                                      onPressed:
-                                                          () => Navigator.of(
-                                                            context,
-                                                          ).pop(
-                                                            urlController.text,
-                                                          ),
-                                                      child: const Text(
-                                                        'Attach',
-                                                      ),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
-                                            );
+                                            final url = datum.fileLink;
                                             if (url != null &&
                                                 url.trim().isNotEmpty) {
-                                              setState(() {
-                                                _selectedAttachmentType = 'url';
-                                                _attachmentController.text =
-                                                    url.trim();
-                                              });
+                                              final uri = Uri.parse(url);
+                                              if (await canLaunchUrl(uri)) {
+                                                await launchUrl(
+                                                  uri,
+                                                  mode:
+                                                      LaunchMode
+                                                          .externalApplication,
+                                                );
+                                              } else {
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      "Tidak bisa membuka link: $url",
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                            } else {
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                const SnackBar(
+                                                  content: Text(
+                                                    "Link tidak tersedia",
+                                                  ),
+                                                ),
+                                              );
                                             }
+                                            // final urlController =
+                                            //     TextEditingController();
+                                            // String?
+                                            // url = await showDialog<String>(
+                                            //   context: context,
+                                            //   builder: (context) {
+                                            //     return AlertDialog(
+                                            //       title: const Text(
+                                            //         'Enter URL',
+                                            //       ),
+                                            //       content: TextField(
+                                            //         controller: urlController,
+                                            //         decoration:
+                                            //             const InputDecoration(
+                                            //               hintText:
+                                            //                   'Paste or type URL',
+                                            //             ),
+                                            //       ),
+                                            //       actions: [
+                                            //         TextButton(
+                                            //           onPressed:
+                                            //               () =>
+                                            //                   Navigator.of(
+                                            //                     context,
+                                            //                   ).pop(),
+                                            //           child: const Text(
+                                            //             'Cancel',
+                                            //           ),
+                                            //         ),
+                                            //         ElevatedButton(
+                                            //           onPressed:
+                                            //               () => Navigator.of(
+                                            //                 context,
+                                            //               ).pop(
+                                            //                 urlController.text,
+                                            //               ),
+                                            //           child: const Text(
+                                            //             'Attach',
+                                            //           ),
+                                            //         ),
+                                            //       ],
+                                            //     );
+                                            //   },
+                                            // );
+                                            // if (url != null &&
+                                            //     url.trim().isNotEmpty) {
+                                            //   setState(() {
+                                            //     _selectedAttachmentType = 'url';
+                                            //     _attachmentController.text =
+                                            //         url.trim();
+                                            //   });
+                                            // }
                                           },
                                         ),
                                       ],
