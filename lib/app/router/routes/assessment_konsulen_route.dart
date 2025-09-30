@@ -20,7 +20,8 @@ class AssessmentKonsulenRoute {
         path: '/filled_epa_assessment',
         name: 'filled_epa_assessment', // Added name
         builder: (context, state) {
-          return FilledEpaScreen();
+          final logId = state.extra as int;
+          return FilledEpaScreen(logId: logId);
         },
       ),
       GoRoute(

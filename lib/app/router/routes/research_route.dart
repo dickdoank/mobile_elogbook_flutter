@@ -53,21 +53,21 @@ class ResearchRoute {
           );
         },
       ),
-      GoRoute(
-        path: '/research_rejected_konsulen',
-        name: 'research_rejected_konsulen',
-        builder: (context, state) {
-          final status = state.extra as int;
-          return FilledRejectedAssessmentScreen(status: status);
-        },
-      ),
-      GoRoute(
-        path: '/approve_rejected_assessment_konsulen',
-        name: 'approve_rejected_assessment_konsulen',
-        builder: (context, state) {
-          return ApproveEpaRejectedAssessmentFeedbackScreen();
-        },
-      ),
+      // GoRoute(
+      //   path: '/research_rejected_konsulen',
+      //   name: 'research_rejected_konsulen',
+      //   builder: (context, state) {
+      //     final status = state.extra as int;
+      //     return FilledRejectedAssessmentScreen(status: status);
+      //   },
+      // ),
+      // GoRoute(
+      //   path: '/approve_rejected_assessment_konsulen',
+      //   name: 'approve_rejected_assessment_konsulen',
+      //   builder: (context, state) {
+      //     return ApproveEpaRejectedAssessmentFeedbackScreen();
+      //   },
+      // ),
     ];
   }
 }
