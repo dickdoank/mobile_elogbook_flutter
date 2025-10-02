@@ -10,6 +10,7 @@ class ProfileModel {
   final String gender;
   final String avatar;
   final String address;
+  String? dob;
   String? spesialisasi;
 
   ProfileModel({
@@ -18,6 +19,7 @@ class ProfileModel {
     required this.role,
     required this.university,
     required this.major,
+    this.dob,
     required this.semester,
     required this.hospital,
     required this.email,
