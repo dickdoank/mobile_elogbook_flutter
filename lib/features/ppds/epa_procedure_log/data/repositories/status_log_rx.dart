@@ -30,13 +30,13 @@ final class StatusLogRx extends RxResponseInt<StatusLogResponseModel> {
   Future<StatusLogResponseModel> handleSuccessWithReturn(data) async {
     log('Status Log success');
     final StatusLogResponseModel response = data;
-    ToastUtil.showShortToast('Load StatusLog success ✔');
+    // ToastUtil.showShortToast('Load StatusLog success ✔');
     return response;
   }
 
   @override
   Future<StatusLogResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load StatusLog failed ❌');
+    // ToastUtil.showShortToast('Load StatusLog failed ❌');
 
     return StatusLogResponseModel(
       status: 0,

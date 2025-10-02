@@ -37,7 +37,7 @@ class MiniCexLogDetailResponseModel {
   factory MiniCexLogDetailResponseModel.empty([String? msg]) =>
       MiniCexLogDetailResponseModel(
         status: 0,
-        statusMessage: msg ?? 'No data',
+        statusMessage: msg ?? 'No items available',
         data: MiniCexLogResponseData.empty(),
       );
 }

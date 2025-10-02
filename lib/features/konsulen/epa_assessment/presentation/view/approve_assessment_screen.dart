@@ -433,7 +433,7 @@ class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
 
                     if (difficultyItems.isEmpty)
                       const Text(
-                        'Tidak ada data level of complexity.',
+                        'No items available level of complexity.',
                         style: TextStyle(fontSize: 12),
                       )
                     else
@@ -511,7 +511,7 @@ class _ApproveAssessmentScreenBodyState extends State<ApproveAssessmentScreen> {
 
                     if (entrustmentItems.isEmpty)
                       const Text(
-                        'Tidak ada data entrustment level.',
+                        'No items available entrustment level.',
                         style: TextStyle(fontSize: 12),
                       )
                     else

@@ -32,7 +32,8 @@ class DashboardDetailCardScreenKonsulen extends StatefulWidget {
       _DashboardDetailCardScreenState();
 }
 
-class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreenKonsulen> {
+class _DashboardDetailCardScreenState
+    extends State<DashboardDetailCardScreenKonsulen> {
   String? selectedProcedure;
   static const double kChartPixelPerProcedure = 60;
 
@@ -105,7 +106,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreenKon
                     ? const Center(
                       child: Padding(
                         padding: EdgeInsets.all(24),
-                        child: Text('Tidak ada data untuk ditampilkan'),
+                        child: Text('No items available'),
                       ),
                     )
                     : Padding(

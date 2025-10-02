@@ -158,7 +158,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                     ? const Center(
                       child: Padding(
                         padding: EdgeInsets.all(24),
-                        child: Text('Tidak ada data untuk ditampilkan'),
+                        child: Text('No items available'),
                       ),
                     )
                     : Padding(
@@ -201,10 +201,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               builder:
                                                   (context) => AlertDialog(
                                                     title: const Text(
-                                                      'Informasi Grafik',
+                                                      'Chart Information',
                                                     ),
                                                     content: const Text(
-                                                      'Grafik menampilkan total poin/angka per prosedur berdasarkan kelompok (dataset).',
+                                                      'The graph shows the total points/numbers per procedure based on groups (dataset).',
                                                     ),
                                                     actions: [
                                                       TextButton(
@@ -225,7 +225,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                         const Expanded(
                                           child: Center(
                                             child: Text(
-                                              'Grafik Tindakan',
+                                              'Action Chart',
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600,
@@ -257,7 +257,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               builder:
                                                   (context) => SimpleDialog(
                                                     title: const Text(
-                                                      'Filter Prosedur',
+                                                      'Procedure Filter',
                                                     ),
                                                     children: [
                                                       SimpleDialogOption(
@@ -689,7 +689,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               ),
                                               SizedBox(width: 8),
                                               Text(
-                                                'Sudah dinilai',
+                                                'Already assessed',
                                                 style: TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.black54,

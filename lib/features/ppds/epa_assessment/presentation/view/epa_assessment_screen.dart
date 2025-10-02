@@ -53,7 +53,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
   final TextEditingController selfReflectionController =
       TextEditingController();
 
-  // Radio visual state (tidak dipakai VM)
+  // Radio visual state (not used by VM)
   final int _selectedComplexity = 0;
   int _selectedEntrustment = 0;
 
@@ -93,7 +93,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     super.dispose();
   }
 
-  // ----------------- helpers: ambil dari VM -----------------
+  // ----------------- helpers: get from VM -----------------
   void _loadGroups() {
     final vm = context.read<EpaAssesmentViewModel>();
     final groups = vm.groups?.data ?? <DataProcedureGroup>[];
@@ -173,7 +173,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
     });
   }
 
-  // ----------------- util -----------------
+  // ----------------- utils -----------------
   Future<void> _pickDate() async {
     DateTime? picked = await showDatePicker(
       context: context,
@@ -238,7 +238,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                   TextField(
                     autofocus: true,
                     decoration: const InputDecoration(
-                      hintText: "Find ...",
+                      hintText: "Search...",
                       prefixIcon: Icon(Icons.search),
                     ),
                     onChanged: (value) {
@@ -286,21 +286,21 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
 
   Future<void> _createProcedureLog() async {
     if (_selectedTindakan == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Silakan pilih tindakan.")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select a procedure.")),
+      );
       return;
     }
     if (_selectedKonsulenId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Silakan pilih supervisor.")),
+        const SnackBar(content: Text("Please select a supervisor.")),
       );
       return;
     }
     if (_selectedComplexityItem == null || _selectedEntrustmentItem == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Silakan pilih complexity & entrustment."),
+          content: Text("Please select both complexity and entrustment."),
         ),
       );
       return;
@@ -351,7 +351,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
       Navigator.of(context).pop();
 
       if (res == null) {
-        final msg = vm.error ?? 'Gagal membuat log';
+        final msg = vm.error ?? 'Failed to create log.';
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(msg)));
@@ -387,7 +387,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Gagal membuat log: $e')));
+      ).showSnackBar(SnackBar(content: Text('Failed to create log: $e')));
     }
   }
 
@@ -427,7 +427,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
         final userIdStr = kons.userId.toString();
         return int.tryParse(userIdStr);
       } catch (_) {
-        // tidak ketemu
+        // not found
         return null;
       }
     }
@@ -622,7 +622,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
 
             SizedBox(height: 20),
             Text(
-              "Level Of Complexity",
+              "Level of Complexity",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
             ),
             SizedBox(height: 8),
@@ -679,7 +679,7 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
 
             SizedBox(height: 22),
             Text(
-              "Entrusment Level",
+              "Entrustment Level",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp),
             ),
             SizedBox(height: 8),
@@ -819,11 +819,11 @@ class _EpaAssessmentScreenState extends State<EpaAssessmentScreen> {
                             context.read<NotificationPushMessageViewModel>();
                         final receiverId = _getSelectedKonsulenUserId();
                         final studentName =
-                            (appData.read(kKeyName) as String?) ?? 'Mahasiswa';
+                            (appData.read(kKeyName) as String?) ?? 'Student';
                         await notifVm.send(
-                          title: 'Create research mahasiswa',
+                          title: 'New procedure log',
                           body:
-                              '$studentName,Telah membuat research kepada anda👋',
+                              '$studentName has created a procedure log for you 👋',
                           userId: receiverId ?? 0,
                         );
 

@@ -45,13 +45,13 @@ final class LogPracticalDetailRx
   Future<LogPracticeDetailResponseModel> handleSuccessWithReturn(data) async {
     log('LogPracticalDetailRx success');
     final LogPracticeDetailResponseModel response = data;
-    ToastUtil.showShortToast('Load detail log practic success ✔');
+    // ToastUtil.showShortToast('Load detail log practic success ✔');
     return response;
   }
 
   @override
   Future<LogPracticeDetailResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load detail log practic failed ❌');
+    // ToastUtil.showShortToast('Load detail log practic failed ❌');
 
     return LogPracticeDetailResponseModel(
       status: 0,

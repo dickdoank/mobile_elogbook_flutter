@@ -67,9 +67,9 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak bisa membuka tautan')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Unable to open the link')));
     }
   }
 
@@ -413,7 +413,7 @@ class _ResearchDetailScreenState extends State<ResearchDetailScreen> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text(
-                                  'File wajib diunggah pada langkah terakhir.',
+                                  'The file must be uploaded in the last step.',
                                 ),
                               ),
                             );

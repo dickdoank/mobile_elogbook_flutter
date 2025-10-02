@@ -41,14 +41,14 @@ final class ResearchListRx extends RxResponseInt<ResearchListResponseModel> {
   Future<ResearchListResponseModel> handleSuccessWithReturn(data) async {
     log('ResearchListRx success');
     final ResearchListResponseModel response = data;
-    ToastUtil.showShortToast('Load konsulen success ✔');
+    // ToastUtil.showShortToast('Load konsulen success ✔');
     return response;
   }
 
   @override
   Future<ResearchListResponseModel> handleErrorWithReturn(error) async {
     // Beri toast/log lalu kembalikan model kosong agar memenuhi return type
-    ToastUtil.showShortToast('Load konsulen failed ❌');
+    // ToastUtil.showShortToast('Load konsulen failed ❌');
 
     // Kamu juga bisa menambahkan: dataFetcher.sink.addError(error);
     // lalu pilih rethrow. Tapi karena call() butuh return, kita kembalikan empty.

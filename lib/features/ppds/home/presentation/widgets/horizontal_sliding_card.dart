@@ -61,9 +61,9 @@ class HorizontalSlidingCardList extends StatelessWidget {
                   (index < setupIds.length) ? setupIds[index] : null;
 
               if (rawId == null || rawId == 0) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('SetupId belum tersedia')),
-                );
+                // ScaffoldMessenger.of(context).showSnackBar(
+                //   const SnackBar(content: Text('SetupId belum tersedia')),
+                // );
                 return;
               }
 

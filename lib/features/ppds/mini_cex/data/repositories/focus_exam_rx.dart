@@ -26,7 +26,7 @@ final class FocusExamRx extends RxResponseInt<FocusExamResponseModel> {
   Future<FocusExamResponseModel> handleSuccessWithReturn(data) async {
     log('Focus Exam success');
     dataFetcher.add(data);
-    ToastUtil.showShortToast('Focus Exam success ✔');
+    // ToastUtil.showShortToast('Focus Exam success ✔');
     return data;
   }
 
@@ -34,7 +34,7 @@ final class FocusExamRx extends RxResponseInt<FocusExamResponseModel> {
   Future<FocusExamResponseModel> handleErrorWithReturn(error) async {
     log('Focus Exam error: $error');
     dataFetcher.addError(error);
-    ToastUtil.showShortToast('Focus Exam failed ❌');
+    // ToastUtil.showShortToast('Focus Exam failed ❌');
     return FocusExamResponseModel(
       status: 0,
       statusMessage: error.toString(),

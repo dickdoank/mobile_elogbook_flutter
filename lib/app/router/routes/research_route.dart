@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:urolog/features/konsulen/epa_assessment/presentation/view/filled_rejected_assessment_screen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_detail_screen_konsulen.dart';
 import 'package:urolog/features/konsulen/research/presentation/view/research_screen_konsulen.dart';
-import 'package:urolog/features/ppds/pending_assesment/presentation/view/approve_epa_rejected_assessment_feedback_screen.dart';
+
 import 'package:urolog/features/ppds/research/presentation/view/research_detail_screen.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_list.dart';
 import 'package:urolog/features/ppds/research/presentation/view/research_screen.dart';
@@ -53,45 +53,6 @@ class ResearchRoute {
           );
         },
       ),
-      // GoRoute(
-      //   path: '/research_rejected_konsulen',
-      //   name: 'research_rejected_konsulen',
-      //   builder: (context, state) {
-      //     final status = state.extra as int;
-      //     return FilledRejectedAssessmentScreen(status: status);
-      //   },
-      // ),
-      // GoRoute(
-      //   path: '/approve_rejected_assessment_konsulen',
-      //   name: 'approve_rejected_assessment_konsulen',
-      //   builder: (context, state) {
-      //     return ApproveEpaRejectedAssessmentFeedbackScreen();
-      //   },
-      // ),
     ];
   }
 }
-
-// goNavigation(BuildContext context) => context.go("/navigation");
-// goNotification(BuildContext context) => context.pushNamed("notification");
-// goProductDetails(BuildContext context, {dynamic productData}) =>
-//     context.pushNamed("productDetails", extra: productData);
-// goReview(BuildContext context) => context.pushNamed("review");
-// goTrackOrder(BuildContext context) => context.pushNamed("trackOrder");
-// goOrder(BuildContext context) => context.pushNamed("order");
-// goSearch(BuildContext context) => context.pushNamed("search");
-// goWishlist(BuildContext context) => context.pushNamed("wishlist");
-
-// // goSeeAllProductList(BuildContext context,
-// //         {List<Product>? products, String? title}) =>
-// //     context.pushNamed("seeAllProductList", extra: products);
-// // goSeeAllProductList(BuildContext context,
-// //     {List<Product>? products, String? title}) {
-// //   context.pushNamed(
-// //     "seeAllProductList",
-// //     extra: {
-// //       'products': products,
-// //       'title': title,
-// //     },
-// //   );
-// // }

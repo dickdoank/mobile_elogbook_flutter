@@ -128,7 +128,7 @@ class _ResearchDetailScreenKonsulenState
                 return Center(child: Text("Error: ${snapshot.error}"));
               }
               if (!snapshot.hasData) {
-                return const Center(child: Text("No Data"));
+                return const Center(child: Text("No items available"));
               }
 
               final datum = snapshot.data!;
@@ -769,7 +769,7 @@ class _ResearchDetailScreenKonsulenState
 //                 return Center(child: Text("Error: ${snapshot.error}"));
 //               }
 //               if (!snapshot.hasData) {
-//                 return const Center(child: Text("No Data"));
+//                 return const Center(child: Text("No items available"));
 //               }
 
 //               final datum = snapshot.data!;

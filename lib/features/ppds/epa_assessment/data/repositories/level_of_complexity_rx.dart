@@ -41,13 +41,13 @@ final class LevelOfComplexityRx
   ) async {
     log('LevelOfComplexityRx success');
     final response = data as LevelOfComplexityResponse;
-    ToastUtil.showShortToast('Load level/entrustment success ✔');
+    // ToastUtil.showShortToast('Load level/entrustment success ✔');
     return response;
   }
 
   @override
   Future<LevelOfComplexityResponse> handleErrorWithReturn(dynamic error) async {
-    ToastUtil.showShortToast('Load level/entrustment failed ❌');
+    // ToastUtil.showShortToast('Load level/entrustment failed ❌');
 
     // Kembalikan model kosong supaya UI tetap dapat nilai aman
     return LevelOfComplexityResponse(

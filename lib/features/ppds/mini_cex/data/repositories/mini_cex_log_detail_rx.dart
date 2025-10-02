@@ -41,13 +41,13 @@ final class MiniCexLogDetailRx
   Future<MiniCexLogDetailResponseModel> handleSuccessWithReturn(data) async {
     log('MiniCexLogDetailRx success');
     final MiniCexLogDetailResponseModel response = data;
-    ToastUtil.showShortToast('Load detail log practic success ✔');
+    // ToastUtil.showShortToast('Load detail log practic success ✔');
     return response;
   }
 
   @override
   Future<MiniCexLogDetailResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load detail log practic failed ❌');
+    // ToastUtil.showShortToast('Load detail log practic failed ❌');
 
     return MiniCexLogDetailResponseModel(
       status: 0,

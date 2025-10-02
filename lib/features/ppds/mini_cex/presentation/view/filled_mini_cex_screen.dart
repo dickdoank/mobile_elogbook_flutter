@@ -213,7 +213,7 @@ class _FilledMiniCexScreenState extends State<FilledMiniCexScreen> {
                             padding: const EdgeInsets.all(16.0),
                             child: Text(
                               vm.miniCexDetailError ??
-                                  'No data available for this log.',
+                                  'No items available available for this log.',
                             ),
                           ),
                         )

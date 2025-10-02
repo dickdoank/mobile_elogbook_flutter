@@ -216,7 +216,7 @@ class _ResearchScreenKonsulenState extends State<ResearchScreenKonsulen> {
                                 if (sectionData.isEmpty) {
                                   return const Padding(
                                     padding: EdgeInsets.all(12.0),
-                                    child: Text("No data available"),
+                                    child: Text("No items available available"),
                                   );
                                 }
 

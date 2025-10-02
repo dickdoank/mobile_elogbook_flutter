@@ -31,13 +31,13 @@ final class TeachingStaffDetailRx
   Future<TeachingStaffDetailResponseModel> handleSuccessWithReturn(data) async {
     log('TeachingStaffDetail load success');
     final TeachingStaffDetailResponseModel response = data;
-    ToastUtil.showShortToast('Load Teaching Staff Detail success ✔');
+    // ToastUtil.showShortToast('Load Teaching Staff Detail success ✔');
     return response;
   }
 
   @override
   Future<TeachingStaffDetailResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load Teaching Staff Detail failed ❌');
+    // ToastUtil.showShortToast('Load Teaching Staff Detail failed ❌');
 
     return TeachingStaffDetailResponseModel(
       status: 0,

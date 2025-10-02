@@ -83,7 +83,7 @@ class _EpaProcedureLogBody extends StatelessWidget {
                     ? const Center(
                       child: Padding(
                         padding: EdgeInsets.all(24),
-                        child: Text('Tidak ada data untuk ditampilkan'),
+                        child: Text('No items available'),
                       ),
                     )
                     : SingleChildScrollView(

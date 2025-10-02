@@ -30,9 +30,10 @@ final class DashboardCardKonsulenRx
 
   @override
   DashboardCardKonsulenResponse handleErrorWithReturn(error) {
-    ToastUtil.showShortToast('Login Failuar ❌');
+    ToastUtil.showShortToast('Login Failure ❌');
 
-    DashboardCardKonsulenResponse errorResponse = DashboardCardKonsulenResponse();
+    DashboardCardKonsulenResponse errorResponse =
+        DashboardCardKonsulenResponse();
     if (error is DioException) {
       if (error.response != null && error.response!.statusCode == 422) {
         final errorData = error.response!.data;

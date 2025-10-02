@@ -76,7 +76,7 @@ final class PracticalActivitiesLogRx
   ) async {
     log('PracticalActivitiesLogRx success');
     final resp = data as PracticalActivitiesLogResponseModel;
-    ToastUtil.showShortToast('Load log praktik success ✔');
+    // ToastUtil.showShortToast('Load log practice success ✔');
     dataFetcher.sink.add(resp);
     return resp;
   }
@@ -85,7 +85,7 @@ final class PracticalActivitiesLogRx
   Future<PracticalActivitiesLogResponseModel> handleErrorWithReturn(
     dynamic error,
   ) async {
-    ToastUtil.showShortToast('Load log praktik failed ❌');
+    // ToastUtil.showShortToast('Load log practice failed ❌');
     // Kembalikan model kosong supaya aman di UI
     final empty = PracticalActivitiesLogResponseModel.empty(error.toString());
     dataFetcher.sink.add(empty);

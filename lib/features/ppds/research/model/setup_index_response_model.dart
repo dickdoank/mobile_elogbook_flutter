@@ -27,7 +27,7 @@ class SetupIndexResponseModel {
   factory SetupIndexResponseModel.empty([String? msg]) =>
       SetupIndexResponseModel(
         status: 0,
-        statusMessage: msg ?? "No data",
+        statusMessage: msg ?? "No items available",
         dataCount: 0,
         data: const [],
       );

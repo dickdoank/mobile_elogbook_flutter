@@ -43,7 +43,7 @@ final class RatingMiniCexRx extends RxResponseInt<RatingMiniCexResponseModel> {
   ) async {
     log('  RatingMiniCexRx success');
     final response = data as RatingMiniCexResponseModel;
-    ToastUtil.showShortToast('Load Division Exam success ✔');
+    // ToastUtil.showShortToast('Load Division Exam success ✔');
     return response;
   }
 
@@ -51,7 +51,7 @@ final class RatingMiniCexRx extends RxResponseInt<RatingMiniCexResponseModel> {
   Future<RatingMiniCexResponseModel> handleErrorWithReturn(
     dynamic error,
   ) async {
-    ToastUtil.showShortToast('Load Division Exam failed ❌');
+    // ToastUtil.showShortToast('Load Division Exam failed ❌');
 
     // Kembalikan model kosong supaya UI tetap dapat nilai aman
     return RatingMiniCexResponseModel(

@@ -480,7 +480,9 @@ class _DetailMiniCekAssessmentScreenState
 
         final data = vm.detail;
         if (data == null) {
-          return const Scaffold(body: Center(child: Text("No data")));
+          return const Scaffold(
+            body: Center(child: Text("No items available")),
+          );
         }
 
         final penilaianList = penilaianVm.detail?.data ?? [];

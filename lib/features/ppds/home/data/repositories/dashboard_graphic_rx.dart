@@ -35,32 +35,8 @@ final class DashboardGraphicRx
 
   @override
   dynamic handleErrorWithReturn(error) {
-    ToastUtil.showShortToast('Login Failuar ❌');
+    ToastUtil.showShortToast('Login Failure ❌');
 
-    // DashboardChartPPPDSResponseModel errorResponse = DashboardChartPPPDSResponseModel();
-    // if (error is DioException) {
-    //   if (error.response != null && error.response!.statusCode == 422) {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-    //     ToastUtil.showLongToast(errorMessage);
-    //   } else if (error.response!.statusCode == 404) {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-    //
-    //     ToastUtil.showLongToast(errorMessage);
-    //   } else {
-    //     final errorData = error.response!.data;
-    //     final errorMessage =
-    //         errorData['message'] ?? "An unknown error occurred";
-    //     ToastUtil.showLongToast(errorMessage);
-    //   }
-    // } else {
-    //   // log("Error ====> $error");
-    // }
-
-    // dataFetcher.sink.addError(error);
     return error;
   }
 }
