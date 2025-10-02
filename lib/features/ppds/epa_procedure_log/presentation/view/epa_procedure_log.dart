@@ -66,7 +66,7 @@ class _EpaProcedureLogBody extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'EPA Procedure Log',
-        onBackPressed: () => Navigator.of(context).pop(),
+        onBackPressed: nav.toHome,
       ),
 
       body: Container(
