@@ -112,7 +112,7 @@ class _EpaAssesmentPpdsRepositoryState
                                       g.nama,
                                       style: const TextStyle(fontSize: 16),
                                     ),
-                                    // const Icon(Icons.arrow_forward_ios),
+                                    const Icon(Icons.arrow_forward_ios),
                                   ],
                                 ),
                               ),
