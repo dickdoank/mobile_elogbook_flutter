@@ -111,7 +111,7 @@ class _ResidentRepositoryPpdsScreenState
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('ID resident tidak tersedia'),
+                                    content: Text('ID resident not found'),
                                   ),
                                 );
                               }

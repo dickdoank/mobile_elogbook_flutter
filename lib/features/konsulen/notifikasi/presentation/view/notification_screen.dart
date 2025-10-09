@@ -55,7 +55,7 @@ class _NotificationBody extends StatelessWidget {
             );
           }
           if (vm.items.isEmpty) {
-            return const Center(child: Text('Belum ada notifikasi'));
+            return const Center(child: Text('No notifications yet'));
           }
 
           // Flat list (kalau butuh pengelompokan berdasarkan tanggal,

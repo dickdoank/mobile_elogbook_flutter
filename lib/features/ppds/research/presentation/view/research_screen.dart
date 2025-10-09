@@ -16,7 +16,7 @@ import '../../../epa_assessment/data/services/konsulen_api.dart';
 import '../../../epa_assessment/presentation/view_model/epa_assesment_view_model.dart';
 import '../../../notifikasi/presentation/view_model/notifcation_view_model.dart';
 import '../../data/services/create_research_api.dart';
-import '../view/research_list.dart'; // << untuk pushReplacement setelah submit
+import '../view/research_list.dart'; // for pushReplacement after submit
 
 class ResearchScreen extends StatefulWidget {
   const ResearchScreen({super.key});
@@ -82,16 +82,12 @@ class _ResearchScreenState extends State<ResearchScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Gagal memuat konsulen: $e")));
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   SnackBar(content: Text("Failed to load supervisors: $e")),
+      // );
     }
   }
 
-  /// Validasi URL yang “benar-benar URL”
-  /// - Harus absolute
-  /// - Skema http/https
-  /// - Host tidak kosong
   bool _isValidHttpUrl(String input) {
     final s = input.trim();
     if (s.isEmpty) return false;
@@ -112,10 +108,8 @@ class _ResearchScreenState extends State<ResearchScreen> {
   }
 
   Future<void> _submit() async {
-    // Validasi form dasar
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    // Validasi tanggal
     if (_selectedDate == null) {
       ScaffoldMessenger.of(
         context,
@@ -123,7 +117,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Validasi supervisor
     if (_selectedKonsulenId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select a supervisor')),
@@ -131,7 +124,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Attachment OPSIONAL: boleh kosong, tapi jika ada harus URL valid
     final attach = _attachmentController.text.trim();
     if (attach.isNotEmpty && !_isValidHttpUrl(attach)) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -140,7 +132,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
       return;
     }
 
-    // Payload
     final int konsulenId = _selectedKonsulenId!;
     final String nama = _titleController.text.trim();
 
@@ -155,7 +146,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
       fileLink: attach.isEmpty ? null : attach,
     );
 
-    // Loading
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -167,21 +157,19 @@ class _ResearchScreenState extends State<ResearchScreen> {
           .call(req);
 
       if (!mounted) return;
-      Navigator.of(context).pop(); // tutup loading
+      Navigator.of(context).pop();
 
       if (res.status == 200 || res.status == 201) {
-        // langsung replace ke ResearchList (biar “fresh” dan tidak double page)
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (_) => const ResearchList()),
         );
 
-        // Kirim notifikasi (opsional, tetap dikerjakan setelah navigasi)
         final notifVm = context.read<NotificationPushMessageViewModel>();
         final receiverId = _getSelectedKonsulenUserId();
-        final studentName = (appData.read(kKeyName) as String?) ?? 'Mahasiswa';
+        final studentName = (appData.read(kKeyName) as String?) ?? 'Student';
         await notifVm.send(
-          title: 'Create research mahasiswa',
-          body: '$studentName, telah membuat research kepada Anda 👋',
+          title: 'New Research Created',
+          body: '$studentName has created a research for you 👋',
           userId: receiverId ?? 0,
         );
       } else {
@@ -273,7 +261,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Date
                       Text(
                         "Select Date",
                         style: TextStyle(
@@ -318,7 +305,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       ),
 
                       const SizedBox(height: 16),
-                      // Title
                       Text(
                         "Research Title",
                         style: TextStyle(
@@ -344,7 +330,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       ),
 
                       const SizedBox(height: 16),
-                      // Supervisor
                       Text(
                         "Supervisor",
                         style: TextStyle(
@@ -387,7 +372,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                       ),
 
                       const SizedBox(height: 16),
-                      // Attachment (OPSIONAL)
                       Text(
                         "Attachments (Optional)",
                         style: TextStyle(
@@ -450,13 +434,12 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                                   context,
                                                 ).pop(candidate);
                                               } else {
-                                                // tampilkan error ringan di dialog
                                                 ScaffoldMessenger.of(
                                                   context,
                                                 ).showSnackBar(
                                                   const SnackBar(
                                                     content: Text(
-                                                      'URL tidak valid. Gunakan http/https.',
+                                                      'Invalid URL. Please use http/https.',
                                                     ),
                                                   ),
                                                 );
@@ -472,7 +455,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
                                   if (!mounted) return;
 
                                   if (url != null) {
-                                    // jika kosong, berarti user menghapus URL
                                     setState(() {
                                       _selectedAttachmentType =
                                           url.isEmpty ? null : 'url';
@@ -499,7 +481,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Row(
           children: [
-            // Cancel
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -516,7 +497,6 @@ class _ResearchScreenState extends State<ResearchScreen> {
               ),
             ),
             const SizedBox(width: 16),
-            // Send
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -561,7 +541,7 @@ class _ResearchScreenState extends State<ResearchScreen> {
                   TextField(
                     autofocus: true,
                     decoration: const InputDecoration(
-                      hintText: "Find ...",
+                      hintText: "Search...",
                       prefixIcon: Icon(Icons.search),
                     ),
                     onChanged: (value) {

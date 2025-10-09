@@ -71,8 +71,8 @@ class NotificationPushMessageViewModel extends ChangeNotifier {
     final int? userId =
         (rawId is int) ? rawId : int.tryParse(rawId?.toString() ?? '');
     if (userId == null) {
-      _error = 'User ID tidak ditemukan di storage';
-      ToastUtil.showShortToast('User tidak valid ❌');
+      _error = '';
+      // ToastUtil.showShortToast('User tidak valid ❌');
       notifyListeners();
       return null;
     }

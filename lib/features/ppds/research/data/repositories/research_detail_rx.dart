@@ -57,7 +57,7 @@ final class ResearchDetailRx
   ) async {
     log('ResearchDetailRx success');
     final response = data as ResearchDetailResponseModel;
-    ToastUtil.showShortToast('Load research detail success ✔');
+    // ToastUtil.showShortToast('Load research detail success ✔');
     return response;
   }
 
@@ -65,7 +65,7 @@ final class ResearchDetailRx
   Future<ResearchDetailResponseModel> handleErrorWithReturn(
     dynamic error,
   ) async {
-    ToastUtil.showShortToast('Load research detail failed ❌');
+    // ToastUtil.showShortToast('Load research detail failed ❌');
     return ResearchDetailResponseModel.empty(error.toString());
   }
 }

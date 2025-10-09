@@ -32,13 +32,13 @@ final class ResidentPpdsDetailRx
   Future<ResidentPpdsDetailResponseModel> handleSuccessWithReturn(data) async {
     log('ResidentDetail load success');
     final ResidentPpdsDetailResponseModel response = data;
-    ToastUtil.showShortToast('Load Resident Detail success ✔');
+    // ToastUtil.showShortToast('Load Resident Detail success ✔');
     return response;
   }
 
   @override
   Future<ResidentPpdsDetailResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load Resident Detail failed ❌');
+    // ToastUtil.showShortToast('Load Resident Detail failed ❌');
 
     return ResidentPpdsDetailResponseModel(
       status: 0,

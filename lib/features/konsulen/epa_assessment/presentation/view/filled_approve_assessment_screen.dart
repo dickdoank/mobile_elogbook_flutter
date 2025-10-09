@@ -180,7 +180,7 @@ class _FilledApproveAssessmentScreenState
                                   alignment: AlignmentDirectional(1, 0),
                                   child: OutlinedButton.icon(
                                     onPressed: () {
-                                      nav.toFilledEpaAssessment();
+                                      nav.toFilledEpaAssessment(0);
                                     },
                                     icon: const Text(
                                       'Detail',

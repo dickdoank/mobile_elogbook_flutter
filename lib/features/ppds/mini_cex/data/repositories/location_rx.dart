@@ -5,7 +5,6 @@ import 'package:urolog/features/ppds/mini_cex/model/location_response_model.dart
 import 'package:urolog/shared/networks/rx_base.dart';
 import 'package:urolog/utils/toast.dart';
 
-
 final class LocationRx extends RxResponseInt<LocationResponseModel> {
   final api = LocationApi.instance;
 
@@ -26,7 +25,7 @@ final class LocationRx extends RxResponseInt<LocationResponseModel> {
   Future<LocationResponseModel> handleSuccessWithReturn(data) async {
     log('Location success');
     dataFetcher.add(data);
-    ToastUtil.showShortToast('Location success ✔');
+    // ToastUtil.showShortToast('Location success ✔');
     return data;
   }
 
@@ -34,7 +33,7 @@ final class LocationRx extends RxResponseInt<LocationResponseModel> {
   Future<LocationResponseModel> handleErrorWithReturn(error) async {
     log('Location error: $error');
     dataFetcher.addError(error);
-    ToastUtil.showShortToast('Location failed ❌');
+    // ToastUtil.showShortToast('Location failed ❌');
     return LocationResponseModel(
       status: 0,
       statusMessage: error.toString(),

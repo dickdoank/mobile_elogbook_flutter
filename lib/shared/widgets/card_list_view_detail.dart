@@ -38,7 +38,7 @@ class CardListViewDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Kalau tidak ada data sama sekali, tampilkan placeholder
+    // Kalau No items available sama sekali, tampilkan placeholder
     final effectiveCount = itemCount <= 0 ? 0 : itemCount;
     if (effectiveCount == 0 &&
         (leftTextsBuilder == null && leftTexts.isEmpty)) {

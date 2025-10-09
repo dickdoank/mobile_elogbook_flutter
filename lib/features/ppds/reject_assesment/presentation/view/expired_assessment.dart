@@ -85,9 +85,7 @@ class _ExpiredAssessmentBody extends StatelessWidget {
                     height: MediaQuery.of(context).size.height,
                     child:
                         vm.items.isEmpty
-                            ? const Center(
-                              child: Text('Tidak ada data untuk ditampilkan'),
-                            )
+                            ? const Center(child: Text('No items available'))
                             : CardListViewDetail(
                               status: 'Expired',
                               // jumlah item = jumlah data dari BE

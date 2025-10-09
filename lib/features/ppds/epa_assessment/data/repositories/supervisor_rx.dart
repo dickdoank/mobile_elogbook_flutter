@@ -29,13 +29,13 @@ final class SupervisorRx extends RxResponseInt<SupervisorResponseModel> {
   Future<SupervisorResponseModel> handleSuccessWithReturn(dynamic data) async {
     log('SupervisorRx success');
     final response = data as SupervisorResponseModel;
-    ToastUtil.showShortToast('Supervisor success ✔');
+    // ToastUtil.showShortToast('Supervisor success ✔');
     return response;
   }
 
   @override
   Future<SupervisorResponseModel> handleErrorWithReturn(dynamic error) async {
-    ToastUtil.showShortToast('Supervisor failed ❌');
+    // ToastUtil.showShortToast('Supervisor failed ❌');
 
     return SupervisorResponseModel(
       status: 0,

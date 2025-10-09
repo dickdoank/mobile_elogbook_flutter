@@ -75,14 +75,14 @@ final class ExamIndexRx extends RxResponseInt<ExamIndexResponseModel> {
   Future<ExamIndexResponseModel> handleSuccessWithReturn(dynamic data) async {
     log('ExamIndexRx success');
     final resp = data as ExamIndexResponseModel;
-    ToastUtil.showShortToast('Load Division Exam success ✔');
+    // ToastUtil.showShortToast('Load Division Exam success ✔');
     dataFetcher.sink.add(resp);
     return resp;
   }
 
   @override
   Future<ExamIndexResponseModel> handleErrorWithReturn(dynamic error) async {
-    ToastUtil.showShortToast('Load Division Exam failed ❌');
+    // ToastUtil.showShortToast('Load Division Exam failed ❌');
 
     final empty = ExamIndexResponseModel(
       status: 0,

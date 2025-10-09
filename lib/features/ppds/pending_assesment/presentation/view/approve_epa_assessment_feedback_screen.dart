@@ -167,7 +167,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
                                     ),
                                     OutlinedButton.icon(
                                       onPressed: () {
-                                        nav.toFilledEpaAssessment();
+                                        nav.toFilledEpaAssessment(d?.id ?? 0);
                                       },
                                       icon: const Text(
                                         'Detail',
@@ -325,29 +325,35 @@ class _ApproveEpaAssessmentFeedbackScreenState
 class _AlignedRow extends StatelessWidget {
   final String label;
   final String value;
-  double? labelWidth;
+  final double? labelWidth;
 
-  _AlignedRow({required this.label, required this.value});
+  const _AlignedRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.labelWidth,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: labelWidth?.w,
-          child: Text(label, style: const TextStyle(color: Colors.black87)),
-        ),
-        const Text(':  '),
-        Expanded(
-          child: Text(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: labelWidth?.w ?? 120.w, // default biar konsisten
+            child: Text(label, style: const TextStyle(color: Colors.black87)),
+          ),
+          const Text(':  '),
+          Text(
             value,
             style: const TextStyle(fontWeight: FontWeight.bold),
             textAlign: TextAlign.left,
             softWrap: true,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -176,13 +176,13 @@ class EpaAssesmentViewModel extends ChangeNotifier {
       await _loadPracticalActivitiesLog(reset: true);
 
       if (loadMasters) {
-        ToastUtil.showShortToast('Master + list praktik siap ✔');
+        // ToastUtil.showShortToast('Master + list praktik siap ✔');
       } else {
-        ToastUtil.showShortToast('List praktik siap ✔');
+        // ToastUtil.showShortToast('List praktik siap ✔');
       }
     } catch (e) {
       _error = e.toString();
-      ToastUtil.showShortToast('Gagal memuat data awal ❌');
+      // ToastUtil.showShortToast('Gagal memuat data awal ❌');
     } finally {
       _loading = false;
       notifyListeners();
@@ -230,10 +230,10 @@ class EpaAssesmentViewModel extends ChangeNotifier {
 
       await _loadKonsulenByRumahSakit(rsId);
 
-      ToastUtil.showShortToast('Load konsulen sukses ✔');
+      // ToastUtil.showShortToast('Load konsulen sukses ✔');
     } catch (e) {
       _error = e.toString();
-      ToastUtil.showShortToast('Load konsulen gagal ❌');
+      // ToastUtil.showShortToast('Load konsulen gagal ❌');
     } finally {
       _loading = false;
       notifyListeners();
@@ -284,11 +284,11 @@ class EpaAssesmentViewModel extends ChangeNotifier {
       final resp = await _groupApi.call(req);
       _groups = resp;
 
-      ToastUtil.showShortToast('Load Procedure Groups sukses ✔');
+      // ToastUtil.showShortToast('Load Procedure Groups sukses ✔');
     } catch (e) {
       _error = e.toString();
       _groups = null;
-      ToastUtil.showShortToast('Load Procedure Groups gagal ❌');
+      // ToastUtil.showShortToast('Load Procedure Groups gagal ❌');
     } finally {
       _loading = false;
       notifyListeners();
@@ -321,13 +321,13 @@ class EpaAssesmentViewModel extends ChangeNotifier {
       _hasMore = totalPages <= 0 ? false : _page < totalPages;
 
       if (reset) {
-        ToastUtil.showShortToast('Load log praktik sukses ✔');
+        // ToastUtil.showShortToast('Load log praktik sukses ✔');
       }
     } catch (e) {
       _error = e.toString();
       if (reset) _items = [];
       _hasMore = false;
-      ToastUtil.showShortToast('Load log praktik gagal ❌');
+      // ToastUtil.showShortToast('Load log praktik gagal ❌');
     } finally {
       if (reset) {
         _loading = false;
@@ -359,7 +359,7 @@ class EpaAssesmentViewModel extends ChangeNotifier {
     } catch (e) {
       _error = e.toString();
       _procedures = null;
-      ToastUtil.showShortToast('Load procedures gagal ❌');
+      // ToastUtil.showShortToast('Load procedures gagal ❌');
     } finally {
       _loading = false;
       notifyListeners();
@@ -430,11 +430,11 @@ class EpaAssesmentViewModel extends ChangeNotifier {
   ) async {
     try {
       final resp = await _createLogApi.call(payload);
-      ToastUtil.showShortToast('Create procedure log sukses ✔');
+      ToastUtil.showShortToast('Create procedure log succes ✔');
       return resp;
     } catch (e) {
       _error = e.toString();
-      ToastUtil.showShortToast('Create procedure log gagal ❌');
+      ToastUtil.showShortToast('Create procedure log failed ❌');
       notifyListeners();
       return null;
     }

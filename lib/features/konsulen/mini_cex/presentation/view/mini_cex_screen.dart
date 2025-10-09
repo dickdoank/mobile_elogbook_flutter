@@ -46,7 +46,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (vm.response == null || vm.response!.data.isEmpty) {
-              return const Center(child: Text("No data available"));
+              return const Center(child: Text("No items available available"));
             }
 
             final list = vm.response!.data;
@@ -170,7 +170,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 //               return const Center(child: CircularProgressIndicator());
 //             }
 //             if (vm.response == null || vm.response!.data.isEmpty) {
-//               return const Center(child: Text("No data available"));
+//               return const Center(child: Text("No items available available"));
 //             }
 
 //             final list = vm.response!.data;
@@ -271,7 +271,7 @@ class _MiniCexScreenState extends State<MiniCexScreen> {
 //               return const Center(child: CircularProgressIndicator());
 //             }
 //             if (vm.response == null || vm.response!.data.isEmpty) {
-//               return const Center(child: Text("No data available"));
+//               return const Center(child: Text("No items available available"));
 //             }
 
 //             final list = vm.response!.data;

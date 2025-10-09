@@ -37,7 +37,7 @@ final class ProcedureGroupActionRx
   ) async {
     log('ProcedureGroupActionRx success');
     final response = data as ProcedureGroupActionResponseModel;
-    ToastUtil.showShortToast('Load procedure groups success ✔');
+    // ToastUtil.showShortToast('Load procedure groups success ✔');
     return response;
   }
 
@@ -45,7 +45,7 @@ final class ProcedureGroupActionRx
   Future<ProcedureGroupActionResponseModel> handleErrorWithReturn(
     dynamic error,
   ) async {
-    ToastUtil.showShortToast('Load procedure groups failed ❌');
+    // ToastUtil.showShortToast('Load procedure groups failed ❌');
 
     return ProcedureGroupActionResponseModel(
       status: 0,

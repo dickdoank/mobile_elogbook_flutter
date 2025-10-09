@@ -27,7 +27,7 @@ class EpaAssesmentRepositoryDetail extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child:
             actions.isEmpty
-                ? const Center(child: Text('Tidak ada tindakan.'))
+                ? const Center(child: Text('No items available'))
                 : ListView.builder(
                   itemCount: actions.length,
                   itemBuilder: (context, index) {
@@ -74,7 +74,7 @@ class EpaAssesmentRepositoryDetail extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Icon(Icons.arrow_forward_ios, size: 18),
+                          // const Icon(Icons.arrow_forward_ios, size: 18),
                         ],
                       ),
                     );

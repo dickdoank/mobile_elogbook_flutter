@@ -170,7 +170,7 @@ class _EpaProcedureLogBodyState extends State<_EpaProcedureLogBody> {
                                 } else if (detail.response.isEmpty) {
                                   return const Padding(
                                     padding: EdgeInsets.all(16.0),
-                                    child: Text("Tidak ada data"),
+                                    child: Text("No items available"),
                                   );
                                 } else {
                                   return Column(

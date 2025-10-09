@@ -213,10 +213,10 @@ class MiniCexListViewModel extends ChangeNotifier {
       if (loadComplexity) futures.add(_loadComplexityDifficulty());
 
       await Future.wait(futures);
-      ToastUtil.showShortToast('Master Mini-CEX siap ✔');
+      // ToastUtil.showShortToast('Master Mini-CEX siap ✔');
     } catch (e) {
       _error = e.toString();
-      ToastUtil.showShortToast('Gagal memuat master Mini-CEX ❌');
+      // ToastUtil.showShortToast('Gagal memuat master Mini-CEX ❌');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -339,7 +339,7 @@ class MiniCexListViewModel extends ChangeNotifier {
       return resp;
     } catch (e) {
       _error = e.toString();
-      ToastUtil.showShortToast('Gagal membuat Mini-CEX ❌');
+      ToastUtil.showShortToast('Failed to create Mini-CEX ❌');
       return null;
     } finally {
       _isSubmitting = false;

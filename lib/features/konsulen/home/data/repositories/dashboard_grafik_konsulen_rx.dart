@@ -30,7 +30,7 @@ final class DashboarGrafikdKonsulenRx
 
   @override
   DasboardGrafikKonseulenResponse handleErrorWithReturn(error) {
-    ToastUtil.showShortToast('Login Failuar ❌');
+    ToastUtil.showShortToast('Login Failure ❌');
 
     // DasboardGrafikKonsulenResponse errorResponse =
     //     DasboardGrafikKonsulenResponse();

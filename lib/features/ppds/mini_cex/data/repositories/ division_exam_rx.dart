@@ -38,13 +38,13 @@ final class DivisonExamRx extends RxResponseInt<DivisionExamResponseModel> {
   ) async {
     log('  DivisonExamRx success');
     final response = data as DivisionExamResponseModel;
-    ToastUtil.showShortToast('Load Division Exam success ✔');
+    // ToastUtil.showShortToast('Load Division Exam success ✔');
     return response;
   }
 
   @override
   Future<DivisionExamResponseModel> handleErrorWithReturn(dynamic error) async {
-    ToastUtil.showShortToast('Load Division Exam failed ❌');
+    // ToastUtil.showShortToast('Load Division Exam failed ❌');
 
     // Kembalikan model kosong supaya UI tetap dapat nilai aman
     return DivisionExamResponseModel(

@@ -29,13 +29,13 @@ final class ProcedureRx extends RxResponseInt<ProcedureResponseModel> {
   Future<ProcedureResponseModel> handleSuccessWithReturn(dynamic data) async {
     log('ProcedureRx success');
     final response = data as ProcedureResponseModel;
-    ToastUtil.showShortToast('Load procedures success ✔');
+    // ToastUtil.showShortToast('Load procedures success ✔');
     return response;
   }
 
   @override
   Future<ProcedureResponseModel> handleErrorWithReturn(dynamic error) async {
-    ToastUtil.showShortToast('Load procedures failed ❌');
+    // ToastUtil.showShortToast('Load procedures failed ❌');
 
     // ⛳ Kembalikan model “kosong” agar UI aman.
     // SESUAIKAN constructor di bawah dengan struktur ProcedureResponseModel kamu.

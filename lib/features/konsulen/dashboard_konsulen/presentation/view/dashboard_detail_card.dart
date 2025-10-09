@@ -35,6 +35,7 @@ class DashboardDetailCardScreen extends StatefulWidget {
 class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
   String? selectedProcedure;
   static const double kChartPixelPerProcedure = 60;
+
   List<String> get allProcedures {
     final procedures = {
       for (var item in complexGroupData) item['procedure'] as String,
@@ -66,7 +67,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
       );
     }
 
-    // Flatten to a list for chart library
+    // Flatten into a list for the chart library
     final List<Map<String, dynamic>> result = [];
     groupProcedurePoints.forEach((group, procMap) {
       procMap.forEach((procedure, totalPoints) {
@@ -83,7 +84,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
     return result;
   }
 
-  /// Calculate a width that ensures each procedure shows clearly (e.g., 120px per unique procedure)
+  /// Calculate width so each procedure is visible
   double get chartWidth {
     final procedures = {
       for (var item in aggregatedProcedurePoints) item['procedure'] as String,
@@ -98,7 +99,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
   Widget build(BuildContext context) {
     final chartData = filteredAggregatedProcedurePoints;
 
-    // Assign colors to each group for the legend and for the chart
+    // Assign colors to each group for the legend and chart
     final palette = Defaults.colors10;
     final groupColorMap = getGroupColorMap(chartData, palette);
 
@@ -123,17 +124,18 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              // --- The current chart card ---
+              // --- Chart card ---
               Card(
                 child: Center(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
+                      // Header row: info, title, filter
                       Container(
                         padding: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Row(
                           children: [
-                            // Left: Information icon
+                            // Info icon
                             IconButton(
                               icon: const Icon(
                                 Icons.info_outline,
@@ -141,14 +143,13 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 size: 20,
                               ),
                               onPressed: () {
-                                // You can show a dialog or info here
                                 showDialog(
                                   context: context,
                                   builder:
                                       (context) => AlertDialog(
-                                        title: const Text('Informasi Grafik'),
+                                        title: const Text('Chart Information'),
                                         content: const Text(
-                                          'Penjelasan mengenai Grafik Tindakan...',
+                                          'Explanation about the procedure chart...',
                                         ),
                                         actions: [
                                           TextButton(
@@ -162,11 +163,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 );
                               },
                             ),
-                            // Center: Title text
+                            // Title
                             Expanded(
                               child: Center(
                                 child: Text(
-                                  'Grafik Tindakan',
+                                  'Procedure Chart',
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
@@ -174,8 +175,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 ),
                               ),
                             ),
-
-                            // Right: Dropdown for procedure filter
+                            // Filter button
                             TextButton(
                               style: TextButton.styleFrom(
                                 foregroundColor: Colors.black87,
@@ -196,7 +196,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                   context: context,
                                   builder:
                                       (context) => SimpleDialog(
-                                        title: const Text('Filter Prosedur'),
+                                        title: const Text('Filter Procedure'),
                                         children: [
                                           SimpleDialogOption(
                                             child: Row(
@@ -218,9 +218,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                               ],
                                             ),
                                             onPressed: () {
-                                              Navigator.of(context).pop(
-                                                null,
-                                              ); // null clears the filter
+                                              Navigator.of(context).pop(null);
                                             },
                                           ),
                                           ...allProcedures.map(
@@ -274,26 +272,19 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                           ],
                         ),
                       ),
+
+                      // Chart area with custom Y-axis and horizontal scroll
                       Container(
-                        margin: const EdgeInsets.only(
-                          top: 10,
-                          right: 10,
-                          bottom: 0,
-                        ),
-                        padding: const EdgeInsets.only(bottom: 0),
+                        margin: const EdgeInsets.only(top: 10, right: 10),
                         height: 220,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Fixed vertical axis
+                            // Fixed custom Y-axis
                             Container(
                               width: 38,
                               height: 180,
                               alignment: Alignment.centerRight,
-                              margin: const EdgeInsets.only(
-                                right: 0,
-                                bottom: 0,
-                              ),
                               child: CustomPaint(
                                 size: const Size(38, 180),
                                 painter: _YAxisPainter(
@@ -303,7 +294,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                 ),
                               ),
                             ),
-                            // Scrollable chart only in X
+                            // Scrollable chart (X)
                             Expanded(
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
@@ -356,7 +347,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                       ),
                                     ],
                                     axes: [
-                                      // Remove left axis, only keep bottom
+                                      // Keep only bottom axis because we draw custom Y-axis
                                       Defaults.horizontalAxis,
                                     ],
                                     selections: {
@@ -424,7 +415,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                         ),
                       ),
 
-                      // Group Legend
+                      // Group legend
                       Padding(
                         padding: const EdgeInsets.only(
                           left: 8.0,
@@ -495,7 +486,10 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 12),
+
+              // All history header with filter
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: Row(
@@ -526,7 +520,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                           context: context,
                           builder:
                               (context) => SimpleDialog(
-                                title: const Text('Filter Prosedur'),
+                                title: const Text('Filter Procedure'),
                                 children: [
                                   SimpleDialogOption(
                                     child: Row(
@@ -542,13 +536,11 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                           size: 20,
                                         ),
                                         const SizedBox(width: 10),
-                                        const Text('Semua'),
+                                        const Text('All'),
                                       ],
                                     ),
                                     onPressed: () {
-                                      Navigator.of(
-                                        context,
-                                      ).pop(null); // clear filter
+                                      Navigator.of(context).pop(null);
                                     },
                                   ),
                                   ...allProcedures.map(
@@ -598,17 +590,15 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                   ],
                 ),
               ),
-              // --- New: List of small cards ---
+
+              // List of small cards
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: complexGroupData.length,
                 itemBuilder: (context, idx) {
                   final item = complexGroupData[idx];
-
-                  // For demo use: create a 'done' bool; replace logic as needed.
-                  final bool isDone =
-                      (idx % 2 == 0); // Or use item['done'] etc.
+                  final bool isDone = (idx % 2 == 0); // demo only
 
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 5),
@@ -622,12 +612,12 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          // LEFT side info (column)
+                          // Left column
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // Top: Date & Time
+                                // Date & time
                                 Text(
                                   item['date'].toString(),
                                   style: const TextStyle(
@@ -636,7 +626,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     color: Colors.grey,
                                   ),
                                 ),
-                                // Middle: Procedure Name
+                                // Procedure name
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 2.0,
@@ -650,7 +640,7 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                                     ),
                                   ),
                                 ),
-                                // Bottom: Name
+                                // Name
                                 Text(
                                   item['name'].toString(),
                                   style: const TextStyle(
@@ -662,19 +652,17 @@ class _DashboardDetailCardScreenState extends State<DashboardDetailCardScreen> {
                             ),
                           ),
                           const SizedBox(width: 14),
-                          // RIGHT side info (column)
+                          // Right column (status)
                           Column(
                             mainAxisAlignment: MainAxisAlignment.end,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              // Top: Status icon
                               Icon(
                                 isDone ? Icons.check_circle : Icons.cancel,
                                 color: isDone ? Colors.green : Colors.red[400],
                                 size: 26,
                               ),
                               const SizedBox(height: 8),
-                              // Bottom: Status text
                               Text(
                                 isDone ? "Already rated" : "Not yet rated",
                                 style: TextStyle(
@@ -718,8 +706,6 @@ class _YAxisPainter extends CustomPainter {
       final value = min + i * step;
       final label = value.round().toString();
       final textSpan = TextSpan(text: label, style: textStyle);
-
-      // If TextDirection.ltr is not defined, just omit the parameter
       final tp = TextPainter(text: textSpan, textDirection: TextDirection.ltr);
       tp.layout();
 

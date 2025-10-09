@@ -29,13 +29,13 @@ final class ResidentPpdsRx extends RxResponseInt<ResidentPpdsResponseModel> {
   Future<ResidentPpdsResponseModel> handleSuccessWithReturn(data) async {
     log('Status Log success');
     final ResidentPpdsResponseModel response = data;
-    ToastUtil.showShortToast('Load StatusLog success ✔');
+    // ToastUtil.showShortToast('Load StatusLog success ✔');
     return response;
   }
 
   @override
   Future<ResidentPpdsResponseModel> handleErrorWithReturn(error) async {
-    ToastUtil.showShortToast('Load StatusLog failed ❌');
+    // ToastUtil.showShortToast('Load StatusLog failed ❌');
 
     return ResidentPpdsResponseModel(
       status: 0,

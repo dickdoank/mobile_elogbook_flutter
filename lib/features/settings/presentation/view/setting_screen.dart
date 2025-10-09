@@ -32,7 +32,7 @@ class _SettingScreenState extends State<SettingScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'Setting',
+                  'Settings',
                   style: const TextStyle(
                     fontSize: 20,
                     color: Colors.white,
@@ -87,7 +87,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   ),
                 ),
                 onPressed: () {},
-                child: const Text('Ganti Password'),
+                child: const Text('Change Password'),
               ),
             ),
             SizedBox(height: 16.h),
@@ -104,13 +104,12 @@ class _SettingScreenState extends State<SettingScreen> {
                   ),
                 ),
                 onPressed: () {},
-                child: const Text('Bantuan'),
+                child: const Text('Help'),
               ),
             ),
             SizedBox(height: 16.h),
             SizedBox(
               width: double.infinity,
-
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,

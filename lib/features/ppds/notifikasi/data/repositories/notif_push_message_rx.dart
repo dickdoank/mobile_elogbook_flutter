@@ -36,7 +36,7 @@ final class NotificationPushMessageRx
   ) async {
     log('[PushMessage] success');
     final NotificationPushMessageResponseModel resp = data;
-    ToastUtil.showShortToast('Push message terkirim ✔');
+    // ToastUtil.showShortToast('Push message terkirim ✔');
     return resp;
   }
 

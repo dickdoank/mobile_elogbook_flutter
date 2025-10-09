@@ -47,7 +47,7 @@ final class DashboardCardPpdsDetailRx
   ) async {
     log('DashboardCardPpdsDetailRx success');
     final response = data as DashboardCardPpdsDetailResponse;
-    ToastUtil.showShortToast('Load card detail success ✔');
+    // ToastUtil.showShortToast('Load card detail success ✔');
     return response;
   }
 
@@ -55,7 +55,7 @@ final class DashboardCardPpdsDetailRx
   Future<DashboardCardPpdsDetailResponse> handleErrorWithReturn(
     dynamic error,
   ) async {
-    ToastUtil.showShortToast('Load card detail failed ❌');
+    // ToastUtil.showShortToast('Load card detail failed ❌');
     // Model kamu gak punya `empty()`, jadi balikin objek minimal
     return DashboardCardPpdsDetailResponse(
       status: 0,

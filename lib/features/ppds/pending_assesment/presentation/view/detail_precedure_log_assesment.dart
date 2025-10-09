@@ -147,7 +147,7 @@ class _DetailPrecedureLogAssesmentState
           if (vm.isLoading) {
             return Scaffold(
               appBar: AppBar(
-                title: const Text('New Procedure Log'),
+                title: const Text('Procedure Log'),
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () => Navigator.of(context).pop(),
@@ -165,7 +165,7 @@ class _DetailPrecedureLogAssesmentState
           if (vm.error != null) {
             return Scaffold(
               appBar: AppBar(
-                title: const Text('New Procedure Log'),
+                title: const Text('Procedure Log'),
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () => Navigator.of(context).pop(),
@@ -198,7 +198,7 @@ class _DetailPrecedureLogAssesmentState
 
           return Scaffold(
             appBar: AppBar(
-              title: const Text('New Procedure Log'),
+              title: const Text('Procedure Log'),
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back),
                 onPressed: () => Navigator.of(context).pop(),
@@ -311,96 +311,118 @@ class _DetailPrecedureLogAssesmentState
                       // Level of complexity (read-only radio)
                       _Label('Level of Complexity'),
                       SizedBox(height: 8),
+                      // Level of Complexity (read-only, horizontal)
                       SizedBox(
                         height: 70,
-                        child: AbsorbPointer(
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: 3,
-                            separatorBuilder:
-                                (_, _) => const SizedBox(width: 10),
-                            itemBuilder: (context, idx) {
-                              const labels = ['Simple', 'Moderate', 'Complex'];
-                              return Card(
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: 3,
+                          separatorBuilder:
+                              (_, __) => const SizedBox(width: 10),
+                          itemBuilder: (context, idx) {
+                            const labels = ['Simple', 'Moderate', 'Complex'];
+
+                            return SizedBox(
+                              width: 180, // <= pastikan ada ruang scroll
+                              child: Card(
                                 color: AppColors.cardRadioUnSelect,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 8,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Radio<int>(
-                                        value: idx,
-                                        groupValue: _selectedComplexity,
-                                        onChanged: null,
-                                      ),
-                                      Text(
-                                        labels[idx],
-                                        style: const TextStyle(fontSize: 13),
-                                      ),
-                                    ],
+                                child: AbsorbPointer(
+                                  // <= SERAP pointer di dalam item, bukan ListView
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 8,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Radio<int>(
+                                          value: idx,
+                                          groupValue: _selectedComplexity,
+                                          onChanged: null, // tetap nonaktif
+                                        ),
+                                        Text(
+                                          labels[idx],
+                                          style: const TextStyle(fontSize: 13),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              );
-                            },
-                          ),
+                              ),
+                            );
+                          },
                         ),
                       ),
 
                       SizedBox(height: 22),
 
-                      // Entrustment Level (read-only radio, 5 opsi)
+                      // Entrustment Level (read-only, horizontal)
                       _Label('Entrusment Level'),
                       SizedBox(height: 8),
                       SizedBox(
                         height: 70,
-                        child: AbsorbPointer(
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: 5,
-                            separatorBuilder:
-                                (_, _) => const SizedBox(width: 10),
-                            itemBuilder: (context, idx) {
-                              const labels = [
-                                'Limited Participation',
-                                'Direct Supervision',
-                                'Indirect Supervision',
-                                'Practice Ready',
-                                'Can Teach',
-                              ];
-                              return Card(
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: 5,
+                          separatorBuilder:
+                              (_, __) => const SizedBox(width: 10),
+                          itemBuilder: (context, idx) {
+                            const labels = [
+                              'Limited Participation',
+                              'Direct Supervision',
+                              'Indirect Supervision',
+                              'Practice Ready',
+                              'Can Teach',
+                            ];
+
+                            return SizedBox(
+                              width:
+                                  220, // <= buat cukup lebar supaya bisa di-swipe
+                              child: Card(
                                 color: AppColors.cardRadioUnSelect,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 8,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Radio<int>(
-                                        value: idx,
-                                        groupValue: _selectedEntrustment,
-                                        onChanged: null,
-                                      ),
-                                      Text(
-                                        labels[idx],
-                                        style: const TextStyle(fontSize: 13),
-                                      ),
-                                    ],
+                                child: AbsorbPointer(
+                                  // <= serap pointer di level item
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 8,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Radio<int>(
+                                          value: idx,
+                                          groupValue: _selectedEntrustment,
+                                          onChanged: null,
+                                        ),
+                                        Flexible(
+                                          child: Text(
+                                            labels[idx],
+                                            style: const TextStyle(
+                                              fontSize: 13,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              );
-                            },
-                          ),
+                              ),
+                            );
+                          },
                         ),
                       ),
 

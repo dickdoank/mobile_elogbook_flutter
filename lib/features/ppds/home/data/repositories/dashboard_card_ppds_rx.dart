@@ -30,7 +30,7 @@ final class DashboardCardPprdRx
 
   @override
   DashboardCardPpdsResponse handleErrorWithReturn(error) {
-    ToastUtil.showShortToast('Login Failuar ❌');
+    ToastUtil.showShortToast('Login Failure ❌');
 
     DashboardCardPpdsResponse errorResponse = DashboardCardPpdsResponse();
     if (error is DioException) {

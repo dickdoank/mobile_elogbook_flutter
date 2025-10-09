@@ -96,7 +96,9 @@ class _ApproveMiniCexScreenBodyState extends State<ApproveMiniCexScreen> {
 
         final data = vm.detail;
         if (data == null) {
-          return const Scaffold(body: Center(child: Text("No data")));
+          return const Scaffold(
+            body: Center(child: Text("No items available")),
+          );
         }
 
         return Scaffold(

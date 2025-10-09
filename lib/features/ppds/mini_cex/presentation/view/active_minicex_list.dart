@@ -170,7 +170,9 @@ class _ActiveMinicexListState extends State<ActiveMinicexList> {
                           );
                         }
                         if (items.isEmpty) {
-                          return const Center(child: Text('No data'));
+                          return const Center(
+                            child: Text('No items available'),
+                          );
                         }
 
                         return CardListViewDetail(

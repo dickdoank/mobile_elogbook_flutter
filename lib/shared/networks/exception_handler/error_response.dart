@@ -4,13 +4,18 @@ final class ResponseMessage {
   ResponseMessage._();
   // API response messages
   static const String SUCCESS = "Success"; // Success with data
-  static const String NO_CONTENT = "Success with no content"; // Success with no data (no content)
-  static const String BAD_REQUEST = "Bad request. Try again later"; // Failure, API rejected request
-  static const String UNAUTORISED = "User unauthorized. Try again later"; // Failure, user is not authorized
-  static const String FORBIDDEN = "Forbidden request. Try again later"; // Failure, API rejected request
+  static const String NO_CONTENT =
+      "Success with no content"; // Success with No items available (no content)
+  static const String BAD_REQUEST =
+      "Bad request. Try again later"; // Failure, API rejected request
+  static const String UNAUTORISED =
+      "User unauthorized. Try again later"; // Failure, user is not authorized
+  static const String FORBIDDEN =
+      "Forbidden request. Try again later"; // Failure, API rejected request
   static const String INTERNAL_SERVER_ERROR =
       "Something went wrong. Try again later"; // Failure, crash on the server side
-  static const String NOT_FOUND = "URL not found. Try again later"; // Failure, resource not found
+  static const String NOT_FOUND =
+      "URL not found. Try again later"; // Failure, resource not found
 
   // Local status codes
   static const String CONNECT_TIMEOUT = "Timeout. Try again later";
@@ -18,7 +23,8 @@ final class ResponseMessage {
   static const String RECIEVE_TIMEOUT = "Timeout. Try again later";
   static const String SEND_TIMEOUT = "Timeout. Try again later";
   static const String CACHE_ERROR = "Cache error. Try again later";
-  static const String NO_INTERNET_CONNECTION = "Please check your internet connection";
+  static const String NO_INTERNET_CONNECTION =
+      "Please check your internet connection";
   static const String DEFAULT = "Something went wrong";
 
   // Add more descriptive comments or documentation as needed
@@ -27,7 +33,8 @@ final class ResponseMessage {
 final class ResponseCode {
   ResponseCode._();
   static const int SUCCESS = 200; // success with data
-  static const int NO_CONTENT = 201; // success with no data (no content)
+  static const int NO_CONTENT =
+      201; // success with No items available (no content)
   static const int BAD_REQUEST = 400; // failure, API rejected request
   static const int UNAUTORISED = 401; // failure, user is not authorised
   static const int FORBIDDEN = 403; //  failure, API rejected request

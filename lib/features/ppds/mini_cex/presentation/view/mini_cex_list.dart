@@ -83,7 +83,7 @@ class _MiniCexListBody extends StatelessWidget {
                         CircularProgressIndicator(),
                         SizedBox(height: 12),
                         Text(
-                          'Memuat data...',
+                          'Loading data...',
                           style: TextStyle(color: Colors.black54, fontSize: 12),
                         ),
                       ],
@@ -97,8 +97,8 @@ class _MiniCexListBody extends StatelessWidget {
                         padding: const EdgeInsets.all(24),
                         child: Text(
                           vm.error?.isNotEmpty == true
-                              ? 'Gagal memuat data:\n${vm.error}'
-                              : 'Tidak ada data',
+                              ? 'Failed to load data:\n${vm.error}'
+                              : 'No items available',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: Colors.black54,
