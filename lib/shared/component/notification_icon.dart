@@ -63,7 +63,10 @@ class _NotificationIconState extends State<NotificationIcon>
     return Container(
       width: widget.size,
       height: widget.size,
-      decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: Color(0xFFBCDDFF),
+        shape: BoxShape.circle,
+      ),
       child: Stack(
         clipBehavior: Clip.none,
         children: [

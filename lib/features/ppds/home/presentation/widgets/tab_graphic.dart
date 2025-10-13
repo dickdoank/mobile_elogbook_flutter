@@ -24,25 +24,28 @@ class TabScreen extends StatefulWidget {
 class _TabScreenState extends State<TabScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+
   String _selectedPeriod = 'Week';
   Map<String, dynamic> procedureLogData = {};
   Map<String, List<Map<String, dynamic>>> dataMap = {};
 
-  final List<String> tabs = ['Procedure Log', 'Research', 'Mini CEX'];
-  final List<Color> tabColors = [
-    AppColors.mainBlueColor,
-    AppColors.mainGreenColor,
-    AppColors.mainPurpleColor,
-  ];
-  final List<Color> tabColorsUnselect = [
-    AppColors.mainBlueSecondColor,
-    AppColors.mainGreenSecondColor,
-    AppColors.mainPurpleSecondColor,
+  final List<String> tabs = const [
+    'Procedure Log',
+    'Research',
+    'Exam Requirement',
   ];
 
-  late List<GlobalKey> tabKeys;
-  List<double> tabWidths = [0, 0, 0];
-  bool widthsMeasured = false;
+  /// Warna tab (selected & unselected) agar mirip desain
+  final List<Color> tabSelectedColors = const [
+    Color(0xFFBFD7FF), // biru muda
+    Color(0xFFCFF7E8), // hijau muda
+    Color(0xFFDCC8FF), // ungu muda
+  ];
+  final List<Color> tabUnselectedColors = const [
+    Color(0xFFE9F2FF),
+    Color(0xFFEFFBF6),
+    Color(0xFFF1E8FF),
+  ];
 
   @override
   void initState() {
@@ -54,7 +57,7 @@ class _TabScreenState extends State<TabScreen>
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fetchTabData(_tabController.index); // first load
+      _fetchTabData(_tabController.index);
     });
 
     _tabController.addListener(() {
@@ -64,52 +67,6 @@ class _TabScreenState extends State<TabScreen>
         _fetchTabData(_tabController.index);
       }
     });
-
-    tabKeys = List.generate(tabs.length, (index) => GlobalKey());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
-  }
-
-  Future<void> _fetchTabData(int tabIndex) async {
-    // 1) tentukan showUpChart berdasar tab aktif
-    final showUpChart = switch (tabIndex) {
-      0 => 'procedureLogChart',
-      1 => 'researchChart',
-      2 => 'examRequiredChart',
-      _ => 'procedureLogChart',
-    };
-
-    // 2) period dari UI (Week/Month/Year -> week/month/year)
-    final period = _selectedPeriod.toLowerCase();
-
-    // 3) panggil VM
-    final vm = context.read<HomeScreenViewModel>();
-    await vm.fetchProcedureLogChartData(period, showUpChart);
-
-    if (!mounted) return;
-
-    // 4) mapping hasil ke data chart + handle empty
-    final resp = vm.procedureLogData; // {'labels': [...], 'data': [...]}
-
-    // gunakan var agar bisa difallback
-    var labels = (resp['labels'] as List?) ?? const [];
-    var values = (resp['data'] as List?) ?? const [];
-
-    // ✅ fallback agar graphic tidak crash saat kosong / mismatch
-    if (labels.isEmpty || values.isEmpty || labels.length != values.length) {
-      labels = const ['-'];
-      values = const [0];
-    }
-
-    final parsed = transformToGraphicData(values, labels);
-    setState(() {
-      dataMap = {
-        _selectedPeriod: parsed,
-      }; // contoh: {'Week': [{'x':..., 'y':...}, ...]}
-    });
-
-    log(
-      'Tab $tabIndex | showUpChart=$showUpChart | period=$period | labels=${labels.length} | values=${values.length}',
-    );
   }
 
   @override
@@ -119,25 +76,6 @@ class _TabScreenState extends State<TabScreen>
       _tabController.index = widget.selectedTab;
       _fetchTabData(_tabController.index);
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
-  }
-
-  void _measureWidths() {
-    bool updated = false;
-    for (var i = 0; i < tabKeys.length; i++) {
-      final RenderBox? box =
-          tabKeys[i].currentContext?.findRenderObject() as RenderBox?;
-      if (box != null && box.hasSize) {
-        final tabWidth = box.size.width;
-        if (tabWidths[i] != tabWidth) {
-          tabWidths[i] = tabWidth;
-          updated = true;
-        }
-      }
-    }
-    if (updated && mounted) {
-      setState(() => widthsMeasured = true);
-    }
   }
 
   @override
@@ -146,109 +84,95 @@ class _TabScreenState extends State<TabScreen>
     super.dispose();
   }
 
-  // Compute left positions for reverse stack, -7 for each deeper tab.
-  List<Widget> _buildTabStack() {
-    List<Widget> stackTabs = [];
-    final unselected =
-        List<int>.generate(
-          tabs.length,
-          (i) => i,
-        ).where((i) => i != _tabController.index).toList().reversed.toList();
+  Future<void> _fetchTabData(int tabIndex) async {
+    final showUpChart = switch (tabIndex) {
+      0 => 'procedureLogChart',
+      1 => 'researchChart',
+      2 => 'examRequiredChart',
+      _ => 'procedureLogChart',
+    };
 
-    for (int stackIdx = 0; stackIdx < unselected.length; stackIdx++) {
-      final index = unselected[stackIdx];
-      final key = tabKeys[index];
-      double left = 0.0;
+    final period = _selectedPeriod.toLowerCase();
 
-      for (int i = 0; i < index; i++) {
-        left += (tabWidths[i] > 0 ? tabWidths[i] : 100.0);
-      }
-      left -= 7.0 * index;
+    final vm = context.read<HomeScreenViewModel>();
+    await vm.fetchProcedureLogChartData(period, showUpChart);
 
-      stackTabs.add(
-        Positioned(
-          bottom: 0,
-          left: left,
-          top: 0,
-          child: GestureDetector(
-            onTap: () {
-              _tabController.index = index;
-              widget.onTabChanged(index);
-              setState(() {});
-              _fetchTabData(index);
-            },
-            child: Container(
-              key: key,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: tabColorsUnselect[index],
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(14),
-                  topRight: Radius.circular(14),
-                ),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                tabs[index],
-                style: const TextStyle(
-                  color: Colors.grey,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
+    if (!mounted) return;
+
+    final resp = vm.procedureLogData; // {'labels': [...], 'data': [...]}
+    var labels = (resp['labels'] as List?) ?? const [];
+    var values = (resp['data'] as List?) ?? const [];
+
+    // fallback agar grafik aman
+    if (labels.isEmpty || values.isEmpty || labels.length != values.length) {
+      labels = const ['-'];
+      values = const [0];
     }
 
-    // Selected tab always on top
-    double selectedLeft = 0.0;
-    for (int i = 0; i < _tabController.index; i++) {
-      selectedLeft += (tabWidths[i] > 0 ? tabWidths[i] : 100.0);
-    }
-    selectedLeft -= 7.0 * _tabController.index;
+    final parsed = transformToGraphicData(values, labels);
+    setState(() {
+      dataMap = {_selectedPeriod: parsed};
+    });
 
-    final selectedIndex = _tabController.index;
-    stackTabs.add(
-      Positioned(
-        bottom: 0,
-        left: selectedLeft,
-        top: 0,
-        child: GestureDetector(
-          onTap: () {
-            // already selected
-          },
-          child: Container(
-            key: tabKeys[selectedIndex],
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: tabColors[selectedIndex],
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(14),
-                topRight: Radius.circular(14),
+    log(
+      'Tab $tabIndex | showUpChart=$showUpChart | period=$period | labels=${labels.length} | values=${values.length}',
+    );
+  }
+
+  /// ===== UI TABS (sesuai desain) =====
+  Widget _buildPillTabs() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: List.generate(tabs.length, (i) {
+          final bool selected = _tabController.index == i;
+          final bg = selected ? tabSelectedColors[i] : tabUnselectedColors[i];
+
+          return Expanded(
+            child: GestureDetector(
+              onTap: () {
+                if (_tabController.index != i) {
+                  _tabController.index = i;
+                  widget.onTabChanged(i);
+                  setState(() {});
+                  _fetchTabData(i);
+                }
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  tabs[i],
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? Colors.black : Colors.black54,
+                  ),
+                ),
               ),
             ),
-            alignment: Alignment.center,
-            child: Text(
-              tabs[selectedIndex],
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
+          );
+        }),
       ),
     );
-
-    return stackTabs;
   }
 
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<HomeScreenViewModel>();
+
     return Center(
       child: Container(
         decoration: BoxDecoration(
@@ -259,29 +183,21 @@ class _TabScreenState extends State<TabScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FractionallySizedBox(
-              widthFactor: 1,
-              alignment: Alignment.centerLeft,
-              child: SizedBox(
-                height: 40,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: _buildTabStack(),
-                ),
-              ),
-            ),
+            // ===== Tabs pill style =====
+            _buildPillTabs(),
+            const SizedBox(height: 12),
+
+            // ===== Chart section (tetap) =====
             Builder(
               builder: (context) {
-                switch (widget.selectedTab) {
+                switch (_tabController.index) {
                   case 0:
                     return GraphicBarSection(
                       selectedPeriod: _selectedPeriod,
                       dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
+                      onPeriodChanged: (value) {
+                        setState(() => _selectedPeriod = value);
                         _fetchTabData(_tabController.index);
                       },
                     );
@@ -290,10 +206,8 @@ class _TabScreenState extends State<TabScreen>
                       selectedPeriod: _selectedPeriod,
                       dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
+                      onPeriodChanged: (value) {
+                        setState(() => _selectedPeriod = value);
                         _fetchTabData(_tabController.index);
                       },
                     );
@@ -302,10 +216,8 @@ class _TabScreenState extends State<TabScreen>
                       selectedPeriod: _selectedPeriod,
                       dataByPeriod: dataMap,
                       isLoading: vm.isLoading,
-                      onPeriodChanged: (String value) {
-                        setState(() {
-                          _selectedPeriod = value;
-                        });
+                      onPeriodChanged: (value) {
+                        setState(() => _selectedPeriod = value);
                         _fetchTabData(_tabController.index);
                       },
                     );

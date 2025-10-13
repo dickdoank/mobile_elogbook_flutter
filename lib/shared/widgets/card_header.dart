@@ -48,12 +48,13 @@ class CardHeader extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            gradient: const RadialGradient(
-              center: Alignment.topLeft,
-              radius: 1.2,
-              colors: [Color(0xFF084287), Color(0xFF60B5FF)],
-              stops: [0.0, 1.0],
-            ),
+            // gradient: const RadialGradient(
+            //   center: Alignment.topLeft,
+            //   radius: 1.2,
+            //   colors: [Color(0xFF084287), Color(0xFF60B5FF)],
+            //   stops: [0.0, 1.0],
+            // ),
+            color: Colors.white,
           ),
           child: Stack(
             children: [
