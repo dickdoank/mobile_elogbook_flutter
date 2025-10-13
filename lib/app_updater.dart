@@ -1,14 +1,15 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:ota_update/ota_update.dart';
 
 class AppUpdater {
   static const rcKey = 'app_update_json';
 
+  // ✅ Kamu bisa set manual versi app-nya di sini
+  static const String currentVersion = "1.4.0"; // ← samakan dengan pubspec.yaml
+
   static Future<void> checkAndPrompt(BuildContext context) async {
-    // 1) Fetch from Firebase Remote Config
     final rc = FirebaseRemoteConfig.instance;
     await rc.setConfigSettings(
       RemoteConfigSettings(
@@ -31,13 +32,9 @@ class AppUpdater {
     final androidUrl = (androidMap['url'] as String?)?.trim() ?? '';
     final fileName = (androidMap['fileName'] as String?)?.trim();
     final sha256 = (androidMap['sha256'] as String?)?.trim();
-
     final changelog = (data['changelog'] as String?) ?? '';
 
-    // 2) Compare with current app version
-    final info = await PackageInfo.fromPlatform();
-    final current = info.version;
-
+    // ✅ Bandingkan versi manual (tanpa package_info_plus)
     int _cmp(String a, String b) {
       List<int> p(String v) =>
           v.split('.').map((e) => int.tryParse(e.trim()) ?? 0).toList();
@@ -51,15 +48,14 @@ class AppUpdater {
       return 0;
     }
 
-    final needUpdate = latest.isNotEmpty && _cmp(latest, current) > 0;
+    final needUpdate = latest.isNotEmpty && _cmp(latest, currentVersion) > 0;
     final hardBlock =
-        minSupported.isNotEmpty && _cmp(current, minSupported) < 0;
+        minSupported.isNotEmpty && _cmp(currentVersion, minSupported) < 0;
 
     if (!needUpdate || androidUrl.isEmpty) return;
 
     final must = force || hardBlock;
 
-    // 3) Prompt user
     await showDialog(
       context: context,
       barrierDismissible: !must,
@@ -113,13 +109,9 @@ class _UpdateDialogState extends State<_UpdateDialog> {
     try {
       final stream = OtaUpdate().execute(
         widget.url,
-        // With v4+/v5+ files are saved in internal app dir.
-        // Ensure you added provider & filepaths.xml in Android as per docs.
         destinationFilename: widget.fileNameOverride ?? 'app-release.apk',
-        // Optional integrity check if provided from RC:
         sha256checksum:
             (widget.sha256?.isNotEmpty ?? false) ? widget.sha256 : null,
-        // androidProviderAuthority is optional if manifest provider matches default.
       );
 
       await for (final e in stream) {
@@ -132,18 +124,15 @@ class _UpdateDialogState extends State<_UpdateDialog> {
               _status = 'Downloading ${p.toStringAsFixed(0)}%';
             });
             break;
-
           case OtaStatus.INSTALLING:
             setState(() => _status = 'Installing…');
             break;
-
           case OtaStatus.CHECKSUM_ERROR:
             setState(() {
               _status = 'Checksum validation failed.';
               _downloading = false;
             });
             break;
-
           case OtaStatus.CANCELED:
             setState(() {
               _status = 'Download canceled.';
@@ -151,28 +140,24 @@ class _UpdateDialogState extends State<_UpdateDialog> {
               _progress = 0;
             });
             break;
-
           case OtaStatus.ALREADY_RUNNING_ERROR:
             setState(() {
               _status = 'Another update is already running.';
               _downloading = false;
             });
             break;
-
           case OtaStatus.PERMISSION_NOT_GRANTED_ERROR:
             setState(() {
               _status = 'Permission not granted.';
               _downloading = false;
             });
             break;
-
           case OtaStatus.DOWNLOAD_ERROR:
             setState(() {
               _status = 'Download error.';
               _downloading = false;
             });
             break;
-
           case OtaStatus.INTERNAL_ERROR:
             setState(() {
               _status = 'Internal error: ${e.value ?? ''}';
@@ -198,7 +183,8 @@ class _UpdateDialogState extends State<_UpdateDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        'Update ${widget.version} available ${widget.force ? '(required)' : ''}',
+        'Update ${widget.version} available'
+        '${widget.force ? ' (required)' : ''}',
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
