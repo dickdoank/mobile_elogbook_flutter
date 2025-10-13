@@ -17,17 +17,12 @@ class TitleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Align(
-        alignment: alignment,
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: fontWeight,
-            color: color,
-          ),
-        ),
-      );
+    return Align(
+      alignment: alignment,
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 14, fontWeight: fontWeight, color: color),
+      ),
+    );
   }
 }
