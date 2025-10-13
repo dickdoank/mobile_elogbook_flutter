@@ -301,6 +301,9 @@ class $AssetsImagesGen {
   AssetGenImage get medjourney =>
       const AssetGenImage('assets/images/medjourney.png');
 
+  AssetGenImage get medjourneybiru =>
+      const AssetGenImage('assets/images/medjourneybiru.png');
+
   /// File path: assets/images/wave_line.png
   AssetGenImage get waveLine =>
       const AssetGenImage('assets/images/wave_line.png');
