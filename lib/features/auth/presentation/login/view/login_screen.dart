@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Image.asset(
                     Assets
                         .images
-                        .urologLogo
+                        .medjourneybiru
                         .path, // <-- Replace with your actual image path
                     height: 50.sp,
                     fit: BoxFit.contain,

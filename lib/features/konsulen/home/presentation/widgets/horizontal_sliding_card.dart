@@ -26,9 +26,9 @@ class HorizontalSlidingCardListKonsulen extends StatelessWidget {
     double cardWidth;
     // cardWidth = (screenWidth / icons.length) - 18;
     if (icons.length == 1) {
-      cardWidth = screenWidth - 32;
+      cardWidth = screenWidth - 50;
     } else if (icons.length == 2) {
-      cardWidth = (screenWidth / 2) - 32;
+      cardWidth = (screenWidth / 2) - 50;
     } else if (icons.length == 4) {
       cardWidth = (screenWidth / 4) - 18;
     } else {
@@ -54,7 +54,7 @@ class HorizontalSlidingCardListKonsulen extends StatelessWidget {
             onTap: () {
               // Ambil setupId aman dari VM list
               final int? rawId =
-              (index < setupIds.length) ? setupIds[index] : null;
+                  (index < setupIds.length) ? setupIds[index] : null;
 
               if (rawId == null || rawId == 0) {
                 ScaffoldMessenger.of(context).showSnackBar(
