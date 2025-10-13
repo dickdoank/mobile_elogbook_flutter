@@ -61,6 +61,10 @@ class HomeScreenKonsulenViewModel extends ChangeNotifier {
 
   // Simpan group terakhir buat ambil setupId per kartu
   CardCountGroub? _lastCardGroup;
+
+  var overviewApprovedTitle;
+
+  var overviewRejectedTitle;
   CardCountGroub? get group => _lastCardGroup;
 
   // ======= Dashboard Cart (summary) Konsulen =======
