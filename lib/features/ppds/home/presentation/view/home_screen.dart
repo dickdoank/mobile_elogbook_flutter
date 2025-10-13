@@ -78,7 +78,17 @@ class _HomeScreenBodyState extends State<_HomeScreenBody> {
       backgroundColor: Color(0xFF98CBFF),
       body: SafeArea(
         child: Container(
-          color: Color(0xFF98CBFF),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF98CBFF), // atas (biru muda)
+                Colors.white, // bawah
+              ],
+              stops: [0.0, 0.9], // 90% gradasi, sisanya putih penuh
+            ),
+          ),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w),
             child: Column(
