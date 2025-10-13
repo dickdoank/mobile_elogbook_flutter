@@ -7,7 +7,7 @@ class AppUpdater {
   static const rcKey = 'app_update_json';
 
   // ✅ Kamu bisa set manual versi app-nya di sini
-  static const String currentVersion = "1.4.0"; // ← samakan dengan pubspec.yaml
+  static const String currentVersion = "1.3.0"; // ← samakan dengan pubspec.yaml
 
   static Future<void> checkAndPrompt(BuildContext context) async {
     final rc = FirebaseRemoteConfig.instance;
