@@ -9,6 +9,7 @@ import 'package:urolog/gen/colors.gen.dart';
 import 'package:urolog/shared/common_widgets/custom_form_field.dart';
 import 'package:urolog/utils/ui_helpers.dart';
 
+import '../../../../../app_updater.dart';
 import '../../../../ppds/notifikasi/presentation/view_model/notifcation_view_model.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -45,6 +46,16 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) return 'Password is required';
     return null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // cek update saat LoginScreen muncul
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      AppUpdater.checkAndPrompt(context);
+    });
   }
 
   @override

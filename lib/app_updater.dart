@@ -1,15 +1,48 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:ota_update/ota_update.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class AppUpdater {
   static const rcKey = 'app_update_json';
 
-  // ✅ Kamu bisa set manual versi app-nya di sini
-  static const String currentVersion = "1.3.0"; // ← samakan dengan pubspec.yaml
+  // Fallback 1: bisa kirim saat build: --dart-define=APP_VERSION=1.4.0
+  static const _dfVersion = String.fromEnvironment(
+    'APP_VERSION',
+    defaultValue: '0.0.0',
+  );
+
+  // Fallback 2: konstanta darurat (hampir tidak kepakai kalau di-set via dart-define)
+  static const _hardcodedFallback = '0.0.0';
+
+  static Future<String> _getCurrentVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (info.version.trim().isNotEmpty) return info.version.trim();
+    } catch (_) {
+      // ignore, we’ll try other fallbacks
+    }
+    if (_dfVersion.isNotEmpty) return _dfVersion;
+    return _hardcodedFallback;
+  }
+
+  static int _cmp(String a, String b) {
+    List<int> p(String v) =>
+        v.split('.').map((e) => int.tryParse(e.trim()) ?? 0).toList();
+    final aa = p(a), bb = p(b);
+    final maxLen = (aa.length > bb.length) ? aa.length : bb.length;
+    for (var i = 0; i < maxLen; i++) {
+      final ai = i < aa.length ? aa[i] : 0;
+      final bi = i < bb.length ? bb[i] : 0;
+      if (ai != bi) return ai - bi;
+    }
+    return 0;
+  }
 
   static Future<void> checkAndPrompt(BuildContext context) async {
+    // Remote Config
     final rc = FirebaseRemoteConfig.instance;
     await rc.setConfigSettings(
       RemoteConfigSettings(
@@ -23,36 +56,23 @@ class AppUpdater {
     if (raw.isEmpty) return;
 
     final data = jsonDecode(raw) as Map<String, dynamic>;
-    final latest = (data['latest_version'] as String?)?.trim() ?? '';
+    final latest = (data['latest_version'] as String? ?? '').trim();
     final minSupported =
-        (data['min_supported_version'] as String?)?.trim() ?? '';
+        (data['min_supported_version'] as String? ?? '').trim();
     final force = (data['force'] as bool?) ?? false;
 
-    final androidMap = (data['android'] as Map?) ?? {};
-    final androidUrl = (androidMap['url'] as String?)?.trim() ?? '';
-    final fileName = (androidMap['fileName'] as String?)?.trim();
-    final sha256 = (androidMap['sha256'] as String?)?.trim();
+    final android = (data['android'] as Map?) ?? {};
+    final url = (android['url'] as String? ?? '').trim();
+    final fileName = (android['fileName'] as String?)?.trim();
+    final sha256 = (android['sha256'] as String?)?.trim();
     final changelog = (data['changelog'] as String?) ?? '';
 
-    // ✅ Bandingkan versi manual (tanpa package_info_plus)
-    int _cmp(String a, String b) {
-      List<int> p(String v) =>
-          v.split('.').map((e) => int.tryParse(e.trim()) ?? 0).toList();
-      final aa = p(a), bb = p(b);
-      final maxLen = (aa.length > bb.length) ? aa.length : bb.length;
-      for (var i = 0; i < maxLen; i++) {
-        final ai = i < aa.length ? aa[i] : 0;
-        final bi = i < bb.length ? bb[i] : 0;
-        if (ai != bi) return ai - bi;
-      }
-      return 0;
-    }
+    final current = (await _getCurrentVersion()).trim();
 
-    final needUpdate = latest.isNotEmpty && _cmp(latest, currentVersion) > 0;
+    final needUpdate = latest.isNotEmpty && _cmp(latest, current) > 0;
     final hardBlock =
-        minSupported.isNotEmpty && _cmp(currentVersion, minSupported) < 0;
-
-    if (!needUpdate || androidUrl.isEmpty) return;
+        minSupported.isNotEmpty && _cmp(current, minSupported) < 0;
+    if (!needUpdate || url.isEmpty) return;
 
     final must = force || hardBlock;
 
@@ -61,7 +81,7 @@ class AppUpdater {
       barrierDismissible: !must,
       builder:
           (_) => _UpdateDialog(
-            url: androidUrl,
+            url: url,
             changelog: changelog,
             force: must,
             version: latest,
@@ -175,9 +195,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
     }
   }
 
-  void _cancelDownload() {
-    OtaUpdate().cancel();
-  }
+  void _cancelDownload() => OtaUpdate().cancel();
 
   @override
   Widget build(BuildContext context) {
