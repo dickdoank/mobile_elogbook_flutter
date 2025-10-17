@@ -106,7 +106,7 @@ class _RejectAssessmentBody extends StatelessWidget {
                                 ];
                               },
                               onItemTap: (index, text) {
-                                nav.toApproveEpaAssessment(vm.items.first.id);
+                                nav.toRejectAssesmentDetail(vm.items.first.id);
                               },
                             ),
                   ),

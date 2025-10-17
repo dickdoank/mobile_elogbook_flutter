@@ -106,7 +106,7 @@ class _ExpiredAssessmentBody extends StatelessWidget {
                                 ];
                               },
                               onItemTap: (index, text) {
-                                nav.toApproveEpaAssessment(vm.items.first.id);
+                                nav.toExpiredAssesmentDetail(vm.items.first.id);
                               },
                             ),
                   ),

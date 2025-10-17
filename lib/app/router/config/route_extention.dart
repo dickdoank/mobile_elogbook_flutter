@@ -59,6 +59,10 @@ extension NavHelpers on NavigationService {
   void toNotification() => pushNamed('notification');
   void toApproveEpaAssessment(int? logId) =>
       pushNamedWithExtra('epa_assessment_active_detail', extra: logId);
+  void toRejectAssesmentDetail(int? logId) =>
+      pushNamedWithExtra('reject_assesment_detail', extra: logId);
+  void toExpiredAssesmentDetail(int? logId) =>
+      pushNamedWithExtra('expired_assesment_detail', extra: logId);
   void toApproveEpaAssessmentFeedback(int logId) =>
       pushNamedWithExtra('epa_assessment_active_feedback_detail', extra: logId);
   void toMiniCexList() => pushNamed('mini_cex_list');

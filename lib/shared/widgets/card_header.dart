@@ -19,6 +19,7 @@ class CardHeader extends StatelessWidget {
   final VoidCallback? onNotificationTap;
   final VoidCallback? onProfileTap;
   final bool showNotification;
+  final Color? color;
 
   const CardHeader({
     super.key,
@@ -31,6 +32,7 @@ class CardHeader extends StatelessWidget {
     required this.semester,
     required this.university,
     this.onNotificationTap,
+    this.color = Colors.white,
     this.onProfileTap,
   });
 
@@ -54,7 +56,7 @@ class CardHeader extends StatelessWidget {
             //   colors: [Color(0xFF084287), Color(0xFF60B5FF)],
             //   stops: [0.0, 1.0],
             // ),
-            color: Colors.white,
+            color: color,
           ),
           child: Stack(
             children: [

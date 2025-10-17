@@ -102,7 +102,7 @@ class _EpaProcedureLogBody extends StatelessWidget {
                               } else if (index == 1) {
                                 return const Color(0xFFBCDDFF);
                               } else if (index == 2) {
-                                return const Color(0xFFE3E5E7);
+                                return const Color(0XFFFF9A9A);
                               } else {
                                 return const Color(0xFFE3E5E7);
                               }

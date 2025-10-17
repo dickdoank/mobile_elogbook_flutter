@@ -62,7 +62,7 @@ class CardListViewDetail extends StatelessWidget {
         case 'rejected':
           return Colors.red.shade100;
         case 'expired':
-          return Colors.grey.shade400;
+          return Colors.red.shade400;
         default:
           return Colors.grey.shade200;
       }

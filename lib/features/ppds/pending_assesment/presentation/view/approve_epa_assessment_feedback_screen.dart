@@ -133,6 +133,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
                         // -------- Header (Resident) --------
                         CardHeader(
                           profileImage: Icons.home,
+                          color: Color(0xFFBCDDFF),
                           name: residentName, // dari BE
                           position:
                               'PPDS Urologi', // TODO: ganti bila ada field dari BE
@@ -145,7 +146,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
 
                         // -------- Procedure Log --------
                         Card(
-                          color: const Color(0xFFFFF6DA),
+                          color: const Color(0XffD7EBFF),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -244,7 +245,7 @@ class _ApproveEpaAssessmentFeedbackScreenState
 
                         // -------- Feedback --------
                         Card(
-                          color: const Color(0xFFFFF6DA),
+                          color: const Color(0XffD7EBFF),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),

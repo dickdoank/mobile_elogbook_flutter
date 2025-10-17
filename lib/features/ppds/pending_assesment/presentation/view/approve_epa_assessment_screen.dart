@@ -101,6 +101,7 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
                       CardHeader(
                         profileImage: Icons.home,
                         name: residentName,
+                        color: Color(0XffFFE490),
                         // TODO: ganti bila ada field dari BE
                         position: 'PPDS Urologi',
                         semester: 'Semester 4',
@@ -111,7 +112,7 @@ class ApproveEpaAssessmentScreen extends StatelessWidget {
 
                       // Card detail
                       Card(
-                        color: const Color(0xFFFFF6DA),
+                        color: const Color(0XFFF6DA99).withValues(alpha: 0.4),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

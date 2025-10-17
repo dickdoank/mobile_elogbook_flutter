@@ -36,8 +36,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             Padding(
               padding: EdgeInsets.all(14.sp),
               child: Image.asset(
-                Assets.images.urologLogo.path,
-                height: 100.h,
+                Assets.images.medjourneybiru.path,
+                height: 70.h,
                 fit: BoxFit.cover,
               ),
             ),
