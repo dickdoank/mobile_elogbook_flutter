@@ -16,7 +16,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Panggil setelah frame pertama supaya context siap untuk showDialog
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppUpdater.checkAndPrompt(context);
     });
@@ -25,24 +24,39 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        height: double.infinity,
-        width: double.infinity,
-        decoration: const BoxDecoration(color: AppColors.cFEFFFE),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(height: 40.h),
-            Padding(
-              padding: EdgeInsets.all(14.sp),
-              child: Image.asset(
-                Assets.images.medjourneybiru.path,
-                height: 70.h,
-                fit: BoxFit.cover,
+      // background tetap
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final maxW = constraints.maxWidth * 0.55;
+            final maxH = constraints.maxHeight * 0.22;
+
+            return Container(
+              width: double.infinity,
+              height: double.infinity,
+              color: AppColors.cFEFFFE,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(height: 40.h),
+                  Padding(
+                    padding: EdgeInsets.all(14.sp),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: maxW,
+                        maxHeight: maxH,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Image.asset(Assets.images.medjourneybiru.path),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                ],
               ),
-            ),
-            SizedBox(height: 20.h),
-          ],
+            );
+          },
         ),
       ),
     );
