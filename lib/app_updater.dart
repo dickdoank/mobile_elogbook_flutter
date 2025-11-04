@@ -47,7 +47,7 @@ class AppUpdater {
     await rc.setConfigSettings(
       RemoteConfigSettings(
         fetchTimeout: const Duration(seconds: 20),
-        minimumFetchInterval: const Duration(minutes: 30),
+        minimumFetchInterval: Duration.zero,
       ),
     );
     await rc.fetchAndActivate();
